@@ -217,17 +217,72 @@ footer a:hover { text-decoration: underline; }
 </section>
 
 <!-- Register -->
+<!-- Register -->
 <section id="register">
 <h2 class="section-title">Join Agrovision Free</h2>
 <div class="form-box">
-<p>To register as a member, message us on WhatsApp or email <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a>.</p>
+<form action="https://formsubmit.co" method="POST">
+<input type="hidden" name="_subject" value="New Agrovision Member Registration">
+<input type="hidden" name="_captcha" value="false">
+
+<div class="form-group">
+<input type="text" name="Full Name" placeholder="Full Name" required>
+</div>
+<div class="form-group">
+<input type="tel" name="Phone Number" placeholder="Phone Number (WhatsApp)" required>
+</div>
+<div class="form-group">
+<input type="text" name="County / Sub-County" placeholder="County / Sub-County" required>
+</div>
+<div class="form-group">
+<input type="text" name="Farming Interest" placeholder="Main Farming Interest (e.g. Crops, Poultry, Dairy)" required>
+</div>
+
+<div class="form-group" style="margin: 12px 0; text-align: left;">
+<label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+<input type="checkbox" name="Agreed to Terms" value="Yes" required style="width: auto;">
+<span>I confirm I am 18+ years old and agree to the <a href="terms.html" target="_blank">Terms & Conditions</a>.</span>
+</label>
+</div>
+
+<button type="submit" class="btn">Register Free</button>
+</form>
 </div>
 </section>
+
 
 <section id="become-consultant">
 <h2 class="section-title">Apply as a Consultant</h2>
 <div class="form-box">
-<p>Email your certificate or diploma to <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a> for review within 48 hours.</p>
+<form action="https://formsubmit.co" method="POST">
+<input type="hidden" name="_subject" value="New Agrovision Consultant Application">
+<input type="hidden" name="_captcha" value="false">
+
+<div class="form-group">
+<input type="text" name="Full Name" placeholder="Full Name" required>
+</div>
+<div class="form-group">
+<input type="tel" name="Phone Number" placeholder="Phone Number (WhatsApp)" required>
+</div>
+<div class="form-group">
+<input type="email" name="Email" placeholder="Email Address" required>
+</div>
+<div class="form-group">
+<input type="text" name="Specialty" placeholder="Area of Expertise (e.g. Agronomy, Veterinary, Agribusiness)" required>
+</div>
+<div class="form-group">
+<textarea name="Qualifications" rows="3" placeholder="Briefly state your qualification (Certificate, Diploma, Degree) and years of experience" required></textarea>
+</div>
+
+<div class="form-group" style="margin: 12px 0; text-align: left;">
+<label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+<input type="checkbox" name="Agreed to Terms" value="Yes" required style="width: auto;">
+<span>I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> and will email my certificate/diploma to agrovisiongroup254@gmail.com for verification.</span>
+</label>
+</div>
+
+<button type="submit" class="btn">Submit Consultant Application</button>
+</form>
 </div>
 </section>
 
