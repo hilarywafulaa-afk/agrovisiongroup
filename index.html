@@ -254,7 +254,7 @@ footer a:hover { text-decoration: underline; }
 <section id="become-consultant">
 <h2 class="section-title">Apply as a Consultant</h2>
 <div class="form-box">
-<form action="https://formsubmit.co/agrovisiongroup254@gmail.com" method="POST">
+<form action="https://formsubmit.co" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="New Agrovision Consultant Application">
 <input type="hidden" name="_captcha" value="false">
 
@@ -274,10 +274,15 @@ footer a:hover { text-decoration: underline; }
 <textarea name="Qualifications" rows="3" placeholder="Briefly state your qualification (Certificate, Diploma, Degree) and years of experience" required></textarea>
 </div>
 
+<div class="form-group" style="text-align: left; margin-top: 10px;">
+<label style="display: block; margin-bottom: 5px; font-weight: bold;">Upload Certificate, Diploma, or CV (PDF/Image):</label>
+<input type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+</div>
+
 <div class="form-group" style="margin: 12px 0; text-align: left;">
 <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
 <input type="checkbox" name="Agreed to Terms" value="Yes" required style="width: auto;">
-<span>I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> and will email my certificate/diploma to agrovisiongroup254@gmail.com for verification.</span>
+<span>I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> and confirm the attached credentials are genuine.</span>
 </label>
 </div>
 
