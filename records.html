@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Farm Records & Automated Accounts | Agrovision Group</title>
+<script src="https://cloudflare.com"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #f4f7f4; color: #1f2d1f; line-height: 1.6; }
+.container { width: 92%; max-width: 1150px; margin: 0 auto; }
+.top-bar { background: #143d18; color: #fff; padding: 8px 0; font-size: 0.9rem; }
+.top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+header { background: #fff; border-bottom: 3px solid #2e7d32; padding: 15px 0; }
+.head-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 55px; height: 55px; object-fit: contain; }
+.brand h1 { color: #1b5e20; font-size: 1.4rem; }
+.slogan { color: #4caf50; font-style: italic; font-weight: 600; font-size: 0.9rem; }
+nav { background: #2e7d32; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; }
+nav a { display: block; color: #fff; text-decoration: none; padding: 11px 16px; font-weight: 500; }
+nav a:hover { background: #1b5e20; }
+.search-bar { margin: 20px 0; display: flex; gap: 8px; }
+.search-bar input { flex: 1; padding: 10px; border: 2px solid #2e7d32; border-radius: 5px; }
+.section-box { background: #fff; padding: 22px; border-radius: 8px; margin-bottom: 24px; border-left: 5px solid #2e7d32; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+h2 { color: #1b5e20; margin-bottom: 12px; }
+h3 { color: #2e7d32; margin: 14px 0 8px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card { border: 1px solid #d8e5d8; padding: 15px; border-radius: 6px; background: #fafcfa; }
+.btn { background: #2e7d32; color: #fff; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 8px; }
+.btn:hover { background: #1b5e20; }
+.btn-gold { background: #f59e0b; color: #111; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+input, select { padding: 9px; border: 1px solid #bbb; border-radius: 4px; width: 100%; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border: 1px solid #ccc; padding: 9px; text-align: left; }
+th { background: #e8f5e9; color: #1b5e20; }
+.statement-box { background: #f9fff9; border: 2px solid #2e7d32; padding: 20px; border-radius: 6px; margin-top: 15px; }
+footer { background: #143d18; color: #fff; text-align: center; padding: 16px 0; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+<div class="container top-flex">
+<div>
+<label for="regionSelect">Region &amp; Currency: </label>
+<select id="regionSelect" style="width:auto; padding:4px;">
+<option value="KES" data-rate="1" selected>Kenya (KES)</option>
+<option value="UGX" data-rate="28.5">Uganda (UGX)</option>
+<option value="MGA" data-rate="35">Madagascar (MGA)</option>
+<option value="USD" data-rate="0.0078">Global (USD)</option>
+</select>
+</div>
+<div><a href="index.html" style="color:#f59e0b; text-decoration:none; font-weight:bold;">&larr; Back to Home</a></div>
+</div>
+</div>
+
+<header>
+<div class="container head-flex">
+<div class="brand">
+<img src="logo.png" alt="Agrovision Logo" onerror="this.style.display='none'" />
+<div>
+<h1>AGROVISION GROUP</h1>
+<p class="slogan">Knowledge That Grows</p>
+</div>
+</div>
+<div><strong>Farm Records &amp; Automated Financial Statements</strong></div>
+</div>
+</header>
+
+<nav>
+<div class="container">
+<ul>
+<li><a href="#importance">Why Keep Records</a></li>
+<li><a href="#pdf-store">Printable PDF Records (10 KES)</a></li>
+<li><a href="#online-books">Online Farm Books</a></li>
+<li><a href="#auto-statements">Auto Financial Statements</a></li>
+</ul>
+</div>
+</nav>
+
+<div class="container">
+<div class="search-bar">
+<input type="text" id="pageSearch" placeholder="Search record types, cashbook, income statement, balance sheet..." />
+</div>
+
+<section id="importance" class="section-box searchable">
+<h2>1. General &amp; Specific Importance of Farm Records</h2>
+<p><strong>General Importance:</strong> Farm records turn farming from guesswork into a profitable business. They help you track profits and losses, detect theft or waste early, plan planting seasons, and prove creditworthiness when applying for bank, SACCO, or grant funding.</p>
+<div class="grid-2" style="margin-top:12px;">
+<div class="card">
+<h3>Production Records</h3>
+<p>Tracks crop yields per acre, milk liters, or egg collection. Helps identify which seed varieties, fertilizers, or feeds give the highest return.</p>
+</div>
+<div class="card">
+<h3>Financial &amp; Books of Accounts</h3>
+<p>Records every shilling spent and earned (Cashbook, Sales &amp; Expense Ledgers). Essential for calculating true net profit and generating financial statements.</p>
+</div>
+<div class="card">
+<h3>Livestock &amp; Breeding Records</h3>
+<p>Logs vaccinations, treatments, breeding dates, and birth weights. Prevents inbreeding and alerts you to disease outbreaks early.</p>
+</div>
+<div class="card">
+<h3>Inventory &amp; Labor Records</h3>
+<p>Tracks stored harvests, agro-chemicals, tools, and casual worker days so nothing goes missing on the farm.</p>
+</div>
+</div>
+</section>
+
+<section id="pdf-store" class="section-box searchable">
+<h2>2. Printable Farm Record Templates (For Offline / Paper Use)</h2>
+<p>Ideal for farmers without smartphones or those who prefer physical farm notebooks. Each printable A4 PDF costs <strong class="price" data-kes="10">10 KES</strong>.</p>
+<div class="grid-2" style="margin-top:12px;">
+<div class="card">
+<h3>Master Farm Cashbook &amp; Ledger (PDF)</h3>
+<p>Printable daily income, expense, and balance columns ready for binding.</p>
+<button class="btn btn-gold" onclick="buyPdf('Master Farm Cashbook PDF')">Download PDF (<span class="price" data-kes="10">10 KES</span>)</button>
+</div>
+<div class="card">
+<h3>Crop Production &amp; Input Log (PDF)</h3>
+<p>Track planting dates, seed rates, fertilizer/spray dates, and harvest yields.</p>
+<button class="btn btn-gold" onclick="buyPdf('Crop Production Log PDF')">Download PDF (<span class="price" data-kes="10">10 KES</span>)</button>
+</div>
+<div class="card">
+<h3>Livestock Health &amp; Breeding Sheet (PDF)</h3>
+<p>Individual animal health, deworming, breeding, and production chart.</p>
+<button class="btn btn-gold" onclick="buyPdf('Livestock Health Sheet PDF')">Download PDF (<span class="price" data-kes="10">10 KES</span>)</button>
+</div>
+<div class="card">
+<h3>Blank Financial Statement Templates (PDF)</h3>
+<p>Printable Income Statement (Profit &amp; Loss) and Balance Sheet forms.</p>
+<button class="btn btn-gold" onclick="buyPdf('Blank Financial Statements PDF')">Download PDF (<span class="price" data-kes="10">10 KES</span>)</button>
+</div>
+</div>
+</section>
+
+<section id="online-books" class="section-box searchable">
+<h2>3. Interactive Online Farm Records &amp; Books of Accounts</h2>
+<p>Enter your farm transactions below. Your records save automatically in your browser and feed directly into your automated financial statements.</p>
+
+<div class="form-row" style="margin-top:12px;">
+<div>
+<label>Date</label>
+<input type="date" id="entryDate" />
+</div>
+<div>
+<label>Account Category</label>
+<select id="entryType">
+<option value="income">Farm Sales / Income (Revenue)</option>
+<option value="expense">Farm Expense (Inputs, Labor, Vet)</option>
+<option value="asset">Farm Asset (Land, Equipment, Livestock, Cash)</option>
+<option value="liability">Farm Liability (Loans, Unpaid Bills)</option>
+</select>
+</div>
+<div>
+<label>Description</label>
+<input type="text" id="entryDesc" placeholder="e.g., Sold 20 crates tomatoes" />
+</div>
+<div>
+<label>Amount (<span class="curr-label">KES</span>)</label>
+<input type="number" id="entryAmount" placeholder="0" />
+</div>
+</div>
+<button class="btn" onclick="addRecord()">+ Save Entry to Books</button>
+<button class="btn" style="background:#b91c1c;" onclick="clearRecords()">Clear All Entries</button>
+
+<table id="recordsTable">
+<thead>
+<tr>
+<th>Date</th>
+<th>Category</th>
+<th>Description</th>
+<th>Amount (<span class="curr-label">KES</span>)</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</section>
+
+<section id="auto-statements" class="section-box searchable">
+<h2>4. Automated Financial Statements (Generated From Your Records)</h2>
+<p>Your <strong>Income Statement (Profit &amp; Loss)</strong> and <strong>Balance Sheet</strong> update automatically from the entries above.</p>
+
+<div style="margin: 10px 0; max-width: 350px;">
+<label>Your Farm / Business Name (for Statement Header):</label>
+<input type="text" id="farmNameInput" placeholder="e.g., Green Valley Farm" />
+</div>
+
+<button class="btn btn-gold" onclick="downloadStatementsPDF()">Download Financial Statements as PDF</button>
+
+<div id="printableStatements" class="statement-box">
+<h3 id="statementHeader" style="text-align:center; border-bottom:2px solid #2e7d32; padding-bottom:8px;">
+AGROVISION GROUP — AUTOMATED FARM FINANCIAL STATEMENTS
+</h3>
+<p style="text-align:center; font-size:0.9rem; margin-bottom:14px;">Generated automatically from online farm books</p>
+
+<h4>A. Income Statement (Profit &amp; Loss)</h4>
+<table>
+<tr><td>Total Farm Revenue (Sales/Income)</td><td id="totalIncome">0 KES</td></tr>
+<tr><td>Total Farm Expenses</td><td id="totalExpense">0 KES</td></tr>
+<tr style="font-weight:bold; background:#e8f5e9;"><td>NET FARM PROFIT / (LOSS)</td><td id="netProfit">0 KES</td></tr>
+</table>
+
+<h4 style="margin-top:16px;">B. Farm Balance Sheet Summary</h4>
+<table>
+<tr><td>Total Farm Assets (Cash, Stock, Equipment, Livestock)</td><td id="totalAssets">0 KES</td></tr>
+<tr><td>Total Farm Liabilities (Loans &amp; Creditors)</td><td id="totalLiabilities">0 KES</td></tr>
+<tr style="font-weight:bold; background:#e8f5e9;"><td>OWNER'S EQUITY / NET WORTH (Assets - Liabilities)</td><td id="netWorth">0 KES</td></tr>
+</table>
+</div>
+</section>
+</div>
+
+<footer>
+<div class="container">
+<p>&copy; 2026 Agrovision Group — Knowledge That Grows | Kenya • Uganda • Madagascar • Global</p>
+</div>
+</footer>
+
+<script src="https://cloudflare.com"></script>
+<script>
+let farmRecords = JSON.parse(localStorage.getItem("agrovision_records") || "[]");
+let currentCurrency = "KES";
+let currentRate = 1;
+
+document.getElementById("regionSelect").addEventListener("change", function () {
+const opt = this.options[this.selectedIndex];
+currentCurrency = opt.value;
+currentRate = parseFloat(opt.getAttribute("data-rate"));
+document.querySelectorAll(".curr-label").forEach(function (el) { el.textContent = currentCurrency; });
+document.querySelectorAll(".price").forEach(function (el) {
+const kes = parseFloat(el.getAttribute("data-kes"));
+const val = currentCurrency === "USD" ? (kes * currentRate).toFixed(2) : Math.round(kes * currentRate);
+el.textContent = val + " " + currentCurrency;
+});
+renderRecords();
+});
+
+function addRecord() {
+const date = document.getElementById("entryDate").value || new Date().toISOString().split("T")[0];
+const type = document.getElementById("entryType").value;
+const desc = document.getElementById("entryDesc").value.trim();
+const amount = parseFloat(document.getElementById("entryAmount").value);
+
+if (!desc || isNaN(amount) || amount <= 0) {
+alert("Please enter a valid description and amount.");
+return;
+}
+
+farmRecords.push({ date: date, type: type, desc: desc, amount: amount });
+localStorage.setItem("agrovision_records", JSON.stringify(farmRecords));
+document.getElementById("entryDesc").value = "";
+document.getElementById("entryAmount").value = "";
+renderRecords();
+}
+
+function clearRecords() {
+if (confirm("Clear all saved farm entries?")) {
+farmRecords = [];
+localStorage.removeItem("agrovision_records");
+renderRecords();
+}
+}
+
+function renderRecords() {
+const tbody = document.querySelector("#recordsTable tbody");
+tbody.innerHTML = "";
+let income = 0, expense = 0, assets = 0, liabilities = 0;
+
+farmRecords.forEach(function (r) {
+const tr = document.createElement("tr");
+tr.innerHTML = "<td>" + r.date + "</td><td>" + r.type.toUpperCase() + "</td><td>" + r.desc + "</td><td>" + r.amount.toLocaleString() + "</td>";
+tbody.appendChild(tr);
+
+if (r.type === "income") income += r.amount;
+if (r.type === "expense") expense += r.amount;
+if (r.type === "asset") assets += r.amount;
+if (r.type === "liability") liabilities += r.amount;
+});
+
+const netProfit = income - expense;
+const totalAssetsWithProfit = assets + Math.max(0, netProfit);
+const netWorth = totalAssetsWithProfit - liabilities;
+
+document.getElementById("totalIncome").textContent = income.toLocaleString() + " " + currentCurrency;
+document.getElementById("totalExpense").textContent = expense.toLocaleString() + " " + currentCurrency;
+document.getElementById("netProfit").textContent = netProfit.toLocaleString() + " " + currentCurrency;
+document.getElementById("totalAssets").textContent = totalAssetsWithProfit.toLocaleString() + " " + currentCurrency;
+document.getElementById("totalLiabilities").textContent = liabilities.toLocaleString() + " " + currentCurrency;
+document.getElementById("netWorth").textContent = netWorth.toLocaleString() + " " + currentCurrency;
+}
+
+function downloadStatementsPDF() {
+const farmName = document.getElementById("farmNameInput").value.trim();
+if (farmName) {
+document.getElementById("statementHeader").textContent = farmName.toUpperCase() + " — FINANCIAL STATEMENTS (AGROVISION GROUP)";
+}
+const element = document.getElementById("printableStatements");
+html2pdf().from(element).save("Agrovision_Farm_Financial_Statements.pdf");
+}
+
+function buyPdf(pdfName) {
+alert("Payment checkout for " + pdfName + " (" + currentCurrency + ") will connect to your Paystack/M-Pesa payment link next!");
+}
+
+document.getElementById("pageSearch").addEventListener("keyup", function () {
+const q = this.value.toLowerCase();
+document.querySelectorAll(".searchable").forEach(function (sec) {
+sec.style.display = sec.textContent.toLowerCase().includes(q) ? "block" : "none";
+});
+});
+
+renderRecords();
+</script>
+</body>
+</html>
