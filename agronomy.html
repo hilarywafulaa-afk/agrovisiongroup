@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crops, Soil Health &amp; Greenhouse Guides | Agrovision Group</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: #f4f7f4; color: #1f2d1f; line-height: 1.6; }
+    .container { width: 92%; max-width: 1150px; margin: 0 auto; }
+    .top-bar { background: #143d18; color: #fff; padding: 8px 0; font-size: 0.9rem; }
+    .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header { background: #fff; border-bottom: 3px solid #2e7d32; padding: 15px 0; }
+    .head-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 55px; height: 55px; object-fit: contain; }
+    .brand h1 { color: #1b5e20; font-size: 1.4rem; }
+    .slogan { color: #4caf50; font-style: italic; font-weight: 600; font-size: 0.9rem; }
+    nav { background: #2e7d32; }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; }
+    nav a { display: block; color: #fff; text-decoration: none; padding: 11px 16px; font-weight: 500; }
+    nav a:hover { background: #1b5e20; }
+    .search-bar { margin: 20px 0; display: flex; gap: 8px; }
+    .search-bar input { flex: 1; padding: 10px; border: 2px solid #2e7d32; border-radius: 5px; }
+    .section-box { background: #fff; padding: 22px; border-radius: 8px; margin-bottom: 24px; border-left: 5px solid #2e7d32; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    h2 { color: #1b5e20; margin-bottom: 12px; }
+    h3 { color: #2e7d32; margin: 10px 0 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #d8e5d8; padding: 16px; border-radius: 6px; background: #fafcfa; }
+    .card ul { margin-left: 18px; margin-top: 6px; }
+    .btn { background: #2e7d32; color: #fff; border: none; padding: 9px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    .btn-gold { background: #f59e0b; color: #111; }
+    footer { background: #143d18; color: #fff; text-align: center; padding: 16px 0; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-flex">
+      <div>
+        <label for="regionSelect">Region &amp; Currency: </label>
+        <select id="regionSelect" style="padding:4px;" onchange="updateCurrency()">
+          <option value="KES" data-rate="1" selected>Kenya (KES)</option>
+          <option value="UGX" data-rate="28.5">Uganda (UGX)</option>
+          <option value="MGA" data-rate="35">Madagascar (MGA)</option>
+          <option value="USD" data-rate="0.0078">Global (USD)</option>
+        </select>
+      </div>
+      <div><a href="index.html" style="color:#f59e0b; text-decoration:none; font-weight:bold;">&larr; Back to Home</a></div>
+    </div>
+  </div>
+  <header>
+    <div class="container head-flex">
+      <div class="brand">
+        <img src="logo.png" alt="Agrovision Logo" onerror="this.style.display='none'" />
+        <div><h1>AGROVISION GROUP</h1><p class="slogan">Knowledge That Grows</p></div>
+      </div>
+      <div><strong>Crops, Soil Health &amp; Greenhouse Management</strong></div>
+    </div>
+  </header>
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="#crops">Organic vs. Agro-Chemicals</a></li>
+        <li><a href="#soil-ph">Acidic &amp; Alkaline Soil</a></li>
+        <li><a href="#white-crust">Greenhouse White Crust</a></li>
+        <li><a href="records.html">Farm Records</a></li>
+        <li><a href="community.html">Community &amp; Services</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="search-bar">
+      <input type="text" id="agronomySearch" onkeyup="filterAgronomy()" placeholder="Search tomatoes, bulb onions, organic, acidic soil, alkaline, white crust..." />
+    </div>
+    <section id="crops" class="section-box searchable">
+      <h2>1. Crop Growing Guides: Organic vs. Agro-Chemical Management</h2>
+      <p>Choose your production approach for high-value crops (tomatoes, bulb onions, kale, maize, fruits):</p>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card">
+          <h3>Organic Crop Growing Section</h3>
+          <ul>
+            <li><strong>Soil Enrichment:</strong> Well-decomposed farmyard manure, compost, and vermicompost.</li>
+            <li><strong>Natural Pest Control:</strong> Neem oil extracts, wood ash, garlic-chili sprays, and crop rotation.</li>
+            <li><strong>Biological Boosters:</strong> Trichoderma for root health and sticky traps for whiteflies and thrips.</li>
+          </ul>
+          <button class="btn btn-gold" onclick="alert('Organic Crop Growing PDF will be uploaded soon!')">PDF Guide (<span class="price" data-kes="10">10 KES</span> - Coming Soon)</button>
+        </div>
+        <div class="card">
+          <h3>Safe Agro-Chemical Use Section</h3>
+          <ul>
+            <li><strong>Targeted Application:</strong> Match active ingredients accurately to pests (thrips in onions, blight in tomatoes).</li>
+            <li><strong>Calibration &amp; Dosage:</strong> Follow exact ml-per-20L knapsack ratios to prevent crop burn or resistance.</li>
+            <li><strong>Pre-Harvest Interval (PHI):</strong> Observe waiting days before harvest to ensure food safety.</li>
+          </ul>
+          <button class="btn btn-gold" onclick="alert('Safe Agro-Chemical PDF will be uploaded soon!')">PDF Guide (<span class="price" data-kes="10">10 KES</span> - Coming Soon)</button>
+        </div>
+      </div>
+    </section>
+    <section id="soil-ph" class="section-box searchable">
+      <h2>2. How to Improve Soil pH (Too Acidic vs. Too Alkaline)</h2>
+      <p>Extreme soil pH locks away nutrients so crops cannot absorb fertilizer. Test your soil first, then apply the right amendment:</p>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card">
+          <h3>Fixing Too Acidic Soil (pH below 5.5)</h3>
+          <ul>
+            <li><strong>Apply Agricultural Lime:</strong> Incorporate calcitic or dolomitic lime 3–4 weeks before planting to raise pH gradually.</li>
+            <li><strong>Add Organic Matter:</strong> Well-cured compost and manure buffer acidity and boost soil microbes.</li>
+            <li><strong>Avoid Acidifying Fertilizers:</strong> Switch from DAP/Sulphate of Ammonia to CAN or rock phosphate.</li>
+          </ul>
+          <button class="btn btn-gold" onclick="alert('Acidic Soil PDF will be uploaded soon!')">PDF Guide (<span class="price" data-kes="10">10 KES</span> - Coming Soon)</button>
+        </div>
+        <div class="card">
+          <h3>Fixing Too Alkaline Soil (pH above 7.5)</h3>
+          <ul>
+            <li><strong>Apply Agricultural Gypsum:</strong> Calcium sulfate displaces excess sodium and improves drainage without raising pH.</li>
+            <li><strong>Elemental Sulfur &amp; Compost:</strong> Soil bacteria convert sulfur into mild acid to slowly lower pH.</li>
+            <li><strong>Acid-Forming Fertilizers:</strong> Ammonium sulfate or acidic foliar feeds help unlock iron and zinc.</li>
+          </ul>
+          <button class="btn btn-gold" onclick="alert('Alkaline Soil PDF will be uploaded soon!')">PDF Guide (<span class="price" data-kes="10">10 KES</span> - Coming Soon)</button>
+        </div>
+      </div>
+    </section>
+    <section id="white-crust" class="section-box searchable">
+      <h2>3. Dealing With White Crust (Salt Buildup) in Greenhouses</h2>
+      <p>White powdery crust on greenhouse beds is <strong>soluble salt accumulation (salinity)</strong> caused by high evaporation under cover and continuous fertilizer use without rainfall leaching.</p>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card">
+          <h3>Immediate Treatment Steps</h3>
+          <ul>
+            <li><strong>Scrape Top Crust:</strong> Gently remove the heavy white salt layer before watering so it does not wash onto roots.</li>
+            <li><strong>Deep Flushing (Leaching):</strong> Between crop cycles, apply heavy clean, low-salt water via drip lines to push salts below the root zone.</li>
+            <li><strong>Gypsum &amp; Humic Acid:</strong> Breaks up sodium-bound crusts and restores water infiltration.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Long-Term Prevention</h3>
+          <ul>
+            <li><strong>Mulch Raised Beds:</strong> Use dry grass mulch or polythene mulch to cut surface evaporation.</li>
+            <li><strong>Low-Salt Soluble Fertilizers:</strong> Switch to low-EC greenhouse grades instead of high-salt granular fertilizers.</li>
+            <li><strong>Test Irrigation Water:</strong> Monitor borehole or river water electrical conductivity (EC).</li>
+          </ul>
+          <button class="btn btn-gold" onclick="alert('Greenhouse White Crust PDF will be uploaded soon!')">PDF Guide (<span class="price" data-kes="10">10 KES</span> - Coming Soon)</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <div class="container"><p>&copy; 2026 Agrovision Group — Knowledge That Grows | Kenya • Uganda • Madagascar • Global</p></div>
+  </footer>
+  <script>
+    function updateCurrency() {
+      var sel = document.getElementById("regionSelect");
+      var opt = sel.options[sel.selectedIndex];
+      var curr = opt.value;
+      var rate = parseFloat(opt.getAttribute("data-rate"));
+      var prices = document.querySelectorAll(".price");
+      for (var i = 0; i < prices.length; i++) {
+        var kes = parseFloat(prices[i].getAttribute("data-kes"));
+        var val = curr === "USD" ? (kes * rate).toFixed(2) : Math.round(kes * rate);
+        prices[i].textContent = val + " " + curr;
+      }
+    }
+    function filterAgronomy() {
+      var q = document.getElementById("agronomySearch").value.toLowerCase();
+      var secs = document.querySelectorAll(".searchable");
+      for (var i = 0; i < secs.length; i++) {
+        secs[i].style.display = secs[i].textContent.toLowerCase().indexOf(q) !== -1 ? "block" : "none";
+      }
+    }
+  </script>
+</body>
+</html>
