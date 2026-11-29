@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Community, Services, Marketplace &amp; Member ID | Agrovision Group</title>
+<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #f4f7f4; color: #1f2d1f; line-height: 1.6; }
+.container { width: 92%; max-width: 1150px; margin: 0 auto; }
+.top-bar { background: #143d18; color: #fff; padding: 8px 0; font-size: 0.9rem; }
+.top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+header { background: #fff; border-bottom: 3px solid #2e7d32; padding: 15px 0; }
+.head-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 55px; height: 55px; object-fit: contain; }
+.brand h1 { color: #1b5e20; font-size: 1.4rem; }
+.slogan { color: #4caf50; font-style: italic; font-weight: 600; font-size: 0.9rem; }
+nav { background: #2e7d32; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; }
+nav a { display: block; color: #fff; text-decoration: none; padding: 11px 16px; font-weight: 500; }
+nav a:hover { background: #1b5e20; }
+.search-bar { margin: 20px 0; display: flex; gap: 8px; }
+.search-bar input { flex: 1; padding: 10px; border: 2px solid #2e7d32; border-radius: 5px; }
+.section-box { background: #fff; padding: 22px; border-radius: 8px; margin-bottom: 24px; border-left: 5px solid #2e7d32; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+h2 { color: #1b5e20; margin-bottom: 12px; }
+h3 { color: #2e7d32; margin: 10px 0 6px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card { border: 1px solid #d8e5d8; padding: 15px; border-radius: 6px; background: #fafcfa; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
+input, select, textarea { padding: 9px; border: 1px solid #bbb; border-radius: 4px; width: 100%; }
+.btn { background: #2e7d32; color: #fff; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 8px; }
+.btn-gold { background: #f59e0b; color: #111; }
+.badge-verified { background: #1b5e20; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: bold; }
+.id-card { max-width: 420px; border: 3px solid #1b5e20; border-radius: 10px; padding: 16px; background: linear-gradient(135deg, #ffffff, #e8f5e9); margin-top: 15px; }
+.id-header { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #2e7d32; padding-bottom: 8px; margin-bottom: 10px; }
+.id-body { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.id-photo { width: 85px; height: 95px; object-fit: cover; border: 2px solid #2e7d32; border-radius: 6px; background: #ddd; }
+footer { background: #143d18; color: #fff; text-align: center; padding: 16px 0; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+<div class="container top-flex">
+<div>Visitors Online: <strong id="visitorCounter">1,245</strong> | Kenya • Uganda • Madagascar • Global</div>
+<div><a href="index.html" style="color:#f59e0b; text-decoration:none; font-weight:bold;">&larr; Back to Home</a></div>
+</div>
+</div>
+<header>
+<div class="container head-flex">
+<div class="brand">
+<img src="logo.png" alt="Agrovision Logo" onerror="this.style.display='none'" />
+<div><h1>AGROVISION GROUP</h1><p class="slogan">Knowledge That Grows</p></div>
+</div>
+<div><strong>Directory, Marketplace, Experiences &amp; Verified IDs</strong></div>
+</div>
+</header>
+<nav>
+<div class="container">
+<ul>
+<li><a href="#services">Tractors, Vets &amp; Consultants</a></li>
+<li><a href="#marketplace">Marketplace</a></li>
+<li><a href="#experiences">Farmer Experiences</a></li>
+<li><a href="#member-id">Join &amp; Download QR ID</a></li>
+<li><a href="records.html">Farm Records</a></li>
+<li><a href="agronomy.html">Crops &amp; Soil</a></li>
+</ul>
+</div>
+</nav>
+<div class="container">
+<div class="search-bar">
+<input type="text" id="commSearch" placeholder="Search tractors, vets, consultants, marketplace items, Kenya, Uganda, Madagascar..." />
+</div>
+<section id="services" class="section-box searchable">
+<h2>1. Tractors, Implements, Vets, Extension &amp; Verified Consultants</h2>
+<p>Connect with machinery owners, veterinary officers, extension agents, and verified specialists. Online consultant bookings automatically split <strong>70% to the Specialist</strong> and <strong>30% to Agrovision Group</strong>.</p>
+<div class="form-row" style="margin-top:12px;">
+<input type="text" id="srvName" placeholder="Name / Business Name" />
+<select id="srvRole">
+<option value="Tractor & Implements Hire">Tractor &amp; Implements Hire</option>
+<option value="Veterinary Officer">Veterinary Officer</option>
+<option value="Extension Officer">Extension Officer</option>
+<option value="Verified Agronomist Consultant">Verified Agronomist Consultant (70/30 Split)</option>
+</select>
+<input type="text" id="srvArea" placeholder="Country & Area (e.g., Kenya - Tongaren / Uganda)" />
+<input type="text" id="srvContact" placeholder="Phone / WhatsApp & Rate" />
+</div>
+<button class="btn" onclick="addService()">+ Register Service / Specialist</button>
+<div id="serviceList" class="grid-2" style="margin-top:14px;"></div>
+</section>
+<section id="marketplace" class="section-box searchable">
+<h2>2. Regional Farmer Marketplace (Advertise Goods &amp; Services)</h2>
+<p>List produce, livestock, seedlings, or farm inputs with exact quantity, location, and contact details.</p>
+<div class="form-row" style="margin-top:12px;">
+<input type="text" id="mktItem" placeholder="Goods / Service Description" />
+<input type="text" id="mktQty" placeholder="Quantity (e.g., 50 bags / 300 seedlings)" />
+<input type="text" id="mktArea" placeholder="Country & Area (e.g., Bungoma / Kampala)" />
+<input type="text" id="mktContact" placeholder="Seller Contact Phone" />
+</div>
+<button class="btn" onclick="addMarket()">+ Post Advertisement</button>
+<div id="marketList" class="grid-2" style="margin-top:14px;"></div>
+</section>
+<section id="experiences" class="section-box searchable">
+<h2>3. Global Farmer Experience Hub</h2>
+<p>Share your real farming lessons, harvest results, and field tips with farmers in Kenya, Uganda, Madagascar, and worldwide.</p>
+<div class="form-row" style="margin-top:12px;">
+<input type="text" id="expAuthor" placeholder="Your Name" />
+<input type="text" id="expCountry" placeholder="Country (Kenya, Uganda, Madagascar...)" />
+</div>
+<textarea id="expStory" rows="3" placeholder="Write your farming experience or lesson learned..."></textarea>
+<button class="btn" onclick="addExperience()">+ Share Experience</button>
+<div id="experienceList" class="grid-2" style="margin-top:14px;"></div>
+</section>
+<section id="member-id" class="section-box searchable">
+<h2>4. Join Agrovision Group &amp; Generate Verifiable QR Member ID</h2>
+<p>Free membership registration. Upload your passport photo to generate an official downloadable Member ID with a unique Serial Number and scannable QR Code.</p>
+<div class="form-row" style="margin-top:12px;">
+<input type="text" id="memName" placeholder="Full Name" />
+<input type="text" id="memCountry" placeholder="Country & County/District" />
+<input type="text" id="memRole" placeholder="Role (Farmer / Youth Member / Consultant)" />
+<div>
+<label style="font-size:0.85rem;">Passport Photo:</label>
+<input type="file" id="memPhoto" accept="image/*" />
+</div>
+</div>
+<button class="btn" onclick="generateMemberID()">Generate Member ID Card</button>
+<button class="btn btn-gold" onclick="downloadID()">Download ID Card (PDF)</button>
+<div id="memberCardArea" class="id-card" style="display:none;">
+<div class="id-header">
+<img src="logo.png" alt="Logo" style="width:40px;height:40px;" onerror="this.style.display='none'" />
+<div>
+<strong style="color:#1b5e20;">AGROVISION GROUP MEMBER ID</strong>
+<div style="font-size:0.78rem;color:#2e7d32;">Knowledge That Grows • Verified Member</div>
+</div>
+</div>
+<div class="id-body">
+<img id="cardPhotoPreview" class="id-photo" src="" alt="Passport" />
+<div style="font-size:0.88rem;flex:1;">
+<div><strong>Name:</strong> <span id="cardName"></span></div>
+<div><strong>Role:</strong> <span id="cardRole"></span></div>
+<div><strong>Area:</strong> <span id="cardArea"></span></div>
+<div><strong>Serial No:</strong> <span id="cardSerial" style="color:#b91c1c;font-weight:bold;"></span></div>
+</div>
+<div id="qrcode"></div>
+</div>
+</div>
+</section>
+</div>
+<footer>
+<div class="container"><p>&copy; 2026 Agrovision Group — Knowledge That Grows | P.O. Box Naitiri 74, 50211</p></div>
+</footer>
+<script>
+let visits = parseInt(localStorage.getItem("avg_visits") || "1245", 10) + 1;
+localStorage.setItem("avg_visits", visits);
+document.getElementById("visitorCounter").textContent = visits.toLocaleString();
+let services = JSON.parse(localStorage.getItem("avg_services") || '[{"name":"Eng. Wafula Agri-Machinery","role":"Tractor & Implements Hire","area":"Kenya - Bungoma / Tongaren","contact":"+254 700 000 001 (Ploughing & Harrowing)"},{"name":"Dr. Amina Veterinary Care","role":"Veterinary Officer","area":"Uganda - Jinja","contact":"+256 700 000 002"},{"name":"Jean-Luc Agronomist","role":"Verified Agronomist Consultant","area":"Madagascar - Antananarivo","contact":"Online Booking: 1,000 KES (70% Specialist / 30% Agrovision)"}]');
+let market = JSON.parse(localStorage.getItem("avg_market") || '[{"item":"Certified Grafted Tomato Seedlings","qty":"2,000 seedlings","area":"Kenya - Kitale / Naitiri","contact":"+254 700 000 003"}]');
+let experiences = JSON.parse(localStorage.getItem("avg_exp") || '[{"author":"Grace N.","country":"Kenya","story":"Flushing greenhouse soil with clean water and adding gypsum cleared our white salt crust within two weeks!"},{"author":"Rakoto M.","country":"Madagascar","story":"Using vermicompost and neem extract doubled our organic vegetable yield without harsh sprays."}]');
+function renderAll() {
+const sDiv = document.getElementById("serviceList");
+sDiv.innerHTML = "";
+services.forEach(function(s) {
+const badge = s.role.indexOf("Verified") !== -1 ? ' <span class="badge-verified">VERIFIED ID</span>' : "";
+const bookBtn = s.role.indexOf("Consultant") !== -1 ? '<br><button class="btn btn-gold" onclick="bookConsultant(\'' + s.name + '\')">Book Online (70/30 Split)</button>' : "";
+sDiv.innerHTML += '<div class="card"><h3>' + s.name + badge + '</h3><p><strong>Service:</strong> ' + s.role + '</p><p><strong>Area:</strong> ' + s.area + '</p><p><strong>Contact:</strong> ' + s.contact + '</p>' + bookBtn + '</div>';
+});
+const mDiv = document.getElementById("marketList");
+mDiv.innerHTML = "";
+market.forEach(function(m) {
+mDiv.innerHTML += '<div class="card"><h3>' + m.item + '</h3><p><strong>Quantity:</strong> ' + m.qty + '</p><p><strong>Location:</strong> ' + m.area + '</p><p><strong>Contact:</strong> ' + m.contact + '</p></div>';
+});
+const eDiv = document.getElementById("experienceList");
+eDiv.innerHTML = "";
+experiences.forEach(function(e) {
+eDiv.innerHTML += '<div class="card"><h3>' + e.author + ' (' + e.country + ')</h3><p>' + e.story + '</p></div>';
+});
+}
+function addService() {
+const name = document.getElementById("srvName").value.trim();
+const role = document.getElementById("srvRole").value;
+const area = document.getElementById("srvArea").value.trim();
+const contact = document.getElementById("srvContact").value.trim();
+if (!name || !area || !contact) { alert("Please fill all service fields."); return; }
+services.unshift({ name: name, role: role, area: area, contact: contact });
+localStorage.setItem("avg_services", JSON.stringify(services));
+renderAll();
+}
+function addMarket() {
+const item = document.getElementById("mktItem").value.trim();
+const qty = document.getElementById("mktQty").value.trim();
+const area = document.getElementById("mktArea").value.trim();
+const contact = document.getElementById("mktContact").value.trim();
+if (!item || !qty || !area || !contact) { alert("Please fill all marketplace fields."); return; }
+market.unshift({ item: item, qty: qty, area: area, contact: contact });
+localStorage.setItem("avg_market", JSON.stringify(market));
+renderAll();
+}
+function addExperience() {
+const author = document.getElementById("expAuthor").value.trim();
+const country = document.getElementById("expCountry").value.trim();
+const story = document.getElementById("expStory").value.trim();
+if (!author || !country || !story) { alert("Please enter your name, country, and story."); return; }
+experiences.unshift({ author: author, country: country, story: story });
+localStorage.setItem("avg_exp", JSON.stringify(experiences));
+document.getElementById("expStory").value = "";
+renderAll();
+}
+function bookConsultant(name) {
+alert("Online consultation payment for " + name + ": Paystack split routes 70% to " + name + " and 30% to Agrovision Group.");
+}
+function generateMemberID() {
+const name = document.getElementById("memName").value.trim();
+const area = document.getElementById("memCountry").value.trim();
+const role = document.getElementById("memRole").value.trim() || "Member";
+const fileInput = document.getElementById("memPhoto");
+if (!name || !area) { alert("Enter your Name and Country/Area first."); return; }
+const serial = "AVG-2026-" + Math.floor(1000 + Math.random() * 9000);
+document.getElementById("cardName").textContent = name;
+document.getElementById("cardArea").textContent = area;
+document.getElementById("cardRole").textContent = role;
+document.getElementById("cardSerial").textContent = serial;
+const qrBox = document.getElementById("qrcode");
+qrBox.innerHTML = "";
+new QRCode(qrBox, { text: "https://agrovisiongroup.org" + serial + "&name=" + encodeURIComponent(name), width: 75, height: 75 });
+if (fileInput.files && fileInput.files[0]) {
+const reader = new FileReader();
+reader.onload = function(e) { document.getElementById("cardPhotoPreview").src = e.target.result; };
+reader.readAsDataURL(fileInput.files[0]);
+}
+document.getElementById("memberCardArea").style.display = "block";
+}
+function downloadID() {
+const card = document.getElementById("memberCardArea");
+if (card.style.display === "none") { alert("Generate your Member ID first."); return; }
+html2pdf().from(card).save("Agrovision_Member_ID.pdf");
+}
+document.getElementById("commSearch").addEventListener("keyup", function() {
+const q = this.value.toLowerCase();
+document.querySelectorAll(".searchable").forEach(function(sec) {
+sec.style.display = sec.textContent.toLowerCase().includes(q) ? "block" : "none";
+});
+});
+renderAll();
+</script>
+</body>
+</html>
