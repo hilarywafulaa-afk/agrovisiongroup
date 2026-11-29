@@ -24,20 +24,28 @@
     nav a { display: block; color: #fff; text-decoration: none; padding: 12px 16px; font-weight: 500; }
     nav a:hover { background: #1b5e20; }
     .btn-nav { background: #f59e0b; color: #111 !important; font-weight: bold !important; }
-    .hero { background: linear-gradient(135deg, #1b5e20, #388e3c); color: #fff; padding: 42px 0; text-align: center; }
-    .hero h2 { font-size: 1.85rem; margin-bottom: 12px; }
-    .hero p { max-width: 780px; margin: 0 auto 22px; font-size: 1.05rem; }
+    .hero { background: linear-gradient(135deg, #1b5e20, #388e3c); color: #fff; padding: 40px 0; text-align: center; }
+    .hero h2 { font-size: 1.85rem; margin-bottom: 10px; }
+    .hero p { max-width: 780px; margin: 0 auto 20px; font-size: 1.05rem; }
     .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn-primary, .btn-secondary { padding: 12px 22px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block; }
+    .btn-primary, .btn-secondary { padding: 11px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block; }
     .btn-primary { background: #f59e0b; color: #111; }
     .btn-secondary { background: #fff; color: #1b5e20; }
-    .grid-sections { padding: 35px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
-    .card { background: #fff; padding: 22px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { color: #1b5e20; margin-bottom: 10px; }
-    .card-link { margin-top: 14px; display: inline-block; background: #2e7d32; color: #fff; text-decoration: none; padding: 9px 15px; border-radius: 5px; font-weight: bold; text-align: center; }
+    .section-heading { text-align: center; color: #1b5e20; margin: 32px 0 16px; font-size: 1.45rem; }
+    .grid-2x2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px; }
+    .join-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; margin-bottom: 35px; }
+    .card { background: #fff; padding: 24px; border-radius: 8px; border-top: 5px solid #2e7d32; box-shadow: 0 3px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .card-join-member { border-top-color: #2e7d32; background: #ffffff; }
+    .card-join-consultant { border-top-color: #f59e0b; background: #fffdf7; }
+    .card h3 { color: #1b5e20; margin-bottom: 10px; font-size: 1.2rem; }
+    .card ul { margin: 10px 0 14px 20px; color: #334; }
+    .card-link { margin-top: 12px; display: inline-block; background: #2e7d32; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 5px; font-weight: bold; text-align: center; }
     .card-link:hover { background: #1b5e20; }
-    footer { background: #143d18; color: #fff; text-align: center; padding: 20px 0; margin-top: 30px; }
+    .card-link-gold { background: #f59e0b; color: #111; }
+    .card-link-gold:hover { background: #d97706; }
+    footer { background: #143d18; color: #fff; text-align: center; padding: 20px 0; margin-top: 20px; }
     footer a { color: #f59e0b; text-decoration: none; margin: 0 8px; }
+    @media (max-width: 520px) { .grid-2x2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -80,7 +88,7 @@
         <li><a href="community.html#services">Tractors, Vets &amp; Consultants</a></li>
         <li><a href="community.html#marketplace">Marketplace</a></li>
         <li><a href="community.html#experiences">Farmer Experiences</a></li>
-        <li><a href="community.html#member-id" class="btn-nav">Join / QR Member ID</a></li>
+        <li><a href="#join-network" class="btn-nav">Join: Member / Consultant</a></li>
       </ul>
     </div>
   </nav>
@@ -90,52 +98,68 @@
       <p>Keep printable or online farm records, generate automatic financial statements, solve soil and greenhouse challenges, hire tractors and vets, and share real farming experiences.</p>
       <div class="hero-actions">
         <a href="records.html" class="btn-primary">Open Farm Records &amp; Statements</a>
-        <a href="community.html#experiences" class="btn-secondary">Share Your Farm Experience</a>
+        <a href="#join-network" class="btn-secondary">Join as Member or Consultant</a>
       </div>
     </div>
   </section>
-  <main class="container grid-sections">
-    <div class="card searchable">
-      <div>
-        <h3>1. Farm Records &amp; Automated Financial Statements</h3>
-        <p>Learn why each farm record matters, download printable PDF templates (<strong class="price" data-kes="10">10 KES</strong> each), or enter your books online to generate instant Income Statements and Balance Sheets.</p>
+  <main class="container">
+    <h2 class="section-heading">Core Farming Tools &amp; Regional Services</h2>
+    <div class="grid-2x2">
+      <div class="card searchable">
+        <div>
+          <h3>1. Farm Records &amp; Automated Financial Statements</h3>
+          <p>Understand why each farm record matters, download printable PDF templates (<strong class="price" data-kes="10">10 KES</strong> each), or fill your books online to generate instant Income Statements and Balance Sheets.</p>
+        </div>
+        <a href="records.html" class="card-link">Open Farm Records &rarr;</a>
       </div>
-      <a href="records.html" class="card-link">Go to Farm Records &rarr;</a>
+      <div class="card searchable">
+        <div>
+          <h3>2. Crops, Soil pH &amp; Greenhouse White Crust</h3>
+          <p>Access organic vs. safe agro-chemical crop guides, learn how to correct too acidic or too alkaline soils, and eliminate white salt crust buildup in greenhouses.</p>
+        </div>
+        <a href="agronomy.html" class="card-link">Explore Crops &amp; Soil &rarr;</a>
+      </div>
+      <div class="card searchable">
+        <div>
+          <h3>3. Tractors, Vets, Extension &amp; Marketplace</h3>
+          <p>Hire tractors and implements, locate veterinary and extension officers, and advertise farm produce or inputs with clear quantities, locations, and contacts.</p>
+        </div>
+        <a href="community.html#services" class="card-link">Browse Services &amp; Market &rarr;</a>
+      </div>
+      <div class="card searchable">
+        <div>
+          <h3>4. Global Farmer Experience Hub</h3>
+          <p>Read and share real field stories, harvest lessons, and practical solutions from farmers across Kenya, Uganda, Tanzania, Madagascar, and beyond.</p>
+        </div>
+        <a href="community.html#experiences" class="card-link">Share &amp; Read Experiences &rarr;</a>
+      </div>
     </div>
-    <div class="card searchable">
-      <div>
-        <h3>2. Crops, Soil pH &amp; Greenhouse White Crust</h3>
-        <p>Explore organic vs. safe agro-chemical crop guides, learn how to fix too acidic or too alkaline soils, and treat white salt crust in greenhouses.</p>
+    <h2 id="join-network" class="section-heading">Join Agrovision Group — Choose Your Path</h2>
+    <div class="join-grid">
+      <div class="card card-join-member searchable">
+        <div>
+          <h3>Option A: Join as a Member (Free Registration)</h3>
+          <p>Open to farmers, youth, and community members worldwide with zero registration fees:</p>
+          <ul>
+            <li>Downloadable official <strong>Member ID Card</strong> with passport photo, unique serial number, and scannable QR code.</li>
+            <li>Post produce ads in the Marketplace and share field stories in the Experience Hub.</li>
+            <li>Participate in group activities, training, and collective marketing.</li>
+          </ul>
+        </div>
+        <a href="community.html#member-id" class="card-link">Join Free &amp; Get QR Member ID &rarr;</a>
       </div>
-      <a href="agronomy.html" class="card-link">Explore Crops &amp; Soil &rarr;</a>
-    </div>
-    <div class="card searchable">
-      <div>
-        <h3>3. Tractors, Vets, Extension &amp; Verified Consultants</h3>
-        <p>Connect with tractor and implement owners, veterinary officers, extension agents, and verified specialists (with automated 70/30 online consultation split).</p>
+      <div class="card card-join-consultant searchable">
+        <div>
+          <h3>Option B: Join as a Verified Consultant / Specialist</h3>
+          <p>For agronomists, veterinary officers, soil scientists, and agricultural engineers:</p>
+          <ul>
+            <li>Receive a <strong>Verified Consultant Badge &amp; ID</strong> after credential review.</li>
+            <li>Get listed directly to farmers seeking expert farm visits or online advice.</li>
+            <li>Earn automatically through online bookings (<strong>70% paid to you</strong>, 30% retained by Agrovision Group).</li>
+          </ul>
+        </div>
+        <a href="community.html#services" class="card-link card-link-gold">Apply as a Consultant &rarr;</a>
       </div>
-      <a href="community.html#services" class="card-link">Find Services &amp; Specialists &rarr;</a>
-    </div>
-    <div class="card searchable">
-      <div>
-        <h3>4. Regional Farmer Marketplace</h3>
-        <p>Advertise and buy produce, seedlings, livestock, and agricultural inputs with clear descriptions, quantities, locations, and direct contacts.</p>
-      </div>
-      <a href="community.html#marketplace" class="card-link">Browse Marketplace &rarr;</a>
-    </div>
-    <div class="card searchable">
-      <div>
-        <h3>5. Global Farmer Experience Hub</h3>
-        <p>Read and share practical field experiences, harvest results, and farming solutions from Kenya, Uganda, Tanzania, Madagascar, and across the world.</p>
-      </div>
-      <a href="community.html#experiences" class="card-link">Read &amp; Share Experiences &rarr;</a>
-    </div>
-    <div class="card searchable">
-      <div>
-        <h3>6. Free Membership &amp; Verifiable QR Photo ID</h3>
-        <p>Join Agrovision Group and download your official Member ID card complete with your passport photo, unique serial number, and scannable QR code.</p>
-      </div>
-      <a href="community.html#member-id" class="card-link">Get Your Member ID &rarr;</a>
     </div>
   </main>
   <footer>
