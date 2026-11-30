@@ -47,7 +47,8 @@ input,select{width:100%;padding:8px 9px;border:1px solid #9bb59b;border-radius:5
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th{background:var(--g5);color:#fff;text-align:left;padding:8px;white-space:nowrap}
-td{padding:7px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border:1px solid #c5d6c5}th{border:1px solid var(--g7)}
+.dt{table-layout:fixed;min-width:620px}.dt td{padding:3px}.dt input,.dt select{margin:0;padding:6px}.dt td.o{font-weight:700}
 td.r,th.r{text-align:right}
 tr.h td{background:var(--g1);font-weight:700;color:var(--g7)}
 tr.t td{font-weight:700;border-top:2px solid var(--g5)}
@@ -153,13 +154,17 @@ function save(){try{localStorage.setItem('agro_db',JSON.stringify(DB))}catch(e){
 DB=load();
 
 /* ---------- PDF helpers ---------- */
+let LOGO=null;
+(function(){const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);LOGO={u:c.toDataURL('image/png'),w:i.naturalWidth,h:i.naturalHeight}}catch(e){}};i.src='logo.png'})();
+function wm(d){if(!LOGO||!d.GState)return;try{const W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight(),s=Math.min(300/LOGO.w,300/LOGO.h),w=LOGO.w*s,g=LOGO.h*s;
+ for(let p=1;p<=d.getNumberOfPages();p++){d.setPage(p);d.setGState(new d.GState({opacity:.07}));d.addImage(LOGO.u,'PNG',(W-w)/2,(Hh-g)/2,w,g);d.setGState(new d.GState({opacity:1}))}}catch(e){}}
 function newPdf(title,sub,land){const J=window.jspdf;if(!J){alert('The PDF tool did not load. Check your internet connection and refresh.');return null}
  const d=new J.jsPDF({orientation:land?'l':'p',unit:'pt',format:'a4'});
  d.setFont('helvetica','bold');d.setFontSize(16);d.setTextColor(27,94,32);d.text(DB.profile.name||'My Farm',40,44);
  d.setFontSize(12);d.setTextColor(30);d.text(title,40,64);
- d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(90);d.text((sub?sub+'  |  ':'')+'Amounts in '+(DB.profile.cur||'KES')+'  |  Generated '+today()+'  |  Agrovision Group',40,80);
- d.setTextColor(30);d.y=96;return d}
-function ptable(d,head,body,cs){d.autoTable({startY:d.y,head:[head],body:body,styles:{fontSize:9},headStyles:{fillColor:[46,125,50]},columnStyles:cs||{},margin:{left:40,right:40}});d.y=d.lastAutoTable.finalY+16}
+ d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(90);d.text((sub?sub+'  |  ':'')+'Amounts in '+(DB.profile.cur||'KES')+'  |  Generated '+today(),40,80);
+ d.setTextColor(30);d.y=96;const _sv=d.save.bind(d);d.save=function(n){wm(d);_sv(n)};return d}
+function ptable(d,head,body,cs){d.autoTable({startY:d.y,head:[head],body:body,theme:'grid',styles:{fontSize:9,lineColor:[155,181,155],lineWidth:.5,cellPadding:4},headStyles:{fillColor:[46,125,50]},columnStyles:cs||{},margin:{left:40,right:40}});d.y=d.lastAutoTable.finalY+16}
 function need(d,h){if(d.y+h>d.internal.pageSize.getHeight()-40){d.addPage();d.y=40}}
 const ALIGN=n=>{const o={};for(let i=1;i<n;i++)o[i]={halign:'right'};return o};
 
@@ -418,23 +423,47 @@ const _bk=bkUI;bkUI=function(){_bk();const m=MAP[curBk];
  $('#bkHost').insertAdjacentHTML('afterbegin',guide(GB,curBk));
  $('#bkGen').innerHTML=gb('Why keep farm accounts?',GEN_ACC,'Pick a book below. Each has a guide above its form.')};
 const EX={invoice:['Seller / farm','Terms of payment'],receipt:['Payment for (goods or services)','Received by (name)'],delivery:['Method of delivery','Condition of goods received','Received by (name)'],po:['Delivery required by (date)','Ordered by','Authorised by'],statement:['Statement period','Payment terms']};
-const _doc=docUI;docUI=function(){_doc();
- $('#docHost .ln').insertAdjacentHTML('beforebegin','<div class="rf">'+EX[curDoc].map(x=>'<label>'+x+'<input class="dX"></label>').join('')+'</div>');
- $('#docHost').insertAdjacentHTML('afterbegin',guide(GD,curDoc,DOCS[curDoc].n));
+const UNITS=['kg','g','litres','ml','tonnes','bags','sacks','crates','trays','bunches','pieces','dozen','head','other'];
+docUI=function(){const c=$('#docChips');c.innerHTML='';
+ Object.keys(DOCS).forEach(k=>{const z=document.createElement('button');z.className='chip'+(k===curDoc?' on':'');z.textContent=DOCS[k].n;z.onclick=()=>{curDoc=k;docUI()};c.appendChild(z)});
+ const D0=DOCS[curDoc],st=!!D0.st,np=!!D0.np;
+ const hd=st?['Description','Charged','Paid','Balance']:np?['Item','Quantity','Unit']:['Description','Quantity','Unit','Price per unit','Amount'];
+ const wd=st?['40%','20%','20%','20%']:np?['50%','25%','25%']:['32%','14%','14%','20%','20%'];
+ $('#docHost').innerHTML='<div class="rf"><label>'+D0.p+'<input id="dP"></label><label>Contact or address<input id="dC"></label><label>Date<input type="date" id="dD" value="'+today()+'"></label><label>Reference or due date<input id="dR"></label></div>'+
+ '<div class="rf">'+EX[curDoc].map(z=>'<label>'+z+'<input class="dX"></label>').join('')+'</div>'+
+ '<div class="tw"><table class="dt"><thead><tr>'+hd.map((z,i)=>'<th style="width:'+wd[i]+'"'+(i&&z!=='Unit'?' class="r"':'')+'>'+z+'</th>').join('')+'</tr></thead><tbody id="dL"></tbody></table></div>'+
+ '<div class="tools"><button class="btn btn-o" type="button" id="dAdd">Add line</button><b id="dT"></b></div><label>Notes<input id="dN" placeholder="Remarks"></label><div class="tools"><button class="btn btn-a" id="dGo">Download '+D0.n+' PDF</button></div>';
+ const calc=()=>{let t=0,b=0;[...$('#dL').rows].forEach(r=>{const v=[...r.querySelectorAll('input,select')].map(i=>i.value),o=r.querySelector('.o');
+  if(st){b+=(+v[1]||0)-(+v[2]||0);o.textContent=fmt(b)}else if(!np){const q=(+v[1]||0)*(+v[3]||0);t+=q;o.textContent=fmt(q)}});
+  $('#dT').textContent=st?'Balance due: '+fmt(b):np?'':D0.tot+': '+fmt(t)};
+ const add=()=>{const r=document.createElement('tr');
+  const inp=(p,n)=>'<td><input aria-label="'+p+'"'+(n?' type="number" step="any" min="0" style="text-align:right"':'')+'></td>';
+  const sel='<td><select aria-label="Unit">'+UNITS.map(u=>'<option>'+u+'</option>').join('')+'</select></td>';
+  r.innerHTML=st?inp('Description')+inp('Charged',1)+inp('Paid',1)+'<td class="r o"></td>':np?inp('Item')+inp('Quantity',1)+sel:inp('Description')+inp('Quantity',1)+sel+inp('Price per unit',1)+'<td class="r o"></td>';
+  $('#dL').appendChild(r)};
+ for(let i=0;i<4;i++)add();$('#dAdd').onclick=add;$('#dL').oninput=calc;$('#dL').onchange=calc;calc();$('#dGo').onclick=docPdf;
+ $('#docHost').insertAdjacentHTML('afterbegin',guide(GD,curDoc,D0.n));
  $('#docGen').innerHTML=gb('Why keep farm accounts?',GEN_ACC,'Pick a document below. Each has a guide above its form.')};
 
-docPdf=function(){const D0=DOCS[curDoc];const ls=[...document.querySelectorAll('#dL .ln')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value)).filter(r=>r[0]||r[1]);
+docPdf=function(){const D0=DOCS[curDoc],st=!!D0.st,np=!!D0.np,cur=DB.profile.cur||'KES';
+ const ls=[...document.querySelectorAll('#dL tr')].map(r=>[...r.querySelectorAll('input,select')].map(i=>i.value)).filter(r=>r[0]||r[1]);
  if(!$('#dP').value.trim()||!ls.length){alert('Enter the name and at least one line.');return}
  DB.n[curDoc]=(DB.n[curDoc]||0)+1;save();const no=D0.pre+'-'+String(DB.n[curDoc]).padStart(4,'0');
- const d=newPdf(D0.t,'Serial No. '+no+'  |  Date '+$('#dD').value,false);if(!d)return;
- d.setFontSize(10);d.text(D0.p+': '+$('#dP').value,40,d.y);d.y+=14;if($('#dC').value){d.text($('#dC').value,40,d.y);d.y+=14}if($('#dR').value){d.text('Reference: '+$('#dR').value,40,d.y);d.y+=14}
+ const d=newPdf(D0.t,'Serial No. '+no+'  |  Date '+$('#dD').value,false);if(!d)return;const W=d.internal.pageSize.getWidth();
+ d.setFontSize(10);d.text(D0.p+': '+$('#dP').value,40,d.y);d.y+=14;
+ if($('#dC').value){d.text($('#dC').value,40,d.y);d.y+=14}
+ if($('#dR').value){d.text('Reference: '+$('#dR').value,40,d.y);d.y+=14}
  [...document.querySelectorAll('.dX')].forEach((i,k)=>{if(i.value){d.text(EX[curDoc][k]+': '+i.value,40,d.y);d.y+=14}});d.y+=6;
- let body,head,tot=0,bal=0;
- if(D0.st){head=['Description','Charged','Paid','Balance'];body=ls.map(r=>{const a=+r[1]||0,b=+r[2]||0;bal+=a-b;return [r[0],fmt(a),fmt(b),fmt(bal)]});ptable(d,head,body,ALIGN(4));d.setFont('helvetica','bold');d.text('Balance due: '+fmt(bal)+' '+(DB.profile.cur||'KES'),40,d.y);d.y+=18}
- else if(D0.np){head=['Item','Quantity','Unit'];body=ls.map(r=>[r[0],r[1],r[2]]);ptable(d,head,body,{1:{halign:'right'}})}
- else{head=['Description','Quantity','Unit price','Amount'];body=ls.map(r=>{const a=(+r[1]||0)*(+r[2]||0);tot+=a;return [r[0],r[1],fmt(+r[2]),fmt(a)]});ptable(d,head,body,ALIGN(4));d.setFont('helvetica','bold');d.setFontSize(11);d.text(D0.tot+': '+fmt(tot)+' '+(DB.profile.cur||'KES'),40,d.y);d.y+=18}
- d.setFont('helvetica','normal');d.setFontSize(10);if($('#dN').value){d.text('Notes: '+$('#dN').value,40,d.y);d.y+=20}
- if(!D0.st){need(d,70);d.y+=30;d.text('Prepared by: ______________________      '+(D0.np||curDoc==='po'?'Received / approved by: ______________________':'Signature: ______________________'),40,d.y)}
+ let tot=0,bal=0;const R3={cellWidth:80,halign:'right'};
+ if(st){ptable(d,['No.','Description','Charged','Paid','Balance'],ls.map((r,i)=>{const a=+r[1]||0,b=+r[2]||0;bal+=a-b;return [i+1,r[0],fmt(a),fmt(b),fmt(bal)]}),{0:{cellWidth:28},2:R3,3:R3,4:R3});
+  d.setFont('helvetica','bold');d.setFontSize(11);d.text('Balance due: '+fmt(bal)+' '+cur,W-40,d.y,{align:'right'});d.y+=18}
+ else if(np)ptable(d,['No.','Item','Quantity','Unit'],ls.map((r,i)=>[i+1,r[0],r[1],r[2]]),{0:{cellWidth:28},2:{cellWidth:70,halign:'right'},3:{cellWidth:70}});
+ else{ptable(d,['No.','Description','Quantity','Unit','Price per unit','Amount'],ls.map((r,i)=>{const a=(+r[1]||0)*(+r[3]||0);tot+=a;return [i+1,r[0],r[1],r[2],fmt(+r[3]),fmt(a)]}),{0:{cellWidth:28},2:{cellWidth:55,halign:'right'},3:{cellWidth:50},4:{cellWidth:75,halign:'right'},5:{cellWidth:85,halign:'right'}});
+  d.setFont('helvetica','bold');d.setFontSize(11);d.text(D0.tot+': '+fmt(tot)+' '+cur,W-40,d.y,{align:'right'});d.y+=18}
+ d.setFont('helvetica','normal');d.setFontSize(10);
+ if($('#dN').value){const t=d.splitTextToSize('Notes: '+$('#dN').value,W-80);d.text(t,40,d.y);d.y+=14*t.length+6}
+ if(!st){need(d,80);d.y+=36;const S2={invoice:['Issued by','Customer signature'],receipt:['Date','Signature of person receiving the money'],delivery:['Delivered by','Received by (signature)'],po:['Ordered by','Authorised by (signature)']}[curDoc];
+  [40,320].forEach((px,i)=>{d.line(px,d.y,px+215,d.y);d.text(S2[i],px,d.y+12)})}
  d.save(no+'.pdf')};
 
 /* ---------- T-format statements ---------- */
