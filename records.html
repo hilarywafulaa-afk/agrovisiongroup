@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Farm Records &amp; Accounts | Agrovision Group</title>
 <style>
-:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#d5e1d5;--help:#c4311c}
+:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#b8cbb8;--help:#c4311c}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:74px}
@@ -27,7 +27,7 @@ nav a.help{background:var(--help);font-weight:700}
 .hero h1{font-size:1.7rem;margin-bottom:4px}
 .profile{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
 label{display:block;font-size:.82rem;color:var(--mute);font-weight:600}
-input,select{width:100%;padding:8px 9px;border:1px solid #9bb59b;border-radius:5px;font-size:.95rem;margin-top:3px;background:#fff}
+input,select{width:100%;padding:8px 9px;border:1px solid #8fa88f;border-radius:5px;font-size:.95rem;margin-top:3px;background:#fff}
 .btn{display:inline-block;padding:9px 16px;border-radius:6px;border:0;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none}
 .btn-g{background:var(--g5);color:#fff}.btn-g:hover{background:var(--g7)}
 .btn-a{background:var(--amber);color:#111}
@@ -42,19 +42,22 @@ input,select{width:100%;padding:8px 9px;border:1px solid #9bb59b;border-radius:5
 .chips b{width:100%;font-size:.85rem;color:var(--mute);margin-top:6px}
 .chip{padding:7px 13px;border-radius:99px;border:1px solid var(--g5);background:#fff;color:var(--g7);cursor:pointer;font-size:.9rem}
 .chip.on{background:var(--g7);color:#fff}
-.rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:10px 0;padding:12px;background:var(--g1);border-radius:8px}
+.rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:10px 0;padding:12px;background:var(--g1);border-radius:8px;border:1px solid var(--line)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .tools input{max-width:260px;margin:0}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th{background:var(--g5);color:#fff;text-align:left;padding:8px;white-space:nowrap}
-td{padding:7px 8px;border:1px solid #c5d6c5}th{border:1px solid var(--g7)}
+.tw{overflow-x:auto;border:1.5px solid #8fa88f;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th{background:var(--g5);color:#fff;text-align:left;padding:9px 10px;white-space:nowrap;border:1px solid var(--g7);font-weight:700}
+td{padding:8px 10px;border:1px solid #b5c7b5;vertical-align:middle}
+tbody tr:nth-child(even) td{background:#f8fbf8}
+tbody tr:hover td{background:#eef5ee}
 .dt{table-layout:fixed;min-width:620px}.dt td{padding:3px}.dt input,.dt select{margin:0;padding:6px}.dt td.o{font-weight:700}
-td.r,th.r{text-align:right}
-tr.h td{background:var(--g1);font-weight:700;color:var(--g7)}
-tr.t td{font-weight:700;border-top:2px solid var(--g5)}
-tr.tot td{font-weight:700;background:#f7faf7}
-.x{background:none;border:0;color:#b42318;font-weight:700;cursor:pointer;font-size:1rem}
+td.r,th.r{text-align:right;white-space:nowrap}
+td.c,th.c{text-align:center;white-space:nowrap}
+tr.h td{background:#dce9dc!important;font-weight:700;color:var(--g7);border-top:2px solid #8fa88f;border-bottom:1.5px solid #8fa88f;letter-spacing:.02em}
+tr.t td{font-weight:700;background:#eef6ee!important;border-top:2px solid var(--g7);border-bottom:2px solid var(--g7)}
+tr.tot td{font-weight:700;background:#e6f1e6!important;border-top:2px solid var(--g7);border-bottom:2px solid var(--g7)}
+.x{background:none;border:0;color:#b42318;font-weight:700;cursor:pointer;font-size:1rem;padding:2px 6px}
 .empty{padding:16px;color:var(--mute);text-align:center}
 .ln{display:grid;grid-template-columns:3fr 1fr 1fr;gap:8px;margin-bottom:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:16px}
@@ -170,7 +173,7 @@ function newPdf(title,sub,land){const J=window.jspdf;if(!J){alert('The PDF tool 
  d.setFontSize(12);d.setTextColor(30);d.text(title,40,64);
  d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(90);d.text((sub?sub+'  |  ':'')+'Amounts in '+(DB.profile.cur||'KES')+'  |  Generated '+today(),40,80);
  d.setTextColor(30);d.y=96;const _sv=d.save.bind(d);d.save=function(n){wm(d);_sv(n)};return d}
-function ptable(d,head,body,cs){d.autoTable({startY:d.y,head:[head],body:body,theme:'grid',styles:{fontSize:9,lineColor:[155,181,155],lineWidth:.5,cellPadding:4},headStyles:{fillColor:[46,125,50]},columnStyles:cs||{},margin:{left:40,right:40}});d.y=d.lastAutoTable.finalY+16}
+function ptable(d,head,body,cs){d.autoTable({startY:d.y,head:[head],body:body,theme:'grid',styles:{fontSize:9,lineColor:[143,168,143],lineWidth:.65,cellPadding:4.5},headStyles:{fillColor:[46,125,50],lineWidth:.75},columnStyles:cs||{},margin:{left:40,right:40}});d.y=d.lastAutoTable.finalY+16}
 function need(d,h){if(d.y+h>d.internal.pageSize.getHeight()-40){d.addPage();d.y=40}}
 const ALIGN=n=>{const o={};for(let i=1;i<n;i++)o[i]={halign:'right'};return o};
 
@@ -195,8 +198,8 @@ function reg(host,o){
   if(dk)ix.sort((a,b)=>String(o.arr[b][dk]).localeCompare(String(o.arr[a][dk])));return ix};
  const draw=()=>{const ix=rows();
   if(!ix.length){tw.innerHTML='<div class="empty">No records yet. Add your first one above.</div>'}
-  else{let t='<table><thead><tr>'+o.fields.map(x=>'<th'+(x[2]==='num'?' class="r"':'')+'>'+esc(x[1])+'</th>').join('')+'<th></th></tr></thead><tbody>';
-   ix.forEach(i=>{t+='<tr>'+o.fields.map(x=>'<td'+(x[2]==='num'?' class="r"':'')+'>'+esc(o.arr[i][x[0]])+'</td>').join('')+'<td><button class="x" data-i="'+i+'" aria-label="Delete record">x</button></td></tr>'});
+  else{let t='<table><thead><tr>'+o.fields.map(x=>'<th'+(x[2]==='num'?' class="r"':'')+'>'+esc(x[1])+'</th>').join('')+'<th class="c">Action</th></tr></thead><tbody>';
+   ix.forEach(i=>{t+='<tr>'+o.fields.map(x=>'<td'+(x[2]==='num'?' class="r"':'')+'>'+esc(x[2]==='num'&&o.arr[i][x[0]]!==''?fmt(o.arr[i][x[0]]):o.arr[i][x[0]])+'</td>').join('')+'<td class="c"><button class="x" data-i="'+i+'" aria-label="Delete record">x</button></td></tr>'});
    if(o.fields.some(x=>x[3]==='s'))t+='<tr class="tot">'+o.fields.map((x,k)=>x[3]==='s'?'<td class="r">'+fmt(ix.reduce((s,i)=>s+(+o.arr[i][x[0]]||0),0))+'</td>':'<td>'+(k===0?'Total':'')+'</td>').join('')+'<td></td></tr>';
    tw.innerHTML=t+'</tbody></table>'}
   if(o.after)o.after(af)};
@@ -273,8 +276,8 @@ function docUI(){
     const list=DB.docs.filter(x=>x.type===curDoc);
     const box=$('#docList');
     if(!list.length){box.innerHTML='<div class="empty">No '+esc(curDoc.toLowerCase())+'s saved yet.</div>';return;}
-    box.innerHTML='<table><thead><tr><th>No.</th><th>Date</th><th>Party</th><th class="r">Total</th><th>Actions</th></tr></thead><tbody>'+
-      list.map(doc=>`<tr><td>${esc(doc.no)}</td><td>${esc(doc.date)}</td><td>${esc(doc.party)}</td><td class="r">${fmt(doc.total)}</td><td><button type="button" class="btn btn-a" style="padding:4px 10px;font-size:.82rem" onclick="printDoc('${esc(doc.no)}')">PDF</button> <button type="button" class="x" onclick="delDoc('${esc(doc.no)}')">x</button></td></tr>`).join('')+
+    box.innerHTML='<table><thead><tr><th>No.</th><th>Date</th><th>Party</th><th class="r">Total</th><th class="c">Actions</th></tr></thead><tbody>'+
+      list.map(doc=>`<tr><td>${esc(doc.no)}</td><td>${esc(doc.date)}</td><td>${esc(doc.party)}</td><td class="r">${fmt(doc.total)}</td><td class="c"><button type="button" class="btn btn-a" style="padding:4px 10px;font-size:.82rem" onclick="printDoc('${esc(doc.no)}')">PDF</button> <button type="button" class="x" onclick="delDoc('${esc(doc.no)}')">x</button></td></tr>`).join('')+
       '</tbody></table>';
   }
 
