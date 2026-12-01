@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{
   --deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;
@@ -98,9 +99,10 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
   #qrBox{grid-column:1 / -1}
 }
 @media print{
-  header,nav,.page-banner,.id-form-card,.no-print,.fab,footer{display:none!important}
-  body{background:#fff;padding:0}
-  .id-layout{grid-template-columns:1fr}
+  header,nav,.page-banner,.id-form-card,#services,#marketplace,#experiences,.sec-h,.sec-p,.no-print,.fab,footer{display:none!important}
+  body{background:#fff;padding:24px}
+  section{padding:0}
+  .id-layout{grid-template-columns:1fr;max-width:460px;margin:0 auto}
   .id-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -184,7 +186,8 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
           </div>
         </div>
         <div class="id-actions no-print">
-          <button type="button" class="btn btn-a" onclick="window.print()">Print / Save ID Card</button>
+          <button type="button" class="btn btn-g" onclick="downloadID()">Download ID Card</button>
+          <button type="button" class="btn btn-a" onclick="window.print()">Print / Save PDF</button>
           <a href="https://wa.me/254733248390" target="_blank" rel="noopener" class="btn btn-o">Open WhatsApp Chat</a>
         </div>
       </div>
@@ -269,10 +272,29 @@ function applyMemberCard(m) {
   renderQR(`AGROVISION|${m.serial}|${m.name}|${m.loc}`);
 }
 
+async function downloadID() {
+  const card = document.getElementById("idCard");
+  const serial = document.getElementById("cardSerial").textContent.trim() || "member-id";
+  if (typeof html2canvas === "undefined") {
+    window.print();
+    return;
+  }
+  const canvas = await html2canvas(card, { scale: 2, useCORS: true });
+  const link = document.createElement("a");
+  link.download = `${serial}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
 document.getElementById("mPhoto").addEventListener("change", e => {
-  const file = e.target.files[0];
+  const file = e.target.files && e.target.files[0];
   if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose a valid image file (JPG or PNG).");
+    return;
+  }
   const reader = new FileReader();
+  reader.onerror = () => alert("Could not read that photo file.");
   reader.onload = () => {
     photoDataUrl = reader.result;
     renderPhoto(photoDataUrl, document.getElementById("mName").value.trim() || "Member");
@@ -291,7 +313,6 @@ document.getElementById("memberForm").addEventListener("submit", e => {
   try {
     localStorage.setItem(MEMBER_KEY, JSON.stringify(member));
   } catch (err) {
-    // If photo is large for localStorage, still display it on the card
     localStorage.setItem(MEMBER_KEY, JSON.stringify({ ...member, photo: "" }));
   }
   applyMemberCard(member);
