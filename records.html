@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Farm Records & Accounts | Agrovision Group</title>
+<title>Farm Records &amp; Accounts | Agrovision Group</title>
 <style>
-:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#d5e1d5}
+:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#d5e1d5;--help:#c4311c}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:74px}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.25}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .container{width:94%;max-width:1150px;margin:0 auto}
@@ -22,6 +22,7 @@ nav{background:var(--g5)}
 nav ul{list-style:none;display:flex;flex-wrap:wrap}
 nav a{display:block;color:#fff;text-decoration:none;padding:11px 15px;font-weight:500}
 nav a:hover{background:var(--g7)}
+nav a.help{background:var(--help);font-weight:700}
 .hero{background:linear-gradient(135deg,var(--g7),#2f7d34);color:#fff;padding:26px 0}
 .hero h1{font-size:1.7rem;margin-bottom:4px}
 .profile{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
@@ -59,6 +60,7 @@ tr.tot td{font-weight:700;background:#f7faf7}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:16px}
 .cbox{height:260px;position:relative}
 .warn{background:#fff4e5;border-left:5px solid var(--amber);padding:10px 12px;border-radius:6px;margin:10px 0}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4)}
 footer{background:var(--g9);color:#fff;text-align:center;padding:18px 0;margin-top:30px}
 footer a{color:var(--amber);text-decoration:none;margin:0 8px}
 @media(max-width:600px){.ln{grid-template-columns:1fr}}
@@ -73,6 +75,7 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <li><a href="index.html">Home</a></li><li><a href="library.html">PDF Library</a></li>
   <li><a href="records.html">Farm Records</a></li><li><a href="agronomy.html">Crops &amp; Soil</a></li>
   <li><a href="community.html#services">Services</a></li><li><a href="community.html#marketplace">Marketplace</a></li>
+  <li><a href="https://wa.me/254733248390" target="_blank" rel="noopener" class="help">WhatsApp Help</a></li>
 </ul></div></nav>
 <div class="hero"><div class="container"><h1>Farm records and accounts</h1><p>Fill in your records, keep your books, and download PDF financial statements with graphs.</p></div></div>
 
@@ -107,7 +110,10 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <div><button class="btn btn-g" onclick="genStm()">Generate statements</button></div><div><button class="btn btn-a" onclick="stmPdf()">Download PDF with graphs</button></div></div>
   <div id="stmHost"></div></section>
 </main>
-<footer><div class="container"><p>&copy; 2026 Agrovision Group, Knowledge That Grows</p><p style="margin-top:6px"><a href="terms.html">Terms &amp; Conditions</a></p></div></footer>
+
+<a class="fab" href="https://wa.me/254733248390" target="_blank" rel="noopener" aria-label="Open WhatsApp chat">WhatsApp Help</a>
+
+<footer><div class="container"><p>&copy; 2026 Agrovision Group, Knowledge That Grows</p><p style="margin-top:6px"><a href="https://wa.me/254733248390" target="_blank" rel="noopener">WhatsApp: +254 733 248 390</a> | <a href="terms.html">Terms &amp; Conditions</a></p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -148,7 +154,7 @@ const GROUPS={'Crops':['plots','plant','harvest','inputs','pests','water','soil'
 
 let DB;
 function load(){let d={};try{d=JSON.parse(localStorage.getItem('agro_db')||'{}')||{}}catch(e){}
- d.profile=d.profile||{name:'',owner:'',cur:'KES'};d.rec=d.rec||{};d.cash=d.cash||[];d.jrn=d.jrn||[];d.n=d.n||{};d.acc=d.acc&&d.acc.length?d.acc:DEFACC.map(a=>({...a}));
+ d.profile=d.profile||{name:'',owner:'',cur:'KES'};d.rec=d.rec||{};d.cash=d.cash||[];d.jrn=d.jrn||[];d.docs=d.docs||[];d.n=d.n||{};d.acc=d.acc&&d.acc.length?d.acc:DEFACC.map(a=>({...a}));
  Object.keys(R).forEach(k=>{d.rec[k]=d.rec[k]||[]});return d}
 function save(){try{localStorage.setItem('agro_db',JSON.stringify(DB))}catch(e){alert('Could not save. Browser storage may be full or blocked.')}}
 DB=load();
@@ -212,6 +218,106 @@ function recUI(){const c=$('#recChips');c.innerHTML='';
   GROUPS[g].forEach(k=>{const x=document.createElement('button');x.className='chip'+(k===curRec?' on':'');x.textContent=R[k][0];x.onclick=()=>{curRec=k;recUI()};c.appendChild(x)})});
  reg($('#recHost'),{title:R[curRec][0],fields:R[curRec][1],arr:DB.rec[curRec]})}
 
+/* ---------- financial documents ---------- */
+const DOCS=[
+  ['Invoice','INV','Customer name'],
+  ['Receipt','RCT','Received from'],
+  ['Delivery note','DN','Delivered to'],
+  ['Purchase order','PO','Supplier name'],
+  ['Customer statement','STM','Customer name']
+];
+let curDoc='Invoice';
+function nextDocNo(pfx){
+  const n=(DB.n[pfx]||0)+1;
+  return pfx+'-'+new Date().getFullYear()+'-'+String(n).padStart(4,'0');
+}
+function docUI(){
+  const c=$('#docChips');c.innerHTML='';
+  DOCS.forEach(dt=>{
+    const x=document.createElement('button');
+    x.className='chip'+(dt[0]===curDoc?' on':'');
+    x.textContent=dt[0];
+    x.onclick=()=>{curDoc=dt[0];docUI()};
+    c.appendChild(x);
+  });
+  const cfg=DOCS.find(x=>x[0]===curDoc)||DOCS[0];
+  const h=$('#docHost');
+  h.innerHTML=`
+    <h3>Create ${esc(cfg[0])}</h3>
+    <form id="docForm" class="rf">
+      <label>Document No.<input name="no" value="${esc(nextDocNo(cfg[1]))}" required></label>
+      <label>Date<input type="date" name="date" value="${today()}" required></label>
+      <label>${esc(cfg[2])}<input name="party" placeholder="Name / phone / location" required></label>
+      <label>Payment / Terms<input name="terms" placeholder="e.g. Cash / M-Pesa / 14 days"></label>
+    </form>
+    <div style="margin:10px 0">
+      <div class="ln"><b>Item / Description</b><b>Quantity</b><b>Unit price</b></div>
+      <div id="docLines"></div>
+      <button type="button" class="btn btn-o" id="addLn">+ Add line</button>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn btn-g" id="saveDoc">Save &amp; Download PDF</button>
+    </div>
+    <div class="tw" id="docList"></div>
+  `;
+  const linesWrap=$('#docLines');
+  function addLine(desc='',qty='1',price=''){
+    const row=document.createElement('div');row.className='ln';
+    row.innerHTML=`<input class="ld" placeholder="Item description" value="${esc(desc)}"><input class="lq" type="number" step="any" placeholder="Qty" value="${esc(qty)}"><input class="lp" type="number" step="any" placeholder="Unit price" value="${esc(price)}">`;
+    linesWrap.appendChild(row);
+  }
+  addLine();addLine();
+  $('#addLn').onclick=()=>addLine();
+
+  function renderDocList(){
+    const list=DB.docs.filter(x=>x.type===curDoc);
+    const box=$('#docList');
+    if(!list.length){box.innerHTML='<div class="empty">No '+esc(curDoc.toLowerCase())+'s saved yet.</div>';return;}
+    box.innerHTML='<table><thead><tr><th>No.</th><th>Date</th><th>Party</th><th class="r">Total</th><th>Actions</th></tr></thead><tbody>'+
+      list.map(doc=>`<tr><td>${esc(doc.no)}</td><td>${esc(doc.date)}</td><td>${esc(doc.party)}</td><td class="r">${fmt(doc.total)}</td><td><button type="button" class="btn btn-a" style="padding:4px 10px;font-size:.82rem" onclick="printDoc('${esc(doc.no)}')">PDF</button> <button type="button" class="x" onclick="delDoc('${esc(doc.no)}')">x</button></td></tr>`).join('')+
+      '</tbody></table>';
+  }
+
+  window.printDoc=function(no){
+    const doc=DB.docs.find(x=>x.no===no);if(!doc)return;
+    const d=newPdf(doc.type+' — '+doc.no,(doc.party?cfg[2]+': '+doc.party:'')+(doc.terms?'  |  '+doc.terms:''),false);
+    if(!d)return;
+    const body=doc.items.map(it=>[it.desc,fmt(it.qty),fmt(it.price),fmt(it.qty*it.price)]);
+    body.push([{content:'Total ('+(DB.profile.cur||'KES')+')',colSpan:3,styles:{fontStyle:'bold',halign:'right'}},{content:fmt(doc.total),styles:{fontStyle:'bold',halign:'right'}}]);
+    ptable(d,['Item / Description','Qty','Unit Price','Amount'],body,{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'}});
+    if(DB.profile.owner){d.setFontSize(9);d.text('Prepared by: '+DB.profile.owner,40,d.y+10);}
+    d.save(doc.no.toLowerCase()+'.pdf');
+  };
+
+  window.delDoc=function(no){
+    if(!confirm('Delete '+no+'?'))return;
+    DB.docs=DB.docs.filter(x=>x.no!==no);save();renderDocList();
+  };
+
+  $('#saveDoc').onclick=()=>{
+    const f=$('#docForm');
+    const no=f.elements.no.value.trim();
+    const date=f.elements.date.value;
+    const party=f.elements.party.value.trim();
+    const terms=f.elements.terms.value.trim();
+    if(!no||!party){alert('Enter document number and '+cfg[2].toLowerCase()+'.');return;}
+    const items=[...linesWrap.querySelectorAll('.ln')].map(r=>({
+      desc:r.querySelector('.ld').value.trim(),
+      qty:+r.querySelector('.lq').value||0,
+      price:+r.querySelector('.lp').value||0
+    })).filter(it=>it.desc&&(it.qty>0||it.price>0));
+    if(!items.length){alert('Add at least one item line.');return;}
+    const total=items.reduce((s,it)=>s+it.qty*it.price,0);
+    DB.n[cfg[1]]=(DB.n[cfg[1]]||0)+1;
+    DB.docs.unshift({type:curDoc,no,date,party,terms,items,total});
+    save();
+    renderDocList();
+    window.printDoc(no);
+    f.elements.no.value=nextDocNo(cfg[1]);
+  };
+  renderDocList();
+}
+
 /* ---------- accounting core ---------- */
 const typeOf=n=>{const a=DB.acc.find(x=>x.name===n);return a?a.type:''};
 const accNames=()=>DB.acc.map(a=>a.name);
@@ -252,7 +358,7 @@ function ledger(h){h.innerHTML='<h3>Ledger</h3><label style="max-width:300px">Ac
  s.onchange=draw;draw();
  $('#lgP').onclick=()=>{const d=newPdf('Ledger: '+s.value,'',true);if(d){ptable(d,head,rows(),{4:{halign:'right'},5:{halign:'right'},6:{halign:'right'}});d.save('ledger-'+s.value.replace(/\W+/g,'-').toLowerCase()+'.pdf')}}}
 function trial(h){const P=postings();let td=0,tc=0;const r=[];
- DB.acc.forEach(a=>{const v=net(P,a.name);if(Math.abs(v)<.005)return;r.push([a.name,a.type,v>0?fmt(v):'',v<0?fmt(-v):''] );v>0?td+=v:tc-=v});
+ DB.acc.forEach(a=>{const v=net(P,a.name);if(Math.abs(v)<.005)return;r.push([a.name,a.type,v>0?fmt(v):'',v<0?fmt(-v):'']);v>0?td+=v:tc-=v});
  const head=['Account','Type','Debit','Credit'];r.push(['Total','',fmt(td),fmt(tc)]);
  h.innerHTML='<h3>Trial balance (all dates)</h3><div class="tools"><button class="btn btn-a" id="tbP">Download PDF</button></div><div class="tw"><table><thead><tr>'+head.map((x,i)=>'<th'+(i>1?' class="r"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr'+(x[0]==='Total'?' class="tot"':'')+'>'+x.map((c,i)=>'<td'+(i>1?' class="r"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(Math.abs(td-tc)>.01?'<div class="warn">The trial balance does not agree.</div>':'<p class="note" style="margin-top:8px">Debits equal credits, so your books balance.</p>');
  $('#tbP').onclick=()=>{const d=newPdf('Trial balance','',false);if(d){ptable(d,head,r,{2:{halign:'right'},3:{halign:'right'}});d.save('trial-balance.pdf')}}}
@@ -308,204 +414,61 @@ function stmPdf(){genStm();const S=LAST;if(!S||(!DB.cash.length&&!DB.jrn.length)
  if(C.rout.length){need(d,80);ptable(d,['Where money went','Amount'],C.rout,ALIGN(2))}
  if(CH.length){d.addPage();d.y=40;d.setFontSize(12);d.text('Graphs',40,d.y);d.y+=12;
   CH.forEach(c=>{need(d,230);try{d.addImage(c.toBase64Image(),'PNG',40,d.y,420,210)}catch(e){}d.y+=224})}
- d.save('financial-statements-'+S.t+'.pdf')}
+ d.save('financial-statements-'+S.f+'-to-'+S.t+'.pdf');}
 
-/* ---------- financial documents ---------- */
-const DOCS={invoice:{n:'Invoice',t:'INVOICE',p:'Bill to',pre:'INV',tot:'Total due'},receipt:{n:'Receipt',t:'RECEIPT',p:'Received from',pre:'RCT',tot:'Total received'},delivery:{n:'Delivery note',t:'DELIVERY NOTE',p:'Deliver to',pre:'DN',np:1},po:{n:'Purchase order',t:'PURCHASE ORDER',p:'Supplier',pre:'PO',tot:'Order total'},statement:{n:'Statement',t:'STATEMENT OF ACCOUNT',p:'Customer',pre:'STM',st:1}};
-let curDoc='invoice';
-function docUI(){const c=$('#docChips');c.innerHTML='';
- Object.keys(DOCS).forEach(k=>{const x=document.createElement('button');x.className='chip'+(k===curDoc?' on':'');x.textContent=DOCS[k].n;x.onclick=()=>{curDoc=k;docUI()};c.appendChild(x)});
- const D0=DOCS[curDoc],hd=D0.st?['Description','Charged','Paid']:D0.np?['Item','Quantity delivered','Unit']:['Description','Quantity','Unit price'];
- $('#docHost').innerHTML='<div class="rf"><label>'+D0.p+'<input id="dP"></label><label>Contact or address<input id="dC"></label><label>Date<input type="date" id="dD" value="'+today()+'"></label><label>Reference or due date<input id="dR"></label></div>'+
- '<div class="ln" style="font-weight:700;font-size:.85rem"><span>'+hd[0]+'</span><span>'+hd[1]+'</span><span>'+hd[2]+'</span></div><div id="dL"></div>'+
- '<div class="tools"><button class="btn btn-o" type="button" id="dAdd">Add line</button></div><label>Notes<input id="dN" placeholder="Payment terms, thanks, or remarks"></label><div class="tools"><button class="btn btn-a" id="dGo">Download '+D0.n+' PDF</button></div>';
- const add=()=>{const r=document.createElement('div');r.className='ln';r.innerHTML='<input placeholder="'+hd[0]+'"><input type="'+(D0.np?'number':'number')+'" step="any" placeholder="'+hd[1]+'"><input '+(D0.np?'type="text"':'type="number" step="any"')+' placeholder="'+hd[2]+'">';$('#dL').appendChild(r)};
- for(let i=0;i<3;i++)add();$('#dAdd').onclick=add;$('#dGo').onclick=docPdf}
-function docPdf(){const D0=DOCS[curDoc];const ls=[...document.querySelectorAll('#dL .ln')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value)).filter(r=>r[0]||r[1]);
- if(!$('#dP').value.trim()||!ls.length){alert('Enter the name and at least one line.');return}
- DB.n[curDoc]=(DB.n[curDoc]||0)+1;save();const no=D0.pre+'-'+String(DB.n[curDoc]).padStart(4,'0');
- const d=newPdf(D0.t,'No. '+no+'  |  Date '+$('#dD').value,false);if(!d)return;
- d.setFontSize(10);d.text(D0.p+': '+$('#dP').value,40,d.y);d.y+=14;if($('#dC').value){d.text($('#dC').value,40,d.y);d.y+=14}if($('#dR').value){d.text('Reference: '+$('#dR').value,40,d.y);d.y+=14}d.y+=6;
- let body,head,tot=0,bal=0;
- if(D0.st){head=['Description','Charged','Paid','Balance'];body=ls.map(r=>{const a=+r[1]||0,b=+r[2]||0;bal+=a-b;return [r[0],fmt(a),fmt(b),fmt(bal)]});ptable(d,head,body,ALIGN(4));d.setFont('helvetica','bold');d.text('Balance due: '+fmt(bal)+' '+(DB.profile.cur||'KES'),40,d.y);d.y+=18}
- else if(D0.np){head=['Item','Quantity','Unit'];body=ls.map(r=>[r[0],r[1],r[2]]);ptable(d,head,body,{1:{halign:'right'}})}
- else{head=['Description','Quantity','Unit price','Amount'];body=ls.map(r=>{const a=(+r[1]||0)*(+r[2]||0);tot+=a;return [r[0],r[1],fmt(+r[2]),fmt(a)]});ptable(d,head,body,ALIGN(4));d.setFont('helvetica','bold');d.setFontSize(11);d.text(D0.tot+': '+fmt(tot)+' '+(DB.profile.cur||'KES'),40,d.y);d.y+=18}
- d.setFont('helvetica','normal');d.setFontSize(10);if($('#dN').value){d.text('Notes: '+$('#dN').value,40,d.y);d.y+=20}
- if(!D0.st){need(d,70);d.y+=30;d.text('Prepared by: ______________________      '+(D0.np||curDoc==='po'?'Received / approved by: ______________________':'Signature: ______________________'),40,d.y)}
- d.save(no+'.pdf')}
+/* ---------- tabs, profile & backups ---------- */
+function show(id){
+  ['farm-records','documents','books','statements'].forEach(p=>{
+    const sec=$('#'+p),tab=$('#tab-'+p);
+    if(sec)sec.hidden=(p!==id);
+    if(tab)tab.classList.toggle('on',p===id);
+  });
+}
 
-/* ---------- tabs, profile, backup ---------- */
-const TABS=['farm-records','documents','books','statements'];
-function show(id){if(!TABS.includes(id))id='farm-records';TABS.forEach(t=>{$('#'+t).hidden=t!==id;$('#tab-'+t).classList.toggle('on',t===id)});
- if(id==='farm-records')recUI();if(id==='documents')docUI();if(id==='books')bkUI();if(id==='statements')genStm();
- if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-['pn','po','pc'].forEach((id,i)=>{const k=['name','owner','cur'][i],e=$('#'+id);e.value=DB.profile[k]||'';e.oninput=()=>{DB.profile[k]=e.value;save()}});
-$('#sFrom').value=new Date().getFullYear()+'-01-01';$('#sTo').value=today();
-$('#bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'}));a.download='agrovision-backup-'+today()+'.json';a.click()};
-$('#rs').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.profile||!d.rec)throw 0;if(!confirm('Replace the data on this device with the backup?'))return;localStorage.setItem('agro_db',JSON.stringify(d));location.reload()}catch(x){alert('That file is not a valid Agrovision backup.')}};r.readAsText(fl)};
-show(location.hash.slice(1)||'farm-records');
-</script>
-<script>
-/* records-extra.js : load AFTER the main script in records.html */
-(function(){
-const st=document.createElement('style');
-st.textContent='.guide{background:#e8f2e8;border:1px solid #d5e1d5;border-radius:8px;padding:10px 12px;margin:8px 0}.guide summary{cursor:pointer;font-weight:700;color:#1b5e20}.guide p{margin-top:6px}';
-document.head.appendChild(st);
+$('#pn').value=DB.profile.name||'';
+$('#po').value=DB.profile.owner||'';
+$('#pc').value=DB.profile.cur||'KES';
+['pn','po','pc'].forEach((id,idx)=>{
+  const keys=['name','owner','cur'];
+  $('#'+id).oninput=e=>{DB.profile[keys[idx]]=e.target.value;save();};
+});
 
-/* ---------- guide content ---------- */
-const gb=(t,a,b)=>'<details class="guide"><summary>'+t+'</summary><p>'+a+'</p>'+(b?'<p><b>How to fill it:</b> '+b+'</p>':'')+'</details>';
-window.gb=gb;
-const GEN_REC=`Farm records are the day-to-day notes of what happens on the farm. They show what works and what does not, help you plan inputs and labour, prove vaccinations and chemical use to buyers, support loan applications, and supply the figures for your accounts. Without records you are guessing.`;
-const GEN_ACC=`Farm accounts turn your records into money. They show whether you make a profit, what you own and owe, who owes you, and how much cash you have. They help you control spending, set prices, apply for loans, pay tax and decide what to expand or stop.`;
-const GR={
-plots:[`A plot register shows what land you have and what is growing on it. Every other crop record refers back to it.`,`Give each plot a short name, enter its size in acres, current crop, soil type and whether you own, lease or share it. Update the crop each season.`],
-plant:[`Planting dates and varieties let you plan rotation, predict harvest and compare which varieties perform best.`,`Enter the date, plot, crop, variety, area planted and seed used. Add the expected harvest date to plan labour and storage.`],
-harvest:[`Yield per acre is the best measure of how well you farm. It also tells you how much to sell, store or keep for seed.`,`Enter the harvest date, plot, crop, quantity and unit (e.g. 90 kg bags), grade and what the produce is used for. Use one line per harvest day.`],
-inputs:[`This record shows what each plot cost you and proves to buyers that you respected the waiting period before harvest.`,`Enter the date, plot, product, type, rate (e.g. 50 kg per acre), total quantity, cost and the days to wait before harvest from the label.`],
-pests:[`Early notes help you spot recurring problems, choose the right control and see which crops or seasons carry most risk.`,`Enter the date, plot, crop, what you saw, how severe it was and what you did about it.`],
-water:[`Rainfall and water records guide planting dates and irrigation and help you plan for dry spells.`,`Record rainfall in mm after each rain. When you irrigate, enter the litres used and the method.`],
-soil:[`Soil tests show what the soil needs, so you buy only the fertiliser you need.`,`Enter the test date, plot, pH, the nutrient levels from the lab report and the advice given.`],
-animals:[`The animal register is the identity record of your herd or flock. It supports breeding, health tracking, sales and the livestock inventory.`,`Give each animal a tag or ID, then record species, breed, sex, date of birth, whether born here or bought, and its status (active, sold, dead).`],
-milk:[`Daily milk records show which cows pay for their feed and warn you early of illness.`,`Enter the date, cow tag and litres at morning and evening milking. Record every milking, even low ones.`],
-eggs:[`Egg counts show laying rate and flock health. Feed per egg shows whether the flock is profitable.`,`Each day enter the flock or house, eggs collected, broken eggs and feed used in kg.`],
-breeding:[`Breeding records prevent missed heats, show expected birth dates and reveal fertility problems.`,`Enter the date, animal tag, the event (heat, insemination, service, pregnancy check, birth, weaning), the sire or semen used and the expected date.`],
-health:[`Health records prove vaccinations were done, guide treatment and protect the milk and meat you sell through withdrawal periods.`,`Enter the date, animal or flock, type of action, disease or product, dose, who gave it, cost and the withdrawal days from the label.`],
-feed:[`Feed is usually the biggest livestock cost. Recording it shows your cost per animal, per litre or per egg.`,`Enter the date, animal group, feed type, quantity in kg and cost.`],
-growth:[`Weights show whether young stock are growing as they should and when they are ready for sale or breeding.`,`Weigh at set intervals (e.g. monthly) and enter the date, tag and weight in kg.`],
-mort:[`Losses must be recorded: they remove animals from your inventory and help you find causes before they spread.`,`Enter the date, animal or flock, cause of death or loss and its estimated value.`],
-labour:[`Labour records show what workers did and were paid, avoid disputes and reveal your true cost of production.`,`Enter the date, worker, task, days worked, rate per day and the amount paid.`],
-machine:[`Machine records show running costs, service dates and when repairs cost more than replacement.`,`Enter the date, equipment, activity (use, service, repair, fuel), hours, cost and notes.`],
-sales:[`Sales records show income by product and customer and support invoices and receipts.`,`Enter the date, buyer, product, quantity, unit, amount and how it was paid. Mark credit sales so you can follow them up.`]};
-const GD={
-invoice:[`A bill sent by the seller asking the buyer to pay. It is proof of the sale and the source for the sales book and debtors.`,`Fill in seller, buyer, date, each item with quantity and price per unit, and the terms of payment. The serial number and total are automatic.`],
-receipt:[`Proof that money was paid. It protects both the payer and the receiver.`,`Fill in who paid, the date, what was paid for and the amount. The person receiving the money signs. The serial number is automatic.`],
-delivery:[`Proof that goods were delivered and received in good condition. It settles disputes about shortages or damage.`,`Fill in the delivery date, items and quantities, method of delivery, condition of the goods and who received them. The receiver signs.`],
-po:[`An order from the buyer to the supplier. It controls spending because nothing is bought without approval.`,`Fill in the supplier, items, quantities, order date, the date delivery is needed, who ordered and who authorised. Only an authorised order is valid.`],
-statement:[`A statement of account is sent by the seller to a buyer as a reminder of what he owes. It lists charges and payments to date and the balance due.`,`Enter the customer, then one line for each invoice (amount charged) and each payment received (amount paid). The balance is worked out line by line. Send monthly to customers who buy on credit.`]};
-const GB={
-'Cash book':[`The cash book records every shilling received and paid, so it always shows your cash and bank balances.`,`Enter each transaction on the day it happens: date, reference (receipt or invoice number), details, receipt or payment, the account it belongs to (e.g. Crop sales or Seeds), cash or bank, and the amount.`],
-'Journal':[`The journal records transactions that do not pass through cash: opening balances, credit sales and purchases, depreciation and corrections.`,`Choose the account to debit and the account to credit, enter the amount and a short narration. The two accounts must be different.`],
-'Ledger':[`The ledger gathers all entries for one account, such as Milk sales, with a running balance.`,`It fills itself from the cash book and journal. Choose an account to view or download it.`],
-'Trial balance':[`It checks that total debits equal total credits, which shows the books are correct before you prepare statements.`,`Nothing to fill in. If it does not agree, look for a wrong amount or an entry on the wrong side.`],
-'Inventory':[`Consumable stock (seed, fertiliser, feed, chemicals) is used up, so you must know what is in the store and what it is worth.`,`Record each receipt (date, item, quantity, unit cost, received from) and each issue (date, item, quantity, issued to). The stock on hand table shows the balance.`],
-'Livestock inventory':[`This permanent inventory counts your animals at the start and end of the year and gives their value, which feeds the balance sheet.`,`For each class of stock enter the number at the start of the year, those bought or born, those sold or dead, the number at year end and the value.`],
-'Tools inventory':[`Tools and equipment last for years. This list proves what you own, supports insurance and depreciation, and prevents loss.`,`Give each item a number, type, quantity, value and remarks on its condition.`],
-'Sales book':[`A subsidiary book listing credit sales from your invoices so you can total them and update customer accounts.`,`Copy each invoice: date, customer, invoice number, details and amount.`],
-'Purchases book':[`A subsidiary book listing credit purchases from supplier invoices.`,`Enter the date, supplier, invoice number, details and amount for each invoice received.`],
-'Accounts list':[`It names every account you use, grouped as asset, liability, equity, income or expense.`,`Add accounts you need (e.g. Tea sales). Accounts already in use cannot be deleted.`]};
-const guide=(map,k,t)=>map[k]?gb((t||k)+': why it matters and how to fill it',map[k][0],map[k][1]):'';
+$('#bk').onclick=()=>{
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='agrovision-records-backup-'+today()+'.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
 
-/* ---------- new books ---------- */
-Object.assign(R,{
-lvinv:['Livestock inventory',[['cls','Class of stock','text'],['open','No. at start of year','num'],['bought','Bought or received','num'],['born','Born','num'],['out','Sold or dead','num'],['end','No. at end of year','num'],['val','Value (Shs.cts)','num','s']]],
-tools:['Tools and equipment inventory',[['no','Item no.','text'],['type','Type of equipment','text'],['qty','Quantity','num'],['val','Value (Shs.cts)','num','s'],['rem','Remarks','text']]],
-salesbk:['Sales book',[D,['cust','Customer','text'],['inv','Invoice no.','text'],['det','Details','text'],['amt','Amount','num','s']]],
-purchbk:['Purchases book',[D,['sup','Supplier','text'],['inv','Invoice no.','text'],['det','Details','text'],['amt','Amount','num','s']]]});
-['lvinv','tools','salesbk','purchbk'].forEach(k=>{DB.rec[k]=DB.rec[k]||[]});
-R.inventory[1].splice(3,0,['to','Issued to / received from','text']);
-const MAP={'Livestock inventory':'lvinv','Tools inventory':'tools','Sales book':'salesbk','Purchases book':'purchbk'};
-BK.splice(4,1,'Inventory','Livestock inventory','Tools inventory','Sales book','Purchases book');
+$('#rs').onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const parsed=JSON.parse(r.result);
+      if(!parsed||typeof parsed!=='object')throw new Error();
+      localStorage.setItem('agro_db',JSON.stringify(parsed));
+      DB=load();
+      $('#pn').value=DB.profile.name||'';
+      $('#po').value=DB.profile.owner||'';
+      $('#pc').value=DB.profile.cur||'KES';
+      recUI();docUI();bkUI();
+      alert('Backup restored successfully.');
+    }catch(err){alert('Invalid backup file.');}
+  };
+  r.readAsText(f);
+};
 
-/* ---------- containers ---------- */
-$('#recChips').insertAdjacentHTML('beforebegin','<div id="recGen"></div>');
-$('#docChips').insertAdjacentHTML('beforebegin','<div id="docGen"></div>');
-$('#bkChips').insertAdjacentHTML('beforebegin','<div id="bkGen"></div>');
-$('#stmHost').insertAdjacentHTML('beforebegin','<div id="stmGen"></div>');
-$('#stmGen').innerHTML=gb('How to use the financial statements',`The profit and loss account shows whether the farm made a profit in the period. The balance sheet shows what the farm owns and owes on the last day. The cash analysis shows where cash came from and where it went. Together they help you plan, borrow and pay tax.`,`Choose the period, enter the opening and closing stock valuation for the profit and loss account, and press Generate. In the profit and loss account, opening valuation, purchases and expenses are on the left (expenditure) and sales, receipts and closing valuation on the right (income). In the balance sheet, current then fixed assets are on the left, and current then long-term liabilities (plus owner's equity) on the right.`);
-$('#statements .profile').insertAdjacentHTML('afterbegin','<label>Opening valuation<input type="number" step="any" id="sOv" value="0"></label><label>Closing valuation<input type="number" step="any" id="sCv" value="0"></label>');
+const now=new Date();
+$('#sFrom').value=new Date(now.getFullYear(),0,1).toISOString().slice(0,10);
+$('#sTo').value=today();
 
-/* ---------- wrap: records, books, documents ---------- */
-const _rec=recUI;recUI=function(){_rec();$('#recHost').insertAdjacentHTML('afterbegin',guide(GR,curRec,R[curRec][0]));
- $('#recGen').innerHTML=gb('Why keep farm records?',GEN_REC,'Pick a record below. Each has a short guide above its form. Blank paper versions are in the <a href="library.html">PDF Library</a>.')};
-const _bk=bkUI;bkUI=function(){_bk();const m=MAP[curBk];
- if(m)reg($('#bkHost'),{title:R[m][0],fields:R[m][1],arr:DB.rec[m]});
- $('#bkHost').insertAdjacentHTML('afterbegin',guide(GB,curBk));
- $('#bkGen').innerHTML=gb('Why keep farm accounts?',GEN_ACC,'Pick a book below. Each has a guide above its form.')};
-const EX={invoice:['Seller / farm','Terms of payment'],receipt:['Payment for (goods or services)','Received by (name)'],delivery:['Method of delivery','Condition of goods received','Received by (name)'],po:['Delivery required by (date)','Ordered by','Authorised by'],statement:['Statement period','Payment terms']};
-const UNITS=['kg','g','litres','ml','tonnes','bags','sacks','crates','trays','bunches','pieces','dozen','head','other'];
-docUI=function(){const c=$('#docChips');c.innerHTML='';
- Object.keys(DOCS).forEach(k=>{const z=document.createElement('button');z.className='chip'+(k===curDoc?' on':'');z.textContent=DOCS[k].n;z.onclick=()=>{curDoc=k;docUI()};c.appendChild(z)});
- const D0=DOCS[curDoc],st=!!D0.st,np=!!D0.np;
- const hd=st?['Description','Charged','Paid','Balance']:np?['Item','Quantity','Unit']:['Description','Quantity','Unit','Price per unit','Amount'];
- const wd=st?['40%','20%','20%','20%']:np?['50%','25%','25%']:['32%','14%','14%','20%','20%'];
- $('#docHost').innerHTML='<div class="rf"><label>'+D0.p+'<input id="dP"></label><label>Contact or address<input id="dC"></label><label>Date<input type="date" id="dD" value="'+today()+'"></label><label>Reference or due date<input id="dR"></label></div>'+
- '<div class="rf">'+EX[curDoc].map(z=>'<label>'+z+'<input class="dX"></label>').join('')+'</div>'+
- '<div class="tw"><table class="dt"><thead><tr>'+hd.map((z,i)=>'<th style="width:'+wd[i]+'"'+(i&&z!=='Unit'?' class="r"':'')+'>'+z+'</th>').join('')+'</tr></thead><tbody id="dL"></tbody></table></div>'+
- '<div class="tools"><button class="btn btn-o" type="button" id="dAdd">Add line</button><b id="dT"></b></div><label>Notes<input id="dN" placeholder="Remarks"></label><div class="tools"><button class="btn btn-a" id="dGo">Download '+D0.n+' PDF</button></div>';
- const calc=()=>{let t=0,b=0;[...$('#dL').rows].forEach(r=>{const v=[...r.querySelectorAll('input,select')].map(i=>i.value),o=r.querySelector('.o');
-  if(st){b+=(+v[1]||0)-(+v[2]||0);o.textContent=fmt(b)}else if(!np){const q=(+v[1]||0)*(+v[3]||0);t+=q;o.textContent=fmt(q)}});
-  $('#dT').textContent=st?'Balance due: '+fmt(b):np?'':D0.tot+': '+fmt(t)};
- const add=()=>{const r=document.createElement('tr');
-  const inp=(p,n)=>'<td><input aria-label="'+p+'"'+(n?' type="number" step="any" min="0" style="text-align:right"':'')+'></td>';
-  const sel='<td><select aria-label="Unit">'+UNITS.map(u=>'<option>'+u+'</option>').join('')+'</select></td>';
-  r.innerHTML=st?inp('Description')+inp('Charged',1)+inp('Paid',1)+'<td class="r o"></td>':np?inp('Item')+inp('Quantity',1)+sel:inp('Description')+inp('Quantity',1)+sel+inp('Price per unit',1)+'<td class="r o"></td>';
-  $('#dL').appendChild(r)};
- for(let i=0;i<4;i++)add();$('#dAdd').onclick=add;$('#dL').oninput=calc;$('#dL').onchange=calc;calc();$('#dGo').onclick=docPdf;
- $('#docHost').insertAdjacentHTML('afterbegin',guide(GD,curDoc,D0.n));
- $('#docGen').innerHTML=gb('Why keep farm accounts?',GEN_ACC,'Pick a document below. Each has a guide above its form.')};
-
-docPdf=function(){const D0=DOCS[curDoc],st=!!D0.st,np=!!D0.np,cur=DB.profile.cur||'KES';
- const ls=[...document.querySelectorAll('#dL tr')].map(r=>[...r.querySelectorAll('input,select')].map(i=>i.value)).filter(r=>r[0]||r[1]);
- if(!$('#dP').value.trim()||!ls.length){alert('Enter the name and at least one line.');return}
- DB.n[curDoc]=(DB.n[curDoc]||0)+1;save();const no=D0.pre+'-'+String(DB.n[curDoc]).padStart(4,'0');
- const d=newPdf(D0.t,'Serial No. '+no+'  |  Date '+$('#dD').value,false);if(!d)return;const W=d.internal.pageSize.getWidth();
- d.setFontSize(10);d.text(D0.p+': '+$('#dP').value,40,d.y);d.y+=14;
- if($('#dC').value){d.text($('#dC').value,40,d.y);d.y+=14}
- if($('#dR').value){d.text('Reference: '+$('#dR').value,40,d.y);d.y+=14}
- [...document.querySelectorAll('.dX')].forEach((i,k)=>{if(i.value){d.text(EX[curDoc][k]+': '+i.value,40,d.y);d.y+=14}});d.y+=6;
- let tot=0,bal=0;const R3={cellWidth:80,halign:'right'};
- if(st){ptable(d,['No.','Description','Charged','Paid','Balance'],ls.map((r,i)=>{const a=+r[1]||0,b=+r[2]||0;bal+=a-b;return [i+1,r[0],fmt(a),fmt(b),fmt(bal)]}),{0:{cellWidth:28},2:R3,3:R3,4:R3});
-  d.setFont('helvetica','bold');d.setFontSize(11);d.text('Balance due: '+fmt(bal)+' '+cur,W-40,d.y,{align:'right'});d.y+=18}
- else if(np)ptable(d,['No.','Item','Quantity','Unit'],ls.map((r,i)=>[i+1,r[0],r[1],r[2]]),{0:{cellWidth:28},2:{cellWidth:70,halign:'right'},3:{cellWidth:70}});
- else{ptable(d,['No.','Description','Quantity','Unit','Price per unit','Amount'],ls.map((r,i)=>{const a=(+r[1]||0)*(+r[3]||0);tot+=a;return [i+1,r[0],r[1],r[2],fmt(+r[3]),fmt(a)]}),{0:{cellWidth:28},2:{cellWidth:55,halign:'right'},3:{cellWidth:50},4:{cellWidth:75,halign:'right'},5:{cellWidth:85,halign:'right'}});
-  d.setFont('helvetica','bold');d.setFontSize(11);d.text(D0.tot+': '+fmt(tot)+' '+cur,W-40,d.y,{align:'right'});d.y+=18}
- d.setFont('helvetica','normal');d.setFontSize(10);
- if($('#dN').value){const t=d.splitTextToSize('Notes: '+$('#dN').value,W-80);d.text(t,40,d.y);d.y+=14*t.length+6}
- if(!st){need(d,80);d.y+=36;const S2={invoice:['Issued by','Customer signature'],receipt:['Date','Signature of person receiving the money'],delivery:['Delivered by','Received by (signature)'],po:['Ordered by','Authorised by (signature)']}[curDoc];
-  [40,320].forEach((px,i)=>{d.line(px,d.y,px+215,d.y);d.text(S2[i],px,d.y+12)})}
- d.save(no+'.pdf')};
-
-/* ---------- T-format statements ---------- */
-const FIXED=['Land','Buildings','Machinery and equipment','Livestock','Provision for depreciation'],LT=['Loans'];
-const sum=a=>a.reduce((s,x)=>s+x[1],0),LL=a=>a.map(x=>L(x[0],x[1]));
-function bsSides(S){const ca=S.as.filter(x=>!FIXED.includes(x[0])),fa=S.as.filter(x=>FIXED.includes(x[0])),cl=S.li.filter(x=>!LT.includes(x[0])),ll=S.li.filter(x=>LT.includes(x[0]));
- return [[H('CURRENT ASSETS'),...LL(ca),T('Total current assets',sum(ca)),H('FIXED ASSETS'),...LL(fa),T('Total fixed assets',sum(fa)),T('TOTAL ASSETS',S.ta)],
- [H('CURRENT LIABILITIES'),...LL(cl),T('Total current liabilities',sum(cl)),H('LONG-TERM LIABILITIES'),...LL(ll),T('Total long-term liabilities',sum(ll)),H("OWNER'S EQUITY"),...LL(S.eq),L('Profit or loss to date',S.cum),T('Total equity',S.tq),T('TOTAL LIABILITIES AND EQUITY',S.tl+S.tq)]]}
-function plSides(S){const ov=S.ov||0,cv=S.cv||0,l0=ov+S.te,r0=S.ti+cv,d=r0-l0;
- const A=[H('OPENING VALUATION'),L('Stock at start of period',ov),H('PURCHASES AND EXPENSES'),...LL(S.exp)],B=[H('SALES AND RECEIPTS'),...LL(S.inc),H('CLOSING VALUATION'),L('Stock at end of period',cv)];
- if(d>=0)A.push(L('Net profit',d));else B.push(L('Net loss',-d));const t=Math.max(l0,r0);A.push(T('TOTAL',t));B.push(T('TOTAL',t));return [A,B]}
-function zip(s){const A=s[0].slice(),B=s[1].slice(),a=A.pop(),b=B.pop();while(A.length<B.length)A.push(null);while(B.length<A.length)B.push(null);A.push(a);B.push(b);return A.map((x,i)=>[x,B[i]])}
-const cel=(x,n)=>{const s=!x?'':x.k==='h'?'background:#e8f2e8;font-weight:700':x.k==='t'?'font-weight:700;border-top:2px solid #2e7d32':'';return '<td style="'+s+(n?';text-align:right':'')+'">'+(x?esc(n?(x.v==null?'':fmt(x.v)):x.l):'')+'</td>'};
-const tHtml=(s,hl,hr)=>'<div class="tw"><table><thead><tr><th>'+hl+'</th><th class="r"></th><th>'+hr+'</th><th class="r"></th></tr></thead><tbody>'+zip(s).map(p=>'<tr>'+cel(p[0])+cel(p[0],1)+cel(p[1])+cel(p[1],1)+'</tr>').join('')+'</tbody></table></div>';
-const pcel=(x,n)=>({content:!x?'':(n?(x.v==null?'':fmt(x.v)):x.l),styles:Object.assign({halign:n?'right':'left'},x&&x.k?{fontStyle:'bold'}:{},x&&x.k==='h'?{fillColor:[232,242,232]}:{})});
-const tPdf=(d,s,hl,hr)=>ptable(d,[hl,'',hr,''],zip(s).map(p=>[pcel(p[0]),pcel(p[0],1),pcel(p[1]),pcel(p[1],1)]),{});
-function cashLists(S){const f=k=>{const r=DB.cash.filter(c=>c.kind===k&&c.date>=S.f&&c.date<=S.t).sort((a,b)=>a.date<b.date?-1:1);
- const o=r.map(c=>[c.date,c.details||'',c.acct,fmt(c.amount)]);o.push(['','Total','',fmt(r.reduce((s,c)=>s+(+c.amount||0),0))]);return o};return [f('Receipt'),f('Payment')]}
-const t4=(h,r)=>'<div class="tw"><table><thead><tr>'+h.map((x,i)=>'<th'+(i==3?' class="r"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr>'+x.map((c,i)=>'<td'+(i==3?' class="r"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-
-const _gs=genStm;genStm=function(){_gs();const S=LAST,box=$('#stmHost .cols');if(!S||!box)return;
- S.ov=+$('#sOv').value||0;S.cv=+$('#sCv').value||0;const cl=cashLists(S);
- box.outerHTML='<h3>Profit and loss account</h3><p class="note">'+S.f+' to '+S.t+'</p>'+tHtml(plSides(S),'Expenditure','Income')+(S.ov||S.cv?'<p class="note">Valuations are shown in this account only. To carry them into the balance sheet, post a journal entry.</p>':'')+
- '<h3 style="margin-top:22px">Balance sheet</h3><p class="note">As at '+S.t+'</p>'+tHtml(bsSides(S),'Assets','Liabilities and equity')+
- '<h3 style="margin-top:22px">Cash analysis: receipts and payments</h3><div class="cols"><div><h3>Sales and receipts</h3>'+t4(['Date','Details','Item','Total'],cl[0])+'</div><div><h3>Purchases and expenses</h3>'+t4(['Date','Details','Item','Total'],cl[1])+'</div></div>'};
-
-stmPdf=function(){genStm();const S=LAST;if(!S||(!DB.cash.length&&!DB.jrn.length))return;
- const d=newPdf('Financial statements','Period '+S.f+' to '+S.t,false);if(!d)return;const C=cashParts(S),cl=cashLists(S);
- d.setFontSize(12);d.setFont('helvetica','bold');d.text('Profit and loss account',40,d.y);d.y+=8;tPdf(d,plSides(S),'Expenditure','Income');
- need(d,200);d.setFontSize(12);d.text('Balance sheet as at '+S.t,40,d.y);d.y+=8;tPdf(d,bsSides(S),'Assets','Liabilities and equity');
- need(d,160);d.setFontSize(12);d.text('Cash analysis',40,d.y);d.y+=8;ptable(d,['Month','Opening','Receipts','Payments','Closing'],C.mon,ALIGN(5));
- need(d,80);ptable(d,['Sales and receipts: date','Details','Item','Total'],cl[0],{3:{halign:'right'}});
- need(d,80);ptable(d,['Purchases and expenses: date','Details','Item','Total'],cl[1],{3:{halign:'right'}});
- if(C.rin.length){need(d,80);ptable(d,['Where money came from','Amount'],C.rin,ALIGN(2))}
- if(C.rout.length){need(d,80);ptable(d,['Where money went','Amount'],C.rout,ALIGN(2))}
- if(CH.length){d.addPage();d.y=40;d.setFontSize(12);d.text('Graphs',40,d.y);d.y+=12;
-  CH.forEach(c=>{need(d,230);try{d.addImage(c.toBase64Image(),'PNG',40,d.y,420,210)}catch(e){}d.y+=224})}
- d.save('financial-statements-'+S.t+'.pdf')};
-
-show(location.hash.slice(1)||'farm-records');
-})();
-
+recUI();
+docUI();
+bkUI();
+show('farm-records');
 </script>
 </body>
 </html>
