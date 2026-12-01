@@ -150,7 +150,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 <div class="page-banner">
   <div class="container">
     <h1>Farmer Network, Member ID &amp; Verified Specialists</h1>
-    <p>Register for free as a farmer to get your Member ID, or apply as a consultant/specialist to upload documents, receive verification alerts via WhatsApp, email, or phone, and download your Verified Specialist ID.</p>
+    <p>Register for free as a farmer to get your unique Member ID, or apply as a consultant/specialist to upload documents, receive verification alerts via WhatsApp, email, or phone, and download your Verified Specialist ID.</p>
   </div>
 </div>
 
@@ -159,7 +159,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
   <!-- FARMER MEMBER ID GENERATOR -->
   <section id="member-id">
     <h2 class="sec-h">Free Member Registration &amp; Instant ID Card</h2>
-    <p class="sec-p">Fill in your details and choose a passport photo to generate your Member ID card immediately.</p>
+    <p class="sec-p">Fill in your details and choose a passport photo to generate your unique Member ID card immediately.</p>
 
     <div class="id-layout">
       <div class="card">
@@ -323,12 +323,30 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 
 <script>
 const MEMBER_KEY = "agrovision_member_id_v2";
+const ISSUED_SERIALS_KEY = "agrovision_issued_serials_v1";
 const SPEC_KEY = "agrovision_specialists_v1";
 const MARKET_KEY = "agrovision_market_v1";
 
 let memberPhotoData = "";
 let specPhotoData = "";
 let specDocName = "";
+
+// Collision-free unique serial generator (timestamp + crypto/random + local registry check)
+function generateUniqueSerial(prefix) {
+  const year = new Date().getFullYear();
+  const issued = new Set(JSON.parse(localStorage.getItem(ISSUED_SERIALS_KEY) || "[]"));
+  let serial = "";
+  do {
+    const timePart = Date.now().toString(36).slice(-4).toUpperCase();
+    const randArray = new Uint32Array(1);
+    crypto.getRandomValues(randArray);
+    const randPart = (randArray[0] % 9000 + 1000).toString();
+    serial = `${prefix}-${year}-${timePart}${randPart}`;
+  } while (issued.has(serial));
+  issued.add(serial);
+  localStorage.setItem(ISSUED_SERIALS_KEY, JSON.stringify([...issued]));
+  return serial;
+}
 
 function renderQR(boxId, text) {
   const box = document.getElementById(boxId);
@@ -400,8 +418,7 @@ document.getElementById("memberForm").addEventListener("submit", e => {
   const loc = document.getElementById("mLoc").value.trim();
   const focus = document.getElementById("mFocus").value;
   if (!name || !loc) return;
-  const num = Math.floor(1000 + Math.random() * 9000);
-  const member = { name, loc, focus, serial: `AVG-2026-${num}`, photo: memberPhotoData };
+  const member = { name, loc, focus, serial: generateUniqueSerial("AVG"), photo: memberPhotoData };
   try { localStorage.setItem(MEMBER_KEY, JSON.stringify(member)); }
   catch (err) { localStorage.setItem(MEMBER_KEY, JSON.stringify({ ...member, photo: "" })); }
   applyMemberCard(member);
@@ -521,9 +538,8 @@ document.getElementById("sDoc").addEventListener("change", e => {
 
 document.getElementById("specForm").addEventListener("submit", e => {
   e.preventDefault();
-  const num = Math.floor(100 + Math.random() * 900);
   const app = {
-    id: `AVG-SPEC-2026-${num}`,
+    id: generateUniqueSerial("AVG-SPEC"),
     name: document.getElementById("sName").value.trim(),
     role: document.getElementById("sRole").value.trim(),
     phone: document.getElementById("sPhone").value.trim(),
