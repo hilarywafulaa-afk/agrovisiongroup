@@ -1,57 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agrovision - Admin Media Upload</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Media Upload | Agrovision Group</title>
 <style>
-body { font-family: Arial, sans-serif; max-width: 550px; margin: 40px auto; padding: 20px; background: #f2f7f2; color: #222; }
-.card { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 3px 12px rgba(0,0,0,0.1); margin-bottom: 20px; }
-h2 { color: #1b5e20; margin-top: 0; }
-input, button { width: 100%; padding: 12px; margin: 10px 0; box-sizing: border-box; border-radius: 6px; border: 1px solid #ccc; font-size: 15px; }
-button { background: #2e7d32; color: #fff; border: none; cursor: pointer; font-weight: bold; }
-button:hover { background: #1b5e20; }
-.logout-btn { background: #666; }
-.logout-btn:hover { background: #444; }
-.hidden { display: none; }
-.status { font-weight: bold; margin-top: 10px; }
-.media-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; }
-.delete-btn { width: auto; background: #c62828; padding: 6px 12px; margin: 0; font-size: 13px; }
-.delete-btn:hover { background: #8e0000; }
+:root{
+  --deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;
+  --maize:#f2b705;--maize-d:#d9a300;--help:#c4311c;--help-d:#9f2512;
+  --ink:#14291c;--mute:#4d6155;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5;
+  --shadow:0 4px 14px rgba(14,59,37,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:76px}
+h1,h2,h3,.brand b{font-family:Georgia,'Times New Roman',serif;line-height:1.25}
+:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
+.container{width:92%;max-width:680px;margin:0 auto}
+.nav-wrap{max-width:1150px}
+.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand b{font-size:1.2rem;color:var(--deep);display:block}
+.slogan{color:var(--leaf);font-style:italic;font-size:.84rem;font-weight:500}
+
+nav{background:var(--leaf)}
+nav ul{list-style:none;display:flex;flex-wrap:wrap}
+nav a{display:block;color:#fff;text-decoration:none;padding:10px 14px;font-weight:500;font-size:.92rem}
+nav a:hover{background:var(--leaf2)}
+nav a.help{background:var(--help);font-weight:700}
+
+.wrap{margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:24px;box-shadow:var(--shadow);margin-bottom:22px}
+.card.gold{border-top-color:var(--maize)}
+.card h2{color:var(--deep);font-size:1.35rem;margin-bottom:6px}
+.card h3{color:var(--deep);font-size:1.08rem;margin-bottom:10px}
+.sub{color:var(--mute);font-size:.92rem;margin-bottom:14px}
+
+label{display:block;font-size:.84rem;font-weight:600;color:var(--mute);margin-top:10px}
+input{width:100%;padding:11px 12px;margin-top:5px;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.95rem;background:var(--bg)}
+input:focus{border-color:var(--leaf);background:#fff;outline:none}
+
+.btn{width:100%;padding:11px 16px;margin-top:14px;border:0;border-radius:8px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:background .15s}
+.btn-g{background:var(--leaf);color:#fff}.btn-g:hover:not(:disabled){background:var(--leaf2)}
+.btn-a{background:var(--maize);color:#1a1400}.btn-a:hover:not(:disabled){background:var(--maize-d)}
+.btn-o{background:#fff;color:var(--deep);border:1.5px solid var(--leaf);width:auto;padding:8px 14px;margin-top:0;text-decoration:none;display:inline-block;font-size:.88rem}
+.btn-m{background:#5d6d63;color:#fff}.btn-m:hover:not(:disabled){background:#445249}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+.hidden{display:none}
+.err{color:var(--help);font-size:.9rem;font-weight:600;margin-top:10px}
+.status{font-weight:600;font-size:.92rem;margin-top:12px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.media-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.media-item:last-child{border-bottom:0}
+.media-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.media-meta a{color:var(--leaf2);font-size:.82rem;text-decoration:none;word-break:break-all}
+.media-meta a:hover{text-decoration:underline}
+.delete-btn{background:var(--help);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:700;font-size:.82rem;cursor:pointer;flex:none}
+.delete-btn:hover{background:var(--help-d)}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4)}
+footer{background:var(--deep);color:#fff;text-align:center;padding:24px 0;margin-top:44px;font-size:.9rem}
+footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 </style>
 </head>
 <body>
 
-<!-- LOGIN BOX -->
-<div id="login-box" class="card">
-<h2>Agrovision Admin Login</h2>
-<p>Log in with your admin email and password to manage website photos & videos.</p>
-<input type="email" id="email" placeholder="Admin Email">
-<input type="password" id="password" placeholder="Admin Password">
-<button id="login-btn">Log In</button>
-<p id="login-error" style="color: #c62828;"></p>
-</div>
+<header><div class="container nav-wrap flex">
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="Agrovision logo" onerror="this.style.display='none'" />
+    <span><b>AGROVISION GROUP</b><span class="slogan">Knowledge That Grows</span></span>
+  </a>
+  <a class="btn-o" href="index.html">&larr; Back to Home</a>
+</div></header>
 
-<!-- UPLOAD DASHBOARD (Only visible after you log in) -->
-<div id="upload-box" class="card hidden">
-<h2>Upload Photo or Video</h2>
-<input type="text" id="title" placeholder="Caption or Title (e.g., Greenhouse Tomatoes)">
-<input type="file" id="file-input" accept="image/*,video/*">
-<button id="upload-btn">Upload to Agrovision</button>
-<p id="status" class="status"></p>
-<hr>
-<h3>Manage Uploaded Media</h3>
-<div id="admin-media-list"></div>
-<br>
-<button id="logout-btn" class="logout-btn">Log Out</button>
-</div>
+<nav aria-label="Admin navigation"><div class="container nav-wrap"><ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="records.html">Farm Records</a></li>
+  <li><a href="agronomy.html">Crops &amp; Soil</a></li>
+  <li><a href="community.html">Community</a></li>
+  <li><a href="https://wa.me/254733248390" target="_blank" rel="noopener" class="help">WhatsApp Help</a></li>
+</ul></div></nav>
+
+<main class="container wrap">
+
+  <!-- LOGIN BOX -->
+  <div id="login-box" class="card">
+    <h2>Agrovision Admin Login</h2>
+    <p class="sub">Sign in with your administrator email and password to upload and manage website photos and videos.</p>
+    <label for="email">Admin Email</label>
+    <input type="email" id="email" placeholder="admin@agrovision.org" autocomplete="username" />
+    <label for="password">Admin Password</label>
+    <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" />
+    <button type="button" id="login-btn" class="btn btn-g">Log In</button>
+    <p id="login-error" class="err"></p>
+  </div>
+
+  <!-- UPLOAD DASHBOARD -->
+  <div id="upload-box" class="card gold hidden">
+    <div class="flex" style="margin-bottom:8px">
+      <div>
+        <h2 style="margin-bottom:2px">Upload Photo or Video</h2>
+        <p class="sub" style="margin-bottom:0">Signed in as <strong id="admin-user-email"></strong></p>
+      </div>
+      <button type="button" id="logout-btn" class="btn btn-m" style="width:auto;margin-top:0;padding:8px 14px;font-size:.88rem">Log Out</button>
+    </div>
+
+    <label for="title">Caption or Title</label>
+    <input type="text" id="title" placeholder="e.g., Greenhouse Tomatoes in Kitale" />
+
+    <label for="file-input">Photo or Video File</label>
+    <input type="file" id="file-input" accept="image/*,video/*" />
+
+    <button type="button" id="upload-btn" class="btn btn-a">Upload to Agrovision</button>
+    <p id="status" class="status"></p>
+
+    <hr />
+    <h3>Manage Uploaded Media</h3>
+    <div id="admin-media-list"><p class="sub">No media loaded yet.</p></div>
+  </div>
+
+</main>
+
+<a class="fab" href="https://wa.me/254733248390" target="_blank" rel="noopener" aria-label="Open WhatsApp chat">WhatsApp Help</a>
+
+<footer><div class="container nav-wrap">
+  <p><a href="https://wa.me/254733248390" target="_blank" rel="noopener">Chat on WhatsApp</a> | <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a></p>
+  <p style="margin-top:6px">&copy; 2026 Agrovision Group, Knowledge That Grows</p>
+</div></footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
   authDomain: "agrovision-28cac.firebaseapp.com",
@@ -69,43 +154,73 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const loginBox = document.getElementById("login-box");
+const uploadBox = document.getElementById("upload-box");
+const loginBtn = document.getElementById("login-btn");
+const uploadBtn = document.getElementById("upload-btn");
+const logoutBtn = document.getElementById("logout-btn");
+const loginError = document.getElementById("login-error");
+const statusEl = document.getElementById("status");
+const listEl = document.getElementById("admin-media-list");
+
 onAuthStateChanged(auth, (user) => {
-  document.getElementById('login-box').classList.toggle('hidden', !!user);
-  document.getElementById('upload-box').classList.toggle('hidden', !user);
-  if (user) loadAdminList();
+  loginBox.classList.toggle("hidden", !!user);
+  uploadBox.classList.toggle("hidden", !user);
+  document.getElementById("admin-user-email").textContent = user ? (user.email || "Admin") : "";
+  if (user) {
+    loadAdminList();
+  } else {
+    listEl.innerHTML = "";
+  }
 });
 
-document.getElementById('login-btn').onclick = async () => {
-  const email = document.getElementById('email').value.trim();
-  const pass = document.getElementById('password').value;
-  document.getElementById('login-error').innerText = "";
+loginBtn.onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("password").value;
+  loginError.textContent = "";
+  if (!email || !pass) {
+    loginError.textContent = "Please enter both email and password.";
+    return;
+  }
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Signing in...";
   try {
     await signInWithEmailAndPassword(auth, email, pass);
+    document.getElementById("password").value = "";
   } catch (err) {
-    document.getElementById('login-error').innerText = "Login failed: " + err.message;
+    loginError.textContent = "Login failed: " + err.message;
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Log In";
   }
 };
 
-document.getElementById('logout-btn').onclick = () => signOut(auth);
+logoutBtn.onclick = async () => {
+  try {
+    await signOut(auth);
+  } catch (err) {
+    alert("Could not log out: " + err.message);
+  }
+};
 
-document.getElementById('upload-btn').onclick = async () => {
-  const fileInput = document.getElementById('file-input');
-  const file = fileInput.files[0];
-  const title = document.getElementById('title').value.trim();
-  const status = document.getElementById('status');
+uploadBtn.onclick = async () => {
+  const fileInput = document.getElementById("file-input");
+  const titleInput = document.getElementById("title");
+  const file = fileInput.files && fileInput.files[0];
+  const title = titleInput.value.trim();
 
   if (!file) {
     alert("Please choose a photo or video first.");
     return;
   }
 
-  status.style.color = "#1b5e20";
-  status.innerText = "Uploading to cloud... please wait.";
+  uploadBtn.disabled = true;
+  uploadBtn.textContent = "Uploading...";
+  statusEl.style.color = "var(--leaf2)";
+  statusEl.textContent = "Uploading to cloud... please wait.";
 
   try {
-    const isVideo = file.type.startsWith("video");
-    const resourceType = isVideo ? "video" : "image";
-
+    const resourceType = file.type.startsWith("video/") ? "video" : "image";
     const formData = new FormData();
     formData.append("file", file);
     formData.append("upload_preset", UPLOAD_PRESET);
@@ -116,7 +231,9 @@ document.getElementById('upload-btn').onclick = async () => {
     });
 
     const data = await res.json();
-    if (!data.secure_url) throw new Error(data.error?.message || "Cloudinary upload failed");
+    if (!res.ok || !data.secure_url) {
+      throw new Error(data.error?.message || "Cloudinary upload failed");
+    }
 
     await addDoc(collection(db, "media"), {
       title: title || "Agrovision Update",
@@ -125,54 +242,78 @@ document.getElementById('upload-btn').onclick = async () => {
       createdAt: serverTimestamp()
     });
 
-    status.innerText = "Success! Your " + resourceType + " is now uploaded.";
-    document.getElementById('title').value = "";
+    statusEl.style.color = "var(--leaf2)";
+    statusEl.textContent = "Success! Your " + resourceType + " is now uploaded.";
+    titleInput.value = "";
     fileInput.value = "";
-    loadAdminList();
+    await loadAdminList();
   } catch (err) {
-    status.style.color = "#c62828";
-    status.innerText = "Error: " + err.message;
+    statusEl.style.color = "var(--help)";
+    statusEl.textContent = "Error: " + err.message;
+  } finally {
+    uploadBtn.disabled = false;
+    uploadBtn.textContent = "Upload to Agrovision";
   }
 };
 
 async function loadAdminList() {
-  const list = document.getElementById('admin-media-list');
-  list.innerHTML = "Loading...";
+  listEl.textContent = "Loading...";
   try {
     const q = query(collection(db, "media"), orderBy("createdAt", "desc"));
     const snapshot = await getDocs(q);
-    list.innerHTML = "";
+    listEl.innerHTML = "";
+
+    if (snapshot.empty) {
+      listEl.innerHTML = '<p class="sub">No media uploaded yet.</p>';
+      return;
+    }
+
     snapshot.forEach((itemDoc) => {
       const item = itemDoc.data();
-      const row = document.createElement('div');
+      const row = document.createElement("div");
       row.className = "media-item";
 
-      const label = document.createElement('span');
-      const strong = document.createElement('strong');
-      strong.textContent = item.title;
-      label.appendChild(strong);
-      label.appendChild(document.createTextNode(" (" + item.type + ")"));
-      row.appendChild(label);
+      const meta = document.createElement("div");
+      meta.className = "media-meta";
 
-      const delBtn = document.createElement('button');
+      const titleLine = document.createElement("span");
+      const strong = document.createElement("strong");
+      strong.textContent = item.title || "Agrovision Update";
+      titleLine.appendChild(strong);
+      titleLine.appendChild(document.createTextNode(" (" + (item.type || "media") + ")"));
+      meta.appendChild(titleLine);
+
+      if (item.url) {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = item.url;
+        meta.appendChild(link);
+      }
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
       delBtn.className = "delete-btn";
-      delBtn.innerText = "Delete";
+      delBtn.textContent = "Delete";
       delBtn.onclick = async () => {
-        if (confirm("Remove this from your website?")) {
-          try {
-            await deleteDoc(doc(db, "media", itemDoc.id));
-            loadAdminList();
-          } catch (err) {
-            alert("Delete failed: " + err.message);
-          }
+        if (!confirm("Remove this from your website?")) return;
+        delBtn.disabled = true;
+        try {
+          await deleteDoc(doc(db, "media", itemDoc.id));
+          await loadAdminList();
+        } catch (err) {
+          alert("Delete failed: " + err.message);
+          delBtn.disabled = false;
         }
       };
+
+      row.appendChild(meta);
       row.appendChild(delBtn);
-      list.appendChild(row);
+      listEl.appendChild(row);
     });
-    if (snapshot.empty) list.innerText = "No media uploaded yet.";
   } catch (err) {
-    list.innerText = "Could not load media: " + err.message;
+    listEl.innerHTML = '<p class="err">Could not load media: ' + err.message + '</p>';
   }
 }
 </script>
