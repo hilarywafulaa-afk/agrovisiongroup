@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Farm Records &amp; Accounts | Agrovision Group</title>
+<title>Farm Records & Accounts | Agrovision Group</title>
 <style>
-:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#b8cbb8;--help:#c4311c}
+:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#d5e1d5}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:74px}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.25}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .container{width:94%;max-width:1150px;margin:0 auto}
@@ -22,12 +22,11 @@ nav{background:var(--g5)}
 nav ul{list-style:none;display:flex;flex-wrap:wrap}
 nav a{display:block;color:#fff;text-decoration:none;padding:11px 15px;font-weight:500}
 nav a:hover{background:var(--g7)}
-nav a.help{background:var(--help);font-weight:700}
 .hero{background:linear-gradient(135deg,var(--g7),#2f7d34);color:#fff;padding:26px 0}
 .hero h1{font-size:1.7rem;margin-bottom:4px}
 .profile{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
 label{display:block;font-size:.82rem;color:var(--mute);font-weight:600}
-input,select{width:100%;padding:8px 9px;border:1px solid #8fa88f;border-radius:5px;font-size:.95rem;margin-top:3px;background:#fff}
+input,select{width:100%;padding:8px 9px;border:1px solid #9bb59b;border-radius:5px;font-size:.95rem;margin-top:3px;background:#fff}
 .btn{display:inline-block;padding:9px 16px;border-radius:6px;border:0;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none}
 .btn-g{background:var(--g5);color:#fff}.btn-g:hover{background:var(--g7)}
 .btn-a{background:var(--amber);color:#111}
@@ -42,28 +41,24 @@ input,select{width:100%;padding:8px 9px;border:1px solid #8fa88f;border-radius:5
 .chips b{width:100%;font-size:.85rem;color:var(--mute);margin-top:6px}
 .chip{padding:7px 13px;border-radius:99px;border:1px solid var(--g5);background:#fff;color:var(--g7);cursor:pointer;font-size:.9rem}
 .chip.on{background:var(--g7);color:#fff}
-.rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:10px 0;padding:12px;background:var(--g1);border-radius:8px;border:1px solid var(--line)}
+.rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:10px 0;padding:12px;background:var(--g1);border-radius:8px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .tools input{max-width:260px;margin:0}
-.tw{overflow-x:auto;border:1.5px solid #8fa88f;border-radius:6px;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
-th{background:var(--g5);color:#fff;text-align:left;padding:9px 10px;white-space:nowrap;border:1px solid var(--g7);font-weight:700}
-td{padding:8px 10px;border:1px solid #b5c7b5;vertical-align:middle}
-tbody tr:nth-child(even) td{background:#f8fbf8}
-tbody tr:hover td{background:#eef5ee}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{background:var(--g5);color:#fff;text-align:left;padding:8px;white-space:nowrap}
+td{padding:7px 8px;border:1px solid #c5d6c5}th{border:1px solid var(--g7)}
 .dt{table-layout:fixed;min-width:620px}.dt td{padding:3px}.dt input,.dt select{margin:0;padding:6px}.dt td.o{font-weight:700}
-td.r,th.r{text-align:right;white-space:nowrap}
-td.c,th.c{text-align:center;white-space:nowrap}
-tr.h td{background:#dce9dc!important;font-weight:700;color:var(--g7);border-top:2px solid #8fa88f;border-bottom:1.5px solid #8fa88f;letter-spacing:.02em}
-tr.t td{font-weight:700;background:#eef6ee!important;border-top:2px solid var(--g7);border-bottom:2px solid var(--g7)}
-tr.tot td{font-weight:700;background:#e6f1e6!important;border-top:2px solid var(--g7);border-bottom:2px solid var(--g7)}
-.x{background:none;border:0;color:#b42318;font-weight:700;cursor:pointer;font-size:1rem;padding:2px 6px}
+td.r,th.r{text-align:right}
+tr.h td{background:var(--g1);font-weight:700;color:var(--g7)}
+tr.t td{font-weight:700;border-top:2px solid var(--g5)}
+tr.tot td{font-weight:700;background:#f7faf7}
+.x{background:none;border:0;color:#b42318;font-weight:700;cursor:pointer;font-size:1rem}
 .empty{padding:16px;color:var(--mute);text-align:center}
 .ln{display:grid;grid-template-columns:3fr 1fr 1fr;gap:8px;margin-bottom:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:16px}
 .cbox{height:260px;position:relative}
 .warn{background:#fff4e5;border-left:5px solid var(--amber);padding:10px 12px;border-radius:6px;margin:10px 0}
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4)}
 footer{background:var(--g9);color:#fff;text-align:center;padding:18px 0;margin-top:30px}
 footer a{color:var(--amber);text-decoration:none;margin:0 8px}
 @media(max-width:600px){.ln{grid-template-columns:1fr}}
@@ -78,7 +73,6 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <li><a href="index.html">Home</a></li><li><a href="library.html">PDF Library</a></li>
   <li><a href="records.html">Farm Records</a></li><li><a href="agronomy.html">Crops &amp; Soil</a></li>
   <li><a href="community.html#services">Services</a></li><li><a href="community.html#marketplace">Marketplace</a></li>
-  <li><a href="https://wa.me/254733248390" target="_blank" rel="noopener" class="help">WhatsApp Help</a></li>
 </ul></div></nav>
 <div class="hero"><div class="container"><h1>Farm records and accounts</h1><p>Fill in your records, keep your books, and download PDF financial statements with graphs.</p></div></div>
 
@@ -113,10 +107,7 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <div><button class="btn btn-g" onclick="genStm()">Generate statements</button></div><div><button class="btn btn-a" onclick="stmPdf()">Download PDF with graphs</button></div></div>
   <div id="stmHost"></div></section>
 </main>
-
-<a class="fab" href="https://wa.me/254733248390" target="_blank" rel="noopener" aria-label="Open WhatsApp chat">WhatsApp Help</a>
-
-<footer><div class="container"><p>&copy; 2026 Agrovision Group, Knowledge That Grows</p><p style="margin-top:6px"><a href="https://wa.me/254733248390" target="_blank" rel="noopener">WhatsApp: +254 733 248 390</a> | <a href="terms.html">Terms &amp; Conditions</a></p></div></footer>
+<footer><div class="container"><p>&copy; 2026 Agrovision Group, Knowledge That Grows</p><p style="margin-top:6px"><a href="terms.html">Terms &amp; Conditions</a></p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -157,7 +148,7 @@ const GROUPS={'Crops':['plots','plant','harvest','inputs','pests','water','soil'
 
 let DB;
 function load(){let d={};try{d=JSON.parse(localStorage.getItem('agro_db')||'{}')||{}}catch(e){}
- d.profile=d.profile||{name:'',owner:'',cur:'KES'};d.rec=d.rec||{};d.cash=d.cash||[];d.jrn=d.jrn||[];d.docs=d.docs||[];d.n=d.n||{};d.acc=d.acc&&d.acc.length?d.acc:DEFACC.map(a=>({...a}));
+ d.profile=d.profile||{name:'',owner:'',cur:'KES'};d.rec=d.rec||{};d.cash=d.cash||[];d.jrn=d.jrn||[];d.n=d.n||{};d.acc=d.acc&&d.acc.length?d.acc:DEFACC.map(a=>({...a}));
  Object.keys(R).forEach(k=>{d.rec[k]=d.rec[k]||[]});return d}
 function save(){try{localStorage.setItem('agro_db',JSON.stringify(DB))}catch(e){alert('Could not save. Browser storage may be full or blocked.')}}
 DB=load();
@@ -166,14 +157,14 @@ DB=load();
 let LOGO=null;
 (function(){const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);LOGO={u:c.toDataURL('image/png'),w:i.naturalWidth,h:i.naturalHeight}}catch(e){}};i.src='logo.png'})();
 function wm(d){if(!LOGO||!d.GState)return;try{const W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight(),s=Math.min(300/LOGO.w,300/LOGO.h),w=LOGO.w*s,g=LOGO.h*s;
- for(let p=1;p<=d.getNumberOfPages();p++){d.setPage(p);d.setGState(new d.GState({opacity:.07}));d.addImage(LOGO.u,'PNG',(W-w)/2,(Hh-g)/2,w,g);d.setGState(new d.GState({opacity:1}))}}catch(e){}}
+ for(let p=1;p<=d.getNumberOfPages();p++){d.setPage(p);d.setGState(new d.GState({opacity:.07}));d.addImage(LOGO.u,'PNG',(W-w)/2,(Hh-g)/2,w,g);d.setGState(new d.GState({opacity:.95}));const bw=34,bh=34*(LOGO.h/LOGO.w||1);d.addImage(LOGO.u,'PNG',W-40-bw,28,bw,bh);d.setGState(new d.GState({opacity:1}));d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(100);d.text('Agrovision Group — Knowledge That Grows',40,Hh-20);d.text('Page '+p+' of '+d.getNumberOfPages(),W-40,Hh-20,{align:'right'})}}catch(e){}}
 function newPdf(title,sub,land){const J=window.jspdf;if(!J){alert('The PDF tool did not load. Check your internet connection and refresh.');return null}
  const d=new J.jsPDF({orientation:land?'l':'p',unit:'pt',format:'a4'});
  d.setFont('helvetica','bold');d.setFontSize(16);d.setTextColor(27,94,32);d.text(DB.profile.name||'My Farm',40,44);
  d.setFontSize(12);d.setTextColor(30);d.text(title,40,64);
  d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(90);d.text((sub?sub+'  |  ':'')+'Amounts in '+(DB.profile.cur||'KES')+'  |  Generated '+today(),40,80);
  d.setTextColor(30);d.y=96;const _sv=d.save.bind(d);d.save=function(n){wm(d);_sv(n)};return d}
-function ptable(d,head,body,cs){d.autoTable({startY:d.y,head:[head],body:body,theme:'grid',styles:{fontSize:9,lineColor:[143,168,143],lineWidth:.65,cellPadding:4.5},headStyles:{fillColor:[46,125,50],lineWidth:.75},columnStyles:cs||{},margin:{left:40,right:40}});d.y=d.lastAutoTable.finalY+16}
+function ptable(d,head,body,cs){d.autoTable({startY:d.y,head:[head],body:body,theme:'grid',styles:{fontSize:9,lineColor:[155,181,155],lineWidth:.5,cellPadding:4},headStyles:{fillColor:[46,125,50]},columnStyles:cs||{},margin:{left:40,right:40}});d.y=d.lastAutoTable.finalY+16}
 function need(d,h){if(d.y+h>d.internal.pageSize.getHeight()-40){d.addPage();d.y=40}}
 const ALIGN=n=>{const o={};for(let i=1;i<n;i++)o[i]={halign:'right'};return o};
 
@@ -198,8 +189,8 @@ function reg(host,o){
   if(dk)ix.sort((a,b)=>String(o.arr[b][dk]).localeCompare(String(o.arr[a][dk])));return ix};
  const draw=()=>{const ix=rows();
   if(!ix.length){tw.innerHTML='<div class="empty">No records yet. Add your first one above.</div>'}
-  else{let t='<table><thead><tr>'+o.fields.map(x=>'<th'+(x[2]==='num'?' class="r"':'')+'>'+esc(x[1])+'</th>').join('')+'<th class="c">Action</th></tr></thead><tbody>';
-   ix.forEach(i=>{t+='<tr>'+o.fields.map(x=>'<td'+(x[2]==='num'?' class="r"':'')+'>'+esc(x[2]==='num'&&o.arr[i][x[0]]!==''?fmt(o.arr[i][x[0]]):o.arr[i][x[0]])+'</td>').join('')+'<td class="c"><button class="x" data-i="'+i+'" aria-label="Delete record">x</button></td></tr>'});
+  else{let t='<table><thead><tr>'+o.fields.map(x=>'<th'+(x[2]==='num'?' class="r"':'')+'>'+esc(x[1])+'</th>').join('')+'<th></th></tr></thead><tbody>';
+   ix.forEach(i=>{t+='<tr>'+o.fields.map(x=>'<td'+(x[2]==='num'?' class="r"':'')+'>'+esc(o.arr[i][x[0]])+'</td>').join('')+'<td><button class="x" data-i="'+i+'" aria-label="Delete record">x</button></td></tr>'});
    if(o.fields.some(x=>x[3]==='s'))t+='<tr class="tot">'+o.fields.map((x,k)=>x[3]==='s'?'<td class="r">'+fmt(ix.reduce((s,i)=>s+(+o.arr[i][x[0]]||0),0))+'</td>':'<td>'+(k===0?'Total':'')+'</td>').join('')+'<td></td></tr>';
    tw.innerHTML=t+'</tbody></table>'}
   if(o.after)o.after(af)};
@@ -220,106 +211,6 @@ function recUI(){const c=$('#recChips');c.innerHTML='';
  Object.keys(GROUPS).forEach(g=>{const b=document.createElement('b');b.textContent=g;c.appendChild(b);
   GROUPS[g].forEach(k=>{const x=document.createElement('button');x.className='chip'+(k===curRec?' on':'');x.textContent=R[k][0];x.onclick=()=>{curRec=k;recUI()};c.appendChild(x)})});
  reg($('#recHost'),{title:R[curRec][0],fields:R[curRec][1],arr:DB.rec[curRec]})}
-
-/* ---------- financial documents ---------- */
-const DOCS=[
-  ['Invoice','INV','Customer name'],
-  ['Receipt','RCT','Received from'],
-  ['Delivery note','DN','Delivered to'],
-  ['Purchase order','PO','Supplier name'],
-  ['Customer statement','STM','Customer name']
-];
-let curDoc='Invoice';
-function nextDocNo(pfx){
-  const n=(DB.n[pfx]||0)+1;
-  return pfx+'-'+new Date().getFullYear()+'-'+String(n).padStart(4,'0');
-}
-function docUI(){
-  const c=$('#docChips');c.innerHTML='';
-  DOCS.forEach(dt=>{
-    const x=document.createElement('button');
-    x.className='chip'+(dt[0]===curDoc?' on':'');
-    x.textContent=dt[0];
-    x.onclick=()=>{curDoc=dt[0];docUI()};
-    c.appendChild(x);
-  });
-  const cfg=DOCS.find(x=>x[0]===curDoc)||DOCS[0];
-  const h=$('#docHost');
-  h.innerHTML=`
-    <h3>Create ${esc(cfg[0])}</h3>
-    <form id="docForm" class="rf">
-      <label>Document No.<input name="no" value="${esc(nextDocNo(cfg[1]))}" required></label>
-      <label>Date<input type="date" name="date" value="${today()}" required></label>
-      <label>${esc(cfg[2])}<input name="party" placeholder="Name / phone / location" required></label>
-      <label>Payment / Terms<input name="terms" placeholder="e.g. Cash / M-Pesa / 14 days"></label>
-    </form>
-    <div style="margin:10px 0">
-      <div class="ln"><b>Item / Description</b><b>Quantity</b><b>Unit price</b></div>
-      <div id="docLines"></div>
-      <button type="button" class="btn btn-o" id="addLn">+ Add line</button>
-    </div>
-    <div class="tools">
-      <button type="button" class="btn btn-g" id="saveDoc">Save &amp; Download PDF</button>
-    </div>
-    <div class="tw" id="docList"></div>
-  `;
-  const linesWrap=$('#docLines');
-  function addLine(desc='',qty='1',price=''){
-    const row=document.createElement('div');row.className='ln';
-    row.innerHTML=`<input class="ld" placeholder="Item description" value="${esc(desc)}"><input class="lq" type="number" step="any" placeholder="Qty" value="${esc(qty)}"><input class="lp" type="number" step="any" placeholder="Unit price" value="${esc(price)}">`;
-    linesWrap.appendChild(row);
-  }
-  addLine();addLine();
-  $('#addLn').onclick=()=>addLine();
-
-  function renderDocList(){
-    const list=DB.docs.filter(x=>x.type===curDoc);
-    const box=$('#docList');
-    if(!list.length){box.innerHTML='<div class="empty">No '+esc(curDoc.toLowerCase())+'s saved yet.</div>';return;}
-    box.innerHTML='<table><thead><tr><th>No.</th><th>Date</th><th>Party</th><th class="r">Total</th><th class="c">Actions</th></tr></thead><tbody>'+
-      list.map(doc=>`<tr><td>${esc(doc.no)}</td><td>${esc(doc.date)}</td><td>${esc(doc.party)}</td><td class="r">${fmt(doc.total)}</td><td class="c"><button type="button" class="btn btn-a" style="padding:4px 10px;font-size:.82rem" onclick="printDoc('${esc(doc.no)}')">PDF</button> <button type="button" class="x" onclick="delDoc('${esc(doc.no)}')">x</button></td></tr>`).join('')+
-      '</tbody></table>';
-  }
-
-  window.printDoc=function(no){
-    const doc=DB.docs.find(x=>x.no===no);if(!doc)return;
-    const d=newPdf(doc.type+' — '+doc.no,(doc.party?cfg[2]+': '+doc.party:'')+(doc.terms?'  |  '+doc.terms:''),false);
-    if(!d)return;
-    const body=doc.items.map(it=>[it.desc,fmt(it.qty),fmt(it.price),fmt(it.qty*it.price)]);
-    body.push([{content:'Total ('+(DB.profile.cur||'KES')+')',colSpan:3,styles:{fontStyle:'bold',halign:'right'}},{content:fmt(doc.total),styles:{fontStyle:'bold',halign:'right'}}]);
-    ptable(d,['Item / Description','Qty','Unit Price','Amount'],body,{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'}});
-    if(DB.profile.owner){d.setFontSize(9);d.text('Prepared by: '+DB.profile.owner,40,d.y+10);}
-    d.save(doc.no.toLowerCase()+'.pdf');
-  };
-
-  window.delDoc=function(no){
-    if(!confirm('Delete '+no+'?'))return;
-    DB.docs=DB.docs.filter(x=>x.no!==no);save();renderDocList();
-  };
-
-  $('#saveDoc').onclick=()=>{
-    const f=$('#docForm');
-    const no=f.elements.no.value.trim();
-    const date=f.elements.date.value;
-    const party=f.elements.party.value.trim();
-    const terms=f.elements.terms.value.trim();
-    if(!no||!party){alert('Enter document number and '+cfg[2].toLowerCase()+'.');return;}
-    const items=[...linesWrap.querySelectorAll('.ln')].map(r=>({
-      desc:r.querySelector('.ld').value.trim(),
-      qty:+r.querySelector('.lq').value||0,
-      price:+r.querySelector('.lp').value||0
-    })).filter(it=>it.desc&&(it.qty>0||it.price>0));
-    if(!items.length){alert('Add at least one item line.');return;}
-    const total=items.reduce((s,it)=>s+it.qty*it.price,0);
-    DB.n[cfg[1]]=(DB.n[cfg[1]]||0)+1;
-    DB.docs.unshift({type:curDoc,no,date,party,terms,items,total});
-    save();
-    renderDocList();
-    window.printDoc(no);
-    f.elements.no.value=nextDocNo(cfg[1]);
-  };
-  renderDocList();
-}
 
 /* ---------- accounting core ---------- */
 const typeOf=n=>{const a=DB.acc.find(x=>x.name===n);return a?a.type:''};
@@ -427,7 +318,6 @@ function show(id){
     if(tab)tab.classList.toggle('on',p===id);
   });
 }
-
 $('#pn').value=DB.profile.name||'';
 $('#po').value=DB.profile.owner||'';
 $('#pc').value=DB.profile.cur||'KES';
@@ -435,7 +325,6 @@ $('#pc').value=DB.profile.cur||'KES';
   const keys=['name','owner','cur'];
   $('#'+id).oninput=e=>{DB.profile[keys[idx]]=e.target.value;save();};
 });
-
 $('#bk').onclick=()=>{
   const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
   const a=document.createElement('a');
@@ -444,7 +333,6 @@ $('#bk').onclick=()=>{
   a.click();
   URL.revokeObjectURL(a.href);
 };
-
 $('#rs').onchange=e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   const r=new FileReader();
@@ -457,19 +345,16 @@ $('#rs').onchange=e=>{
       $('#pn').value=DB.profile.name||'';
       $('#po').value=DB.profile.owner||'';
       $('#pc').value=DB.profile.cur||'KES';
-      recUI();docUI();bkUI();
+      recUI();bkUI();
       alert('Backup restored successfully.');
     }catch(err){alert('Invalid backup file.');}
   };
   r.readAsText(f);
 };
-
 const now=new Date();
 $('#sFrom').value=new Date(now.getFullYear(),0,1).toISOString().slice(0,10);
 $('#sTo').value=today();
-
 recUI();
-docUI();
 bkUI();
 show('farm-records');
 </script>
