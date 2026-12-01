@@ -1,28 +1,70 @@
 media:
-  input: guides
-  output: /guides
+  input: images
+  output: /images
 
 content:
-  - name: terms
-    label: Terms and Conditions
-    type: file
-    path: terms.html
-    format: raw
+  - name: farm_records
+    label: Farm Record PDFs (10 KES)
+    type: collection
+    path: content/records
+    filename: "{slug}.md"
     fields:
-      - name: body
-        label: Body
-        type: rich-text
+      - name: title
+        label: Record Title
+        type: string
+      - name: record_type
+        label: Record Category
+        type: select
         options:
-          format: html
+          values:
+            - Production Record
+            - Financial & Books of Accounts
+            - Livestock & Breeding
+            - Inventory & Labor
+      - name: importance
+        label: Importance & How to Use
+        type: text
+      - name: price_kes
+        label: Price (KES)
+        type: number
+        default: 10
+      - name: pdf_file
+        label: Record PDF File
+        type: file
 
-  - name: home
-    label: Homepage
-    type: file
-    path: index.html
-    format: raw
+  - name: agronomy
+    label: Crops, Soil & Greenhouse Guides
+    type: collection
+    path: content/agronomy
+    filename: "{slug}.md"
     fields:
-      - name: body
-        label: Body
-        type: code
+      - name: title
+        label: Guide Title
+        type: string
+      - name: category
+        label: Topic Category
+        type: select
         options:
-          language: html
+          values:
+            - Organic Crop Growing
+            - Safe Agro-Chemical Use
+            - Acidic & Alkaline Soil Fix
+            - Greenhouse White Crust
+      - name: pdf_file
+        label: Guide PDF File
+        type: file
+      - name: body
+        label: Detailed Guide Content
+        type: rich-text
+
+  - name: legal
+    label: Terms & Policies
+    type: file
+    path: content/terms.md
+    fields:
+      - name: title
+        label: Document Title
+        type: string
+      - name: body
+        label: Terms Content
+        type: rich-text
