@@ -1,164 +1,394 @@
-# Agrovision index.html patch (5 paste-in steps)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agrovision Group | Knowledge That Grows</title>
+<style>
+:root{--deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;--maize:#f2b705;--maize-d:#7a5a00;--help:#c4311c;--help-d:#9f2512;--help-bg:#fdeeea;--ink:#14291c;--mute:#51655a;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:70px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
+.container{width:92%;max-width:1150px;margin:0 auto}
+.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:56px;height:56px;object-fit:contain}
+.brand b{font-family:Georgia,serif;font-size:1.35rem;color:var(--deep);display:block}
+.slogan{color:var(--leaf);font-style:italic;font-size:.9rem}
+.search{position:relative;width:100%;max-width:440px}
+.search form{display:flex}
+.search input{flex:1;padding:11px 12px;border:2px solid var(--line);border-right:0;border-radius:8px 0 0 8px;font-size:1rem;min-width:0;background:var(--bg)}
+.search input:focus{border-color:var(--leaf);background:#fff}
+.search button{background:var(--leaf);color:#fff;border:0;padding:0 18px;border-radius:0 8px 8px 0;font-weight:700;cursor:pointer}
+.results{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(14,59,37,.18);max-height:380px;overflow:auto;z-index:50}
+.results.open{display:block}
+.results a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid var(--line)}
+.results a:last-child{border:0}
+.results a:hover,.results a:focus{background:var(--mint)}
+.results strong{display:block;color:var(--deep)}
+.results small{color:var(--mute)}
+.results .none{padding:14px;color:var(--mute)}
+nav{background:var(--leaf);position:sticky;top:0;z-index:40}
+nav ul{list-style:none;display:flex;overflow-x:auto;scrollbar-width:thin}
+nav li{flex:none}
+nav a{display:block;color:#fff;text-decoration:none;padding:12px 15px;font-weight:500;white-space:nowrap}
+nav a:hover{background:var(--leaf2)}
+nav .cta{background:var(--maize);color:#1a1400;font-weight:700}
+nav .help{background:var(--help);font-weight:700}
+nav .help:hover{background:var(--help-d)}
+.hero{background:linear-gradient(135deg,var(--deep),var(--leaf2));color:#fff;padding:52px 0 44px}
+.hero .container{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
+.hero h2{font-size:2.15rem;margin-bottom:14px}
+.hero p{max-width:560px;margin-bottom:22px;opacity:.95}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:1rem}
+.btn-a{background:var(--maize);color:#1a1400}
+.btn-w{background:#fff;color:var(--deep)}
+.btn-g{background:var(--leaf);color:#fff}
+.btn-g:hover{background:var(--leaf2)}
+.btn-h{background:var(--help);color:#fff}
+.btn-h:hover{background:var(--help-d)}
+.btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}
+.auth{display:flex;gap:8px}
+.auth .btn{padding:9px 18px}
+.money{border-top-color:var(--maize);background:#fffcf0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#moneyPanel{margin-top:18px}
+#moneyPanel[hidden]{display:none}
+.stm{display:grid;gap:8px;margin-top:8px}
+.stm div{border-left:3px solid var(--maize);padding-left:10px}
+.stm dt{font-weight:700;color:var(--deep)}
+.stm dd{color:var(--mute);font-size:.92rem}
+.community{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+.community h3.sub,.chat h3{color:var(--deep);margin-bottom:10px}
+.chat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:18px}
+#chatLog{height:320px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{background:var(--mint);border-radius:10px;padding:8px 12px}
+.msg b{color:var(--deep);font-size:.9rem}
+.msg p{overflow-wrap:anywhere}
+#chatLog .none{color:var(--mute)}
+#chatForm{display:grid;gap:8px}
+#chatForm input,#chatForm textarea{padding:10px;border:2px solid var(--line);border-radius:8px;font:inherit;background:var(--bg)}
+#chatForm input:focus,#chatForm textarea:focus{border-color:var(--leaf);background:#fff}
+#chatForm button{justify-self:start}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:16px;text-decoration:none}
+.quick a:hover{background:rgba(255,255,255,.2)}
+.quick b{display:block;font-family:Georgia,serif;font-size:1.05rem}
+.quick span{font-size:.85rem;opacity:.9}
+section{padding:40px 0 6px}
+.sec-h{color:var(--deep);font-size:1.5rem;margin-bottom:4px}
+.sec-p{color:var(--mute);margin-bottom:20px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.card h3{color:var(--deep);font-size:1.12rem;margin-bottom:6px}
+.card ul{margin:8px 0 0 18px;color:var(--mute)}
+.card .btn{align-self:flex-start;padding:9px 16px}
+.card.gold{border-top-color:var(--maize);background:#fffcf0}
+.pdfs .card{border-top-color:var(--maize)}
+.price{font-weight:700;color:var(--deep);margin-right:10px}
+.tag{display:inline-block;background:var(--mint);color:var(--leaf2);font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.helpline{background:#fff;border:2px solid var(--help);border-radius:14px;padding:26px}
+.helpline .grid{margin-top:16px}
+.hcard{background:var(--help-bg);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.hcard h3{color:var(--help-d);font-size:1.05rem}
+.hcard .num{font-size:1.4rem;font-weight:800;color:var(--ink)}
+.hcard p{color:var(--mute);font-size:.92rem}
+.hours{margin-top:14px;color:var(--mute);font-size:.92rem}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+#gallery div{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#gallery img,#gallery video{width:100%;height:200px;object-fit:cover;display:block}
+#gallery h3{font-size:1rem;padding:10px 12px;color:var(--ink)}
+footer{background:var(--deep);color:#fff;text-align:center;padding:24px 0;margin-top:44px}
+footer a{color:var(--maize);text-decoration:none;margin:0 8px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.45)}
+.fab:hover{background:var(--help-d)}
+@media(max-width:820px){.hero .container,.split,.community{grid-template-columns:1fr}.hero h2{font-size:1.7rem}.quick{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
-## 1. CSS: paste just above `@media(max-width:820px)`
+<header><div class="container flex">
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="Agrovision logo" onerror="this.style.display='none'" />
+    <span><b>AGROVISION GROUP</b><span class="slogan">Knowledge That Grows</span></span>
+  </a>
+  <div class="search" role="search">
+    <form onsubmit="event.preventDefault();runSearch()">
+      <input type="search" id="siteSearch" autocomplete="off" aria-label="Search the site" placeholder="Search records, ledger, crop guides, vets..." oninput="runSearch()" />
+      <button type="submit">Search</button>
+    </form>
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <div class="auth">
+    <a class="btn btn-o" href="login.html">Log in</a>
+    <a class="btn btn-a" href="#join-network">Join</a>
+  </div>
+</div></header>
 
-```css
-.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;vertical-align:middle}
-.badge-v{background:#d9f2dc;color:#145a1a;border:1px solid #2e7d32}
-.badge-p{background:#fff3d6;color:#8a5a00;border:1px solid var(--amber)}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form label{display:flex;flex-direction:column;font-size:.9rem;font-weight:600;gap:4px}
-.form .full{grid-column:1/-1}
-.form input,.form select,.form textarea{padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit}
-.form-msg{margin-top:10px;font-weight:600}
-.form-msg.ok{color:var(--g7)}.form-msg.err{color:#b00020}
-.helpline a.big{font-size:1.3rem;font-weight:700;color:var(--g7);text-decoration:none}
-@media(max-width:820px){.form{grid-template-columns:1fr}}
-```
+<nav aria-label="Main"><div class="container"><ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="library.html">PDF Library</a></li>
+  <li><a href="records.html">Farm Records</a></li>
+  <li><a href="#money">Money &amp; Accounts</a></li>
+  <li><a href="agronomy.html">Crops &amp; Soil</a></li>
+  <li><a href="community.html#services">Services</a></li>
+  <li><a href="community.html#marketplace">Marketplace</a></li>
+  <li><a href="#media">Gallery &amp; Chat</a></li>
+  <li><a href="#helpline" class="help">Helpline</a></li>
+</ul></div></nav>
 
-## 2. Nav: add inside the `<ul>` just before the Join link
+<div class="hero"><div class="container">
+  <div>
+    <h2>Keep your farm records online and know if your farm is making money</h2>
+    <p>Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides and printable templates. Serving farmers in Kenya, Uganda, Tanzania, Madagascar and beyond.</p>
+    <div class="hero-actions">
+      <a href="records.html" class="btn btn-a">Start your farm records</a>
+      <a href="library.html" class="btn btn-w">Browse PDF library</a>
+    </div>
+  </div>
+  <div class="quick">
+    <a href="records.html#farm-records"><b>Farm records</b><span>Production, health, labour</span></a>
+    <a href="records.html#documents"><b>Invoices &amp; receipts</b><span>Create and download</span></a>
+    <a href="records.html#books"><b>Books of accounts</b><span>Ledger, cash book, journal</span></a>
+    <a href="records.html#statements"><b>Financial statements</b><span>Profit, balance sheet, PDF</span></a>
+  </div>
+</div></div>
 
-```html
-<li><a href="#helpline">Helpline</a></li>
-<li><a href="#table-banking">Table Banking</a></li>
-```
+<main class="container">
 
-## 3. HTML: replace the whole `<section id="join-network">...</section>` with this
+<section id="library" class="pdfs">
+  <h2 class="sec-h">PDF library</h2>
+  <p class="sec-p">Crop guides and printable record templates. Pay once, download the PDF.</p>
+  <div class="grid">
+    <div class="card"><div><span class="tag">Crop guide</span><h3>Tomato growing guide</h3><p>Nursery to harvest, spacing, feeding, pests and diseases.</p></div>
+      <div><span class="price" data-kes="200">200 KES</span><a class="btn btn-g" href="library.html#tomato">Buy PDF</a></div></div>
+    <div class="card"><div><span class="tag">Crop guide</span><h3>Maize and bean guide</h3><p>Seed choice, planting, fertiliser plan and storage.</p></div>
+      <div><span class="price" data-kes="150">150 KES</span><a class="btn btn-g" href="library.html#maize">Buy PDF</a></div></div>
+    <div class="card"><div><span class="tag">Crop guide</span><h3>Dairy cow management guide</h3><p>Feeding, breeding, milk hygiene and common diseases.</p></div>
+      <div><span class="price" data-kes="250">250 KES</span><a class="btn btn-g" href="library.html#dairy">Buy PDF</a></div></div>
+    <div class="card"><div><span class="tag">Template</span><h3>Printable farm record template</h3><p>Production, health, labour and sales sheets, ready to print.</p></div>
+      <div><span class="price" data-kes="10">10 KES</span><a class="btn btn-g" href="library.html#templates">Buy PDF</a></div></div>
+  </div>
+  <p style="margin-top:16px"><a href="library.html" class="btn btn-o">See all guides and templates</a></p>
+</section>
 
-```html
+<section id="online-records">
+  <h2 class="sec-h">Online records and accounts</h2>
+  <p class="sec-p">Fill them in on screen. Save, search and download any of them as a PDF.</p>
+  <div class="grid">
+    <div class="card" id="farm-records"><div><h3>Farm records</h3><ul><li>Production</li><li>Health (animals and crops)</li><li>Labour</li><li>Inputs and breeding</li></ul></div><a class="btn btn-g" href="records.html#farm-records">Open records</a></div>
+    <div class="card money" id="money"><div><h3>Money and accounts</h3><p>Everything to do with your farm money, kept together. Open it to see each part.</p><div class="chips"><span class="tag">Financial documents</span><span class="tag">Books of accounts</span><span class="tag">Statements</span><span class="tag">Table banking</span></div></div><button type="button" class="btn btn-a" id="moneyBtn" aria-expanded="false" aria-controls="moneyPanel">Open money tools</button></div>
+  </div>
+  <div id="moneyPanel" class="grid" hidden>
+    <div class="card" id="documents"><div><h3>Financial documents</h3><ul><li>Invoice and statement</li><li>Receipt</li><li>Delivery note</li><li>Purchase order</li></ul></div><a class="btn btn-g" href="records.html#documents">Create a document</a></div>
+    <div class="card" id="books"><div><h3>Books of accounts</h3><ul><li>Cash book</li><li>Ledger</li><li>Journal</li><li>Inventory</li></ul></div><a class="btn btn-g" href="records.html#books">Open books</a></div>
+    <div class="card" id="statements"><div><h3>Financial statements</h3><p>Built from your own ledger and cash book. Download as PDF.</p><dl class="stm"><div><dt>Profit and loss</dt><dd>Income less expenses for a period</dd></div><div><dt>Balance sheet</dt><dd>What you own and what you owe</dd></div><div><dt>Cash analysis</dt><dd>Where cash came from and where it went</dd></div></dl></div><a class="btn btn-a" href="records.html#statements">Generate my statements</a></div>
+    <div class="card" id="table-banking"><div><h3>Table banking</h3><ul><li>Member contributions</li><li>Loans and repayments</li><li>Fines and welfare</li><li>Meeting minutes</li></ul></div><a class="btn btn-g" href="records.html#table-banking">Open table banking</a></div>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="sec-h">Crops, soil and local services</h2>
+  <p class="sec-p">Agronomy advice, and the people and equipment you need near you.</p>
+  <div class="grid">
+    <div class="card"><div><h3>Crops, soil pH and greenhouses</h3><p>Safe crop guides, fixing acidic or alkaline soil, and removing white crust in greenhouses.</p></div><a class="btn btn-g" href="agronomy.html">Explore agronomy</a></div>
+    <div class="card"><div><h3>Tractors, vets and consultants</h3><p>Hire tractors and implements, find veterinary and extension officers.</p></div><a class="btn btn-g" href="community.html#services">Browse services</a></div>
+    <div class="card"><div><h3>Marketplace</h3><p>Advertise produce or inputs with quantity, location and contact.</p></div><a class="btn btn-g" href="community.html#marketplace">Open marketplace</a></div>
+    <div class="card"><div><h3>Farmer experiences</h3><p>Real field stories and lessons from farmers across the region.</p></div><a class="btn btn-g" href="community.html#experiences">Read and share</a></div>
+  </div>
+</section>
+
+<section id="helpline">
+  <div class="helpline">
+    <h2 class="sec-h" style="color:var(--help-d)">Helpline</h2>
+    <p class="sec-p" style="margin-bottom:0">Stuck with a record, a payment or a download? Message our team on WhatsApp or send an email.</p>
+    <div class="grid">
+      <div class="hcard"><h3>WhatsApp</h3><span class="num">+254 704 248 390</span><p>Send a message or a photo of the problem.</p><a class="btn btn-h" href="https://wa.me/254704248390" rel="noopener">Chat on WhatsApp</a></div>
+      <div class="hcard"><h3>Email</h3><span class="num" style="font-size:1.05rem;word-break:break-all">agrovisiongroup254@gmail.com</span><p>For longer questions. We reply within one working day.</p><a class="btn btn-h" href="mailto:agrovisiongroup254@gmail.com">Send email</a></div>
+    </div>
+    <p class="hours">Support hours: Monday to Saturday, 8:00 am to 6:00 pm (East Africa Time).</p>
+  </div>
+</section>
+
 <section id="join-network">
   <h2 class="sec-h">Join Agrovision Group</h2>
   <p class="sec-p">Choose how you want to take part.</p>
   <div class="split">
     <div class="card"><div><h3>Member (free registration)</h3><ul><li>Member ID card with photo, serial number and QR code</li><li>Post produce ads and share field stories</li><li>Join group training and collective marketing</li></ul></div><a class="btn btn-g" href="community.html#member-id">Join free and get your ID</a></div>
-    <div class="card gold"><div><h3>Verified consultant or specialist</h3><ul><li>Pending until we check your credentials, then a green Verified badge</li><li>Be listed for farm visits and online advice</li><li>Earn through bookings: 70% to you, 30% to Agrovision Group</li></ul></div><a class="btn btn-a" href="#apply">Apply below</a></div>
-  </div>
-
-  <div class="card" id="apply" style="margin-top:18px">
-    <h3>Apply as a professional</h3>
-    <form id="proForm" class="form">
-      <label>Full name<input name="fullName" required maxlength="80"></label>
-      <label>Profession
-        <select name="profession" required>
-          <option value="">Choose...</option><option>Veterinary officer</option><option>Agronomist</option>
-          <option>Extension officer</option><option>Tractor / equipment operator</option><option>Farm consultant</option><option>Other</option>
-        </select></label>
-      <label>Phone<input name="phone" type="tel" required maxlength="20"></label>
-      <label>Email<input name="email" type="email" maxlength="80"></label>
-      <label>County / Region<input name="county" required maxlength="60"></label>
-      <label>Licence or registration no.<input name="licenceNo" maxlength="40"></label>
-      <label class="full">Qualifications and experience<textarea name="credentials" rows="3" required maxlength="600"></textarea></label>
-      <div class="full"><button class="btn btn-g" type="submit" id="proBtn">Submit application</button>
-      <div id="proMsg" class="form-msg" role="status"></div></div>
-    </form>
-  </div>
-
-  <h3 class="sec-h" style="margin-top:26px">Our professionals</h3>
-  <p class="sec-p"><span class="badge badge-v">&#10003; Verified</span> means credentials were checked. <span class="badge badge-p">Pending</span> means under review.</p>
-  <div class="grid" id="proList"><p>Loading professionals...</p></div>
-</section>
-
-<section id="helpline" class="helpline">
-  <h2 class="sec-h">Helpline</h2>
-  <p class="sec-p">Stuck with a crop, an animal or your records? Call or message us.</p>
-  <div class="grid">
-    <div class="card"><div><h3>Call us</h3><p><a class="big" href="tel:+254700000000">+254 700 000 000</a></p><p>Mon to Sat, 8am to 6pm (EAT)</p></div></div>
-    <div class="card"><div><h3>WhatsApp</h3><p><a class="big" href="https://wa.me/254700000000">Chat on WhatsApp</a></p></div></div>
-    <div class="card"><div><h3>Email</h3><p><a class="big" href="mailto:info@agrovisiongroup.com">info@agrovisiongroup.com</a></p></div></div>
+    <div class="card gold"><div><h3>Verified consultant or specialist</h3><ul><li>Verified badge and ID after credential review</li><li>Be listed for farm visits and online advice</li><li>Earn through bookings: 70% to you, 30% to Agrovision Group</li></ul></div><a class="btn btn-a" href="community.html#services">Apply as a consultant</a></div>
   </div>
 </section>
 
-<section id="table-banking">
-  <h2 class="sec-h">Table Banking</h2>
-  <p class="sec-p">Save together, borrow together. A farmers' savings circle where members contribute at each meeting and take small loans from the pooled money.</p>
-  <div class="grid">
-    <div class="card"><div><h3>How it works</h3><ul><li>Members contribute savings at every meeting</li><li>The pool is lent out to members at agreed interest</li><li>Profits are shared at the end of the cycle</li></ul></div></div>
-    <div class="card"><div><h3>Keep the books</h3><p>Record contributions and loans in your cash book and ledger, then download a PDF.</p></div><a class="btn btn-g" href="records.html#books">Open books</a></div>
-    <div class="card"><div><h3>Join a group</h3><p>Tell us your location and we will connect you to a group near you.</p></div><a class="btn btn-a" href="#helpline">Contact us</a></div>
+<section id="media">
+  <h2 class="sec-h">Gallery and community chat</h2>
+  <p class="sec-p">See the latest from Agrovision, then chat with other farmers and share what you have learned.</p>
+  <div class="community">
+    <div><h3 class="sub">Gallery</h3><p id="loading-text" class="sec-p">Loading updates...</p><div id="gallery"></div></div>
+    <div class="chat"><h3>Farmers' chat</h3>
+      <div id="chatLog" aria-live="polite"><p class="none">Loading messages...</p></div>
+      <form id="chatForm"><input id="chatName" maxlength="30" placeholder="Your name" aria-label="Your name" required /><textarea id="chatMsg" rows="2" maxlength="500" placeholder="Share a tip or ask a question" aria-label="Your message" required></textarea><button class="btn btn-g" type="submit">Send</button></form>
+    </div>
   </div>
 </section>
-```
 
-## 4. JS: change the first line of the `<script type="module">` imports to
+</main>
 
-```js
-import { getFirestore, collection, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-```
+<a class="fab" href="#helpline" aria-label="Go to the helpline section">Need help?</a>
 
-## 5. JS: paste directly after the line `const db = getFirestore(initializeApp(firebaseConfig));`
+<footer><div class="container">
+  <p>Helpline: <a href="https://wa.me/254704248390" rel="noopener">WhatsApp +254 704 248 390</a> | <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a></p>
+  <p style="margin-top:8px">Total visitors: <strong id="visitorCount">1,250</strong></p>
+  <p style="margin-top:8px">&copy; 2026 Agrovision Group, Knowledge That Grows | P.O. Box Naitiri 74, 50211</p>
+  <p style="margin-top:8px"><a href="terms.html">Terms &amp; Conditions</a> | <a href="admin.html">Admin Portal</a></p>
+</div></footer>
 
-```js
-const PRO_COL = "professionals"; // change if your admin page uses another collection name
-const proForm = document.getElementById("proForm");
-const proMsg = document.getElementById("proMsg");
-const proList = document.getElementById("proList");
-
-async function loadPros() {
-  try {
-    const s = await getDocs(collection(db, PRO_COL));
-    const rows = [];
-    s.forEach(d => rows.push(d.data()));
-    const isV = p => p.status === "verified" || p.verified === true;
-    rows.sort((a, b) => isV(b) - isV(a));
-    proList.innerHTML = "";
-    if (!rows.length) { proList.textContent = "No professionals listed yet."; return; }
-    rows.forEach(p => {
-      const c = document.createElement("div"); c.className = "card" + (isV(p) ? "" : " gold");
-      const top = document.createElement("div");
-      const h = document.createElement("h3"); h.textContent = p.fullName || "Unnamed";
-      const b = document.createElement("span");
-      b.className = "badge " + (isV(p) ? "badge-v" : "badge-p");
-      b.textContent = isV(p) ? "\u2713 Verified" : "Pending";
-      const pr = document.createElement("p"); pr.textContent = (p.profession || "") + (p.county ? " | " + p.county : "");
-      top.append(h, b, pr);
-      c.appendChild(top);
-      if (isV(p) && p.phone) {            // contact shown only after verification
-        const a = document.createElement("a"); a.className = "btn btn-g";
-        a.href = "tel:" + p.phone.replace(/[^+\d]/g, ""); a.textContent = "Call " + p.phone;
-        c.appendChild(a);
-      }
-      proList.appendChild(c);
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
+  authDomain: "agrovision-28cac.firebaseapp.com",
+  projectId: "agrovision-28cac",
+  storageBucket: "agrovision-28cac.firebasestorage.app",
+  messagingSenderId: "338526051939",
+  appId: "1:338526051939:web:48222cf9006bab7f9da256",
+  measurementId: "G-HR48KDS9L6"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+const gallery = document.getElementById("gallery");
+const loading = document.getElementById("loading-text");
+try {
+  const snap = await getDocs(collection(db, "media"));
+  if (snap.empty) { loading.textContent = "No uploads yet."; }
+  else {
+    loading.style.display = "none";
+    snap.forEach(d => {
+      const it = d.data();
+      const url = it.url || it.imageUrl || it.fileUrl || it.secure_url;
+      if (!url) return;
+      const title = it.title || it.name || "Agrovision update";
+      const isVideo = it.type === "video" || /\.(mp4|webm|ogg)$/i.test(url);
+      const card = document.createElement("div");
+      const m = document.createElement(isVideo ? "video" : "img");
+      m.src = url;
+      if (isVideo) m.controls = true; else { m.alt = title; m.loading = "lazy"; }
+      const h = document.createElement("h3");
+      h.textContent = title;
+      card.append(m, h);
+      gallery.appendChild(card);
     });
-  } catch (e) { console.error(e); proList.textContent = "Unable to load professionals right now."; }
-}
-
-proForm.addEventListener("submit", async e => {
-  e.preventDefault();
-  const btn = document.getElementById("proBtn");
-  btn.disabled = true; proMsg.className = "form-msg"; proMsg.textContent = "Submitting...";
-  const f = Object.fromEntries(new FormData(proForm));
-  try {
-    await addDoc(collection(db, PRO_COL), {
-      fullName: f.fullName.trim(), profession: f.profession, phone: f.phone.trim(),
-      email: (f.email || "").trim(), county: f.county.trim(), licenceNo: (f.licenceNo || "").trim(),
-      credentials: f.credentials.trim(),
-      status: "pending", verified: false, createdAt: serverTimestamp()
-    });
-    proForm.reset();
-    proMsg.className = "form-msg ok";
-    proMsg.textContent = "Thank you! Your application is saved as Pending. You get a Verified badge once we confirm your credentials.";
-    loadPros();
-  } catch (err) {
-    console.error(err);
-    proMsg.className = "form-msg err";
-    proMsg.textContent = "Could not submit. Check your internet and try again.";
   }
-  btn.disabled = false;
-});
-loadPros();
-```
-
-## 6. Firestore rules (Firebase console > Firestore > Rules)
-
-Without these, submissions fail silently, which is the most likely cause of your original bug. Verification is done only by a signed-in admin.
-
-```
-match /professionals/{id} {
-  allow read: if true;
-  allow create: if request.resource.data.status == "pending"
-                && request.resource.data.verified == false;
-  allow update, delete: if request.auth != null;   // admin only
+} catch (e) {
+  console.error("Error loading media:", e);
+  loading.textContent = "Unable to load updates right now.";
 }
-```
+const chatLog=document.getElementById("chatLog"),chatForm=document.getElementById("chatForm");
+function chatNote(t){chatLog.innerHTML="";const p=document.createElement("p");p.className="none";p.textContent=t;chatLog.appendChild(p);}
+try{
+  onSnapshot(query(collection(db,"chat"),orderBy("createdAt","desc"),limit(50)),snap=>{
+    if(snap.empty){chatNote("No messages yet. Be the first to share.");return;}
+    const rows=[];snap.forEach(d=>rows.push(d.data()));
+    chatLog.innerHTML="";
+    rows.reverse().forEach(m=>{
+      const box=document.createElement("div");box.className="msg";
+      const b=document.createElement("b");b.textContent=m.name||"Farmer";
+      const t=document.createElement("p");t.textContent=m.text||"";
+      box.append(b,t);chatLog.appendChild(box);
+    });
+    chatLog.scrollTop=chatLog.scrollHeight;
+  },()=>chatNote("Chat is unavailable right now."));
+}catch(e){chatNote("Chat is unavailable right now.");}
+chatForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=document.getElementById("chatName").value.trim(),text=document.getElementById("chatMsg").value.trim();
+  if(!name||!text)return;
+  const btn=chatForm.querySelector("button");btn.disabled=true;
+  try{await addDoc(collection(db,"chat"),{name:name.slice(0,30),text:text.slice(0,500),createdAt:serverTimestamp()});document.getElementById("chatMsg").value="";}
+  catch(err){alert("Your message could not be sent. Please try again.");}
+  btn.disabled=false;
+});
+</script>
 
-To verify someone, set `status` to `"verified"` (and `verified` to `true`) on their document, in the console or from admin.html.
+<script>
+/* visitor counter (browser-only, as before) */
+try{
+  var v=parseInt(localStorage.getItem("avg_visits")||"1250",10)+1;
+  localStorage.setItem("avg_visits",v);
+  document.getElementById("visitorCount").textContent=v.toLocaleString();
+}catch(e){}
+
+/* money tools: one card that splits when opened */
+var mb=document.getElementById("moneyBtn"),mp=document.getElementById("moneyPanel");
+mb.addEventListener("click",function(){
+  var opening=mp.hidden;mp.hidden=!opening;
+  mb.setAttribute("aria-expanded",String(opening));
+  mb.textContent=opening?"Close money tools":"Open money tools";
+  if(opening)mp.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* site-wide search. Add a line here for every new page, guide or tool. */
+var INDEX=[
+ ["Helpline","WhatsApp or email our support team","#helpline","help helpline support contact whatsapp email"],
+ ["Table banking","Group savings, loans and contributions","records.html#table-banking","table banking chama savings loans group contributions welfare"],
+ ["Gallery and community chat","Chat with farmers and share experiences","#media","gallery chat community experience share photos"],
+ ["Farm records: production","Record yields, planting and harvest","records.html#farm-records","production crop yield harvest planting"],
+ ["Farm records: health","Animal and crop health, vaccination, treatment","records.html#farm-records","health vaccine vet disease treatment"],
+ ["Farm records: labour","Workers, days worked and wages","records.html#farm-records","labour wages workers casual"],
+ ["Invoice","Create and download an invoice","records.html#documents","invoice bill customer"],
+ ["Statement","Customer account statement","records.html#documents","statement account customer"],
+ ["Receipt","Issue a receipt for payment","records.html#documents","receipt payment"],
+ ["Delivery note","Record goods delivered","records.html#documents","delivery note goods"],
+ ["Purchase order","Order inputs from suppliers","records.html#documents","purchase order lpo supplier"],
+ ["Cash book","Record money in and out","records.html#books","cash book money"],
+ ["Ledger","Ledger accounts","records.html#books","ledger accounts books"],
+ ["Journal","Journal entries","records.html#books","journal entries"],
+ ["Inventory","Stock of inputs and produce","records.html#books","inventory stock store"],
+ ["Profit and loss account","Income less expenses","records.html#statements","profit loss income statement"],
+ ["Balance sheet","Assets, liabilities and equity","records.html#statements","balance sheet assets liabilities"],
+ ["Cash analysis","Where your cash came from and went","records.html#statements","cash analysis flow"],
+ ["Tomato growing guide (PDF)","Paid crop guide","library.html#tomato","tomato crop guide pdf"],
+ ["Maize and bean guide (PDF)","Paid crop guide","library.html#maize","maize beans crop guide pdf"],
+ ["Dairy cow management guide (PDF)","Paid guide","library.html#dairy","dairy cow milk guide pdf"],
+ ["Printable farm record templates (PDF)","Print and fill by hand","library.html#templates","template printable records pdf"],
+ ["Soil pH and greenhouse white crust","Fix acidic or alkaline soil, remove crust","agronomy.html","soil ph acidic alkaline white crust greenhouse"],
+ ["Tractors, vets and consultants","Hire services near you","community.html#services","tractor vet consultant extension hire"],
+ ["Marketplace","Advertise or buy produce and inputs","community.html#marketplace","market sell buy produce inputs"],
+ ["Farmer experiences","Stories and lessons from farmers","community.html#experiences","experience story farmers"],
+ ["Member ID card","Free membership with QR code","community.html#member-id","member id card join qr"]
+];
+function runSearch(){
+  var q=document.getElementById("siteSearch").value.trim().toLowerCase();
+  var box=document.getElementById("results");
+  if(!q){box.className="results";box.innerHTML="";return;}
+  var words=q.split(/\s+/);
+  var hits=INDEX.filter(function(it){
+    var t=(it[0]+" "+it[1]+" "+it[3]).toLowerCase();
+    return words.every(function(w){return t.indexOf(w)!==-1;});
+  });
+  box.innerHTML="";
+  if(!hits.length){
+    var n=document.createElement("div");n.className="none";
+    n.textContent="Nothing found for \""+q+"\". Try a shorter word, such as ledger or tomato.";
+    box.appendChild(n);
+  }
+  hits.slice(0,8).forEach(function(it){
+    var a=document.createElement("a");a.href=it[2];
+    var s=document.createElement("strong");s.textContent=it[0];
+    var m=document.createElement("small");m.textContent=it[1];
+    a.appendChild(s);a.appendChild(m);box.appendChild(a);
+  });
+  box.className="results open";
+}
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".search"))document.getElementById("results").className="results";
+});
+</script>
+</body>
+</html>
