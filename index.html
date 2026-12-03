@@ -155,11 +155,20 @@ html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);paddi
 #chatForm button{justify-self:start}
 
 footer{background:#0e3b25;color:#fff;text-align:center;padding:32px 0;margin-top:56px;font-size:.92rem}
-footer a{color:var(--maize);text-decoration:none;margin:0 8px}
-footer a:hover{text-decoration:underline}
+footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0 8px;background:none;border:0;font:inherit;cursor:pointer}
+footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4);transition:transform .15s,background .15s}
 html[dir="rtl"] .fab{right:auto;left:18px}
 .fab:hover{background:var(--help-d);transform:translateY(-2px)}
+
+/* Cookie Consent Banner */
+.cookie-banner{position:fixed;left:18px;right:18px;bottom:18px;z-index:80;max-width:760px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--leaf);border-radius:14px;padding:18px 20px;box-shadow:0 14px 36px rgba(0,0,0,.35);display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cookie-banner.show{display:flex}
+.cookie-text{flex:1;min-width:240px}
+.cookie-text b{display:block;color:var(--deep);font-size:1rem;margin-bottom:4px}
+.cookie-text p{color:var(--mute);font-size:.88rem;line-height:1.45}
+.cookie-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cookie-actions .btn{padding:9px 15px;font-size:.88rem}
 
 @media(max-width:980px){
   .search{order:3;max-width:100%}
@@ -370,42 +379,44 @@ html[dir="rtl"] .fab{right:auto;left:18px}
 </div>
 </main>
 
+<!-- Cookie Consent Popup -->
+<aside id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-text">
+    <b data-i18n="cookieTitle">We use cookies and cache</b>
+    <p data-i18n="cookieDesc">We use cookies and local cache to remember your language, theme, and speed up page loading across your farm records.</p>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" id="cookieEssential" class="btn btn-o" data-i18n="cookieEssential">Essential Only</button>
+    <button type="button" id="cookieAccept" class="btn btn-g" data-i18n="cookieAccept">Accept All</button>
+  </div>
+</aside>
+
 <a class="fab" href="https://wa.me/254733248390" target="_blank" rel="noopener" aria-label="Open WhatsApp chat" data-i18n="navHelp">WhatsApp Help</a>
 
 <footer><div class="container">
   <p><a href="https://wa.me/254733248390" target="_blank" rel="noopener" data-i18n="footWa">Chat on WhatsApp</a> | <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a></p>
   <p style="margin-top:8px">&copy; 2026 Agrovision Group, Knowledge That Grows | P.O. Box Naitiri 74, 50211</p>
-  <p style="margin-top:8px"><a href="terms.html" data-i18n="footTerms">Terms &amp; Conditions</a> | <a href="admin.html" data-i18n="footAdmin">Admin Portal</a></p>
+  <p style="margin-top:8px"><a href="terms.html" data-i18n="footTerms">Terms &amp; Conditions</a> | <a href="admin.html" data-i18n="footAdmin">Admin Portal</a> | <button type="button" id="openCookieSettings" class="link-btn" data-i18n="cookieSettings">Cookie Settings</button></p>
 </div></footer>
 
 <script>
-/* Theme & Multi-Language Logic */
+/* Cookies, Cache, Theme & Multi-Language Logic */
 const BASE_EN = {
   slogan: "Knowledge That Grows",
   searchPlaceholder: "Search records, ledger, crop guides, vets...",
-  searchBtn: "Search",
-  loginBtn: "Log in",
-  joinBtn: "Join Free",
-  navHome: "Home",
-  navLibrary: "PDF Library",
-  navRecords: "Farm Records",
-  navMoney: "Money & Accounts",
-  navCrops: "Crops & Soil",
-  navServices: "Services",
-  navMarket: "Marketplace",
-  navGallery: "Gallery & Chat",
-  navHelp: "WhatsApp Help",
+  searchBtn: "Search", loginBtn: "Log in", joinBtn: "Join Free",
+  navHome: "Home", navLibrary: "PDF Library", navRecords: "Farm Records",
+  navMoney: "Money & Accounts", navCrops: "Crops & Soil", navServices: "Services",
+  navMarket: "Marketplace", navGallery: "Gallery & Chat", navHelp: "WhatsApp Help",
   heroBadge: "Built for East African Farmers",
   heroTitle: "Keep your farm records online and know if your farm is making money",
   heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides and printable templates across Kenya, Uganda, Tanzania, Madagascar and beyond.",
-  heroCta1: "Start your farm records",
-  heroCta2: "Browse PDF library",
+  heroCta1: "Start your farm records", heroCta2: "Browse PDF library",
   q1Title: "Farm records", q1Sub: "Production, health, labour",
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
   q4Title: "Financial statements", q4Sub: "Profit & loss, balance sheet",
-  libTitle: "PDF library",
-  libSub: "Practical crop guides and printable record templates. Pay once, download immediately.",
+  libTitle: "PDF library", libSub: "Practical crop guides and printable record templates. Pay once, download immediately.",
   mpesaNote: "Instant M-Pesa & Mobile Money checkout",
   tagCrop: "Crop guide", tagLive: "Livestock guide", tagTemp: "Printable template",
   p1Title: "Tomato growing guide", p1Sub: "Nursery to harvest, spacing, feeding, pests and diseases.",
@@ -413,8 +424,7 @@ const BASE_EN = {
   p3Title: "Dairy cow management guide", p3Sub: "Feeding rations, breeding cycles, milk hygiene and disease control.",
   p4Title: "Farm record template pack", p4Sub: "Production, health, labour and sales sheets, ready to print.",
   buyPdf: "Buy PDF", seeAllGuides: "See all guides and templates",
-  recTitle: "Online records and accounts",
-  recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
+  recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
   tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
   r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
   r2Title: "Financial documents", r2Li1: "Customer invoice & statement", r2Li2: "Payment receipt", r2Li3: "Delivery note", r2Li4: "Purchase order (LPO)", r2Btn: "Create a document",
@@ -438,14 +448,16 @@ const BASE_EN = {
   chatTitle: "Farmers' chat", chatLoad: "Loading messages...",
   chatNamePh: "Your name (e.g. John - Kitale)", chatMsgPh: "Share a farming tip or ask a question", chatBtn: "Send message",
   footWa: "Chat on WhatsApp", footTerms: "Terms & Conditions", footAdmin: "Admin Portal",
-  themeDark: "Dark Mode", themeLight: "Light Mode"
+  themeDark: "Dark Mode", themeLight: "Light Mode",
+  cookieTitle: "We use cookies and cache",
+  cookieDesc: "We use cookies and local cache to remember your language, theme, and speed up page loading across your farm records.",
+  cookieAccept: "Accept All", cookieEssential: "Essential Only", cookieSettings: "Cookie Settings"
 };
 
 const TRANSLATIONS = {
   en: BASE_EN,
   sw: {
-    slogan: "Maarifa Yanayokuza",
-    searchPlaceholder: "Tafuta rekodi, leja, miongozo ya mazao, madaktari...",
+    slogan: "Maarifa Yanayokuza", searchPlaceholder: "Tafuta rekodi, leja, miongozo ya mazao, madaktari...",
     searchBtn: "Tafuta", loginBtn: "Ingia", joinBtn: "Jiunge Bure",
     navHome: "Nyumbani", navLibrary: "Maktaba ya PDF", navRecords: "Rekodi za Shamba",
     navMoney: "Fedha & Hesabu", navCrops: "Mazao & Udongo", navServices: "Huduma",
@@ -490,11 +502,13 @@ const TRANSLATIONS = {
     chatTitle: "Gumzo la wakulima", chatLoad: "Inapakia jumbe...",
     chatNamePh: "Jina lako (mf. John - Kitale)", chatMsgPh: "Shiriki ushauri wa kilimo au uliza swali", chatBtn: "Tuma ujumbe",
     footWa: "Zungumza kwenye WhatsApp", footTerms: "Vigezo na Masharti", footAdmin: "Tovuti ya Admin",
-    themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga"
+    themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga",
+    cookieTitle: "Tunatumia vidakuzi (cookies) na kache",
+    cookieDesc: "Tunatumia vidakuzi na kache kukumbuka lugha yako, mandhari, na kuharakisha upakiaji wa rekodi zako za shamba.",
+    cookieAccept: "Kubali Zote", cookieEssential: "Muhimu Pekee", cookieSettings: "Mipangilio ya Vidakuzi"
   },
   fr: {
-    slogan: "Le Savoir Qui Fait Grandir",
-    searchPlaceholder: "Rechercher dossiers, grand livre, guides, vétos...",
+    slogan: "Le Savoir Qui Fait Grandir", searchPlaceholder: "Rechercher dossiers, grand livre, guides, vétos...",
     searchBtn: "Rechercher", loginBtn: "Connexion", joinBtn: "Inscription Gratuite",
     navHome: "Accueil", navLibrary: "Bibliothèque PDF", navRecords: "Registres Agricoles",
     navMoney: "Finances & Comptes", navCrops: "Cultures & Sols", navServices: "Services",
@@ -539,11 +553,13 @@ const TRANSLATIONS = {
     chatTitle: "Chat des agriculteurs", chatLoad: "Chargement des messages...",
     chatNamePh: "Votre nom (ex. Jean - Kitale)", chatMsgPh: "Partagez un conseil ou posez une question", chatBtn: "Envoyer le message",
     footWa: "Discuter sur WhatsApp", footTerms: "Conditions Générales", footAdmin: "Portail Admin",
-    themeDark: "Mode Sombre", themeLight: "Mode Clair"
+    themeDark: "Mode Sombre", themeLight: "Mode Clair",
+    cookieTitle: "Nous utilisons des cookies et le cache",
+    cookieDesc: "Nous utilisons des cookies et le cache local pour mémoriser votre langue, votre thème et accélérer le chargement.",
+    cookieAccept: "Tout accepter", cookieEssential: "Essentiels uniquement", cookieSettings: "Paramètres des cookies"
   },
   es: {
-    slogan: "Conocimiento Que Crece",
-    searchPlaceholder: "Buscar registros, libro mayor, guías, veterinarios...",
+    slogan: "Conocimiento Que Crece", searchPlaceholder: "Buscar registros, libro mayor, guías, veterinarios...",
     searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Unirse Gratis",
     navHome: "Inicio", navLibrary: "Biblioteca PDF", navRecords: "Registros Agrícolas",
     navMoney: "Finanzas y Cuentas", navCrops: "Cultivos y Suelo", navServices: "Servicios",
@@ -588,11 +604,13 @@ const TRANSLATIONS = {
     chatTitle: "Chat de agricultores", chatLoad: "Cargando mensajes...",
     chatNamePh: "Tu nombre (ej. Juan - Kitale)", chatMsgPh: "Comparte un consejo agrícola o haz una pregunta", chatBtn: "Enviar mensaje",
     footWa: "Chatear en WhatsApp", footTerms: "Términos y Condiciones", footAdmin: "Portal de Admin",
-    themeDark: "Modo Oscuro", themeLight: "Modo Claro"
+    themeDark: "Modo Oscuro", themeLight: "Modo Claro",
+    cookieTitle: "Usamos cookies y caché",
+    cookieDesc: "Usamos cookies y caché local para recordar tu idioma, tema y acelerar la carga de tus registros agrícolas.",
+    cookieAccept: "Aceptar todo", cookieEssential: "Solo esenciales", cookieSettings: "Configuración de cookies"
   },
   ar: {
-    slogan: "المعرفة التي تنمو",
-    searchPlaceholder: "ابحث عن السجلات، دفتر الأستاذ، أدلة المحاصيل، الأطباء...",
+    slogan: "المعرفة التي تنمو", searchPlaceholder: "ابحث عن السجلات، دفتر الأستاذ، أدلة المحاصيل، الأطباء...",
     searchBtn: "بحث", loginBtn: "تسجيل الدخول", joinBtn: "انضم مجاناً",
     navHome: "الرئيسية", navLibrary: "مكتبة PDF", navRecords: "سجلات المزرعة",
     navMoney: "المالية والحسابات", navCrops: "المحاصيل والتربة", navServices: "الخدمات",
@@ -637,11 +655,13 @@ const TRANSLATIONS = {
     chatTitle: "دردشة المزارعين", chatLoad: "جاري تحميل الرسائل...",
     chatNamePh: "اسمك (مثال: جون - كيتالي)", chatMsgPh: "شارك نصيحة زراعية أو اطرح سؤالاً", chatBtn: "إرسال الرسالة",
     footWa: "الدردشة عبر واتساب", footTerms: "الشروط والأحكام", footAdmin: "بوابة الإدارة",
-    themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح"
+    themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح",
+    cookieTitle: "نحن نستخدم ملفات تعريف الارتباط وذاكرة التخزين المؤقت",
+    cookieDesc: "نستخدم ملفات تعريف الارتباط والتخزين المؤقت لتذكر لغتك ومظهرك وتسريع تحميل سجلات مزرعتك.",
+    cookieAccept: "قبول الكل", cookieEssential: "الأساسية فقط", cookieSettings: "إعدادات ملفات تعريف الارتباط"
   },
   pt: {
-    slogan: "Conhecimento Que Cresce",
-    searchPlaceholder: "Buscar registros, razão, guias agrícolas, veterinários...",
+    slogan: "Conhecimento Que Cresce", searchPlaceholder: "Buscar registros, razão, guias agrícolas, veterinários...",
     searchBtn: "Buscar", loginBtn: "Entrar", joinBtn: "Cadastrar Grátis",
     navHome: "Início", navLibrary: "Biblioteca PDF", navRecords: "Registros Agrícolas",
     navMoney: "Finanças e Contas", navCrops: "Culturas e Solo", navServices: "Serviços",
@@ -686,11 +706,13 @@ const TRANSLATIONS = {
     chatTitle: "Chat dos agricultores", chatLoad: "Carregando mensagens...",
     chatNamePh: "Seu nome (ex. João - Kitale)", chatMsgPh: "Compartilhe uma dica agrícola ou faça uma pergunta", chatBtn: "Enviar mensagem",
     footWa: "Conversar no WhatsApp", footTerms: "Termos e Condições", footAdmin: "Portal Admin",
-    themeDark: "Modo Escuro", themeLight: "Modo Claro"
+    themeDark: "Modo Escuro", themeLight: "Modo Claro",
+    cookieTitle: "Usamos cookies e cache",
+    cookieDesc: "Usamos cookies e cache local para lembrar seu idioma, tema e acelerar o carregamento dos registros agrícolas.",
+    cookieAccept: "Aceitar tudo", cookieEssential: "Apenas essenciais", cookieSettings: "Configurações de cookies"
   },
   hi: {
-    slogan: "ज्ञान जो बढ़ता है",
-    searchPlaceholder: "रिकॉर्ड, लेज़र, फसल गाइड, पशु चिकित्सक खोजें...",
+    slogan: "ज्ञान जो बढ़ता है", searchPlaceholder: "रिकॉर्ड, लेज़र, फसल गाइड, पशु चिकित्सक खोजें...",
     searchBtn: "खोजें", loginBtn: "लॉग इन", joinBtn: "मुफ्त जुड़ें",
     navHome: "होम", navLibrary: "PDF लाइब्रेरी", navRecords: "खेत के रिकॉर्ड",
     navMoney: "वित्त और खाते", navCrops: "फ़सलें और मिट्टी", navServices: "सेवाएं",
@@ -735,11 +757,13 @@ const TRANSLATIONS = {
     chatTitle: "किसानों की चैट", chatLoad: "संदेश लोड हो रहे हैं...",
     chatNamePh: "आपका नाम (जैसे जॉन - किताले)", chatMsgPh: "खेती की सलाह साझा करें या प्रश्न पूछें", chatBtn: "संदेश भेजें",
     footWa: "WhatsApp पर बात करें", footTerms: "नियम और शर्तें", footAdmin: "एडमिन पोर्टल",
-    themeDark: "डार्क मोड", themeLight: "लाइट मोड"
+    themeDark: "डार्क मोड", themeLight: "लाइट मोड",
+    cookieTitle: "हम कुकीज़ और कैश का उपयोग करते हैं",
+    cookieDesc: "हम आपकी भाषा, थीम याद रखने और आपके खेत के रिकॉर्ड तेज़ी से लोड करने के लिए कुकीज़ और कैश का उपयोग करते हैं।",
+    cookieAccept: "सभी स्वीकार करें", cookieEssential: "केवल आवश्यक", cookieSettings: "कुकी सेटिंग्स"
   },
   zh: {
-    slogan: "知识助农成长",
-    searchPlaceholder: "搜索记录、账簿、作物指南、兽医...",
+    slogan: "知识助农成长", searchPlaceholder: "搜索记录、账簿、作物指南、兽医...",
     searchBtn: "搜索", loginBtn: "登录", joinBtn: "免费加入",
     navHome: "首页", navLibrary: "PDF 资料库", navRecords: "农场记录",
     navMoney: "财务与账目", navCrops: "作物与土壤", navServices: "服务",
@@ -784,11 +808,13 @@ const TRANSLATIONS = {
     chatTitle: "农户聊天室", chatLoad: "正在加载消息...",
     chatNamePh: "您的姓名（如 John - Kitale）", chatMsgPh: "分享种植技巧或提出问题", chatBtn: "发送消息",
     footWa: "在 WhatsApp 聊天", footTerms: "条款与条件", footAdmin: "管理后台",
-    themeDark: "深色模式", themeLight: "浅色模式"
+    themeDark: "深色模式", themeLight: "浅色模式",
+    cookieTitle: "我们使用 Cookie 和缓存",
+    cookieDesc: "我们使用 Cookie 和本地缓存来记住您的语言、主题，并加快农场记录的加载速度。",
+    cookieAccept: "全部接受", cookieEssential: "仅限必要", cookieSettings: "Cookie 设置"
   },
   de: {
-    slogan: "Wissen, Das Wächst",
-    searchPlaceholder: "Aufzeichnungen, Hauptbuch, Anbauleitfäden, Tierärzte...",
+    slogan: "Wissen, Das Wächst", searchPlaceholder: "Aufzeichnungen, Hauptbuch, Anbauleitfäden, Tierärzte...",
     searchBtn: "Suchen", loginBtn: "Anmelden", joinBtn: "Kostenlos beitreten",
     navHome: "Startseite", navLibrary: "PDF-Bibliothek", navRecords: "Betriebsdaten",
     navMoney: "Finanzen & Konten", navCrops: "Pflanzen & Boden", navServices: "Dienste",
@@ -833,11 +859,13 @@ const TRANSLATIONS = {
     chatTitle: "Bauern-Chat", chatLoad: "Nachrichten werden geladen...",
     chatNamePh: "Ihr Name (z. B. John - Kitale)", chatMsgPh: "Tipp teilen oder Frage stellen", chatBtn: "Nachricht senden",
     footWa: "Auf WhatsApp chatten", footTerms: "Allgemeine Geschäftsbedingungen", footAdmin: "Admin-Portal",
-    themeDark: "Dunkelmodus", themeLight: "Hellmodus"
+    themeDark: "Dunkelmodus", themeLight: "Hellmodus",
+    cookieTitle: "Wir verwenden Cookies und Cache",
+    cookieDesc: "Wir nutzen Cookies und lokalen Cache, um Ihre Sprache und Ihr Design zu speichern und Seiten schneller zu laden.",
+    cookieAccept: "Alle akzeptieren", cookieEssential: "Nur notwendige", cookieSettings: "Cookie-Einstellungen"
   },
   ru: {
-    slogan: "Знания, Которые Растут",
-    searchPlaceholder: "Поиск записей, книги учета, руководств, ветеринаров...",
+    slogan: "Знания, Которые Растут", searchPlaceholder: "Поиск записей, книги учета, руководств, ветеринаров...",
     searchBtn: "Найти", loginBtn: "Войти", joinBtn: "Вступить бесплатно",
     navHome: "Главная", navLibrary: "PDF-библиотека", navRecords: "Учет хозяйства",
     navMoney: "Финансы и учет", navCrops: "Культуры и почва", navServices: "Услуги",
@@ -882,11 +910,13 @@ const TRANSLATIONS = {
     chatTitle: "Чат фермеров", chatLoad: "Загрузка сообщений...",
     chatNamePh: "Ваше имя (напр. Джон - Китале)", chatMsgPh: "Поделитесь советом или задайте вопрос", chatBtn: "Отправить сообщение",
     footWa: "Написать в WhatsApp", footTerms: "Условия использования", footAdmin: "Портал администратора",
-    themeDark: "Темная тема", themeLight: "Светлая тема"
+    themeDark: "Темная тема", themeLight: "Светлая тема",
+    cookieTitle: "Мы используем файлы cookie и кэш",
+    cookieDesc: "Мы используем cookie и локальный кэш для сохранения языка, темы и ускорения загрузки записей.",
+    cookieAccept: "Принять все", cookieEssential: "Только необходимые", cookieSettings: "Настройки cookie"
   },
   ja: {
-    slogan: "成長につながる知識",
-    searchPlaceholder: "記録、元帳、作物ガイド、獣医師を検索...",
+    slogan: "成長につながる知識", searchPlaceholder: "記録、元帳、作物ガイド、獣医師を検索...",
     searchBtn: "検索", loginBtn: "ログイン", joinBtn: "無料参加",
     navHome: "ホーム", navLibrary: "PDFライブラリ", navRecords: "農場記録",
     navMoney: "資金・会計", navCrops: "作物・土壌", navServices: "サービス",
@@ -931,15 +961,83 @@ const TRANSLATIONS = {
     chatTitle: "農家チャット", chatLoad: "メッセージを読み込み中...",
     chatNamePh: "お名前（例：ジョン - キタレ）", chatMsgPh: "農業のコツを共有するか質問を入力してください", chatBtn: "メッセージを送信",
     footWa: "WhatsAppで相談", footTerms: "利用規約", footAdmin: "管理者ポータル",
-    themeDark: "ダークモード", themeLight: "ライトモード"
+    themeDark: "ダークモード", themeLight: "ライトモード",
+    cookieTitle: "Cookieとキャッシュを使用しています",
+    cookieDesc: "言語やテーマの設定を記憶し、農場記録の読み込みを高速化するためにCookieとキャッシュを使用します。",
+    cookieAccept: "すべて受け入れる", cookieEssential: "必須のみ", cookieSettings: "Cookie設定"
   }
 };
 
+/* Cookie Helpers */
+function setCookie(name, value, days) {
+  const expires = new Date(Date.now() + days * 864e5).toUTCString();
+  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+}
+
+function getCookie(name) {
+  const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+  return match ? decodeURIComponent(match[2]) : null;
+}
+
+function deleteCookie(name) {
+  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+}
+
+/* Browser Cache Activation (Cache API) */
+const CACHE_NAME = "agrovision-cache-v1";
+async function enableSiteCache() {
+  if (!("caches" in window)) return;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(["./", "index.html"]);
+  } catch (e) {
+    // Ignore if blocked by file:// or offline mode
+  }
+}
+
+async function clearSiteCache() {
+  if (!("caches" in window)) return;
+  try {
+    await caches.delete(CACHE_NAME);
+  } catch (e) {}
+}
+
+/* Consent Management */
+const cookieBanner = document.getElementById("cookieBanner");
+function hasFullCookieConsent() {
+  return getCookie("agro_cookie_consent") === "all";
+}
+
+function applyCookieChoice(choice) {
+  setCookie("agro_cookie_consent", choice, 180);
+  cookieBanner.classList.remove("show");
+  if (choice === "all") {
+    setCookie("agro_lang", getLang(), 180);
+    setCookie("agro_theme", localStorage.getItem("agro_theme") || "light", 180);
+    enableSiteCache();
+  } else {
+    deleteCookie("agro_lang");
+    deleteCookie("agro_theme");
+    clearSiteCache();
+  }
+}
+
+document.getElementById("cookieAccept").addEventListener("click", () => applyCookieChoice("all"));
+document.getElementById("cookieEssential").addEventListener("click", () => applyCookieChoice("essential"));
+document.getElementById("openCookieSettings").addEventListener("click", () => cookieBanner.classList.add("show"));
+
+if (!getCookie("agro_cookie_consent")) {
+  cookieBanner.classList.add("show");
+} else if (hasFullCookieConsent()) {
+  enableSiteCache();
+}
+
+/* Theme & Multi-Language Logic */
 const themeToggle = document.getElementById("themeToggle");
 const langSelect = document.getElementById("langSelect");
 
 function getLang() {
-  return localStorage.getItem("agro_lang") || "en";
+  return getCookie("agro_lang") || localStorage.getItem("agro_lang") || "en";
 }
 
 function getDict(lang) {
@@ -959,6 +1057,7 @@ function applyTheme(theme) {
     document.documentElement.removeAttribute("data-theme");
   }
   localStorage.setItem("agro_theme", theme);
+  if (hasFullCookieConsent()) setCookie("agro_theme", theme, 180);
   updateThemeButtonLabel();
 }
 
@@ -967,6 +1066,7 @@ function applyLanguage(lang) {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   localStorage.setItem("agro_lang", lang);
+  if (hasFullCookieConsent()) setCookie("agro_lang", lang, 180);
   langSelect.value = lang;
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -994,7 +1094,7 @@ langSelect.addEventListener("change", e => {
 });
 
 // Initialize saved theme and language
-applyTheme(localStorage.getItem("agro_theme") || "light");
+applyTheme(getCookie("agro_theme") || localStorage.getItem("agro_theme") || "light");
 applyLanguage(getLang());
 </script>
 
