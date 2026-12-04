@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Keep farm records online, track profits, download crop guides, explore crop health benefits, and connect with vets and agronomists worldwide." />
+<meta name="description" content="Keep farm records online, track profits, download crop guides, explore health benefits of agricultural products, and connect with vets and agronomists worldwide." />
 <title>Agrovision Group | Knowledge That Grows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +156,7 @@ html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);paddi
 #chatForm input:focus,#chatForm textarea:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
 #chatForm button{justify-self:start}
 
-/* Crop Health Benefits Modal */
+/* Agricultural Products Health Benefits Modal */
 .modal-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.72);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
 .modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden}
@@ -171,20 +171,20 @@ html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);paddi
 .benefit-item span.nutri{font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;background:var(--mint);color:var(--deep);padding:2px 8px;border-radius:99px}
 .benefit-item p{color:var(--mute);font-size:.88rem;line-height:1.5}
 
-/* Footer & Social Connect */
+/* Footer & Colored Social Connect */
 footer{background:#0e3b25;color:#fff;text-align:center;padding:36px 0;margin-top:56px;font-size:.92rem}
 footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0 8px;background:none;border:0;font:inherit;cursor:pointer}
 footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 .connect-wrap{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.15)}
 .connect-title{font-family:'Merriweather',Georgia,serif;font-size:1.05rem;color:#fff;margin-bottom:12px;letter-spacing:.3px}
 .social-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
-.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;margin:0!important;transition:transform .18s,background .18s,border-color .18s}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#fff;margin:0!important;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .18s,box-shadow .18s}
 .social-btn svg{width:21px;height:21px;fill:currentColor;display:block}
-.social-btn:hover{transform:translateY(-3px);text-decoration:none!important}
-.social-btn.tiktok:hover{background:#000;border-color:#25f4ee}
-.social-btn.facebook:hover{background:#1877f2;border-color:#1877f2}
-.social-btn.instagram:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:#dc2743}
-.social-btn.youtube:hover{background:#ff0000;border-color:#ff0000}
+.social-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 18px rgba(0,0,0,.38);text-decoration:none!important}
+.social-btn.tiktok{background:#010101;color:#fff;border-color:#25f4ee}
+.social-btn.facebook{background:#1877f2;color:#fff;border-color:#6aa8ff}
+.social-btn.instagram{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);color:#fff;border-color:#f8a5c2}
+.social-btn.youtube{background:#ff0000;color:#fff;border-color:#ff6b6b}
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4);transition:transform .15s,background .15s}
 html[dir="rtl"] .fab{right:auto;left:18px}
@@ -219,7 +219,7 @@ html[dir="rtl"] .fab{right:auto;left:18px}
   </a>
   <div class="search" role="search">
     <form onsubmit="event.preventDefault();runSearch()">
-      <input type="search" id="siteSearch" autocomplete="off" aria-label="Search the site" aria-expanded="false" aria-controls="results" placeholder="Search records, ledger, crop guides, health benefits, vets..." oninput="runSearch()" />
+      <input type="search" id="siteSearch" autocomplete="off" aria-label="Search the site" aria-expanded="false" aria-controls="results" placeholder="Search records, ledger, guides, health benefits, vets..." oninput="runSearch()" />
       <button type="submit" data-i18n="searchBtn">Search</button>
     </form>
     <div class="results" id="results" role="listbox"></div>
@@ -263,11 +263,11 @@ html[dir="rtl"] .fab{right:auto;left:18px}
   <div>
     <span class="hero-badge" data-i18n="heroBadge">Built for Farmers Worldwide</span>
     <h1 data-i18n="heroTitle">Keep your farm records online and know if your farm is making money</h1>
-    <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore crop health benefits, and access printable templates from anywhere in the world.</p>
+    <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.</p>
     <div class="hero-actions">
       <a href="records.html" class="btn btn-a" data-i18n="heroCta1">Start your farm records</a>
       <a href="library.html" class="btn btn-w" data-i18n="heroCta2">Browse PDF library</a>
-      <button type="button" class="btn btn-outline-w" onclick="openBenefitsModal()" data-i18n="heroCta3">Crop Health Benefits</button>
+      <button type="button" class="btn btn-outline-w" onclick="openBenefitsModal()" data-i18n="heroCta3">Product Health Benefits</button>
     </div>
   </div>
   <div class="quick">
@@ -350,12 +350,12 @@ html[dir="rtl"] .fab{right:auto;left:18px}
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="srvTitle">Crops, soil and local services</h2>
-      <p class="sec-p" data-i18n="srvSub">Agronomy advice, crop health benefits, plus the specialists and equipment you need near your farm.</p>
+      <p class="sec-p" data-i18n="srvSub">Agronomy advice, health benefits of agricultural products, plus the specialists and equipment you need near your farm.</p>
     </div>
   </div>
   <div class="grid">
     <div class="card"><div><h3 data-i18n="sv1Title">Crops, soil pH and greenhouses</h3><p data-i18n="sv1Sub">Safe crop guides, fixing acidic or alkaline soil, and removing white crust in greenhouses.</p></div><a class="btn btn-g" href="agronomy.html" data-i18n="sv1Btn">Explore agronomy</a></div>
-    <div class="card gold" id="crop-health"><div><h3 data-i18n="svHealthTitle">Crop health &amp; nutrition benefits</h3><p data-i18n="svHealthSub">Discover the vitamins, antioxidants, and everyday health benefits of staple and cash crops.</p></div><button type="button" class="btn btn-a" onclick="openBenefitsModal()" data-i18n="svHealthBtn">View health benefits</button></div>
+    <div class="card gold" id="crop-health"><div><h3 data-i18n="svHealthTitle">Health benefits of agricultural products</h3><p data-i18n="svHealthSub">Explore nutritional and wellness benefits across farm produce, grains, dairy, eggs, honey, and herbs.</p></div><button type="button" class="btn btn-a" onclick="openBenefitsModal()" data-i18n="svHealthBtn">View health benefits</button></div>
     <div class="card"><div><h3 data-i18n="sv2Title">Tractors, vets and consultants</h3><p data-i18n="sv2Sub">Hire tractors and implements, or book veterinary and extension officers near you.</p></div><a class="btn btn-g" href="community.html#services" data-i18n="sv2Btn">Browse services</a></div>
     <div class="card"><div><h3 data-i18n="sv3Title">Marketplace</h3><p data-i18n="sv3Sub">Advertise produce or farm inputs with quantity, location and direct contact.</p></div><a class="btn btn-g" href="community.html#marketplace" data-i18n="sv3Btn">Open marketplace</a></div>
     <div class="card"><div><h3 data-i18n="sv4Title">Farmer experiences</h3><p data-i18n="sv4Sub">Real field stories, harvest wins, and lessons from farmers across the globe.</p></div><a class="btn btn-g" href="community.html#experiences" data-i18n="sv4Btn">Read and share</a></div>
@@ -410,47 +410,47 @@ html[dir="rtl"] .fab{right:auto;left:18px}
 </div>
 </main>
 
-<!-- Crop Health Benefits Modal -->
+<!-- Health Benefits of Agricultural Products Modal -->
 <div id="benefitsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="benefitsModalTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <h2 id="benefitsModalTitle" data-i18n="benefitsModalTitle">Health Benefits of Farm Crops</h2>
+      <h2 id="benefitsModalTitle" data-i18n="benefitsModalTitle">Health Benefits of Agricultural Products</h2>
       <button type="button" class="modal-close" onclick="closeBenefitsModal()" aria-label="Close modal">&times;</button>
     </div>
     <div class="modal-body">
-      <p class="sec-p" data-i18n="benefitsModalSub">Growing nutrient-dense crops boosts household wellness and adds strong market value to your harvest.</p>
+      <p class="sec-p" data-i18n="benefitsModalSub">Wholesome agricultural products—from crops and grains to dairy, eggs, honey, and herbs—support balanced nutrition and stronger market value.</p>
       <div class="benefit-grid">
         <div class="benefit-item">
-          <h4>Tomatoes <span class="nutri">Lycopene &amp; Vit C</span></h4>
-          <p>Rich in lycopene, potassium, and vitamin C. Supports heart health, protects skin against UV stress, and strengthens daily immunity.</p>
+          <h4>Fresh Vegetables &amp; Greens <span class="nutri">Vitamins &amp; Minerals</span></h4>
+          <p>Provide essential vitamins A, C, and K, dietary fiber, folate, and antioxidants that support immunity, digestion, and cellular health.</p>
         </div>
         <div class="benefit-item">
-          <h4>Maize &amp; Beans <span class="nutri">Protein &amp; Fiber</span></h4>
-          <p>Combined together, they form a complete plant protein rich in dietary fiber, B-vitamins, and slow-release energy for sustained stamina.</p>
+          <h4>Grains &amp; Legumes <span class="nutri">Energy &amp; Protein</span></h4>
+          <p>Deliver sustained energy, plant protein, B-vitamins, iron, and fiber that support muscle repair, heart health, and steady blood sugar.</p>
         </div>
         <div class="benefit-item">
-          <h4>Kale (Sukuma Wiki) <span class="nutri">Vit K, A &amp; Iron</span></h4>
-          <p>Packed with vitamins A, C, and K plus calcium and iron. Supports strong bones, healthy eyesight, and natural blood health.</p>
+          <h4>Fruits &amp; Berries <span class="nutri">Antioxidants &amp; Hydration</span></h4>
+          <p>Supply natural hydration, potassium, vitamin C, and polyphenols that help protect cardiovascular health and aid daily recovery.</p>
         </div>
         <div class="benefit-item">
-          <h4>Avocados <span class="nutri">Healthy Fats &amp; Folate</span></h4>
-          <p>High in heart-healthy monounsaturated fats, potassium, and folate. Helps regulate cholesterol and improves nutrient absorption.</p>
+          <h4>Dairy &amp; Milk Products <span class="nutri">Calcium &amp; Protein</span></h4>
+          <p>Rich sources of bioavailable calcium, phosphorus, high-quality protein, and vitamin B12 for strong bones, teeth, and tissue growth.</p>
         </div>
         <div class="benefit-item">
-          <h4>Moringa <span class="nutri">Antioxidants &amp; Calcium</span></h4>
-          <p>Nutrient powerhouse containing 7x the vitamin C of oranges and 4x the calcium of milk. Helps fight inflammation and fatigue.</p>
+          <h4>Poultry &amp; Eggs <span class="nutri">Complete Protein &amp; Choline</span></h4>
+          <p>Offer complete amino acids, iron, and choline to support brain function, child development, and everyday physical strength.</p>
         </div>
         <div class="benefit-item">
-          <h4>Orange-Fleshed Sweet Potato <span class="nutri">Beta-Carotene</span></h4>
-          <p>Loaded with beta-carotene (vitamin A), manganese, and complex carbs. Essential for vision, child growth, and immune defense.</p>
+          <h4>Honey &amp; Bee Products <span class="nutri">Natural Nutrients</span></h4>
+          <p>Raw honey and hive products contain natural antioxidants and beneficial plant compounds traditionally used to soothe throats and support wellness.</p>
         </div>
         <div class="benefit-item">
-          <h4>Garlic &amp; Ginger <span class="nutri">Allicin &amp; Gingerol</span></h4>
-          <p>Natural anti-inflammatory and antimicrobial compounds that aid digestion, ease cold symptoms, and support healthy blood pressure.</p>
+          <h4>Herbs, Spices &amp; Leaves <span class="nutri">Bioactive Compounds</span></h4>
+          <p>Culinary and medicinal farm plants contribute aromatic compounds and antioxidants that add flavor while supporting digestion and general vitality.</p>
         </div>
         <div class="benefit-item">
-          <h4>Bananas <span class="nutri">Potassium &amp; Vit B6</span></h4>
-          <p>Supports muscle recovery, nerve function, and digestive regularity with natural prebiotic fiber and electrolytes.</p>
+          <h4>Nuts &amp; Oilseeds <span class="nutri">Healthy Fats &amp; Vit E</span></h4>
+          <p>Provide unsaturated fatty acids, vitamin E, and magnesium that support heart health, skin integrity, and sustained energy.</p>
         </div>
       </div>
     </div>
@@ -495,7 +495,7 @@ html[dir="rtl"] .fab{right:auto;left:18px}
 </div></footer>
 
 <script>
-/* Crop Health Benefits Modal Controls */
+/* Agricultural Products Health Benefits Modal Controls */
 const benefitsModal = document.getElementById("benefitsModal");
 function openBenefitsModal() {
   benefitsModal.classList.add("open");
@@ -510,15 +510,15 @@ benefitsModal.addEventListener("click", e => {
 /* Cookies, Cache, Theme & Multi-Language Logic */
 const BASE_EN = {
   slogan: "Knowledge That Grows",
-  searchPlaceholder: "Search records, ledger, crop guides, health benefits, vets...",
+  searchPlaceholder: "Search records, ledger, guides, health benefits, vets...",
   searchBtn: "Search", loginBtn: "Log in", joinBtn: "Join Free",
   navHome: "Home", navLibrary: "PDF Library", navRecords: "Farm Records",
   navMoney: "Money & Accounts", navCrops: "Crops & Soil", navServices: "Services",
   navMarket: "Marketplace", navGallery: "Gallery & Chat", navHelp: "WhatsApp Help",
   heroBadge: "Built for Farmers Worldwide",
   heroTitle: "Keep your farm records online and know if your farm is making money",
-  heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore crop health benefits, and access printable templates from anywhere in the world.",
-  heroCta1: "Start your farm records", heroCta2: "Browse PDF library", heroCta3: "Crop Health Benefits",
+  heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.",
+  heroCta1: "Start your farm records", heroCta2: "Browse PDF library", heroCta3: "Product Health Benefits",
   q1Title: "Farm records", q1Sub: "Production, health, labour",
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
@@ -538,14 +538,14 @@ const BASE_EN = {
   r3Title: "Books of accounts", r3Li1: "Cash book", r3Li2: "General ledger", r3Li3: "Journal entries", r3Li4: "Input & produce inventory", r3Btn: "Open books",
   r4Title: "Financial statements", s1Dt: "Profit and loss", s1Dd: "Income less expenses for a period", s2Dt: "Balance sheet", s2Dd: "What you own and what you owe", s3Dt: "Cash analysis", s3Dd: "Where cash came from and went", r4Btn: "Generate statements",
   r5Title: "Table banking (Chama)", r5Li1: "Member contributions", r5Li2: "Loans and repayments", r5Li3: "Fines and welfare", r5Li4: "Meeting minutes", r5Btn: "Open table banking",
-  srvTitle: "Crops, soil and local services", srvSub: "Agronomy advice, crop health benefits, plus the specialists and equipment you need near your farm.",
+  srvTitle: "Crops, soil and local services", srvSub: "Agronomy advice, health benefits of agricultural products, plus the specialists and equipment you need near your farm.",
   sv1Title: "Crops, soil pH and greenhouses", sv1Sub: "Safe crop guides, fixing acidic or alkaline soil, and removing white crust in greenhouses.", sv1Btn: "Explore agronomy",
-  svHealthTitle: "Crop health & nutrition benefits", svHealthSub: "Discover the vitamins, antioxidants, and everyday health benefits of staple and cash crops.", svHealthBtn: "View health benefits",
+  svHealthTitle: "Health benefits of agricultural products", svHealthSub: "Explore nutritional and wellness benefits across farm produce, grains, dairy, eggs, honey, and herbs.", svHealthBtn: "View health benefits",
   sv2Title: "Tractors, vets and consultants", sv2Sub: "Hire tractors and implements, or book veterinary and extension officers near you.", sv2Btn: "Browse services",
   sv3Title: "Marketplace", sv3Sub: "Advertise produce or farm inputs with quantity, location and direct contact.", sv3Btn: "Open marketplace",
   sv4Title: "Farmer experiences", sv4Sub: "Real field stories, harvest wins, and lessons from farmers across the globe.", sv4Btn: "Read and share",
-  benefitsModalTitle: "Health Benefits of Farm Crops",
-  benefitsModalSub: "Growing nutrient-dense crops boosts household wellness and adds strong market value to your harvest.",
+  benefitsModalTitle: "Health Benefits of Agricultural Products",
+  benefitsModalSub: "Wholesome agricultural products—from crops and grains to dairy, eggs, honey, and herbs—support balanced nutrition and stronger market value.",
   connectTitle: "Connect With Us",
   helpTitle: "Helpline", helpSub: "Stuck with a record, an M-Pesa payment or a download? Message our team directly on WhatsApp or send an email.",
   waSub: "Send a message or a photo of the problem straight to our support desk.", waBtn: "Open WhatsApp Chat",
@@ -568,18 +568,18 @@ const BASE_EN = {
 const TRANSLATIONS = {
   en: BASE_EN,
   sw: {
-    slogan: "Maarifa Yanayokuza", searchPlaceholder: "Tafuta rekodi, leja, miongozo ya mazao, faida za kiafya...",
+    slogan: "Maarifa Yanayokuza", searchPlaceholder: "Tafuta rekodi, leja, miongozo, faida za kiafya...",
     searchBtn: "Tafuta", loginBtn: "Ingia", joinBtn: "Jiunge Bure",
     navHome: "Nyumbani", navLibrary: "Maktaba ya PDF", navRecords: "Rekodi za Shamba",
     navMoney: "Fedha & Hesabu", navCrops: "Mazao & Udongo", navServices: "Huduma",
     navMarket: "Soko", navGallery: "Picha & Gumzo", navHelp: "Msaada WhatsApp",
     heroBadge: "Imeundwa kwa Wakulima Duniani Kote",
     heroTitle: "Tunza rekodi za shamba lako mtandaoni na ujue kama shamba linaingiza faida",
-    heroSub: "Jaza rekodi za uzalishaji, afya, vibarua na uhasibu kwenye simu yoyote, kisha pakua kama PDF. Nunua miongozo ya mazao, chunguza faida za kiafya za mazao na fomu za kuchapisha popote duniani.",
-    heroCta1: "Anza rekodi za shamba", heroCta2: "Tazama maktaba ya PDF", heroCta3: "Faida za Kiafya za Mazao",
-    svHealthTitle: "Faida za kiafya na lishe za mazao", svHealthSub: "Gundua vitamini, virutubisho, na faida za kiafya za mazao mbalimbali.", svHealthBtn: "Ona faida za kiafya",
-    benefitsModalTitle: "Faida za Kiafya za Mazao ya Shambani",
-    benefitsModalSub: "Kulima mazao yenye virutubisho vingi huimarisha afya ya familia na kuongeza thamani ya mavuno sokoni.",
+    heroSub: "Jaza rekodi za uzalishaji, afya, vibarua na uhasibu kwenye simu yoyote, kisha pakua kama PDF. Nunua miongozo ya mazao, chunguza faida za kiafya za mazao ya kilimo na fomu za kuchapisha popote duniani.",
+    heroCta1: "Anza rekodi za shamba", heroCta2: "Tazama maktaba ya PDF", heroCta3: "Faida za Kiafya za Bidhaa",
+    svHealthTitle: "Faida za kiafya za bidhaa za kilimo", svHealthSub: "Gundua faida za lishe na afya za mazao, nafaka, maziwa, mayai, asali, na mimea ya dawa/viungo.", svHealthBtn: "Ona faida za kiafya",
+    benefitsModalTitle: "Faida za Kiafya za Bidhaa za Kilimo",
+    benefitsModalSub: "Bidhaa bora za kilimo—kuanzia mazao, nafaka, maziwa, mayai, asali na mimea—huimarisha lishe na thamani sokoni.",
     connectTitle: "Ungana Nasi",
     q1Title: "Rekodi za shamba", q1Sub: "Uzalishaji, afya, vibarua",
     q2Title: "Ankara & risiti", q2Sub: "Tengeneza na pakua PDF",
@@ -600,7 +600,7 @@ const TRANSLATIONS = {
     r3Title: "Vitabu vya hesabu", r3Li1: "Kitabu cha fedha taslimu", r3Li2: "Leja kuu", r3Li3: "Maingizo ya jarida", r3Li4: "Stoo ya pembejeo & mazao", r3Btn: "Fungua vitabu",
     r4Title: "Taarifa za kifedha", s1Dt: "Faida na hasara", s1Dd: "Mapato ukitoa matumizi kwa kipindi", s2Dt: "Mizania (Balance sheet)", s2Dd: "Unachomiliki na unachodaiwa", s3Dt: "Uchambuzi wa fedha", s3Dd: "Fedha zilikotoka na zilikoenda", r4Btn: "Tengeneza taarifa",
     r5Title: "Table banking (Chama)", r5Li1: "Michango ya wanachama", r5Li2: "Mikopo na marejesho", r5Li3: "Faini na ustawi", r5Li4: "Muhtasari wa vikao", r5Btn: "Fungua table banking",
-    srvTitle: "Mazao, udongo na huduma za karibu", srvSub: "Ushauri wa kilimo, faida za kiafya za mazao, pamoja na wataalamu na vifaa karibu na shamba lako.",
+    srvTitle: "Mazao, udongo na huduma za karibu", srvSub: "Ushauri wa kilimo, faida za kiafya za bidhaa za kilimo, pamoja na wataalamu na vifaa karibu na shamba lako.",
     sv1Title: "Mazao, pH ya udongo na vitalu (greenhouses)", sv1Sub: "Miongozo salama ya mazao, kurekebisha udongo wenye tindikali au magadi, na kuondoa ukoko mweupe.", sv1Btn: "Chunguza agronomia",
     sv2Title: "Matrekta, madaktari wa mifugo na washauri", sv2Sub: "Kodisha matrekta na zana, au weka miadi na maafisa ugani na madaktari karibu nawe.", sv2Btn: "Tazama huduma",
     sv3Title: "Soko", sv3Sub: "Tangaza mazao au pembejeo za kilimo ukiweka kiasi, eneo na mawasiliano ya moja kwa moja.", sv3Btn: "Fungua soko",
@@ -625,100 +625,100 @@ const TRANSLATIONS = {
   fr: {
     slogan: "Le Savoir Qui Fait Grandir",
     heroBadge: "Conçu pour les Agriculteurs du Monde Entier",
-    heroCta3: "Bienfaits Santé des Cultures",
-    svHealthTitle: "Bienfaits santé et nutrition des cultures",
-    svHealthSub: "Découvrez les vitamines, antioxydants et bienfaits santé des cultures vivrières et maraîchères.",
+    heroCta3: "Bienfaits Santé des Produits",
+    svHealthTitle: "Bienfaits santé des produits agricoles",
+    svHealthSub: "Découvrez les bienfaits nutritionnels des cultures, céréales, produits laitiers, œufs, miel et herbes.",
     svHealthBtn: "Voir les bienfaits santé",
-    benefitsModalTitle: "Bienfaits Santé des Cultures Agricoles",
-    benefitsModalSub: "Cultiver des plantes riches en nutriments renforce la santé familiale et valorise vos récoltes.",
+    benefitsModalTitle: "Bienfaits Santé des Produits Agricoles",
+    benefitsModalSub: "Des produits agricoles sains—cultures, céréales, lait, œufs, miel et herbes—soutiennent la santé et la valeur marchande.",
     connectTitle: "Rejoignez-Nous"
   },
   es: {
     slogan: "Conocimiento Que Crece",
     heroBadge: "Hecho para Agricultores de Todo el Mundo",
-    heroCta3: "Beneficios para la Salud",
-    svHealthTitle: "Beneficios nutricionales y de salud de los cultivos",
-    svHealthSub: "Descubre las vitaminas, antioxidantes y beneficios saludables de los principales cultivos.",
+    heroCta3: "Beneficios de Productos",
+    svHealthTitle: "Beneficios para la salud de productos agrícolas",
+    svHealthSub: "Explora los beneficios nutricionales de cultivos, granos, lácteos, huevos, miel y hierbas.",
     svHealthBtn: "Ver beneficios de salud",
-    benefitsModalTitle: "Beneficios para la Salud de los Cultivos",
-    benefitsModalSub: "Cultivar alimentos ricos en nutrientes mejora el bienestar familiar y aumenta el valor de tu cosecha.",
+    benefitsModalTitle: "Beneficios para la Salud de Productos Agrícolas",
+    benefitsModalSub: "Los productos agrícolas saludables—cultivos, granos, lácteos, huevos, miel y hierbas—impulsan la salud y el valor comercial.",
     connectTitle: "Conéctate con Nosotros"
   },
   ar: {
     slogan: "المعرفة التي تنمو",
     heroBadge: "مصمم للمزارعين حول العالم",
-    heroCta3: "الفوائد الصحية للمحاصيل",
-    svHealthTitle: "الفوائد الصحية والغذائية للمحاصيل",
-    svHealthSub: "اكتشف الفيتامينات ومضادات الأكسدة والفوائد الصحية اليومية للمحاصيل الزراعية.",
+    heroCta3: "فوائد المنتجات الزراعية",
+    svHealthTitle: "الفوائد الصحية للمنتجات الزراعية",
+    svHealthSub: "اكتشف الفوائد الغذائية للمحاصيل والحبوب والألبان والبيض والعسل والأعشاب الزراعية.",
     svHealthBtn: "عرض الفوائد الصحية",
-    benefitsModalTitle: "الفوائد الصحية للمحاصيل الزراعية",
-    benefitsModalSub: "زراعة المحاصيل الغنية بالعناصر الغذائية تعزز صحة الأسرة وتزيد من قيمة محاصيلك في السوق.",
+    benefitsModalTitle: "الفوائد الصحية للمنتجات الزراعية",
+    benefitsModalSub: "المنتجات الزراعية الصحية من محاصيل وحبوب وألبان وبيض وعسل وأعشاب تدعم الصحة والقيمة السوقية.",
     connectTitle: "تواصل معنا"
   },
   pt: {
     slogan: "Conhecimento Que Cresce",
     heroBadge: "Feito para Agricultores do Mundo Todo",
-    heroCta3: "Benefícios à Saúde",
-    svHealthTitle: "Benefícios nutricionais e de saúde das culturas",
-    svHealthSub: "Descubra as vitaminas, antioxidantes e benefícios para a saúde das principais lavouras.",
+    heroCta3: "Benefícios dos Produtos",
+    svHealthTitle: "Benefícios à saúde de produtos agrícolas",
+    svHealthSub: "Explore os benefícios nutricionais de lavouras, grãos, laticínios, ovos, mel e ervas.",
     svHealthBtn: "Ver benefícios à saúde",
-    benefitsModalTitle: "Benefícios à Saúde das Culturas Agrícolas",
-    benefitsModalSub: "Cultivar alimentos nutritivos fortalece a saúde da família e valoriza sua colheita.",
+    benefitsModalTitle: "Benefícios à Saúde de Produtos Agrícolas",
+    benefitsModalSub: "Produtos agrícolas saudáveis—lavouras, grãos, laticínios, ovos, mel e ervas—apoiam a saúde e o valor de mercado.",
     connectTitle: "Conecte-se Conosco"
   },
   hi: {
     slogan: "ज्ञान जो बढ़ता है",
     heroBadge: "दुनिया भर के किसानों के लिए निर्मित",
-    heroCta3: "फ़सलों के स्वास्थ्य लाभ",
-    svHealthTitle: "फ़सलों के स्वास्थ्य और पोषण लाभ",
-    svHealthSub: "प्रमुख फ़सलों के विटामिन, एंटीऑक्सीडेंट और दैनिक स्वास्थ्य लाभों के बारे में जानें।",
+    heroCta3: "कृषि उत्पादों के लाभ",
+    svHealthTitle: "कृषि उत्पादों के स्वास्थ्य लाभ",
+    svHealthSub: "फ़सलों, अनाजों, डेयरी, अंडों, शहद और जड़ी-बूटियों के पोषण व स्वास्थ्य लाभ जानें।",
     svHealthBtn: "स्वास्थ्य लाभ देखें",
-    benefitsModalTitle: "कृषि फ़सलों के स्वास्थ्य लाभ",
-    benefitsModalSub: "पोषक तत्वों से भरपूर फ़सलें उगाने से परिवार का स्वास्थ्य बेहतर होता है और बाज़ार में अच्छी कीमत मिलती है।",
+    benefitsModalTitle: "कृषि उत्पादों के स्वास्थ्य लाभ",
+    benefitsModalSub: "स्वस्थ कृषि उत्पाद—फ़सल, अनाज, दूध, अंडे, शहद और जड़ी-बूटियाँ—स्वास्थ्य और बाज़ार मूल्य दोनों बढ़ाते हैं।",
     connectTitle: "हमसे जुड़ें"
   },
   zh: {
     slogan: "知识助农成长",
     heroBadge: "专为全球农户打造",
-    heroCta3: "作物健康益处",
-    svHealthTitle: "作物营养与健康益处",
-    svHealthSub: "了解常见粮食和经济作物的维生素、抗氧化物及日常健康益处。",
+    heroCta3: "农产品健康益处",
+    svHealthTitle: "农产品的健康与营养益处",
+    svHealthSub: "了解作物、谷物、乳制品、蛋类、蜂蜜及草本农产品的营养与健康益处。",
     svHealthBtn: "查看健康益处",
-    benefitsModalTitle: "农作物的健康益处",
-    benefitsModalSub: "种植营养丰富的作物既能提升家庭健康，也能提高农产品的市场价值。",
+    benefitsModalTitle: "农产品的健康益处",
+    benefitsModalSub: "优质农产品——涵盖作物、谷物、乳蛋、蜂蜜与草本——有助于健康饮食并提升市场价值。",
     connectTitle: "关注与联系我们"
   },
   de: {
     slogan: "Wissen, Das Wächst",
     heroBadge: "Für Landwirte Weltweit Entwickelt",
-    heroCta3: "Gesundheitsvorteile",
-    svHealthTitle: "Gesundheits- & Nährwertvorteile von Nutzpflanzen",
-    svHealthSub: "Entdecken Sie Vitamine, Antioxidantien und gesundheitliche Vorteile wichtiger Kulturpflanzen.",
+    heroCta3: "Gesundheit & Produkte",
+    svHealthTitle: "Gesundheitsvorteile landwirtschaftlicher Produkte",
+    svHealthSub: "Entdecken Sie Nährwert- und Gesundheitsvorteile von Pflanzen, Getreide, Milch, Eiern, Honig und Kräutern.",
     svHealthBtn: "Gesundheitsvorteile ansehen",
-    benefitsModalTitle: "Gesundheitsvorteile von Nutzpflanzen",
-    benefitsModalSub: "Nährstoffreiche Pflanzen stärken die Gesundheit und steigern den Marktwert Ihrer Ernte.",
+    benefitsModalTitle: "Gesundheitsvorteile Landwirtschaftlicher Produkte",
+    benefitsModalSub: "Hochwertige Agrarprodukte—Pflanzen, Getreide, Milchprodukte, Eier, Honig und Kräuter—fördern Gesundheit und Marktwert.",
     connectTitle: "Vernetzen Sie sich mit uns"
   },
   ru: {
     slogan: "Знания, Которые Растут",
     heroBadge: "Создано для фермеров по всему миру",
-    heroCta3: "Польза культур для здоровья",
-    svHealthTitle: "Польза культур для здоровья и питания",
-    svHealthSub: "Узнайте о витаминах, антиоксидантах и пользе основных сельскохозяйственных культур.",
+    heroCta3: "Польза агропродукции",
+    svHealthTitle: "Польза сельскохозяйственной продукции для здоровья",
+    svHealthSub: "Узнайте о пользе культур, зерновых, молочных продуктов, яиц, мёда и трав для здоровья.",
     svHealthBtn: "Смотреть пользу для здоровья",
-    benefitsModalTitle: "Польза сельскохозяйственных культур для здоровья",
-    benefitsModalSub: "Выращивание питательных культур укрепляет здоровье семьи и повышает рыночную ценность урожая.",
+    benefitsModalTitle: "Польза сельскохозяйственной продукции для здоровья",
+    benefitsModalSub: "Полезная агропродукция—культуры, зерно, молочные продукты, яйца, мёд и травы—поддерживает здоровье и ценность урожая.",
     connectTitle: "Присоединяйтесь к нам"
   },
   ja: {
     slogan: "成長につながる知識",
     heroBadge: "世界中の農家のために開発",
-    heroCta3: "作物の健康効果",
-    svHealthTitle: "作物の健康・栄養効果",
-    svHealthSub: "主要作物や換金作物が持つビタミン、抗酸化物質、日々の健康効果をご紹介します。",
+    heroCta3: "農産物の健康効果",
+    svHealthTitle: "農産物の健康・栄養効果",
+    svHealthSub: "作物、穀物、乳製品、卵、はちみつ、ハーブなど農産物全般の栄養と健康効果をご紹介します。",
     svHealthBtn: "健康効果を見る",
-    benefitsModalTitle: "農作物の健康効果",
-    benefitsModalSub: "栄養価の高い作物を育てることで、家族の健康を守り、収穫物の市場価値を高めることができます。",
+    benefitsModalTitle: "農産物の健康効果",
+    benefitsModalSub: "作物・穀物・乳製品・卵・はちみつ・ハーブなどの農産物は、日々の栄養と市場価値を高めます。",
     connectTitle: "SNSでつながる"
   }
 };
@@ -951,7 +951,7 @@ chatForm.addEventListener("submit", async e => {
 
 <script>
 const INDEX = [
- ["Crop health benefits","Vitamins, nutrition, and medicinal value of farm crops","#crop-health","crop health benefits nutrition vitamins moringa tomato kale avocado"],
+ ["Health benefits of agricultural products","Nutrition and wellness benefits across farm produce, dairy, eggs, honey, and herbs","#crop-health","agricultural products health benefits nutrition dairy eggs honey herbs vegetables grains"],
  ["Helpline","Chat with our support team on WhatsApp or email","#helpline","help helpline support contact whatsapp email"],
  ["Table banking","Group savings, loans and contributions","records.html#table-banking","table banking chama savings loans group contributions welfare"],
  ["Gallery and community chat","Chat with farmers and share experiences","#media","gallery chat community experience share photos"],
@@ -1002,7 +1002,7 @@ function runSearch() {
   if (!hits.length) {
     const n = document.createElement("div");
     n.className = "none";
-    n.textContent = `Nothing found for "${q}". Try a shorter word, such as ledger or tomato.`;
+    n.textContent = `Nothing found for "${q}". Try a shorter word, such as ledger or dairy.`;
     resultsBox.appendChild(n);
   } else {
     hits.slice(0, 8).forEach(it => {
