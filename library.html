@@ -100,7 +100,7 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
 
 <script>
 const PAYSTACK_PUBLIC_KEY = "pk_test_YOUR_PUBLIC_KEY"; // Replace with your Paystack Public Key
-const VERIFY_ENDPOINT = "https://YOUR-WORKER-URL.workers.dev/verify-payment"; // Replace after deploying backend
+const VERIFY_ENDPOINT = "https://YOUR-WORKER-URL.workers.dev/api/verify-payment"; // Replace with your deployed Worker URL
 
 function showStatus(html) {
   const box = document.getElementById("statusBox");
@@ -109,17 +109,24 @@ function showStatus(html) {
 }
 
 function buyPdf(itemId, title, amountKes, pdfUrl) {
+  if (!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY.includes("YOUR_PUBLIC_KEY")) {
+    alert("Please add your Paystack Public Key in library.html first.");
+    return;
+  }
+
   const email = prompt("Enter your email address to receive your payment receipt and PDF download:");
   if (!email || !email.includes("@")) {
     alert("Please enter a valid email address.");
     return;
   }
 
+  const expectedSmallestUnit = Math.round(amountKes * 100);
+
   const paystack = new PaystackPop();
   paystack.newTransaction({
     key: PAYSTACK_PUBLIC_KEY,
     email: email.trim(),
-    amount: Math.round(amountKes * 100), // Paystack expects amount in smallest currency unit
+    amount: expectedSmallestUnit,
     currency: "KES",
     metadata: {
       itemId: itemId,
@@ -127,23 +134,31 @@ function buyPdf(itemId, title, amountKes, pdfUrl) {
       expectedAmountKes: amountKes
     },
     onSuccess: async function(transaction) {
-      showStatus("Payment received (Ref: <strong>" + transaction.reference + "</strong>). Verifying with backend...");
+      showStatus("Payment received (Ref: <strong>" + transaction.reference + "</strong>). Verifying payment...");
       try {
-        const res = await fetch(VERIFY_ENDPOINT + "?reference=" + encodeURIComponent(transaction.reference) + "&expectedAmount=" + amountKes);
+        const verifyUrl =
+          VERIFY_ENDPOINT +
+          "?reference=" + encodeURIComponent(transaction.reference) +
+          "&expectedAmount=" + encodeURIComponent(expectedSmallestUnit);
+
+        const res = await fetch(verifyUrl);
         const data = await res.json();
-        if (data.verified) {
+
+        if (res.ok && data.verified) {
           showStatus(
             "<strong>Payment Verified!</strong> Your guide <strong>" + title + "</strong> is ready: " +
             "<a href='" + pdfUrl + "' download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
           );
         } else {
-          showStatus("Payment could not be automatically verified. Contact support with reference: <strong>" + transaction.reference + "</strong>.");
+          showStatus(
+            "Payment could not be verified (" + (data.message || data.error || "check details") + "). " +
+            "Contact support with reference: <strong>" + transaction.reference + "</strong>."
+          );
         }
       } catch (err) {
-        // Fallback if backend URL is not configured yet during local testing
         showStatus(
-          "Transaction reference <strong>" + transaction.reference + "</strong> completed. Connect your backend verification endpoint to enforce server-side checks. " +
-          "<a href='" + pdfUrl + "' download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
+          "Could not reach verification server for reference <strong>" + transaction.reference + "</strong>. " +
+          "Please check your worker URL and try again or contact support."
         );
       }
     },
