@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Keep farm records online, track profits, download crop guides, and connect with vets and agronomists across East Africa." />
+<meta name="description" content="Keep farm records online, track profits, download crop guides, explore crop health benefits, and connect with vets and agronomists worldwide." />
 <title>Agrovision Group | Knowledge That Grows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,8 @@ nav .help:hover{background:var(--help-d)}
 .btn-h:hover{background:var(--help-d)}
 .btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}
 .btn-o:hover{background:var(--mint)}
+.btn-outline-w{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-outline-w:hover{background:rgba(255,255,255,.22)}
 .auth{display:flex;gap:8px}
 .auth .btn{padding:8px 16px;font-size:.9rem}
 
@@ -154,9 +156,36 @@ html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);paddi
 #chatForm input:focus,#chatForm textarea:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
 #chatForm button{justify-self:start}
 
-footer{background:#0e3b25;color:#fff;text-align:center;padding:32px 0;margin-top:56px;font-size:.92rem}
+/* Crop Health Benefits Modal */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.72);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden}
+.modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-head h2{color:var(--deep);font-size:1.35rem}
+.modal-close{background:var(--input-bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:36px;height:36px;font-size:1.25rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--mint);border-color:var(--leaf)}
+.modal-body{padding:20px 22px;overflow-y:auto;display:grid;gap:16px}
+.benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.benefit-item{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--maize);border-radius:10px;padding:14px 16px}
+.benefit-item h4{color:var(--deep);font-family:'Merriweather',Georgia,serif;font-size:1rem;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.benefit-item span.nutri{font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;background:var(--mint);color:var(--deep);padding:2px 8px;border-radius:99px}
+.benefit-item p{color:var(--mute);font-size:.88rem;line-height:1.5}
+
+/* Footer & Social Connect */
+footer{background:#0e3b25;color:#fff;text-align:center;padding:36px 0;margin-top:56px;font-size:.92rem}
 footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0 8px;background:none;border:0;font:inherit;cursor:pointer}
 footer a:hover,footer button.link-btn:hover{text-decoration:underline}
+.connect-wrap{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.15)}
+.connect-title{font-family:'Merriweather',Georgia,serif;font-size:1.05rem;color:#fff;margin-bottom:12px;letter-spacing:.3px}
+.social-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;margin:0!important;transition:transform .18s,background .18s,border-color .18s}
+.social-btn svg{width:21px;height:21px;fill:currentColor;display:block}
+.social-btn:hover{transform:translateY(-3px);text-decoration:none!important}
+.social-btn.tiktok:hover{background:#000;border-color:#25f4ee}
+.social-btn.facebook:hover{background:#1877f2;border-color:#1877f2}
+.social-btn.instagram:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:#dc2743}
+.social-btn.youtube:hover{background:#ff0000;border-color:#ff0000}
+
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4);transition:transform .15s,background .15s}
 html[dir="rtl"] .fab{right:auto;left:18px}
 .fab:hover{background:var(--help-d);transform:translateY(-2px)}
@@ -190,7 +219,7 @@ html[dir="rtl"] .fab{right:auto;left:18px}
   </a>
   <div class="search" role="search">
     <form onsubmit="event.preventDefault();runSearch()">
-      <input type="search" id="siteSearch" autocomplete="off" aria-label="Search the site" aria-expanded="false" aria-controls="results" placeholder="Search records, ledger, crop guides, vets..." oninput="runSearch()" />
+      <input type="search" id="siteSearch" autocomplete="off" aria-label="Search the site" aria-expanded="false" aria-controls="results" placeholder="Search records, ledger, crop guides, health benefits, vets..." oninput="runSearch()" />
       <button type="submit" data-i18n="searchBtn">Search</button>
     </form>
     <div class="results" id="results" role="listbox"></div>
@@ -232,12 +261,13 @@ html[dir="rtl"] .fab{right:auto;left:18px}
 <main>
 <div class="hero"><div class="container">
   <div>
-    <span class="hero-badge" data-i18n="heroBadge">Built for East African Farmers</span>
+    <span class="hero-badge" data-i18n="heroBadge">Built for Farmers Worldwide</span>
     <h1 data-i18n="heroTitle">Keep your farm records online and know if your farm is making money</h1>
-    <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides and printable templates across Kenya, Uganda, Tanzania, Madagascar and beyond.</p>
+    <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore crop health benefits, and access printable templates from anywhere in the world.</p>
     <div class="hero-actions">
       <a href="records.html" class="btn btn-a" data-i18n="heroCta1">Start your farm records</a>
       <a href="library.html" class="btn btn-w" data-i18n="heroCta2">Browse PDF library</a>
+      <button type="button" class="btn btn-outline-w" onclick="openBenefitsModal()" data-i18n="heroCta3">Crop Health Benefits</button>
     </div>
   </div>
   <div class="quick">
@@ -320,14 +350,15 @@ html[dir="rtl"] .fab{right:auto;left:18px}
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="srvTitle">Crops, soil and local services</h2>
-      <p class="sec-p" data-i18n="srvSub">Agronomy advice, plus the specialists and equipment you need near your farm.</p>
+      <p class="sec-p" data-i18n="srvSub">Agronomy advice, crop health benefits, plus the specialists and equipment you need near your farm.</p>
     </div>
   </div>
   <div class="grid">
     <div class="card"><div><h3 data-i18n="sv1Title">Crops, soil pH and greenhouses</h3><p data-i18n="sv1Sub">Safe crop guides, fixing acidic or alkaline soil, and removing white crust in greenhouses.</p></div><a class="btn btn-g" href="agronomy.html" data-i18n="sv1Btn">Explore agronomy</a></div>
+    <div class="card gold" id="crop-health"><div><h3 data-i18n="svHealthTitle">Crop health &amp; nutrition benefits</h3><p data-i18n="svHealthSub">Discover the vitamins, antioxidants, and everyday health benefits of staple and cash crops.</p></div><button type="button" class="btn btn-a" onclick="openBenefitsModal()" data-i18n="svHealthBtn">View health benefits</button></div>
     <div class="card"><div><h3 data-i18n="sv2Title">Tractors, vets and consultants</h3><p data-i18n="sv2Sub">Hire tractors and implements, or book veterinary and extension officers near you.</p></div><a class="btn btn-g" href="community.html#services" data-i18n="sv2Btn">Browse services</a></div>
     <div class="card"><div><h3 data-i18n="sv3Title">Marketplace</h3><p data-i18n="sv3Sub">Advertise produce or farm inputs with quantity, location and direct contact.</p></div><a class="btn btn-g" href="community.html#marketplace" data-i18n="sv3Btn">Open marketplace</a></div>
-    <div class="card"><div><h3 data-i18n="sv4Title">Farmer experiences</h3><p data-i18n="sv4Sub">Real field stories, harvest wins, and lessons from farmers across the region.</p></div><a class="btn btn-g" href="community.html#experiences" data-i18n="sv4Btn">Read and share</a></div>
+    <div class="card"><div><h3 data-i18n="sv4Title">Farmer experiences</h3><p data-i18n="sv4Sub">Real field stories, harvest wins, and lessons from farmers across the globe.</p></div><a class="btn btn-g" href="community.html#experiences" data-i18n="sv4Btn">Read and share</a></div>
   </div>
 </section>
 
@@ -339,7 +370,7 @@ html[dir="rtl"] .fab{right:auto;left:18px}
       <div class="hcard"><h3>WhatsApp</h3><p data-i18n="waSub">Send a message or a photo of the problem straight to our support desk.</p><a class="btn btn-h" href="https://wa.me/254733248390" target="_blank" rel="noopener" data-i18n="waBtn">Open WhatsApp Chat</a></div>
       <div class="hcard"><h3 data-i18n="emTitle">Email</h3><p data-i18n="emSub">For longer questions. We reply within one working day.</p><a class="btn btn-h" href="mailto:agrovisiongroup254@gmail.com" data-i18n="emBtn">Send email</a></div>
     </div>
-    <p class="hours" data-i18n="helpHours">Support hours: Monday to Saturday, 8:00 am to 6:00 pm (East Africa Time).</p>
+    <p class="hours" data-i18n="helpHours">Support hours: Monday to Saturday, 8:00 am to 6:00 pm (East Africa Time / UTC+3).</p>
   </div>
 </section>
 
@@ -379,6 +410,53 @@ html[dir="rtl"] .fab{right:auto;left:18px}
 </div>
 </main>
 
+<!-- Crop Health Benefits Modal -->
+<div id="benefitsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="benefitsModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="benefitsModalTitle" data-i18n="benefitsModalTitle">Health Benefits of Farm Crops</h2>
+      <button type="button" class="modal-close" onclick="closeBenefitsModal()" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="sec-p" data-i18n="benefitsModalSub">Growing nutrient-dense crops boosts household wellness and adds strong market value to your harvest.</p>
+      <div class="benefit-grid">
+        <div class="benefit-item">
+          <h4>Tomatoes <span class="nutri">Lycopene &amp; Vit C</span></h4>
+          <p>Rich in lycopene, potassium, and vitamin C. Supports heart health, protects skin against UV stress, and strengthens daily immunity.</p>
+        </div>
+        <div class="benefit-item">
+          <h4>Maize &amp; Beans <span class="nutri">Protein &amp; Fiber</span></h4>
+          <p>Combined together, they form a complete plant protein rich in dietary fiber, B-vitamins, and slow-release energy for sustained stamina.</p>
+        </div>
+        <div class="benefit-item">
+          <h4>Kale (Sukuma Wiki) <span class="nutri">Vit K, A &amp; Iron</span></h4>
+          <p>Packed with vitamins A, C, and K plus calcium and iron. Supports strong bones, healthy eyesight, and natural blood health.</p>
+        </div>
+        <div class="benefit-item">
+          <h4>Avocados <span class="nutri">Healthy Fats &amp; Folate</span></h4>
+          <p>High in heart-healthy monounsaturated fats, potassium, and folate. Helps regulate cholesterol and improves nutrient absorption.</p>
+        </div>
+        <div class="benefit-item">
+          <h4>Moringa <span class="nutri">Antioxidants &amp; Calcium</span></h4>
+          <p>Nutrient powerhouse containing 7x the vitamin C of oranges and 4x the calcium of milk. Helps fight inflammation and fatigue.</p>
+        </div>
+        <div class="benefit-item">
+          <h4>Orange-Fleshed Sweet Potato <span class="nutri">Beta-Carotene</span></h4>
+          <p>Loaded with beta-carotene (vitamin A), manganese, and complex carbs. Essential for vision, child growth, and immune defense.</p>
+        </div>
+        <div class="benefit-item">
+          <h4>Garlic &amp; Ginger <span class="nutri">Allicin &amp; Gingerol</span></h4>
+          <p>Natural anti-inflammatory and antimicrobial compounds that aid digestion, ease cold symptoms, and support healthy blood pressure.</p>
+        </div>
+        <div class="benefit-item">
+          <h4>Bananas <span class="nutri">Potassium &amp; Vit B6</span></h4>
+          <p>Supports muscle recovery, nerve function, and digestive regularity with natural prebiotic fiber and electrolytes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Cookie Consent Popup -->
 <aside id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
   <div class="cookie-text">
@@ -394,24 +472,53 @@ html[dir="rtl"] .fab{right:auto;left:18px}
 <a class="fab" href="https://wa.me/254733248390" target="_blank" rel="noopener" aria-label="Open WhatsApp chat" data-i18n="navHelp">WhatsApp Help</a>
 
 <footer><div class="container">
+  <div class="connect-wrap">
+    <p class="connect-title" data-i18n="connectTitle">Connect With Us</p>
+    <div class="social-links">
+      <a class="social-btn tiktok" href="https://www.tiktok.com/@agrovision.org?_r=1&_t=ZS-9Bve93Es5C9" target="_blank" rel="noopener" aria-label="Agrovision on TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+      <a class="social-btn facebook" href="https://www.facebook.com/agrovisiongrouporg" target="_blank" rel="noopener" aria-label="Agrovision on Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+      </a>
+      <a class="social-btn instagram" href="https://www.instagram.com/agrovisiongroup254?knvt=dm1rdDN0Zm1xY21y&utm_source=qr" target="_blank" rel="noopener" aria-label="Agrovision on Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+      </a>
+      <a class="social-btn youtube" href="https://youtube.com/@agrovision-y4n?si=VEb1A03yflebqjtT" target="_blank" rel="noopener" aria-label="Agrovision on YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </div>
+  </div>
   <p><a href="https://wa.me/254733248390" target="_blank" rel="noopener" data-i18n="footWa">Chat on WhatsApp</a> | <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a></p>
   <p style="margin-top:8px">&copy; 2026 Agrovision Group, Knowledge That Grows | P.O. Box Naitiri 74, 50211</p>
   <p style="margin-top:8px"><a href="terms.html" data-i18n="footTerms">Terms &amp; Conditions</a> | <a href="admin.html" data-i18n="footAdmin">Admin Portal</a> | <button type="button" id="openCookieSettings" class="link-btn" data-i18n="cookieSettings">Cookie Settings</button></p>
 </div></footer>
 
 <script>
+/* Crop Health Benefits Modal Controls */
+const benefitsModal = document.getElementById("benefitsModal");
+function openBenefitsModal() {
+  benefitsModal.classList.add("open");
+}
+function closeBenefitsModal() {
+  benefitsModal.classList.remove("open");
+}
+benefitsModal.addEventListener("click", e => {
+  if (e.target === benefitsModal) closeBenefitsModal();
+});
+
 /* Cookies, Cache, Theme & Multi-Language Logic */
 const BASE_EN = {
   slogan: "Knowledge That Grows",
-  searchPlaceholder: "Search records, ledger, crop guides, vets...",
+  searchPlaceholder: "Search records, ledger, crop guides, health benefits, vets...",
   searchBtn: "Search", loginBtn: "Log in", joinBtn: "Join Free",
   navHome: "Home", navLibrary: "PDF Library", navRecords: "Farm Records",
   navMoney: "Money & Accounts", navCrops: "Crops & Soil", navServices: "Services",
   navMarket: "Marketplace", navGallery: "Gallery & Chat", navHelp: "WhatsApp Help",
-  heroBadge: "Built for East African Farmers",
+  heroBadge: "Built for Farmers Worldwide",
   heroTitle: "Keep your farm records online and know if your farm is making money",
-  heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides and printable templates across Kenya, Uganda, Tanzania, Madagascar and beyond.",
-  heroCta1: "Start your farm records", heroCta2: "Browse PDF library",
+  heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore crop health benefits, and access printable templates from anywhere in the world.",
+  heroCta1: "Start your farm records", heroCta2: "Browse PDF library", heroCta3: "Crop Health Benefits",
   q1Title: "Farm records", q1Sub: "Production, health, labour",
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
@@ -431,15 +538,19 @@ const BASE_EN = {
   r3Title: "Books of accounts", r3Li1: "Cash book", r3Li2: "General ledger", r3Li3: "Journal entries", r3Li4: "Input & produce inventory", r3Btn: "Open books",
   r4Title: "Financial statements", s1Dt: "Profit and loss", s1Dd: "Income less expenses for a period", s2Dt: "Balance sheet", s2Dd: "What you own and what you owe", s3Dt: "Cash analysis", s3Dd: "Where cash came from and went", r4Btn: "Generate statements",
   r5Title: "Table banking (Chama)", r5Li1: "Member contributions", r5Li2: "Loans and repayments", r5Li3: "Fines and welfare", r5Li4: "Meeting minutes", r5Btn: "Open table banking",
-  srvTitle: "Crops, soil and local services", srvSub: "Agronomy advice, plus the specialists and equipment you need near your farm.",
+  srvTitle: "Crops, soil and local services", srvSub: "Agronomy advice, crop health benefits, plus the specialists and equipment you need near your farm.",
   sv1Title: "Crops, soil pH and greenhouses", sv1Sub: "Safe crop guides, fixing acidic or alkaline soil, and removing white crust in greenhouses.", sv1Btn: "Explore agronomy",
+  svHealthTitle: "Crop health & nutrition benefits", svHealthSub: "Discover the vitamins, antioxidants, and everyday health benefits of staple and cash crops.", svHealthBtn: "View health benefits",
   sv2Title: "Tractors, vets and consultants", sv2Sub: "Hire tractors and implements, or book veterinary and extension officers near you.", sv2Btn: "Browse services",
   sv3Title: "Marketplace", sv3Sub: "Advertise produce or farm inputs with quantity, location and direct contact.", sv3Btn: "Open marketplace",
-  sv4Title: "Farmer experiences", sv4Sub: "Real field stories, harvest wins, and lessons from farmers across the region.", sv4Btn: "Read and share",
+  sv4Title: "Farmer experiences", sv4Sub: "Real field stories, harvest wins, and lessons from farmers across the globe.", sv4Btn: "Read and share",
+  benefitsModalTitle: "Health Benefits of Farm Crops",
+  benefitsModalSub: "Growing nutrient-dense crops boosts household wellness and adds strong market value to your harvest.",
+  connectTitle: "Connect With Us",
   helpTitle: "Helpline", helpSub: "Stuck with a record, an M-Pesa payment or a download? Message our team directly on WhatsApp or send an email.",
   waSub: "Send a message or a photo of the problem straight to our support desk.", waBtn: "Open WhatsApp Chat",
   emTitle: "Email", emSub: "For longer questions. We reply within one working day.", emBtn: "Send email",
-  helpHours: "Support hours: Monday to Saturday, 8:00 am to 6:00 pm (East Africa Time).",
+  helpHours: "Support hours: Monday to Saturday, 8:00 am to 6:00 pm (East Africa Time / UTC+3).",
   joinTitle: "Join Agrovision Group", joinSub: "Choose how you want to take part in the network.",
   tagFarmer: "For Farmers", j1Title: "Member (free registration)", j1Li1: "Member ID card with photo, serial number and QR code", j1Li2: "Post produce ads and share field stories", j1Li3: "Join group training and collective marketing", j1Btn: "Join free and get your ID",
   tagPro: "For Professionals", j2Title: "Verified consultant or specialist", j2Li1: "Verified badge and ID after credential review", j2Li2: "Get listed for farm visits and online advice", j2Li3: "Earn through bookings: 70% to you, 30% to Agrovision Group", j2Btn: "Apply as a consultant",
@@ -457,15 +568,19 @@ const BASE_EN = {
 const TRANSLATIONS = {
   en: BASE_EN,
   sw: {
-    slogan: "Maarifa Yanayokuza", searchPlaceholder: "Tafuta rekodi, leja, miongozo ya mazao, madaktari...",
+    slogan: "Maarifa Yanayokuza", searchPlaceholder: "Tafuta rekodi, leja, miongozo ya mazao, faida za kiafya...",
     searchBtn: "Tafuta", loginBtn: "Ingia", joinBtn: "Jiunge Bure",
     navHome: "Nyumbani", navLibrary: "Maktaba ya PDF", navRecords: "Rekodi za Shamba",
     navMoney: "Fedha & Hesabu", navCrops: "Mazao & Udongo", navServices: "Huduma",
     navMarket: "Soko", navGallery: "Picha & Gumzo", navHelp: "Msaada WhatsApp",
-    heroBadge: "Imeundwa kwa Wakulima wa Afrika Mashariki",
+    heroBadge: "Imeundwa kwa Wakulima Duniani Kote",
     heroTitle: "Tunza rekodi za shamba lako mtandaoni na ujue kama shamba linaingiza faida",
-    heroSub: "Jaza rekodi za uzalishaji, afya, vibarua na uhasibu kwenye simu yoyote, kisha pakua kama PDF. Nunua miongozo ya mazao na fomu za kuchapisha kote Kenya, Uganda, Tanzania, Madagaska na kwingineko.",
-    heroCta1: "Anza rekodi za shamba", heroCta2: "Tazama maktaba ya PDF",
+    heroSub: "Jaza rekodi za uzalishaji, afya, vibarua na uhasibu kwenye simu yoyote, kisha pakua kama PDF. Nunua miongozo ya mazao, chunguza faida za kiafya za mazao na fomu za kuchapisha popote duniani.",
+    heroCta1: "Anza rekodi za shamba", heroCta2: "Tazama maktaba ya PDF", heroCta3: "Faida za Kiafya za Mazao",
+    svHealthTitle: "Faida za kiafya na lishe za mazao", svHealthSub: "Gundua vitamini, virutubisho, na faida za kiafya za mazao mbalimbali.", svHealthBtn: "Ona faida za kiafya",
+    benefitsModalTitle: "Faida za Kiafya za Mazao ya Shambani",
+    benefitsModalSub: "Kulima mazao yenye virutubisho vingi huimarisha afya ya familia na kuongeza thamani ya mavuno sokoni.",
+    connectTitle: "Ungana Nasi",
     q1Title: "Rekodi za shamba", q1Sub: "Uzalishaji, afya, vibarua",
     q2Title: "Ankara & risiti", q2Sub: "Tengeneza na pakua PDF",
     q3Title: "Vitabu vya hesabu", q3Sub: "Leja, kitabu cha fedha, jarida",
@@ -485,7 +600,7 @@ const TRANSLATIONS = {
     r3Title: "Vitabu vya hesabu", r3Li1: "Kitabu cha fedha taslimu", r3Li2: "Leja kuu", r3Li3: "Maingizo ya jarida", r3Li4: "Stoo ya pembejeo & mazao", r3Btn: "Fungua vitabu",
     r4Title: "Taarifa za kifedha", s1Dt: "Faida na hasara", s1Dd: "Mapato ukitoa matumizi kwa kipindi", s2Dt: "Mizania (Balance sheet)", s2Dd: "Unachomiliki na unachodaiwa", s3Dt: "Uchambuzi wa fedha", s3Dd: "Fedha zilikotoka na zilikoenda", r4Btn: "Tengeneza taarifa",
     r5Title: "Table banking (Chama)", r5Li1: "Michango ya wanachama", r5Li2: "Mikopo na marejesho", r5Li3: "Faini na ustawi", r5Li4: "Muhtasari wa vikao", r5Btn: "Fungua table banking",
-    srvTitle: "Mazao, udongo na huduma za karibu", srvSub: "Ushauri wa kilimo, pamoja na wataalamu na vifaa unavyohitaji karibu na shamba lako.",
+    srvTitle: "Mazao, udongo na huduma za karibu", srvSub: "Ushauri wa kilimo, faida za kiafya za mazao, pamoja na wataalamu na vifaa karibu na shamba lako.",
     sv1Title: "Mazao, pH ya udongo na vitalu (greenhouses)", sv1Sub: "Miongozo salama ya mazao, kurekebisha udongo wenye tindikali au magadi, na kuondoa ukoko mweupe.", sv1Btn: "Chunguza agronomia",
     sv2Title: "Matrekta, madaktari wa mifugo na washauri", sv2Sub: "Kodisha matrekta na zana, au weka miadi na maafisa ugani na madaktari karibu nawe.", sv2Btn: "Tazama huduma",
     sv3Title: "Soko", sv3Sub: "Tangaza mazao au pembejeo za kilimo ukiweka kiasi, eneo na mawasiliano ya moja kwa moja.", sv3Btn: "Fungua soko",
@@ -508,463 +623,103 @@ const TRANSLATIONS = {
     cookieAccept: "Kubali Zote", cookieEssential: "Muhimu Pekee", cookieSettings: "Mipangilio ya Vidakuzi"
   },
   fr: {
-    slogan: "Le Savoir Qui Fait Grandir", searchPlaceholder: "Rechercher dossiers, grand livre, guides, vétos...",
-    searchBtn: "Rechercher", loginBtn: "Connexion", joinBtn: "Inscription Gratuite",
-    navHome: "Accueil", navLibrary: "Bibliothèque PDF", navRecords: "Registres Agricoles",
-    navMoney: "Finances & Comptes", navCrops: "Cultures & Sols", navServices: "Services",
-    navMarket: "Marché", navGallery: "Galerie & Chat", navHelp: "Aide WhatsApp",
-    heroBadge: "Conçu pour les Agriculteurs d'Afrique de l'Est",
-    heroTitle: "Gardez vos registres agricoles en ligne et sachez si votre ferme est rentable",
-    heroSub: "Remplissez vos registres de production, santé, main-d'œuvre et comptabilité sur tout téléphone, puis téléchargez-les en PDF. Achetez des guides de culture et modèles imprimables.",
-    heroCta1: "Commencer vos registres", heroCta2: "Parcourir la bibliothèque PDF",
-    q1Title: "Registres agricoles", q1Sub: "Production, santé, main-d'œuvre",
-    q2Title: "Factures & reçus", q2Sub: "Créer et télécharger en PDF",
-    q3Title: "Livres comptables", q3Sub: "Grand livre, caisse, journal",
-    q4Title: "États financiers", q4Sub: "Pertes & profits, bilan",
-    libTitle: "Bibliothèque PDF", libSub: "Guides pratiques de culture et modèles imprimables. Payez une fois, téléchargez aussitôt.",
-    mpesaNote: "Paiement instantané M-Pesa & Mobile Money",
-    tagCrop: "Guide de culture", tagLive: "Guide élevage", tagTemp: "Modèle imprimable",
-    p1Title: "Guide de culture de la tomate", p1Sub: "De la pépinière à la récolte, espacement, fertilisation, ravageurs et maladies.",
-    p2Title: "Guide maïs et haricots", p2Sub: "Choix des semences, semis, plan d'engrais et stockage post-récolte.",
-    p3Title: "Guide élevage de vaches laitières", p3Sub: "Rations alimentaires, cycles de reproduction, hygiène du lait et santé.",
-    p4Title: "Pack de modèles de registres", p4Sub: "Fiches de production, santé, main-d'œuvre et ventes prêtes à imprimer.",
-    buyPdf: "Acheter PDF", seeAllGuides: "Voir tous les guides et modèles",
-    recTitle: "Registres et comptes en ligne", recSub: "Remplissez-les sur téléphone ou ordinateur. Enregistrez, recherchez et téléchargez en PDF.",
-    tagOps: "Opérations", tagMoney: "Finances & comptes", tagGroup: "Finance de groupe",
-    r1Title: "Registres agricoles", r1Li1: "Production & rendements", r1Li2: "Santé animale & végétale", r1Li3: "Main-d'œuvre & salaires", r1Li4: "Intrants et reproduction", r1Btn: "Ouvrir les registres",
-    r2Title: "Documents financiers", r2Li1: "Facture & relevé client", r2Li2: "Reçu de paiement", r2Li3: "Bon de livraison", r2Li4: "Bon de commande (LPO)", r2Btn: "Créer un document",
-    r3Title: "Livres comptables", r3Li1: "Livre de caisse", r3Li2: "Grand livre général", r3Li3: "Écritures de journal", r3Li4: "Stock d'intrants & récoltes", r3Btn: "Ouvrir les livres",
-    r4Title: "États financiers", s1Dt: "Pertes et profits", s1Dd: "Revenus moins dépenses sur une période", s2Dt: "Bilan comptable", s2Dd: "Actifs, dettes et capitaux", s3Dt: "Analyse de trésorerie", s3Dd: "Entrées et sorties d'argent", r4Btn: "Générer les états",
-    r5Title: "Tontine / Table banking", r5Li1: "Cotisations des membres", r5Li2: "Prêts et remboursements", r5Li3: "Amendes et solidarité", r5Li4: "Comptes rendus de réunions", r5Btn: "Ouvrir table banking",
-    srvTitle: "Cultures, sols et services locaux", srvSub: "Conseils agronomiques, spécialistes et équipements près de votre ferme.",
-    sv1Title: "Cultures, pH du sol et serres", sv1Sub: "Guides de culture, correction des sols acides ou alcalins et croûte blanche en serre.", sv1Btn: "Explorer l'agronomie",
-    sv2Title: "Tracteurs, vétos et consultants", sv2Sub: "Louez des tracteurs ou réservez des vétérinaires et conseillers agricoles.", sv2Btn: "Voir les services",
-    sv3Title: "Marché", sv3Sub: "Annoncez vos récoltes ou intrants avec quantité, lieu et contact direct.", sv3Btn: "Ouvrir le marché",
-    sv4Title: "Expériences d'agriculteurs", sv4Sub: "Témoignages de terrain, réussites de récolte et conseils partagés.", sv4Btn: "Lire et partager",
-    helpTitle: "Assistance", helpSub: "Besoin d'aide avec un registre, un paiement M-Pesa ou un téléchargement ?",
-    waSub: "Envoyez un message ou une photo du problème à notre équipe support.", waBtn: "Ouvrir WhatsApp",
-    emTitle: "E-mail", emSub: "Pour les questions détaillées. Réponse sous un jour ouvrable.", emBtn: "Envoyer un e-mail",
-    helpHours: "Horaires : lundi au samedi, 8h00 à 18h00 (Heure d'Afrique de l'Est).",
-    joinTitle: "Rejoindre Agrovision Group", joinSub: "Choisissez comment participer au réseau.",
-    tagFarmer: "Agriculteurs", j1Title: "Membre (inscription gratuite)", j1Li1: "Carte de membre avec photo, numéro de série et code QR", j1Li2: "Publier des annonces et partager des récits", j1Li3: "Participer aux formations et ventes groupées", j1Btn: "S'inscrire gratuitement",
-    tagPro: "Professionnels", j2Title: "Consultant ou spécialiste vérifié", j2Li1: "Badge et ID vérifiés après contrôle des diplômes", j2Li2: "Référencement pour visites et conseils en ligne", j2Li3: "Revenus sur réservations : 70 % pour vous, 30 % Agrovision", j2Btn: "Devenir consultant",
-    medTitle: "Galerie et chat communautaire", medSub: "Découvrez les actualités terrain et échangez avec d'autres agriculteurs.",
-    galTitle: "Galerie Terrain", galLoad: "Chargement des actualités...",
-    chatTitle: "Chat des agriculteurs", chatLoad: "Chargement des messages...",
-    chatNamePh: "Votre nom (ex. Jean - Kitale)", chatMsgPh: "Partagez un conseil ou posez une question", chatBtn: "Envoyer le message",
-    footWa: "Discuter sur WhatsApp", footTerms: "Conditions Générales", footAdmin: "Portail Admin",
-    themeDark: "Mode Sombre", themeLight: "Mode Clair",
-    cookieTitle: "Nous utilisons des cookies et le cache",
-    cookieDesc: "Nous utilisons des cookies et le cache local pour mémoriser votre langue, votre thème et accélérer le chargement.",
-    cookieAccept: "Tout accepter", cookieEssential: "Essentiels uniquement", cookieSettings: "Paramètres des cookies"
+    slogan: "Le Savoir Qui Fait Grandir",
+    heroBadge: "Conçu pour les Agriculteurs du Monde Entier",
+    heroCta3: "Bienfaits Santé des Cultures",
+    svHealthTitle: "Bienfaits santé et nutrition des cultures",
+    svHealthSub: "Découvrez les vitamines, antioxydants et bienfaits santé des cultures vivrières et maraîchères.",
+    svHealthBtn: "Voir les bienfaits santé",
+    benefitsModalTitle: "Bienfaits Santé des Cultures Agricoles",
+    benefitsModalSub: "Cultiver des plantes riches en nutriments renforce la santé familiale et valorise vos récoltes.",
+    connectTitle: "Rejoignez-Nous"
   },
   es: {
-    slogan: "Conocimiento Que Crece", searchPlaceholder: "Buscar registros, libro mayor, guías, veterinarios...",
-    searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Unirse Gratis",
-    navHome: "Inicio", navLibrary: "Biblioteca PDF", navRecords: "Registros Agrícolas",
-    navMoney: "Finanzas y Cuentas", navCrops: "Cultivos y Suelo", navServices: "Servicios",
-    navMarket: "Mercado", navGallery: "Galería y Chat", navHelp: "Ayuda WhatsApp",
-    heroBadge: "Hecho para Agricultores de África Oriental",
-    heroTitle: "Mantén tus registros agrícolas en línea y sabe si tu finca genera ganancias",
-    heroSub: "Completa registros de producción, salud, mano de obra y contabilidad en cualquier teléfono y descárgalos en PDF. Compra guías de cultivos y plantillas imprimibles.",
-    heroCta1: "Iniciar registros agrícolas", heroCta2: "Explorar biblioteca PDF",
-    q1Title: "Registros agrícolas", q1Sub: "Producción, salud, mano de obra",
-    q2Title: "Facturas y recibos", q2Sub: "Crear y descargar en PDF",
-    q3Title: "Libros contables", q3Sub: "Libro mayor, caja, diario",
-    q4Title: "Estados financieros", q4Sub: "Pérdidas y ganancias, balance",
-    libTitle: "Biblioteca PDF", libSub: "Guías prácticas de cultivo y plantillas imprimibles. Paga una vez, descarga al instante.",
-    mpesaNote: "Pago instantáneo M-Pesa y Mobile Money",
-    tagCrop: "Guía de cultivo", tagLive: "Guía ganadera", tagTemp: "Plantilla imprimible",
-    p1Title: "Guía de cultivo de tomate", p1Sub: "De almácigo a cosecha, distanciamiento, nutrición, plagas y enfermedades.",
-    p2Title: "Guía de maíz y frijol", p2Sub: "Selección de semillas, siembra, fertilización y almacenamiento.",
-    p3Title: "Guía de manejo de ganado lechero", p3Sub: "Raciones alimenticias, ciclos reproductivos, higiene y salud.",
-    p4Title: "Paquete de plantillas agrícolas", p4Sub: "Hojas de producción, salud, mano de obra y ventas listas para imprimir.",
-    buyPdf: "Comprar PDF", seeAllGuides: "Ver todas las guías y plantillas",
-    recTitle: "Registros y cuentas en línea", recSub: "Complétalos desde cualquier teléfono o computadora. Guarda y descarga en PDF.",
-    tagOps: "Operaciones", tagMoney: "Finanzas y cuentas", tagGroup: "Finanzas grupales",
-    r1Title: "Registros agrícolas", r1Li1: "Producción y rendimientos", r1Li2: "Salud animal y vegetal", r1Li3: "Mano de obra y salarios", r1Li4: "Insumos y reproducción", r1Btn: "Abrir registros",
-    r2Title: "Documentos financieros", r2Li1: "Factura y estado de cuenta", r2Li2: "Recibo de pago", r2Li3: "Nota de entrega", r2Li4: "Orden de compra (LPO)", r2Btn: "Crear documento",
-    r3Title: "Libros contables", r3Li1: "Libro de caja", r3Li2: "Libro mayor general", r3Li3: "Asientos de diario", r3Li4: "Inventario de insumos y cosecha", r3Btn: "Abrir libros",
-    r4Title: "Estados financieros", s1Dt: "Pérdidas y ganancias", s1Dd: "Ingresos menos gastos del período", s2Dt: "Balance general", s2Dd: "Activos, pasivos y patrimonio", s3Dt: "Análisis de efectivo", s3Dd: "Entradas y salidas de dinero", r4Btn: "Generar estados",
-    r5Title: "Banca comunal (Chama)", r5Li1: "Aportes de socios", r5Li2: "Préstamos y pagos", r5Li3: "Multas y bienestar", r5Li4: "Actas de reuniones", r5Btn: "Abrir banca comunal",
-    srvTitle: "Cultivos, suelo y servicios locales", srvSub: "Asesoría agronómica, especialistas y maquinaria cerca de tu finca.",
-    sv1Title: "Cultivos, pH del suelo e invernaderos", sv1Sub: "Guías de cultivo, corrección de suelos ácidos o alcalinos y costra blanca.", sv1Btn: "Explorar agronomía",
-    sv2Title: "Tractores, veterinarios y asesores", sv2Sub: "Alquila tractores o agenda veterinarios y extensionistas cercanos.", sv2Btn: "Ver servicios",
-    sv3Title: "Mercado", sv3Sub: "Publica cosechas o insumos con cantidad, ubicación y contacto directo.", sv3Btn: "Abrir mercado",
-    sv4Title: "Experiencias de agricultores", sv4Sub: "Historias reales del campo, logros de cosecha y aprendizajes.", sv4Btn: "Leer y compartir",
-    helpTitle: "Línea de Ayuda", helpSub: "¿Problemas con un registro, pago M-Pesa o descarga? Escríbenos por WhatsApp o correo.",
-    waSub: "Envía un mensaje o foto del problema directamente a soporte.", waBtn: "Abrir Chat de WhatsApp",
-    emTitle: "Correo electrónico", emSub: "Para consultas detalladas. Respondemos en un día hábil.", emBtn: "Enviar correo",
-    helpHours: "Horario: lunes a sábado, 8:00 am a 6:00 pm (Hora de África Oriental).",
-    joinTitle: "Únete a Agrovision Group", joinSub: "Elige cómo participar en la red.",
-    tagFarmer: "Agricultores", j1Title: "Miembro (registro gratuito)", j1Li1: "Carnet de miembro con foto, serie y código QR", j1Li2: "Publicar anuncios agrícolas y compartir historias", j1Li3: "Unirse a capacitaciones y ventas conjuntas", j1Btn: "Unirse gratis y obtener ID",
-    tagPro: "Profesionales", j2Title: "Consultor o especialista verificado", j2Li1: "Insignia e ID verificados tras revisión de credenciales", j2Li2: "Aparecer para visitas a fincas y asesoría en línea", j2Li3: "Gana por reservas: 70 % para ti, 30 % Agrovision Group", j2Btn: "Postular como consultor",
-    medTitle: "Galería y chat comunitario", medSub: "Mira novedades del campo y conversa con otros agricultores.",
-    galTitle: "Galería de Campo", galLoad: "Cargando novedades...",
-    chatTitle: "Chat de agricultores", chatLoad: "Cargando mensajes...",
-    chatNamePh: "Tu nombre (ej. Juan - Kitale)", chatMsgPh: "Comparte un consejo agrícola o haz una pregunta", chatBtn: "Enviar mensaje",
-    footWa: "Chatear en WhatsApp", footTerms: "Términos y Condiciones", footAdmin: "Portal de Admin",
-    themeDark: "Modo Oscuro", themeLight: "Modo Claro",
-    cookieTitle: "Usamos cookies y caché",
-    cookieDesc: "Usamos cookies y caché local para recordar tu idioma, tema y acelerar la carga de tus registros agrícolas.",
-    cookieAccept: "Aceptar todo", cookieEssential: "Solo esenciales", cookieSettings: "Configuración de cookies"
+    slogan: "Conocimiento Que Crece",
+    heroBadge: "Hecho para Agricultores de Todo el Mundo",
+    heroCta3: "Beneficios para la Salud",
+    svHealthTitle: "Beneficios nutricionales y de salud de los cultivos",
+    svHealthSub: "Descubre las vitaminas, antioxidantes y beneficios saludables de los principales cultivos.",
+    svHealthBtn: "Ver beneficios de salud",
+    benefitsModalTitle: "Beneficios para la Salud de los Cultivos",
+    benefitsModalSub: "Cultivar alimentos ricos en nutrientes mejora el bienestar familiar y aumenta el valor de tu cosecha.",
+    connectTitle: "Conéctate con Nosotros"
   },
   ar: {
-    slogan: "المعرفة التي تنمو", searchPlaceholder: "ابحث عن السجلات، دفتر الأستاذ، أدلة المحاصيل، الأطباء...",
-    searchBtn: "بحث", loginBtn: "تسجيل الدخول", joinBtn: "انضم مجاناً",
-    navHome: "الرئيسية", navLibrary: "مكتبة PDF", navRecords: "سجلات المزرعة",
-    navMoney: "المالية والحسابات", navCrops: "المحاصيل والتربة", navServices: "الخدمات",
-    navMarket: "السوق", navGallery: "المعرض والدردشة", navHelp: "مساعدة واتساب",
-    heroBadge: "مصمم لمزارعي شرق أفريقيا",
-    heroTitle: "احتفظ بسجلات مزرعتك عبر الإنترنت واعرف ما إذا كانت تحقق أرباحاً",
-    heroSub: "أدخل سجلات الإنتاج والصحة والعمالة والمحاسبة من أي هاتف ثم حمّلها بصيغة PDF. اشترِ أدلة المحاصيل والنماذج القابلة للطباعة.",
-    heroCta1: "ابدأ سجلات مزرعتك", heroCta2: "تصفح مكتبة PDF",
-    q1Title: "سجلات المزرعة", q1Sub: "الإنتاج، الصحة، العمالة",
-    q2Title: "الفواتير والإيصالات", q2Sub: "إنشاء وتحميل PDF",
-    q3Title: "الدفاتر المحاسبية", q3Sub: "الأستاذ، الصندوق، اليومية",
-    q4Title: "القوائم المالية", q4Sub: "الأرباح والخسائر، الميزانية",
-    libTitle: "مكتبة PDF", libSub: "أدلة زراعية عملية ونماذج سجلات قابلة للطباعة. ادفع مرة واحدة وحمّل فوراً.",
-    mpesaNote: "دفع فوري عبر M-Pesa و Mobile Money",
-    tagCrop: "دليل محصول", tagLive: "دليل ثروة حيوانية", tagTemp: "نموذج للطباعة",
-    p1Title: "دليل زراعة الطماطم", p1Sub: "من المشتل إلى الحصاد، المسافات، التغذية، الآفات والأمراض.",
-    p2Title: "دليل الذرة والفاصوليا", p2Sub: "اختيار البذور، الزراعة، خطة التسميد والتخزين بعد الحصاد.",
-    p3Title: "دليل إدارة أبقار الحليب", p3Sub: "العلائق الغذائية، الدورات التناسلية، نظافة الحليب والصحة.",
-    p4Title: "حزمة نماذج سجلات المزرعة", p4Sub: "أوراق الإنتاج والصحة والعمالة والمبيعات جاهزة للطباعة.",
-    buyPdf: "شراء PDF", seeAllGuides: "عرض جميع الأدلة والنماذج",
-    recTitle: "السجلات والحسابات عبر الإنترنت", recSub: "املأها من أي هاتف أو كمبيوتر. احفظ وابحث وحمّل أي تقرير كملف PDF.",
-    tagOps: "العمليات", tagMoney: "المالية والحسابات", tagGroup: "تمويل المجموعات",
-    r1Title: "سجلات المزرعة", r1Li1: "الإنتاج والمحصول", r1Li2: "صحة الحيوان والنبات", r1Li3: "العمالة والأجور", r1Li4: "المدخلات والتربية", r1Btn: "فتح السجلات",
-    r2Title: "المستندات المالية", r2Li1: "فاتورة وكشف حساب العميل", r2Li2: "إيصال استلام", r2Li3: "إشعار تسليم", r2Li4: "أمر شراء (LPO)", r2Btn: "إنشاء مستند",
-    r3Title: "الدفاتر المحاسبية", r3Li1: "دفتر النقدية", r3Li2: "دفتر الأستاذ العام", r3Li3: "قيود اليومية", r3Li4: "مخزون المدخلات والمحاصيل", r3Btn: "فتح الدفاتر",
-    r4Title: "القوائم المالية", s1Dt: "الأرباح والخسائر", s1Dd: "الإيرادات ناقص المصروفات لفترة", s2Dt: "الميزانية العمومية", s2Dd: "الأصول والالتزامات وحقوق الملكية", s3Dt: "تحليل التدفق النقدي", s3Dd: "مصادر ومصارف النقد", r4Btn: "إصدار القوائم",
-    r5Title: "الادخار الجماعي (Chama)", r5Li1: "مساهمات الأعضاء", r5Li2: "القروض والسداد", r5Li3: "الغرامات والتكافل", r5Li4: "محاضر الاجتماعات", r5Btn: "فتح الادخار الجماعي",
-    srvTitle: "المحاصيل والتربة والخدمات المحلية", srvSub: "نصائح زراعية مع المختصين والمعدات القريبة من مزرعتك.",
-    sv1Title: "المحاصيل وحموضة التربة والبيوت المحمية", sv1Sub: "أدلة المحاصيل، معالجة التربة الحمضية أو القلوية والقشرة البيضاء.", sv1Btn: "استكشاف الزراعة",
-    sv2Title: "الجرارات والأطباء البيطريون والمستشارون", sv2Sub: "استئجار الجرارات أو حجز الأطباء البيطريين والمرشدين الزراعيين.", sv2Btn: "تصفح الخدمات",
-    sv3Title: "السوق", sv3Sub: "أعلن عن المنتجات أو المستلزمات مع الكمية والموقع والتواصل المباشر.", sv3Btn: "فتح السوق",
-    sv4Title: "تجارب المزارعين", sv4Sub: "قصص حقلية واقعية ونجاحات حصاد ودروس من المزارعين.", sv4Btn: "اقرأ وشارك",
-    helpTitle: "خط المساعدة", helpSub: "تواجه مشكلة في سجل أو دفع M-Pesa أو تحميل؟ راسلنا عبر واتساب أو البريد الإلكتروني.",
-    waSub: "أرسل رسالة أو صورة للمشكلة مباشرة إلى فريق الدعم.", waBtn: "فتح محادثة واتساب",
-    emTitle: "البريد الإلكتروني", emSub: "للأسئلة المفصلة. نرد خلال يوم عمل واحد.", emBtn: "إرسال بريد إلكتروني",
-    helpHours: "ساعات الدعم: من الاثنين إلى السبت، 8:00 صباحاً إلى 6:00 مساءً (توقيت شرق أفريقيا).",
-    joinTitle: "انضم إلى Agrovision Group", joinSub: "اختر طريقتك للمشاركة في الشبكة.",
-    tagFarmer: "للمزارعين", j1Title: "عضو (تسجيل مجاني)", j1Li1: "بطاقة عضوية بصورة ورقم تسلسلي ورمز QR", j1Li2: "نشر إعلانات المحاصيل ومشاركة القصص", j1Li3: "الانضمام للتدريب الجماعي والتسويق المشترك", j1Btn: "انضم مجاناً واحصل على بطاقتك",
-    tagPro: "للمختصين", j2Title: "مستشار أو مختص معتمد", j2Li1: "شارة وهوية موثقة بعد مراجعة المؤهلات", j2Li2: "الإدراج للزيارات الميدانية والاستشارات عبر الإنترنت", j2Li3: "أرباح الحجوزات: 70% لك و30% لـ Agrovision Group", j2Btn: "تقدم كمستشار",
-    medTitle: "المعرض ودردشة المجتمع", medSub: "شاهد تحديثات الميدان وتحدث مع المزارعين الآخرين.",
-    galTitle: "معرض الميدان", galLoad: "جاري تحميل التحديثات...",
-    chatTitle: "دردشة المزارعين", chatLoad: "جاري تحميل الرسائل...",
-    chatNamePh: "اسمك (مثال: جون - كيتالي)", chatMsgPh: "شارك نصيحة زراعية أو اطرح سؤالاً", chatBtn: "إرسال الرسالة",
-    footWa: "الدردشة عبر واتساب", footTerms: "الشروط والأحكام", footAdmin: "بوابة الإدارة",
-    themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح",
-    cookieTitle: "نحن نستخدم ملفات تعريف الارتباط وذاكرة التخزين المؤقت",
-    cookieDesc: "نستخدم ملفات تعريف الارتباط والتخزين المؤقت لتذكر لغتك ومظهرك وتسريع تحميل سجلات مزرعتك.",
-    cookieAccept: "قبول الكل", cookieEssential: "الأساسية فقط", cookieSettings: "إعدادات ملفات تعريف الارتباط"
+    slogan: "المعرفة التي تنمو",
+    heroBadge: "مصمم للمزارعين حول العالم",
+    heroCta3: "الفوائد الصحية للمحاصيل",
+    svHealthTitle: "الفوائد الصحية والغذائية للمحاصيل",
+    svHealthSub: "اكتشف الفيتامينات ومضادات الأكسدة والفوائد الصحية اليومية للمحاصيل الزراعية.",
+    svHealthBtn: "عرض الفوائد الصحية",
+    benefitsModalTitle: "الفوائد الصحية للمحاصيل الزراعية",
+    benefitsModalSub: "زراعة المحاصيل الغنية بالعناصر الغذائية تعزز صحة الأسرة وتزيد من قيمة محاصيلك في السوق.",
+    connectTitle: "تواصل معنا"
   },
   pt: {
-    slogan: "Conhecimento Que Cresce", searchPlaceholder: "Buscar registros, razão, guias agrícolas, veterinários...",
-    searchBtn: "Buscar", loginBtn: "Entrar", joinBtn: "Cadastrar Grátis",
-    navHome: "Início", navLibrary: "Biblioteca PDF", navRecords: "Registros Agrícolas",
-    navMoney: "Finanças e Contas", navCrops: "Culturas e Solo", navServices: "Serviços",
-    navMarket: "Mercado", navGallery: "Galeria e Chat", navHelp: "Ajuda WhatsApp",
-    heroBadge: "Feito para Agricultores da África Oriental",
-    heroTitle: "Mantenha os registros da sua fazenda online e saiba se ela está dando lucro",
-    heroSub: "Preencha registros de produção, saúde, mão de obra e contabilidade em qualquer celular e baixe em PDF. Compre guias de cultivo e modelos imprimíveis.",
-    heroCta1: "Iniciar registros da fazenda", heroCta2: "Explorar biblioteca PDF",
-    q1Title: "Registros agrícolas", q1Sub: "Produção, saúde, mão de obra",
-    q2Title: "Faturas e recibos", q2Sub: "Criar e baixar em PDF",
-    q3Title: "Livros contábeis", q3Sub: "Razão, caixa, diário",
-    q4Title: "Demonstrações financeiras", q4Sub: "Lucros e perdas, balanço",
-    libTitle: "Biblioteca PDF", libSub: "Guias práticos de cultivo e modelos imprimíveis. Pague uma vez, baixe na hora.",
-    mpesaNote: "Pagamento instantâneo M-Pesa e Mobile Money",
-    tagCrop: "Guia de cultivo", tagLive: "Guia pecuário", tagTemp: "Modelo imprimível",
-    p1Title: "Guia de cultivo de tomate", p1Sub: "Do viveiro à colheita, espaçamento, nutrição, pragas e doenças.",
-    p2Title: "Guia de milho e feijão", p2Sub: "Escolha de sementes, plantio, adubação e armazenamento pós-colheita.",
-    p3Title: "Guia de manejo de gado leiteiro", p3Sub: "Dietas, ciclos reprodutivos, higiene do leite e controle sanitário.",
-    p4Title: "Pacote de modelos agrícolas", p4Sub: "Planilhas de produção, saúde, mão de obra e vendas prontas para imprimir.",
-    buyPdf: "Comprar PDF", seeAllGuides: "Ver todos os guias e modelos",
-    recTitle: "Registros e contas online", recSub: "Preencha em qualquer celular ou computador. Salve, busque e baixe em PDF.",
-    tagOps: "Operações", tagMoney: "Finanças e contas", tagGroup: "Finanças em grupo",
-    r1Title: "Registros agrícolas", r1Li1: "Produção e colheitas", r1Li2: "Saúde animal e vegetal", r1Li3: "Mão de obra e salários", r1Li4: "Insumos e reprodução", r1Btn: "Abrir registros",
-    r2Title: "Documentos financeiros", r2Li1: "Fatura e extrato do cliente", r2Li2: "Recibo de pagamento", r2Li3: "Guia de entrega", r2Li4: "Ordem de compra (LPO)", r2Btn: "Criar documento",
-    r3Title: "Livros contábeis", r3Li1: "Livro caixa", r3Li2: "Razão geral", r3Li3: "Lançamentos de diário", r3Li4: "Estoque de insumos e colheita", r3Btn: "Abrir livros",
-    r4Title: "Demonstrações financeiras", s1Dt: "Lucros e perdas", s1Dd: "Receitas menos despesas no período", s2Dt: "Balanço patrimonial", s2Dd: "Ativos, passivos e patrimônio", s3Dt: "Análise de caixa", s3Dd: "Entradas e saídas de dinheiro", r4Btn: "Gerar demonstrações",
-    r5Title: "Banco comunitário (Chama)", r5Li1: "Contribuições dos membros", r5Li2: "Empréstimos e pagamentos", r5Li3: "Multas e bem-estar", r5Li4: "Atas de reuniões", r5Btn: "Abrir banco comunitário",
-    srvTitle: "Culturas, solo e serviços locais", srvSub: "Orientação agronômica, especialistas e equipamentos perto da sua fazenda.",
-    sv1Title: "Culturas, pH do solo e estufas", sv1Sub: "Guias de cultivo, correção de solos ácidos ou alcalinos e crosta branca.", sv1Btn: "Explorar agronomia",
-    sv2Title: "Tratores, veterinários e consultores", sv2Sub: "Alugue tratores ou agende veterinários e técnicos agrícolas próximos.", sv2Btn: "Ver serviços",
-    sv3Title: "Mercado", sv3Sub: "Anuncie colheitas ou insumos com quantidade, local e contato direto.", sv3Btn: "Abrir mercado",
-    sv4Title: "Experiências de agricultores", sv4Sub: "Histórias reais do campo, boas colheitas e lições compartilhadas.", sv4Btn: "Ler e compartilhar",
-    helpTitle: "Linha de Ajuda", helpSub: "Dúvidas com registro, pagamento M-Pesa ou download? Fale conosco no WhatsApp ou e-mail.",
-    waSub: "Envie mensagem ou foto do problema direto para o suporte.", waBtn: "Abrir Chat do WhatsApp",
-    emTitle: "E-mail", emSub: "Para perguntas detalhadas. Respondemos em até um dia útil.", emBtn: "Enviar e-mail",
-    helpHours: "Atendimento: segunda a sábado, 8h às 18h (Horário da África Oriental).",
-    joinTitle: "Participe da Agrovision Group", joinSub: "Escolha como fazer parte da rede.",
-    tagFarmer: "Agricultores", j1Title: "Membro (cadastro gratuito)", j1Li1: "Cartão de membro com foto, número de série e código QR", j1Li2: "Publicar anúncios agrícolas e compartilhar histórias", j1Li3: "Participar de treinamentos e vendas coletivas", j1Btn: "Entrar grátis e obter ID",
-    tagPro: "Profissionais", j2Title: "Consultor ou especialista verificado", j2Li1: "Selo e ID verificados após análise de credenciais", j2Li2: "Destaque para visitas técnicas e consultoria online", j2Li3: "Ganhe por reservas: 70% para você, 30% Agrovision Group", j2Btn: "Candidatar-se a consultor",
-    medTitle: "Galeria e chat da comunidade", medSub: "Veja atualizações de campo e converse com outros agricultores.",
-    galTitle: "Galeria de Campo", galLoad: "Carregando atualizações...",
-    chatTitle: "Chat dos agricultores", chatLoad: "Carregando mensagens...",
-    chatNamePh: "Seu nome (ex. João - Kitale)", chatMsgPh: "Compartilhe uma dica agrícola ou faça uma pergunta", chatBtn: "Enviar mensagem",
-    footWa: "Conversar no WhatsApp", footTerms: "Termos e Condições", footAdmin: "Portal Admin",
-    themeDark: "Modo Escuro", themeLight: "Modo Claro",
-    cookieTitle: "Usamos cookies e cache",
-    cookieDesc: "Usamos cookies e cache local para lembrar seu idioma, tema e acelerar o carregamento dos registros agrícolas.",
-    cookieAccept: "Aceitar tudo", cookieEssential: "Apenas essenciais", cookieSettings: "Configurações de cookies"
+    slogan: "Conhecimento Que Cresce",
+    heroBadge: "Feito para Agricultores do Mundo Todo",
+    heroCta3: "Benefícios à Saúde",
+    svHealthTitle: "Benefícios nutricionais e de saúde das culturas",
+    svHealthSub: "Descubra as vitaminas, antioxidantes e benefícios para a saúde das principais lavouras.",
+    svHealthBtn: "Ver benefícios à saúde",
+    benefitsModalTitle: "Benefícios à Saúde das Culturas Agrícolas",
+    benefitsModalSub: "Cultivar alimentos nutritivos fortalece a saúde da família e valoriza sua colheita.",
+    connectTitle: "Conecte-se Conosco"
   },
   hi: {
-    slogan: "ज्ञान जो बढ़ता है", searchPlaceholder: "रिकॉर्ड, लेज़र, फसल गाइड, पशु चिकित्सक खोजें...",
-    searchBtn: "खोजें", loginBtn: "लॉग इन", joinBtn: "मुफ्त जुड़ें",
-    navHome: "होम", navLibrary: "PDF लाइब्रेरी", navRecords: "खेत के रिकॉर्ड",
-    navMoney: "वित्त और खाते", navCrops: "फ़सलें और मिट्टी", navServices: "सेवाएं",
-    navMarket: "बाज़ार", navGallery: "गैलरी और चैट", navHelp: "WhatsApp सहायता",
-    heroBadge: "पूर्वी अफ़्रीका के किसानों के लिए निर्मित",
-    heroTitle: "अपने खेत के रिकॉर्ड ऑनलाइन रखें और जानें कि खेती में मुनाफ़ा हो रहा है या नहीं",
-    heroSub: "किसी भी फ़ोन पर उत्पादन, स्वास्थ्य, मज़दूरी और लेखा रिकॉर्ड भरें और PDF में डाउनलोड करें। फ़सल गाइड और प्रिंट करने योग्य टेम्पलेट खरीदें।",
-    heroCta1: "खेत के रिकॉर्ड शुरू करें", heroCta2: "PDF लाइब्रेरी देखें",
-    q1Title: "खेत के रिकॉर्ड", q1Sub: "उत्पादन, स्वास्थ्य, मज़दूरी",
-    q2Title: "बिल और रसीदें", q2Sub: "बनाएं और PDF डाउनलोड करें",
-    q3Title: "लेखा बही", q3Sub: "लेज़र, कैश बुक, जर्नल",
-    q4Title: "वित्तीय विवरण", q4Sub: "लाभ-हानि, बैलेंस शीट",
-    libTitle: "PDF लाइब्रेरी", libSub: "व्यावहारिक फ़सल गाइड और प्रिंट करने योग्य रिकॉर्ड टेम्पलेट। एक बार भुगतान करें, तुरंत डाउनलोड करें।",
-    mpesaNote: "तुरंत M-Pesa और मोबाइल मनी भुगतान",
-    tagCrop: "फ़सल गाइड", tagLive: "पशुपालन गाइड", tagTemp: "प्रिंट करने योग्य टेम्पलेट",
-    p1Title: "टमाटर की खेती गाइड", p1Sub: "नर्सरी से कटाई तक, दूरी, पोषण, कीट और रोग प्रबंधन।",
-    p2Title: "मक्का और बीन गाइड", p2Sub: "बीज चयन, बुवाई, खाद योजना और कटाई के बाद भंडारण।",
-    p3Title: "डेयरी गाय प्रबंधन गाइड", p3Sub: "आहार तालिका, प्रजनन चक्र, दूध स्वच्छता और रोग नियंत्रण।",
-    p4Title: "खेत रिकॉर्ड टेम्पलेट पैक", p4Sub: "उत्पादन, स्वास्थ्य, मज़दूरी और बिक्री शीट, प्रिंट करने के लिए तैयार।",
-    buyPdf: "PDF खरीदें", seeAllGuides: "सभी गाइड और टेम्पलेट देखें",
-    recTitle: "ऑनलाइन रिकॉर्ड और खाते", recSub: "किसी भी फ़ोन या कंप्यूटर पर भरें। सहेजें, खोजें और PDF डाउनलोड करें।",
-    tagOps: "संचालन", tagMoney: "वित्त और खाते", tagGroup: "समूह वित्त",
-    r1Title: "खेत के रिकॉर्ड", r1Li1: "उत्पादन और उपज", r1Li2: "पशु और फ़सल स्वास्थ्य", r1Li3: "मज़दूरी और वेतन", r1Li4: "इनपुट और प्रजनन", r1Btn: "रिकॉर्ड खोलें",
-    r2Title: "वित्तीय दस्तावेज़", r2Li1: "ग्राहक बिल और विवरण", r2Li2: "भुगतान रसीद", r2Li3: "डिलीवरी नोट", r2Li4: "खरीद आदेश (LPO)", r2Btn: "दस्तावेज़ बनाएं",
-    r3Title: "लेखा बही", r3Li1: "कैश बुक", r3Li2: "सामान्य लेज़र", r3Li3: "जर्नल प्रविष्टियां", r3Li4: "इनपुट और उपज स्टॉक", r3Btn: "बही खोलें",
-    r4Title: "वित्तीय विवरण", s1Dt: "लाभ और हानि", s1Dd: "अवधि के लिए आय घटा खर्च", s2Dt: "बैलेंस शीट", s2Dd: "आपकी संपत्ति और देनदारियां", s3Dt: "नकदी विश्लेषण", s3Dd: "नकदी कहां से आई और कहां गई", r4Btn: "विवरण बनाएं",
-    r5Title: "टेबल बैंकिंग (Chama)", r5Li1: "सदस्य योगदान", r5Li2: "ऋण और पुनर्भुगतान", r5Li3: "जुर्माना और कल्याण", r5Li4: "बैठक के कार्यवृत्त", r5Btn: "टेबल बैंकिंग खोलें",
-    srvTitle: "फ़सलें, मिट्टी और स्थानीय सेवाएं", srvSub: "कृषि सलाह, विशेषज्ञ और आपके खेत के पास उपलब्ध उपकरण।",
-    sv1Title: "फ़सलें, मिट्टी का pH और ग्रीनहाउस", sv1Sub: "फ़सल गाइड, अम्लीय या क्षारीय मिट्टी सुधार और सफ़ेद परत हटाना।", sv1Btn: "कृषि सलाह देखें",
-    sv2Title: "ट्रैक्टर, पशु चिकित्सक और सलाहकार", sv2Sub: "ट्रैक्टर किराए पर लें या नज़दीकी पशु चिकित्सक और विस्तार अधिकारी बुक करें।", sv2Btn: "सेवाएं देखें",
-    sv3Title: "बाज़ार", sv3Sub: "मात्रा, स्थान और सीधे संपर्क के साथ उपज या इनपुट का विज्ञापन करें।", sv3Btn: "बाज़ार खोलें",
-    sv4Title: "किसानों के अनुभव", sv4Sub: "खेतों की सच्ची कहानियां, फ़सल सफलताएं और किसानों के अनुभव।", sv4Btn: "पढ़ें और साझा करें",
-    helpTitle: "हेल्पलाइन", helpSub: "रिकॉर्ड, M-Pesa भुगतान या डाउनलोड में समस्या है? WhatsApp या ईमेल पर संदेश भेजें।",
-    waSub: "समस्या का संदेश या फ़ोटो सीधे हमारी सहायता टीम को भेजें।", waBtn: "WhatsApp चैट खोलें",
-    emTitle: "ईमेल", emSub: "विस्तृत प्रश्नों के लिए। हम एक कार्यदिवस में उत्तर देते हैं।", emBtn: "ईमेल भेजें",
-    helpHours: "सहायता समय: सोमवार से शनिवार, सुबह 8:00 से शाम 6:00 बजे तक (पूर्वी अफ़्रीका समय)।",
-    joinTitle: "Agrovision Group से जुड़ें", joinSub: "नेटवर्क में भाग लेने का तरीका चुनें।",
-    tagFarmer: "किसानों के लिए", j1Title: "सदस्य (मुफ़्त पंजीकरण)", j1Li1: "फ़ोटो, क्रम संख्या और QR कोड वाला सदस्य ID कार्ड", j1Li2: "उपज विज्ञापन पोस्ट करें और कहानियां साझा करें", j1Li3: "समूह प्रशिक्षण और सामूहिक विपणन में शामिल हों", j1Btn: "मुफ़्त जुड़ें और ID पाएं",
-    tagPro: "पेशेवरों के लिए", j2Title: "सत्यापित सलाहकार या विशेषज्ञ", j2Li1: "योग्यता जांच के बाद सत्यापित बैज और ID", j2Li2: "खेत दौरों और ऑनलाइन सलाह के लिए सूचीबद्ध हों", j2Li3: "बुकिंग से कमाई: 70% आपको, 30% Agrovision Group को", j2Btn: "सलाहकार के रूप में आवेदन करें",
-    medTitle: "गैलरी और सामुदायिक चैट", medSub: "फ़ील्ड अपडेट देखें और अन्य किसानों से बातचीत करें।",
-    galTitle: "फ़ील्ड गैलरी", galLoad: "अपडेट लोड हो रहे हैं...",
-    chatTitle: "किसानों की चैट", chatLoad: "संदेश लोड हो रहे हैं...",
-    chatNamePh: "आपका नाम (जैसे जॉन - किताले)", chatMsgPh: "खेती की सलाह साझा करें या प्रश्न पूछें", chatBtn: "संदेश भेजें",
-    footWa: "WhatsApp पर बात करें", footTerms: "नियम और शर्तें", footAdmin: "एडमिन पोर्टल",
-    themeDark: "डार्क मोड", themeLight: "लाइट मोड",
-    cookieTitle: "हम कुकीज़ और कैश का उपयोग करते हैं",
-    cookieDesc: "हम आपकी भाषा, थीम याद रखने और आपके खेत के रिकॉर्ड तेज़ी से लोड करने के लिए कुकीज़ और कैश का उपयोग करते हैं।",
-    cookieAccept: "सभी स्वीकार करें", cookieEssential: "केवल आवश्यक", cookieSettings: "कुकी सेटिंग्स"
+    slogan: "ज्ञान जो बढ़ता है",
+    heroBadge: "दुनिया भर के किसानों के लिए निर्मित",
+    heroCta3: "फ़सलों के स्वास्थ्य लाभ",
+    svHealthTitle: "फ़सलों के स्वास्थ्य और पोषण लाभ",
+    svHealthSub: "प्रमुख फ़सलों के विटामिन, एंटीऑक्सीडेंट और दैनिक स्वास्थ्य लाभों के बारे में जानें।",
+    svHealthBtn: "स्वास्थ्य लाभ देखें",
+    benefitsModalTitle: "कृषि फ़सलों के स्वास्थ्य लाभ",
+    benefitsModalSub: "पोषक तत्वों से भरपूर फ़सलें उगाने से परिवार का स्वास्थ्य बेहतर होता है और बाज़ार में अच्छी कीमत मिलती है।",
+    connectTitle: "हमसे जुड़ें"
   },
   zh: {
-    slogan: "知识助农成长", searchPlaceholder: "搜索记录、账簿、作物指南、兽医...",
-    searchBtn: "搜索", loginBtn: "登录", joinBtn: "免费加入",
-    navHome: "首页", navLibrary: "PDF 资料库", navRecords: "农场记录",
-    navMoney: "财务与账目", navCrops: "作物与土壤", navServices: "服务",
-    navMarket: "集市", navGallery: "图库与聊天", navHelp: "WhatsApp 帮助",
-    heroBadge: "专为东非农户打造",
-    heroTitle: "在线保存农场记录，清楚掌握农场是否盈利",
-    heroSub: "在任何手机上填写生产、健康、劳工和会计记录，并下载为 PDF。购买作物种植指南和可打印模板。",
-    heroCta1: "开始记录农场", heroCta2: "浏览 PDF 资料库",
-    q1Title: "农场记录", q1Sub: "生产、健康、劳工",
-    q2Title: "发票与收据", q2Sub: "创建并下载 PDF",
-    q3Title: "会计账簿", q3Sub: "总账、现金日记账、日记账",
-    q4Title: "财务报表", q4Sub: "损益表、资产负债表",
-    libTitle: "PDF 资料库", libSub: "实用的作物种植指南和可打印记录模板。一次付费，立即下载。",
-    mpesaNote: "支持 M-Pesa 与移动支付即时结算",
-    tagCrop: "作物指南", tagLive: "畜牧指南", tagTemp: "可打印模板",
-    p1Title: "番茄种植指南", p1Sub: "从育苗到采收、株距、施肥、病虫害防治。",
-    p2Title: "玉米与豆类指南", p2Sub: "选种、播种、施肥计划与收获后储存。",
-    p3Title: "奶牛管理指南", p3Sub: "日粮配比、繁殖周期、挤奶卫生与疫病防控。",
-    p4Title: "农场记录模板包", p4Sub: "生产、健康、劳工与销售表格，随时可打印。",
-    buyPdf: "购买 PDF", seeAllGuides: "查看全部指南与模板",
-    recTitle: "在线记录与账目", recSub: "在手机或电脑上填写，随时保存、搜索并导出 PDF。",
-    tagOps: "运营管理", tagMoney: "财务与账目", tagGroup: "合作社财务",
-    r1Title: "农场记录", r1Li1: "生产与产量", r1Li2: "畜禽与作物健康", r1Li3: "劳工与工资", r1Li4: "农资投入与繁殖", r1Btn: "打开记录",
-    r2Title: "财务单据", r2Li1: "客户发票与对账单", r2Li2: "收款收据", r2Li3: "送货单", r2Li4: "采购订单 (LPO)", r2Btn: "创建单据",
-    r3Title: "会计账簿", r3Li1: "现金日记账", r3Li2: "总分类账", r3Li3: "日记账分录", r3Li4: "农资与农产品库存", r3Btn: "打开账簿",
-    r4Title: "财务报表", s1Dt: "损益表", s1Dd: "期间收入减去支出", s2Dt: "资产负债表", s2Dd: "资产、负债与所有者权益", s3Dt: "现金分析", s3Dd: "现金流入与流出", r4Btn: "生成报表",
-    r5Title: "互助储蓄会 (Chama)", r5Li1: "成员出资", r5Li2: "贷款与还款", r5Li3: "罚款与互助金", r5Li4: "会议纪要", r5Btn: "打开互助储蓄会",
-    srvTitle: "作物、土壤与本地服务", srvSub: "农艺指导，以及农场周边的专业人员与设备。",
-    sv1Title: "作物、土壤 pH 与温室", sv1Sub: "作物指南、改良酸性或碱性土壤、清理温室白霜。", sv1Btn: "探索农艺",
-    sv2Title: "拖拉机、兽医与顾问", sv2Sub: "租赁拖拉机与农具，或预约附近兽医与农技员。", sv2Btn: "浏览服务",
-    sv3Title: "集市", sv3Sub: "发布农产品或农资信息，注明数量、位置与联系方式。", sv3Btn: "打开集市",
-    sv4Title: "农户经验分享", sv4Sub: "来自各地农户的真实田间故事、丰收经验与心得。", sv4Btn: "阅读与分享",
-    helpTitle: "帮助热线", helpSub: "记录、M-Pesa 支付或下载遇到问题？通过 WhatsApp 或邮件联系我们。",
-    waSub: "将问题文字或照片直接发送给我们的客服团队。", waBtn: "打开 WhatsApp 聊天",
-    emTitle: "电子邮件", emSub: "适合详细咨询，我们将在一个工作日内回复。", emBtn: "发送邮件",
-    helpHours: "服务时间：周一至周六 8:00 - 18:00（东非时间）。",
-    joinTitle: "加入 Agrovision Group", joinSub: "选择您参与网络的方式。",
-    tagFarmer: "面向农户", j1Title: "会员（免费注册）", j1Li1: "含照片、编号和二维码的会员卡", j1Li2: "发布农产品广告并分享田间故事", j1Li3: "参加集体培训与联合销售", j1Btn: "免费加入并获取会员证",
-    tagPro: "面向专业人士", j2Title: "认证顾问或专家", j2Li1: "资质审核后获得认证徽章与编号", j2Li2: "入驻提供农场走访与在线咨询", j2Li3: "预约分成：70% 归您，30% 归 Agrovision Group", j2Btn: "申请成为顾问",
-    medTitle: "图库与社区聊天", medSub: "查看 Agrovision 田间动态，与其他农户交流经验。",
-    galTitle: "田间图库", galLoad: "正在加载动态...",
-    chatTitle: "农户聊天室", chatLoad: "正在加载消息...",
-    chatNamePh: "您的姓名（如 John - Kitale）", chatMsgPh: "分享种植技巧或提出问题", chatBtn: "发送消息",
-    footWa: "在 WhatsApp 聊天", footTerms: "条款与条件", footAdmin: "管理后台",
-    themeDark: "深色模式", themeLight: "浅色模式",
-    cookieTitle: "我们使用 Cookie 和缓存",
-    cookieDesc: "我们使用 Cookie 和本地缓存来记住您的语言、主题，并加快农场记录的加载速度。",
-    cookieAccept: "全部接受", cookieEssential: "仅限必要", cookieSettings: "Cookie 设置"
+    slogan: "知识助农成长",
+    heroBadge: "专为全球农户打造",
+    heroCta3: "作物健康益处",
+    svHealthTitle: "作物营养与健康益处",
+    svHealthSub: "了解常见粮食和经济作物的维生素、抗氧化物及日常健康益处。",
+    svHealthBtn: "查看健康益处",
+    benefitsModalTitle: "农作物的健康益处",
+    benefitsModalSub: "种植营养丰富的作物既能提升家庭健康，也能提高农产品的市场价值。",
+    connectTitle: "关注与联系我们"
   },
   de: {
-    slogan: "Wissen, Das Wächst", searchPlaceholder: "Aufzeichnungen, Hauptbuch, Anbauleitfäden, Tierärzte...",
-    searchBtn: "Suchen", loginBtn: "Anmelden", joinBtn: "Kostenlos beitreten",
-    navHome: "Startseite", navLibrary: "PDF-Bibliothek", navRecords: "Betriebsdaten",
-    navMoney: "Finanzen & Konten", navCrops: "Pflanzen & Boden", navServices: "Dienste",
-    navMarket: "Marktplatz", navGallery: "Galerie & Chat", navHelp: "WhatsApp-Hilfe",
-    heroBadge: "Für Landwirte in Ostafrika entwickelt",
-    heroTitle: "Führen Sie Ihre Betriebsdaten online und prüfen Sie Ihre Rentabilität",
-    heroSub: "Erfassen Sie Produktions-, Gesundheits-, Arbeits- und Buchhaltungsdaten auf jedem Smartphone und laden Sie sie als PDF herunter.",
-    heroCta1: "Betriebsdaten starten", heroCta2: "PDF-Bibliothek ansehen",
-    q1Title: "Betriebsdaten", q1Sub: "Produktion, Gesundheit, Arbeit",
-    q2Title: "Rechnungen & Belege", q2Sub: "Erstellen und als PDF laden",
-    q3Title: "Buchführungsbücher", q3Sub: "Hauptbuch, Kasse, Journal",
-    q4Title: "Finanzberichte", q4Sub: "Gewinn & Verlust, Bilanz",
-    libTitle: "PDF-Bibliothek", libSub: "Praxisnahe Anbauleitfäden und druckbare Vorlagen. Einmal zahlen, sofort laden.",
-    mpesaNote: "Sofortige Zahlung per M-Pesa & Mobile Money",
-    tagCrop: "Anbauleitfaden", tagLive: "Tierhaltungsleitfaden", tagTemp: "Druckvorlage",
-    p1Title: "Leitfaden Tomatenanbau", p1Sub: "Von Aussaat bis Ernte, Pflanzabstand, Düngung, Schädlinge und Krankheiten.",
-    p2Title: "Leitfaden Mais & Bohnen", p2Sub: "Saatgutwahl, Aussaat, Düngeplan und Lagerung nach der Ernte.",
-    p3Title: "Leitfaden Milchviehhaltung", p3Sub: "Fütterungspläne, Zuchtzyklen, Milchhygiene und Gesundheitsvorsorge.",
-    p4Title: "Vorlagenpaket Betriebsdaten", p4Sub: "Produktions-, Gesundheits-, Arbeits- und Verkaufsbögen zum Ausdrucken.",
-    buyPdf: "PDF kaufen", seeAllGuides: "Alle Leitfäden und Vorlagen",
-    recTitle: "Online-Daten und Buchhaltung", recSub: "Auf Smartphone oder PC ausfüllen, speichern, suchen und als PDF laden.",
-    tagOps: "Betrieb", tagMoney: "Finanzen & Konten", tagGroup: "Gruppenfinanzen",
-    r1Title: "Betriebsdaten", r1Li1: "Produktion & Erträge", r1Li2: "Tier- & Pflanzengesundheit", r1Li3: "Arbeitskräfte & Löhne", r1Li4: "Betriebsmittel & Zucht", r1Btn: "Daten öffnen",
-    r2Title: "Finanzdokumente", r2Li1: "Kundenrechnung & Kontoauszug", r2Li2: "Zahlungsbeleg", r2Li3: "Lieferschein", r2Li4: "Bestellung (LPO)", r2Btn: "Dokument erstellen",
-    r3Title: "Buchführungsbücher", r3Li1: "Kassenbuch", r3Li2: "Hauptbuch", r3Li3: "Journalbuchungen", r3Li4: "Betriebsmittel- & Erntebestand", r3Btn: "Bücher öffnen",
-    r4Title: "Finanzberichte", s1Dt: "Gewinn und Verlust", s1Dd: "Erträge abzüglich Aufwendungen", s2Dt: "Bilanz", s2Dd: "Vermögen, Schulden und Eigenkapital", s3Dt: "Cashflow-Analyse", s3Dd: "Mittelzuflüsse und -abflüsse", r4Btn: "Berichte erstellen",
-    r5Title: "Gruppensparen (Chama)", r5Li1: "Mitgliederbeiträge", r5Li2: "Kredite & Rückzahlungen", r5Li3: "Strafen & Sozialfonds", r5Li4: "Sitzungsprotokolle", r5Btn: "Gruppensparen öffnen",
-    srvTitle: "Pflanzen, Boden und lokale Dienste", srvSub: "Agrarberatung, Fachleute und Technik in Hofnähe.",
-    sv1Title: "Pflanzen, Boden-pH & Gewächshäuser", sv1Sub: "Anbauleitfäden, saure oder alkalische Böden regulieren, weiße Krusten entfernen.", sv1Btn: "Agronomie entdecken",
-    sv2Title: "Traktoren, Tierärzte & Berater", sv2Sub: "Traktoren mieten oder Tierärzte und Berater in Ihrer Nähe buchen.", sv2Btn: "Dienste ansehen",
-    sv3Title: "Marktplatz", sv3Sub: "Ernte oder Betriebsmittel mit Menge, Ort und Direktkontakt anbieten.", sv3Btn: "Marktplatz öffnen",
-    sv4Title: "Erfahrungen von Landwirten", sv4Sub: "Echte Praxisberichte, Ernteerfolge und Tipps aus der Region.", sv4Btn: "Lesen & teilen",
-    helpTitle: "Hilfe-Center", helpSub: "Fragen zu Daten, M-Pesa-Zahlung oder Download? Schreiben Sie uns per WhatsApp oder E-Mail.",
-    waSub: "Nachricht oder Foto des Problems direkt an unser Support-Team senden.", waBtn: "WhatsApp-Chat öffnen",
-    emTitle: "E-Mail", emSub: "Für ausführlichere Fragen. Antwort innerhalb eines Werktags.", emBtn: "E-Mail senden",
-    helpHours: "Supportzeiten: Montag bis Samstag, 8:00 bis 18:00 Uhr (Ostafrikanische Zeit).",
-    joinTitle: "Agrovision Group beitreten", joinSub: "Wählen Sie Ihre Rolle im Netzwerk.",
-    tagFarmer: "Für Landwirte", j1Title: "Mitglied (kostenlose Registrierung)", j1Li1: "Mitgliedsausweis mit Foto, Seriennummer und QR-Code", j1Li2: "Angebote einstellen und Erfahrungsberichte teilen", j1Li3: "An Schulungen und gemeinsamer Vermarktung teilnehmen", j1Btn: "Kostenlos beitreten & Ausweis erhalten",
-    tagPro: "Für Fachkräfte", j2Title: "Geprüfter Berater oder Spezialist", j2Li1: "Verifiziertes Abzeichen und ID nach Nachweisprüfung", j2Li2: "Listung für Hofbesuche und Online-Beratung", j2Li3: "Verdienst bei Buchungen: 70 % an Sie, 30 % Agrovision Group", j2Btn: "Als Berater bewerben",
-    medTitle: "Galerie und Community-Chat", medSub: "Aktuelle Feldeindrücke ansehen und mit anderen Landwirten chatten.",
-    galTitle: "Feldgalerie", galLoad: "Updates werden geladen...",
-    chatTitle: "Bauern-Chat", chatLoad: "Nachrichten werden geladen...",
-    chatNamePh: "Ihr Name (z. B. John - Kitale)", chatMsgPh: "Tipp teilen oder Frage stellen", chatBtn: "Nachricht senden",
-    footWa: "Auf WhatsApp chatten", footTerms: "Allgemeine Geschäftsbedingungen", footAdmin: "Admin-Portal",
-    themeDark: "Dunkelmodus", themeLight: "Hellmodus",
-    cookieTitle: "Wir verwenden Cookies und Cache",
-    cookieDesc: "Wir nutzen Cookies und lokalen Cache, um Ihre Sprache und Ihr Design zu speichern und Seiten schneller zu laden.",
-    cookieAccept: "Alle akzeptieren", cookieEssential: "Nur notwendige", cookieSettings: "Cookie-Einstellungen"
+    slogan: "Wissen, Das Wächst",
+    heroBadge: "Für Landwirte Weltweit Entwickelt",
+    heroCta3: "Gesundheitsvorteile",
+    svHealthTitle: "Gesundheits- & Nährwertvorteile von Nutzpflanzen",
+    svHealthSub: "Entdecken Sie Vitamine, Antioxidantien und gesundheitliche Vorteile wichtiger Kulturpflanzen.",
+    svHealthBtn: "Gesundheitsvorteile ansehen",
+    benefitsModalTitle: "Gesundheitsvorteile von Nutzpflanzen",
+    benefitsModalSub: "Nährstoffreiche Pflanzen stärken die Gesundheit und steigern den Marktwert Ihrer Ernte.",
+    connectTitle: "Vernetzen Sie sich mit uns"
   },
   ru: {
-    slogan: "Знания, Которые Растут", searchPlaceholder: "Поиск записей, книги учета, руководств, ветеринаров...",
-    searchBtn: "Найти", loginBtn: "Войти", joinBtn: "Вступить бесплатно",
-    navHome: "Главная", navLibrary: "PDF-библиотека", navRecords: "Учет хозяйства",
-    navMoney: "Финансы и учет", navCrops: "Культуры и почва", navServices: "Услуги",
-    navMarket: "Маркетплейс", navGallery: "Галерея и чат", navHelp: "Помощь WhatsApp",
-    heroBadge: "Создано для фермеров Восточной Африки",
-    heroTitle: "Ведите учет хозяйства онлайн и знайте, приносит ли ферма прибыль",
-    heroSub: "Заполняйте записи о производстве, здоровье, труде и бухгалтерии с любого телефона и скачивайте в PDF. Покупайте руководства и шаблоны.",
-    heroCta1: "Начать учет хозяйства", heroCta2: "Открыть PDF-библиотеку",
-    q1Title: "Учет хозяйства", q1Sub: "Производство, здоровье, труд",
-    q2Title: "Счета и чеки", q2Sub: "Создание и загрузка PDF",
-    q3Title: "Бухгалтерские книги", q3Sub: "Главная книга, касса, журнал",
-    q4Title: "Финансовые отчеты", q4Sub: "Прибыль и убытки, баланс",
-    libTitle: "PDF-библиотека", libSub: "Практические руководства и шаблоны для печати. Оплатите один раз и скачайте сразу.",
-    mpesaNote: "Мгновенная оплата через M-Pesa и Mobile Money",
-    tagCrop: "Руководство по культурам", tagLive: "Руководство по животноводству", tagTemp: "Шаблон для печати",
-    p1Title: "Руководство по выращиванию томатов", p1Sub: "От рассады до сбора урожая, схемы посадки, питание, вредители и болезни.",
-    p2Title: "Руководство по кукурузе и бобам", p2Sub: "Выбор семян, посев, план удобрений и хранение после уборки.",
-    p3Title: "Руководство по молочному скоту", p3Sub: "Рационы кормления, циклы воспроизводства, гигиена молока и здоровье.",
-    p4Title: "Набор шаблонов учета хозяйства", p4Sub: "Листы производства, здоровья, труда и продаж, готовые к печати.",
-    buyPdf: "Купить PDF", seeAllGuides: "Все руководства и шаблоны",
-    recTitle: "Онлайн-записи и бухгалтерия", recSub: "Заполняйте с телефона или ПК, сохраняйте, ищите и скачивайте в PDF.",
-    tagOps: "Операции", tagMoney: "Финансы и учет", tagGroup: "Групповые финансы",
-    r1Title: "Учет хозяйства", r1Li1: "Производство и урожайность", r1Li2: "Здоровье животных и растений", r1Li3: "Труд и зарплата", r1Li4: "Ресурсы и разведение", r1Btn: "Открыть записи",
-    r2Title: "Финансовые документы", r2Li1: "Счет и выписка клиента", r2Li2: "Квитанция об оплате", r2Li3: "Накладная", r2Li4: "Заказ на поставку (LPO)", r2Btn: "Создать документ",
-    r3Title: "Бухгалтерские книги", r3Li1: "Кассовая книга", r3Li2: "Главная книга", r3Li3: "Журнальные проводки", r3Li4: "Склад ресурсов и урожая", r3Btn: "Открыть книги",
-    r4Title: "Финансовые отчеты", s1Dt: "Прибыли и убытки", s1Dd: "Доходы минус расходы за период", s2Dt: "Бухгалтерский баланс", s2Dd: "Активы, обязательства и капитал", s3Dt: "Анализ денежных средств", s3Dd: "Поступления и выплаты", r4Btn: "Сформировать отчеты",
-    r5Title: "Групповая касса (Chama)", r5Li1: "Взносы участников", r5Li2: "Займы и погашения", r5Li3: "Штрафы и взаимопомощь", r5Li4: "Протоколы встреч", r5Btn: "Открыть групповую кассу",
-    srvTitle: "Культуры, почва и местные услуги", srvSub: "Агрономические советы, специалисты и техника рядом с хозяйством.",
-    sv1Title: "Культуры, pH почвы и теплицы", sv1Sub: "Руководства, раскисление или снижение щелочности почв, удаление белого налета.", sv1Btn: "Изучить агрономию",
-    sv2Title: "Тракторы, ветеринары и консультанты", sv2Sub: "Аренда тракторов или запись к ветеринарам и агрономам поблизости.", sv2Btn: "Смотреть услуги",
-    sv3Title: "Маркетплейс", sv3Sub: "Размещайте объявления об урожае или ресурсах с объемом и контактами.", sv3Btn: "Открыть маркетплейс",
-    sv4Title: "Опыт фермеров", sv4Sub: "Реальные истории с полей, успехи урожая и советы коллег.", sv4Btn: "Читать и делиться",
-    helpTitle: "Служба поддержки", helpSub: "Возникли вопросы с записями, M-Pesa или загрузкой? Напишите в WhatsApp или на почту.",
-    waSub: "Отправьте сообщение или фото проблемы напрямую в службу поддержки.", waBtn: "Открыть чат WhatsApp",
-    emTitle: "Электронная почта", emSub: "Для подробных вопросов. Отвечаем в течение одного рабочего дня.", emBtn: "Отправить письмо",
-    helpHours: "Часы работы: пн–сб, с 8:00 до 18:00 (время Восточной Африки).",
-    joinTitle: "Присоединиться к Agrovision Group", joinSub: "Выберите формат участия в сообществе.",
-    tagFarmer: "Фермерам", j1Title: "Участник (бесплатная регистрация)", j1Li1: "Карта участника с фото, номером и QR-кодом", j1Li2: "Публикация объявлений и рассказов с полей", j1Li3: "Участие в обучении и совместных продажах", j1Btn: "Вступить бесплатно и получить ID",
-    tagPro: "Специалистам", j2Title: "Проверенный консультант или эксперт", j2Li1: "Значок и ID после проверки квалификации", j2Li2: "Размещение для выездов и онлайн-консультаций", j2Li3: "Доход с бронирований: 70% вам, 30% Agrovision Group", j2Btn: "Подать заявку консультанта",
-    medTitle: "Галерея и чат сообщества", medSub: "Смотрите новости с полей и общайтесь с другими фермерами.",
-    galTitle: "Полевая галерея", galLoad: "Загрузка обновлений...",
-    chatTitle: "Чат фермеров", chatLoad: "Загрузка сообщений...",
-    chatNamePh: "Ваше имя (напр. Джон - Китале)", chatMsgPh: "Поделитесь советом или задайте вопрос", chatBtn: "Отправить сообщение",
-    footWa: "Написать в WhatsApp", footTerms: "Условия использования", footAdmin: "Портал администратора",
-    themeDark: "Темная тема", themeLight: "Светлая тема",
-    cookieTitle: "Мы используем файлы cookie и кэш",
-    cookieDesc: "Мы используем cookie и локальный кэш для сохранения языка, темы и ускорения загрузки записей.",
-    cookieAccept: "Принять все", cookieEssential: "Только необходимые", cookieSettings: "Настройки cookie"
+    slogan: "Знания, Которые Растут",
+    heroBadge: "Создано для фермеров по всему миру",
+    heroCta3: "Польза культур для здоровья",
+    svHealthTitle: "Польза культур для здоровья и питания",
+    svHealthSub: "Узнайте о витаминах, антиоксидантах и пользе основных сельскохозяйственных культур.",
+    svHealthBtn: "Смотреть пользу для здоровья",
+    benefitsModalTitle: "Польза сельскохозяйственных культур для здоровья",
+    benefitsModalSub: "Выращивание питательных культур укрепляет здоровье семьи и повышает рыночную ценность урожая.",
+    connectTitle: "Присоединяйтесь к нам"
   },
   ja: {
-    slogan: "成長につながる知識", searchPlaceholder: "記録、元帳、作物ガイド、獣医師を検索...",
-    searchBtn: "検索", loginBtn: "ログイン", joinBtn: "無料参加",
-    navHome: "ホーム", navLibrary: "PDFライブラリ", navRecords: "農場記録",
-    navMoney: "資金・会計", navCrops: "作物・土壌", navServices: "サービス",
-    navMarket: "マーケット", navGallery: "ギャラリー・チャット", navHelp: "WhatsAppヘルプ",
-    heroBadge: "東アフリカの農家のために開発",
-    heroTitle: "農場記録をオンラインで管理し、利益が出ているかを確認しましょう",
-    heroSub: "生産、健康、労務、会計の記録をスマホで入力してPDFでダウンロード。作物栽培ガイドや印刷用テンプレートも購入できます。",
-    heroCta1: "農場記録を始める", heroCta2: "PDFライブラリを見る",
-    q1Title: "農場記録", q1Sub: "生産・健康・労務",
-    q2Title: "請求書・領収書", q2Sub: "作成してPDFダウンロード",
-    q3Title: "会計帳簿", q3Sub: "総勘定元帳・現金出納帳・仕訳帳",
-    q4Title: "財務諸表", q4Sub: "損益計算書・貸借対照表",
-    libTitle: "PDFライブラリ", libSub: "実践的な作物栽培ガイドと印刷用テンプレート。一度の支払いで即時ダウンロード。",
-    mpesaNote: "M-Pesa・モバイルマネー即時決済対応",
-    tagCrop: "作物ガイド", tagLive: "畜産ガイド", tagTemp: "印刷テンプレート",
-    p1Title: "トマト栽培ガイド", p1Sub: "育苗から収穫まで、株間、施肥、病害虫対策を解説。",
-    p2Title: "トウモロコシ・豆類ガイド", p2Sub: "種子選び、播種、施肥計画、収穫後貯蔵の方法。",
-    p3Title: "乳牛管理ガイド", p3Sub: "飼料給与、繁殖サイクル、搾乳衛生、疾病管理。",
-    p4Title: "農場記録テンプレートパック", p4Sub: "生産、健康、労務、販売シートを印刷してすぐ使えます。",
-    buyPdf: "PDFを購入", seeAllGuides: "すべてのガイドとテンプレートを見る",
-    recTitle: "オンライン記録と会計", recSub: "スマホやPCから入力し、保存・検索してPDFで出力できます。",
-    tagOps: "業務管理", tagMoney: "資金・会計", tagGroup: "グループ金融",
-    r1Title: "農場記録", r1Li1: "生産と収穫量", r1Li2: "家畜・作物の健康", r1Li3: "労務と賃金", r1Li4: "資材と繁殖", r1Btn: "記録を開く",
-    r2Title: "財務書類", r2Li1: "顧客請求書・明細書", r2Li2: "入金領収書", r2Li3: "納品書", r2Li4: "発注書 (LPO)", r2Btn: "書類を作成",
-    r3Title: "会計帳簿", r3Li1: "現金出納帳", r3Li2: "総勘定元帳", r3Li3: "仕訳帳", r3Li4: "資材・収穫物在庫", r3Btn: "帳簿を開く",
-    r4Title: "財務諸表", s1Dt: "損益計算書", s1Dd: "一定期間の収入から費用を差し引いた損益", s2Dt: "貸借対照表", s2Dd: "資産・負債・純資産の状況", s3Dt: "資金分析", s3Dd: "現金の入出金内訳", r4Btn: "財務諸表を作成",
-    r5Title: "共同積立グループ (Chama)", r5Li1: "メンバー拠出金", r5Li2: "貸付と返済", r5Li3: "罰金と福祉基金", r5Li4: "会議議事録", r5Btn: "共同積立を開く",
-    srvTitle: "作物・土壌・地域サービス", srvSub: "営農アドバイスや、農場近くの専門家・農機具情報。",
-    sv1Title: "作物・土壌pH・温室管理", sv1Sub: "栽培ガイド、酸性・アルカリ性土壌の改善、温室の白い皮膜除去。", sv1Btn: "営農情報を探す",
-    sv2Title: "トラクター・獣医師・コンサルタント", sv2Sub: "トラクターのレンタルや、近くの獣医師・普及員の予約。", sv2Btn: "サービスを見る",
-    sv3Title: "マーケット", sv3Sub: "数量、地域、連絡先を添えて農産物や資材を出品・検索。", sv3Btn: "マーケットを開く",
-    sv4Title: "農家の体験談", sv4Sub: "各地の農家のリアルな現場ストーリーや収穫の工夫。", sv4Btn: "読む・投稿する",
-    helpTitle: "ヘルプライン", helpSub: "記録、M-Pesa決済、ダウンロードでお困りですか？WhatsAppまたはメールでご連絡ください。",
-    waSub: "メッセージや問題の写真をサポートデスクへ直接送信できます。", waBtn: "WhatsAppチャットを開く",
-    emTitle: "メール", emSub: "詳しいご質問はこちら。1営業日以内に返信いたします。", emBtn: "メールを送る",
-    helpHours: "対応時間：月曜〜土曜 8:00〜18:00（東アフリカ時間）。",
-    joinTitle: "Agrovision Groupに参加する", joinSub: "ネットワークへの参加方法をお選びください。",
-    tagFarmer: "農家向け", j1Title: "メンバー（無料登録）", j1Li1: "写真・シリアル番号・QRコード付きメンバーIDカード", j1Li2: "農産物広告の掲載と体験談の共有", j1Li3: "グループ研修や共同販売への参加", j1Btn: "無料登録してIDを取得",
-    tagPro: "専門家向け", j2Title: "認定コンサルタント・専門家", j2Li1: "資格審査後の認定バッジとID付与", j2Li2: "農場訪問やオンライン相談への掲載", j2Li3: "予約収益配分：ご本人70%、Agrovision Group 30%", j2Btn: "コンサルタントに応募",
-    medTitle: "ギャラリーとコミュニティチャット", medSub: "現地の最新情報を見て、他の農家とチャットで交流しましょう。",
-    galTitle: "フィールドギャラリー", galLoad: "最新情報を読み込み中...",
-    chatTitle: "農家チャット", chatLoad: "メッセージを読み込み中...",
-    chatNamePh: "お名前（例：ジョン - キタレ）", chatMsgPh: "農業のコツを共有するか質問を入力してください", chatBtn: "メッセージを送信",
-    footWa: "WhatsAppで相談", footTerms: "利用規約", footAdmin: "管理者ポータル",
-    themeDark: "ダークモード", themeLight: "ライトモード",
-    cookieTitle: "Cookieとキャッシュを使用しています",
-    cookieDesc: "言語やテーマの設定を記憶し、農場記録の読み込みを高速化するためにCookieとキャッシュを使用します。",
-    cookieAccept: "すべて受け入れる", cookieEssential: "必須のみ", cookieSettings: "Cookie設定"
+    slogan: "成長につながる知識",
+    heroBadge: "世界中の農家のために開発",
+    heroCta3: "作物の健康効果",
+    svHealthTitle: "作物の健康・栄養効果",
+    svHealthSub: "主要作物や換金作物が持つビタミン、抗酸化物質、日々の健康効果をご紹介します。",
+    svHealthBtn: "健康効果を見る",
+    benefitsModalTitle: "農作物の健康効果",
+    benefitsModalSub: "栄養価の高い作物を育てることで、家族の健康を守り、収穫物の市場価値を高めることができます。",
+    connectTitle: "SNSでつながる"
   }
 };
 
@@ -990,9 +745,7 @@ async function enableSiteCache() {
   try {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(["./", "index.html"]);
-  } catch (e) {
-    // Ignore if blocked by file:// or offline mode
-  }
+  } catch (e) {}
 }
 
 async function clearSiteCache() {
@@ -1198,6 +951,7 @@ chatForm.addEventListener("submit", async e => {
 
 <script>
 const INDEX = [
+ ["Crop health benefits","Vitamins, nutrition, and medicinal value of farm crops","#crop-health","crop health benefits nutrition vitamins moringa tomato kale avocado"],
  ["Helpline","Chat with our support team on WhatsApp or email","#helpline","help helpline support contact whatsapp email"],
  ["Table banking","Group savings, loans and contributions","records.html#table-banking","table banking chama savings loans group contributions welfare"],
  ["Gallery and community chat","Chat with farmers and share experiences","#media","gallery chat community experience share photos"],
@@ -1269,7 +1023,10 @@ document.addEventListener("click", e => {
   if (!e.target.closest(".search")) closeSearch();
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeSearch();
+  if (e.key === "Escape") {
+    closeSearch();
+    closeBenefitsModal();
+  }
 });
 </script>
 </body>
