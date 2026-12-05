@@ -39,8 +39,8 @@ nav a.help{background:var(--help);font-weight:700}
 .sub{color:var(--mute);font-size:.92rem;margin-bottom:14px}
 
 label{display:block;font-size:.84rem;font-weight:600;color:var(--mute);margin-top:10px}
-input{width:100%;padding:11px 12px;margin-top:5px;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.95rem;background:var(--bg)}
-input:focus{border-color:var(--leaf);background:#fff;outline:none}
+input,select{width:100%;padding:11px 12px;margin-top:5px;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.95rem;background:var(--bg)}
+input:focus,select:focus{border-color:var(--leaf);background:#fff;outline:none}
 
 .btn{width:100%;padding:11px 16px;margin-top:14px;border:0;border-radius:8px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:background .15s}
 .btn-g{background:var(--leaf);color:#fff}.btn-g:hover:not(:disabled){background:var(--leaf2)}
@@ -59,6 +59,7 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 .media-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
 .media-meta a{color:var(--leaf2);font-size:.82rem;text-decoration:none;word-break:break-all}
 .media-meta a:hover{text-decoration:underline}
+.badge{display:inline-block;background:var(--mint);color:var(--deep);font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .delete-btn{background:var(--help);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:700;font-size:.82rem;cursor:pointer;flex:none}
 .delete-btn:hover{background:var(--help-d)}
 
@@ -90,7 +91,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
   <!-- LOGIN BOX -->
   <div id="login-box" class="card">
     <h2>Agrovision Admin Login</h2>
-    <p class="sub">Sign in with your administrator email and password to upload and manage website photos and videos.</p>
+    <p class="sub">Sign in with your administrator email and password to upload and manage website photos, videos, and PDF manuals.</p>
     <label for="email">Admin Email</label>
     <input type="email" id="email" placeholder="admin@agrovision.org" autocomplete="username" />
     <label for="password">Admin Password</label>
@@ -103,23 +104,31 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
   <div id="upload-box" class="card gold hidden">
     <div class="flex" style="margin-bottom:8px">
       <div>
-        <h2 style="margin-bottom:2px">Upload Photo or Video</h2>
+        <h2 style="margin-bottom:2px">Upload Photo, Video, or PDF</h2>
         <p class="sub" style="margin-bottom:0">Signed in as <strong id="admin-user-email"></strong></p>
       </div>
       <button type="button" id="logout-btn" class="btn btn-m" style="width:auto;margin-top:0;padding:8px 14px;font-size:.88rem">Log Out</button>
     </div>
 
-    <label for="title">Caption or Title</label>
-    <input type="text" id="title" placeholder="e.g., Greenhouse Tomatoes in Kitale" />
+    <label for="section-select">Website Section / Topic</label>
+    <select id="section-select">
+      <option value="Tomato Production">Tomato Production</option>
+      <option value="General Media">General Media</option>
+      <option value="Crops & Soil">Crops &amp; Soil</option>
+      <option value="Farm Records">Farm Records</option>
+    </select>
 
-    <label for="file-input">Photo or Video File</label>
-    <input type="file" id="file-input" accept="image/*,video/*" />
+    <label for="title">Caption, Title, or Manual Name</label>
+    <input type="text" id="title" placeholder="e.g., Complete Tomato Production & Value Addition Manual" />
+
+    <label for="file-input">Photo, Video, or PDF File</label>
+    <input type="file" id="file-input" accept="image/*,video/*,.pdf,application/pdf" />
 
     <button type="button" id="upload-btn" class="btn btn-a">Upload to Agrovision</button>
     <p id="status" class="status"></p>
 
     <hr />
-    <h3>Manage Uploaded Media</h3>
+    <h3>Manage Uploaded Media &amp; Manuals</h3>
     <div id="admin-media-list"><p class="sub">No media loaded yet.</p></div>
   </div>
 
@@ -203,14 +212,27 @@ logoutBtn.onclick = async () => {
   }
 };
 
+function detectResourceType(file) {
+  const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+  if (isPdf) {
+    return { cloudinaryEndpointType: "auto", savedType: "pdf" };
+  }
+  if (file.type.startsWith("video/")) {
+    return { cloudinaryEndpointType: "video", savedType: "video" };
+  }
+  return { cloudinaryEndpointType: "image", savedType: "image" };
+}
+
 uploadBtn.onclick = async () => {
   const fileInput = document.getElementById("file-input");
   const titleInput = document.getElementById("title");
+  const sectionInput = document.getElementById("section-select");
   const file = fileInput.files && fileInput.files[0];
   const title = titleInput.value.trim();
+  const section = sectionInput.value;
 
   if (!file) {
-    alert("Please choose a photo or video first.");
+    alert("Please choose a photo, video, or PDF first.");
     return;
   }
 
@@ -220,12 +242,12 @@ uploadBtn.onclick = async () => {
   statusEl.textContent = "Uploading to cloud... please wait.";
 
   try {
-    const resourceType = file.type.startsWith("video/") ? "video" : "image";
+    const { cloudinaryEndpointType, savedType } = detectResourceType(file);
     const formData = new FormData();
     formData.append("file", file);
     formData.append("upload_preset", UPLOAD_PRESET);
 
-    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${resourceType}/upload`, {
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${cloudinaryEndpointType}/upload`, {
       method: "POST",
       body: formData
     });
@@ -235,15 +257,21 @@ uploadBtn.onclick = async () => {
       throw new Error(data.error?.message || "Cloudinary upload failed");
     }
 
+    const defaultTitle = savedType === "pdf"
+      ? file.name.replace(/\.pdf$/i, "")
+      : "Agrovision Update";
+
     await addDoc(collection(db, "media"), {
-      title: title || "Agrovision Update",
+      title: title || defaultTitle,
       url: data.secure_url,
-      type: resourceType,
+      type: savedType,
+      section: section,
+      fileName: file.name,
       createdAt: serverTimestamp()
     });
 
     statusEl.style.color = "var(--leaf2)";
-    statusEl.textContent = "Success! Your " + resourceType + " is now uploaded.";
+    statusEl.textContent = "Success! Your " + savedType + " is now uploaded under " + section + ".";
     titleInput.value = "";
     fileInput.value = "";
     await loadAdminList();
@@ -281,6 +309,14 @@ async function loadAdminList() {
       strong.textContent = item.title || "Agrovision Update";
       titleLine.appendChild(strong);
       titleLine.appendChild(document.createTextNode(" (" + (item.type || "media") + ")"));
+
+      if (item.section) {
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = item.section;
+        titleLine.appendChild(badge);
+      }
+
       meta.appendChild(titleLine);
 
       if (item.url) {
