@@ -144,6 +144,9 @@ html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);paddi
 #gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 #gallery div{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
 #gallery img,#gallery video{width:100%;height:190px;object-fit:cover;display:block}
+#gallery .pdf-tile{height:190px;background:linear-gradient(135deg,#0e3b25 0%,#1f7a3d 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;gap:8px}
+#gallery .pdf-tile span{background:var(--maize);color:#1a1400;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px}
+#gallery .pdf-tile a{color:#fff;font-weight:700;font-size:.86rem;text-decoration:underline}
 #gallery h3{font-size:.95rem;padding:10px 12px;color:var(--ink);font-family:'Inter',sans-serif}
 .chat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
 #chatLog{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;padding-right:4px}
@@ -289,9 +292,9 @@ html[dir="rtl"] .fab{right:auto;left:18px}
     <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
   </div>
   <div class="grid">
-    <div class="card">
-      <div><span class="tag" data-i18n="tagCrop">Crop guide</span><h3 data-i18n="p1Title">Tomato growing guide</h3><p data-i18n="p1Sub">Nursery to harvest, spacing, feeding, pests and diseases.</p></div>
-      <div class="card-foot"><span class="price">200 KES</span><a class="btn btn-g" href="library.html#tomato" data-i18n="buyPdf">Buy PDF</a></div>
+    <div class="card" id="tomato-guide-card">
+      <div><span class="tag" data-i18n="tagCrop">Crop guide</span><h3 id="tomato-guide-title" data-i18n="p1Title">Tomato growing guide</h3><p id="tomato-guide-desc" data-i18n="p1Sub">Nursery to harvest, spacing, feeding, pests and diseases.</p></div>
+      <div class="card-foot"><span class="price">200 KES</span><a id="tomato-guide-link" class="btn btn-g" href="library.html#tomato" data-i18n="buyPdf">Buy PDF</a></div>
     </div>
     <div class="card">
       <div><span class="tag" data-i18n="tagCrop">Crop guide</span><h3 data-i18n="p2Title">Maize and bean guide</h3><p data-i18n="p2Sub">Seed choice, planting, fertiliser plan and post-harvest storage.</p></div>
@@ -878,15 +881,44 @@ try {
       const url = it.url || it.imageUrl || it.fileUrl || it.secure_url;
       if (!url) return;
       const title = it.title || it.name || "Agrovision update";
+      const isPdf = it.type === "pdf" || /\.pdf(\?|$)/i.test(url);
       const isVideo = it.type === "video" || /\.(mp4|webm|ogg)$/i.test(url);
+
+      if (isPdf && it.section === "Tomato Production") {
+        const titleEl = document.getElementById("tomato-guide-title");
+        const linkEl = document.getElementById("tomato-guide-link");
+        if (titleEl) titleEl.textContent = title;
+        if (linkEl) {
+          linkEl.href = url;
+          linkEl.target = "_blank";
+          linkEl.rel = "noopener";
+          linkEl.textContent = "Download PDF";
+        }
+      }
+
       const card = document.createElement("div");
-      const m = document.createElement(isVideo ? "video" : "img");
-      m.src = url;
-      if (isVideo) { m.controls = true; m.preload = "metadata"; }
-      else { m.alt = title; m.loading = "lazy"; }
+      if (isPdf) {
+        const tile = document.createElement("div");
+        tile.className = "pdf-tile";
+        const badge = document.createElement("span");
+        badge.textContent = it.section || "PDF Guide";
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "Open / Download PDF";
+        tile.append(badge, a);
+        card.appendChild(tile);
+      } else {
+        const m = document.createElement(isVideo ? "video" : "img");
+        m.src = url;
+        if (isVideo) { m.controls = true; m.preload = "metadata"; }
+        else { m.alt = title; m.loading = "lazy"; }
+        card.appendChild(m);
+      }
       const h = document.createElement("h3");
       h.textContent = title;
-      card.append(m, h);
+      card.appendChild(h);
       gallery.appendChild(card);
     });
   }
