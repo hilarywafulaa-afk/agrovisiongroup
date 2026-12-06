@@ -274,7 +274,7 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="libTitle">PDF library</h2>
-      <p class="sec-p" data-i18n="libSub">Practical crop guides and printable record templates. Pay once, download immediately.</p>
+      <p class="sec-p" data-i18n="libSub">Sample guides and templates ready here. Click See all to view additional manuals uploaded through the admin portal.</p>
     </div>
     <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
   </div>
@@ -328,7 +328,7 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
     </div>
   </div>
   <div class="lib-actions">
-    <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all guides and templates</a>
+    <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all</a>
   </div>
   <div id="homePdfStatus" class="status-box" aria-live="polite"></div>
 </section>
@@ -613,7 +613,7 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
         if (res.ok && data.verified) {
           showHomePdfStatus(
             "<strong>Payment Verified!</strong> Your guide <strong>" + title + "</strong> is ready: " +
-            "<a href='" + pdfUrl + "' target='_blank" rel="noopener" download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
+            "<a href='" + pdfUrl + "' target='_blank' rel="noopener" download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
           );
         } else {
           showHomePdfStatus(
@@ -693,14 +693,14 @@ const BASE_EN = {
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
   q4Title: "Financial statements", q4Sub: "Profit & loss, balance sheet",
-  libTitle: "PDF library", libSub: "Practical crop guides and printable record templates. Pay once, download immediately.",
+  libTitle: "PDF library", libSub: "Sample guides and templates ready here. Click See all to view additional manuals uploaded through the admin portal.",
   mpesaNote: "Instant M-Pesa & Mobile Money checkout",
   tagCrop: "Crop guide", tagLive: "Livestock guide", tagTemp: "Printable template",
   p1Title: "Tomato growing guide", p1Sub: "Nursery to harvest, spacing, feeding, pests and diseases.",
   p2Title: "Maize and bean guide", p2Sub: "Seed choice, planting, fertiliser plan and post-harvest storage.",
   p3Title: "Dairy cow management guide", p3Sub: "Feeding rations, breeding cycles, milk hygiene and disease control.",
   p4Title: "Farm record template pack", p4Sub: "Production, health, labour and sales sheets, ready to print.",
-  buyPdf: "Buy PDF", downloadPdf: "Download PDF", seeAllGuides: "See all guides and templates",
+  buyPdf: "Buy PDF", downloadPdf: "Download PDF", seeAllGuides: "See all",
   recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
   tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
   r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
@@ -756,14 +756,14 @@ const TRANSLATIONS = {
     q2Title: "Ankara & risiti", q2Sub: "Tengeneza na pakua PDF",
     q3Title: "Vitabu vya hesabu", q3Sub: "Leja, kitabu cha fedha, jarida",
     q4Title: "Taarifa za kifedha", q4Sub: "Faida na hasara, mizania",
-    libTitle: "Maktaba ya PDF", libSub: "Miongozo ya kilimo na fomu za rekodi za kuchapisha. Lipa mara moja, pakua mara moja.",
+    libTitle: "Maktaba ya PDF", libSub: "Miongozo ya mfano ipo hapa. Bonyeza Ona zote kuona miongozo mingine iliyopakiwa kupitia tovuti ya admin.",
     mpesaNote: "Malipo ya haraka kwa M-Pesa & Mobile Money",
     tagCrop: "Mwongozo wa zao", tagLive: "Mwongozo wa mifugo", tagTemp: "Fomu ya kuchapisha",
     p1Title: "Mwongozo wa kilimo cha nyanya", p1Sub: "Kitalu hadi mavuno, nafasi, mbolea, wadudu na magonjwa.",
     p2Title: "Mwongozo wa mahindi na maharagwe", p2Sub: "Uchaguzi wa mbegu, upandaji, mbolea na uhifadhi baada ya mavuno.",
     p3Title: "Mwongozo wa ufugaji wa ng'ombe wa maziwa", p3Sub: "Lishe bora, uzazi, usafi wa maziwa na udhibiti wa magonjwa.",
     p4Title: "Kifurushi cha fomu za rekodi za shamba", p4Sub: "Karatasi za uzalishaji, afya, vibarua na mauzo, tayari kuchapishwa.",
-    buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona miongozo na fomu zote",
+    buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona zote",
     recTitle: "Rekodi na hesabu za mtandaoni", recSub: "Zijaze kwenye simu au kompyuta yoyote. Hifadhi, tafuta na pakua ripoti yoyote kama PDF.",
     tagOps: "Uendeshaji", tagMoney: "Fedha & hesabu", tagGroup: "Fedha za kikundi",
     r1Title: "Rekodi za shamba", r1Li1: "Uzalishaji & mavuno", r1Li2: "Afya ya mifugo & mazao", r1Li3: "Vibarua & mishahara", r1Li4: "Pembejeo na uzalishaji", r1Btn: "Fungua rekodi",
