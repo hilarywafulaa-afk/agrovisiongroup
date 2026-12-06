@@ -119,6 +119,7 @@ section{padding:48px 0 8px}
 .price{font-weight:700;color:var(--deep);font-size:1.05rem}
 .tag{display:inline-block;background:var(--mint);color:var(--deep);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:8px}
 .mpesa-note{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--deep);padding:5px 12px;border-radius:8px;font-size:.85rem;font-weight:600}
+.lib-actions{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 
 .stm{display:grid;gap:8px;margin-top:10px}
 .stm div{border-left:3px solid var(--maize);padding-left:10px}
@@ -280,12 +281,17 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="libTitle">PDF library</h2>
-      <p class="sec-p" data-i18n="libSub">Practical crop guides and printable record templates. Pay once, download immediately.</p>
+      <p class="sec-p" data-i18n="libSub">Practical crop guides and printable record templates from the admin portal.</p>
     </div>
     <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
   </div>
-  <div class="grid" id="pdfLibraryGrid"></div>
-  <p style="margin-top:18px"><a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all guides and templates</a></p>
+  <div class="grid" id="pdfLibraryGrid">
+    <p class="sec-p">Loading PDF guides...</p>
+  </div>
+  <div class="lib-actions">
+    <button type="button" id="toggleHomePdfsBtn" class="btn btn-o" hidden>See all guides and templates</button>
+    <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all guides and templates</a>
+  </div>
 </section>
 
 <section id="online-records">
@@ -498,68 +504,65 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 </div></footer>
 
 <script>
-/* Four Sample PDF Library Cards */
-const PDF_SAMPLES = [
-  {
-    id: "tomato",
-    tagKey: "tagCrop",
-    titleKey: "p1Title",
-    subKey: "p1Sub",
-    defaultPriceKes: 30,
-    href: "library.html#tomato"
-  },
-  {
-    id: "maize",
-    tagKey: "tagCrop",
-    titleKey: "p2Title",
-    subKey: "p2Sub",
-    defaultPriceKes: 0,
-    href: "library.html#maize"
-  },
-  {
-    id: "dairy",
-    tagKey: "tagLive",
-    titleKey: "p3Title",
-    subKey: "p3Sub",
-    defaultPriceKes: 0,
-    href: "library.html#dairy"
-  },
-  {
-    id: "templates",
-    tagKey: "tagTemp",
-    titleKey: "p4Title",
-    subKey: "p4Sub",
-    defaultPriceKes: 0,
-    href: "library.html#templates"
-  }
-];
+/* Uploaded PDFs State (Populated from Firestore media + prices) */
+const HOME_PDF_LIMIT = 4;
+let uploadedPdfItems = [];
+let showAllHomePdfs = false;
 
 function formatPdfPrice(amt) {
   const n = Number(amt) || 0;
   return n > 0 ? `${n.toLocaleString()} KES` : "Free";
 }
 
-function renderPdfLibrary(pricesMap) {
+function inferPdfTag(title = "", section = "") {
+  const combined = `${title} ${section}`.toLowerCase();
+  const dict = getDict(getLang());
+  if (combined.includes("template") || combined.includes("record") || combined.includes("sheet")) {
+    return dict.tagTemp || "Printable template";
+  }
+  if (combined.includes("dairy") || combined.includes("cow") || combined.includes("livestock") || combined.includes("poultry") || combined.includes("vet")) {
+    return dict.tagLive || "Livestock guide";
+  }
+  return dict.tagCrop || "Crop guide";
+}
+
+function renderPdfLibrary() {
   const grid = document.getElementById("pdfLibraryGrid");
+  const toggleBtn = document.getElementById("toggleHomePdfsBtn");
   if (!grid) return;
   const dict = getDict(getLang());
   grid.innerHTML = "";
 
-  PDF_SAMPLES.forEach(item => {
+  if (!uploadedPdfItems.length) {
+    const empty = document.createElement("p");
+    empty.className = "sec-p";
+    empty.textContent = dict.noUploadedPdfs || "No PDFs uploaded yet. Upload PDFs from the Admin portal to display them here.";
+    grid.appendChild(empty);
+    if (toggleBtn) toggleBtn.hidden = true;
+    return;
+  }
+
+  const hasExtra = uploadedPdfItems.length > HOME_PDF_LIMIT;
+  const visibleItems = (hasExtra && !showAllHomePdfs)
+    ? uploadedPdfItems.slice(0, HOME_PDF_LIMIT)
+    : uploadedPdfItems;
+
+  visibleItems.forEach(item => {
     const card = document.createElement("div");
     card.className = "card";
-    card.id = `${item.id}-guide-card`;
 
     const top = document.createElement("div");
     const tag = document.createElement("span");
     tag.className = "tag";
-    tag.textContent = dict[item.tagKey] || "";
+    tag.textContent = inferPdfTag(item.title, item.section);
 
     const h3 = document.createElement("h3");
-    h3.textContent = dict[item.titleKey] || "";
+    h3.textContent = item.title;
 
     const p = document.createElement("p");
-    p.textContent = dict[item.subKey] || "";
+    p.textContent = item.fileName
+      ? `Manual document (${item.fileName})`
+      : "Agrovision library resource.";
 
     top.append(tag, h3, p);
 
@@ -568,22 +571,32 @@ function renderPdfLibrary(pricesMap) {
 
     const priceEl = document.createElement("span");
     priceEl.className = "price";
-    priceEl.id = `price-${item.id}`;
-    const resolvedPrice = (pricesMap && Object.prototype.hasOwnProperty.call(pricesMap, item.id))
-      ? pricesMap[item.id]
-      : item.defaultPriceKes;
-    priceEl.textContent = formatPdfPrice(resolvedPrice);
+    priceEl.textContent = formatPdfPrice(item.priceKes);
 
     const link = document.createElement("a");
     link.className = "btn btn-g";
-    link.href = item.href;
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener";
     link.textContent = dict.openPdf || "Open PDF";
 
     foot.append(priceEl, link);
     card.append(top, foot);
     grid.appendChild(card);
   });
+
+  if (toggleBtn) {
+    toggleBtn.hidden = !hasExtra;
+    toggleBtn.textContent = showAllHomePdfs
+      ? (dict.showLessBtn || "Show less")
+      : (dict.seeAllGuides || "See all guides and templates");
+  }
 }
+
+document.getElementById("toggleHomePdfsBtn").addEventListener("click", () => {
+  showAllHomePdfs = !showAllHomePdfs;
+  renderPdfLibrary();
+});
 
 /* Agricultural Products Health Benefits Modal Controls */
 const benefitsModal = document.getElementById("benefitsModal");
@@ -636,14 +649,11 @@ const BASE_EN = {
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
   q4Title: "Financial statements", q4Sub: "Profit & loss, balance sheet",
-  libTitle: "PDF library", libSub: "Practical crop guides and printable record templates. Pay once, download immediately.",
+  libTitle: "PDF library", libSub: "Practical crop guides and printable record templates from the admin portal.",
   mpesaNote: "Instant M-Pesa & Mobile Money checkout",
   tagCrop: "Crop guide", tagLive: "Livestock guide", tagTemp: "Printable template",
-  p1Title: "Tomato growing guide", p1Sub: "Nursery to harvest, spacing, feeding, pests and diseases.",
-  p2Title: "Maize and bean guide", p2Sub: "Seed choice, planting, fertiliser plan and post-harvest storage.",
-  p3Title: "Dairy cow management guide", p3Sub: "Feeding rations, breeding cycles, milk hygiene and disease control.",
-  p4Title: "Farm record template pack", p4Sub: "Production, health, labour and sales sheets, ready to print.",
   openPdf: "Open PDF", seeAllGuides: "See all guides and templates",
+  noUploadedPdfs: "No PDFs uploaded yet. Upload PDFs from the Admin portal to display them here.",
   recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
   tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
   r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
@@ -699,14 +709,11 @@ const TRANSLATIONS = {
     q2Title: "Ankara & risiti", q2Sub: "Tengeneza na pakua PDF",
     q3Title: "Vitabu vya hesabu", q3Sub: "Leja, kitabu cha fedha, jarida",
     q4Title: "Taarifa za kifedha", q4Sub: "Faida na hasara, mizania",
-    libTitle: "Maktaba ya PDF", libSub: "Miongozo ya kilimo na fomu za rekodi za kuchapisha. Lipa mara moja, pakua mara moja.",
+    libTitle: "Maktaba ya PDF", libSub: "Miongozo ya kilimo na fomu za rekodi za kuchapisha kutoka tovuti ya admin.",
     mpesaNote: "Malipo ya haraka kwa M-Pesa & Mobile Money",
     tagCrop: "Mwongozo wa zao", tagLive: "Mwongozo wa mifugo", tagTemp: "Fomu ya kuchapisha",
-    p1Title: "Mwongozo wa kilimo cha nyanya", p1Sub: "Kitalu hadi mavuno, nafasi, mbolea, wadudu na magonjwa.",
-    p2Title: "Mwongozo wa mahindi na maharagwe", p2Sub: "Uchaguzi wa mbegu, upandaji, mbolea na uhifadhi baada ya mavuno.",
-    p3Title: "Mwongozo wa ufugaji wa ng'ombe wa maziwa", p3Sub: "Lishe bora, uzazi, usafi wa maziwa na udhibiti wa magonjwa.",
-    p4Title: "Kifurushi cha fomu za rekodi za shamba", p4Sub: "Karatasi za uzalishaji, afya, vibarua na mauzo, tayari kuchapishwa.",
     openPdf: "Fungua PDF", seeAllGuides: "Ona miongozo na fomu zote",
+    noUploadedPdfs: "Hakuna PDF zilizopakiwa bado. Pakia PDF kupitia tovuti ya Admin ili zionekane hapa.",
     recTitle: "Rekodi na hesabu za mtandaoni", recSub: "Zijaze kwenye simu au kompyuta yoyote. Hifadhi, tafuta na pakua ripoti yoyote kama PDF.",
     tagOps: "Uendeshaji", tagMoney: "Fedha & hesabu", tagGroup: "Fedha za kikundi",
     r1Title: "Rekodi za shamba", r1Li1: "Uzalishaji & mavuno", r1Li2: "Afya ya mifugo & mazao", r1Li3: "Vibarua & mishahara", r1Li4: "Pembejeo na uzalishaji", r1Btn: "Fungua rekodi",
@@ -804,7 +811,6 @@ if (!getCookie("agro_cookie_consent")) {
 /* Theme & Multi-Language Logic */
 const themeToggle = document.getElementById("themeToggle");
 const langSelect = document.getElementById("langSelect");
-let latestPricesMap = {};
 
 function getLang() {
   const saved = getCookie("agro_lang") || localStorage.getItem("agro_lang") || "en";
@@ -853,7 +859,7 @@ function applyLanguage(lang) {
   if (nameEl) nameEl.placeholder = dict.chatNamePh;
   if (msgEl) msgEl.placeholder = dict.chatMsgPh;
 
-  renderPdfLibrary(latestPricesMap);
+  renderPdfLibrary();
   updateThemeButtonLabel();
   updateGalleryToggleLabels();
 }
@@ -886,22 +892,6 @@ const firebaseConfig = {
   measurementId: "G-HR48KDS9L6"
 };
 const db = getFirestore(initializeApp(firebaseConfig));
-
-// Sync prices from Firestore if set in admin.html
-try {
-  const priceSnap = await getDocs(collection(db, "prices"));
-  const pricesMap = {};
-  priceSnap.forEach(d => {
-    const p = d.data();
-    if (p && p.amount !== undefined) {
-      pricesMap[d.id] = Number(p.amount) || 0;
-    }
-  });
-  latestPricesMap = pricesMap;
-  renderPdfLibrary(latestPricesMap);
-} catch (e) {
-  console.error("Error loading prices:", e);
-}
 
 const gallery = document.getElementById("gallery");
 const loading = document.getElementById("loading-text");
@@ -982,23 +972,60 @@ toggleTopBtn.addEventListener("click", toggleGalleryView);
 toggleBottomBtn.addEventListener("click", toggleGalleryView);
 
 try {
-  const snap = await getDocs(collection(db, "media"));
-  const items = [];
+  const priceMap = new Map();
+  try {
+    const priceSnap = await getDocs(collection(db, "prices"));
+    priceSnap.forEach(d => priceMap.set(d.id, d.data()));
+  } catch (priceErr) {
+    console.error("Error loading prices:", priceErr);
+  }
+
+  const snap = await getDocs(query(collection(db, "media"), orderBy("createdAt", "desc")));
+  const galleryItems = [];
+  const pdfItems = [];
+
   snap.forEach(d => {
     const it = d.data();
     const url = it.url || it.imageUrl || it.fileUrl || it.secure_url;
     if (!url) return;
     const title = it.title || it.name || "Agrovision update";
     const isPdf = it.type === "pdf" || it.destination === "Library" || /\.pdf(\?|$)/i.test(url);
-    if (isPdf) return;
+
+    if (isPdf) {
+      const slugId = "pdf_" + title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_|_$/g, "")
+        .slice(0, 40);
+      const syncedPrice = priceMap.get(slugId);
+      const priceKes = syncedPrice && syncedPrice.amount !== undefined
+        ? Number(syncedPrice.amount)
+        : Number(it.price || 0);
+
+      pdfItems.push({
+        id: d.id,
+        title,
+        section: it.section || "",
+        fileName: it.fileName || "",
+        priceKes,
+        url
+      });
+      return;
+    }
+
     const isVideo = it.type === "video" || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
-    items.push({ url, title, isVideo });
+    galleryItems.push({ url, title, isVideo });
   });
-  allGalleryItems = items;
+
+  uploadedPdfItems = pdfItems;
+  renderPdfLibrary();
+
+  allGalleryItems = galleryItems;
   renderGalleryItems();
 } catch (e) {
   console.error("Error loading media:", e);
   loading.textContent = "Unable to load updates right now.";
+  renderPdfLibrary();
 }
 
 const chatLog = document.getElementById("chatLog");
@@ -1076,10 +1103,7 @@ const INDEX = [
  ["Profit and loss account","Income less expenses","records.html#statements","profit loss income statement"],
  ["Balance sheet","Assets, liabilities and equity","records.html#statements","balance sheet assets liabilities"],
  ["Cash analysis","Where your cash came from and went","records.html#statements","cash analysis flow"],
- ["Tomato growing guide (PDF)","Crop guide — 30 KES","library.html#tomato","tomato crop guide pdf 30"],
- ["Maize and bean guide (PDF)","Crop guide","library.html#maize","maize beans crop guide pdf"],
- ["Dairy cow management guide (PDF)","Livestock guide","library.html#dairy","dairy cow milk guide pdf"],
- ["Printable farm record templates (PDF)","Print and fill by hand","library.html#templates","template printable records pdf"],
+ ["PDF Library","Uploaded guides and templates","library.html","crop guide pdf maize beans dairy cow milk template printable records"],
  ["Soil pH and greenhouse white crust","Fix acidic or alkaline soil, remove crust","agronomy.html","soil ph acidic alkaline white crust greenhouse"],
  ["Tractors, vets and consultants","Hire services near you","community.html#services","tractor vet consultant extension hire"],
  ["Marketplace","Advertise or buy produce and inputs","community.html#marketplace","market sell buy produce inputs"],
