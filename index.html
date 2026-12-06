@@ -533,14 +533,16 @@ function renderPdfLibrary(pricesMap = {}) {
     priceEl.className = "price";
     priceEl.textContent = formatPdfPrice(item.priceKes);
 
-    const link = document.createElement("a");
-    link.className = "btn btn-g";
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = dict.openPdf || "Open PDF";
+    const buyLink = document.createElement("a");
+    buyLink.className = "btn btn-a";
+    buyLink.href = item.url;
+    buyLink.target = "_blank";
+    buyLink.rel = "noopener";
+    buyLink.textContent = Number(item.priceKes) > 0
+      ? (dict.buyBtn || "Buy")
+      : (dict.openPdf || "Open PDF");
 
-    foot.append(priceEl, link);
+    foot.append(priceEl, buyLink);
     card.append(top, foot);
     grid.appendChild(card);
   });
@@ -574,12 +576,14 @@ function renderPdfLibrary(pricesMap = {}) {
       : item.defaultPriceKes;
     priceEl.textContent = formatPdfPrice(resolvedPrice);
 
-    const link = document.createElement("a");
-    link.className = "btn btn-g";
-    link.href = item.href;
-    link.textContent = dict.openPdf || "Open PDF";
+    const buyLink = document.createElement("a");
+    buyLink.className = "btn btn-a";
+    buyLink.href = item.href;
+    buyLink.textContent = Number(resolvedPrice) > 0
+      ? (dict.buyBtn || "Buy")
+      : (dict.openPdf || "Open PDF");
 
-    foot.append(priceEl, link);
+    foot.append(priceEl, buyLink);
     card.append(top, foot);
     grid.appendChild(card);
   });
@@ -632,7 +636,7 @@ const BASE_EN = {
   p2Title: "Maize and bean guide", p2Sub: "Seed choice, planting, fertiliser plan and post-harvest storage.",
   p3Title: "Dairy cow management guide", p3Sub: "Feeding rations, breeding cycles, milk hygiene and disease control.",
   p4Title: "Farm record template pack", p4Sub: "Production, health, labour and sales sheets, ready to print.",
-  openPdf: "Open PDF", seeAllGuides: "See all guides and templates",
+  buyBtn: "Buy", openPdf: "Open PDF", seeAllGuides: "See all guides and templates",
   recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
   tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
   r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
@@ -695,7 +699,7 @@ const TRANSLATIONS = {
     p2Title: "Mwongozo wa mahindi na maharagwe", p2Sub: "Uchaguzi wa mbegu, upandaji, mbolea na uhifadhi baada ya mavuno.",
     p3Title: "Mwongozo wa ufugaji wa ng'ombe wa maziwa", p3Sub: "Lishe bora, uzazi, usafi wa maziwa na udhibiti wa magonjwa.",
     p4Title: "Kifurushi cha fomu za rekodi za shamba", p4Sub: "Karatasi za uzalishaji, afya, vibarua na mauzo, tayari kuchapishwa.",
-    openPdf: "Fungua PDF", seeAllGuides: "Ona miongozo na fomu zote",
+    buyBtn: "Nunua", openPdf: "Fungua PDF", seeAllGuides: "Ona miongozo na fomu zote",
     recTitle: "Rekodi na hesabu za mtandaoni", recSub: "Zijaze kwenye simu au kompyuta yoyote. Hifadhi, tafuta na pakua ripoti yoyote kama PDF.",
     tagOps: "Uendeshaji", tagMoney: "Fedha & hesabu", tagGroup: "Fedha za kikundi",
     r1Title: "Rekodi za shamba", r1Li1: "Uzalishaji & mavuno", r1Li2: "Afya ya mifugo & mazao", r1Li3: "Vibarua & mishahara", r1Li4: "Pembejeo na uzalishaji", r1Btn: "Fungua rekodi",
