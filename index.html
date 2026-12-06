@@ -543,7 +543,7 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 const PAYSTACK_PUBLIC_KEY = "pk_test_07467be6899392606aebee2d175b8396dbad2f6b";
 const VERIFY_ENDPOINT = "https://YOUR-WORKER-URL.workers.dev/api/verify-payment";
 
-const BUILT_IN_HOME_ITEMS = [
+const CORE_PDF_ITEMS = [
   { id: "tomato", title: "Tomato growing guide", pdfUrl: "pdfs/tomato-guide.pdf", defaultPriceKes: 30 },
   { id: "maize", title: "Maize and bean guide", pdfUrl: "pdfs/maize-bean-guide.pdf", defaultPriceKes: 20 },
   { id: "dairy", title: "Dairy cow management guide", pdfUrl: "pdfs/dairy-cow-guide.pdf", defaultPriceKes: 30 },
@@ -580,6 +580,13 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
     return;
   }
 
+  if (typeof PaystackPop === "undefined") {
+    showHomePdfStatus(
+      `Payment window could not load right now. Please check your connection or open <a href="library.html#${itemId}" style="text-decoration:underline;font-weight:600">the PDF library page</a>.`
+    );
+    return;
+  }
+
   const expectedSmallestUnit = Math.round(numAmount * 100);
   const paystack = new PaystackPop();
   paystack.newTransaction({
@@ -606,7 +613,7 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
         if (res.ok && data.verified) {
           showHomePdfStatus(
             "<strong>Payment Verified!</strong> Your guide <strong>" + title + "</strong> is ready: " +
-            "<a href='" + pdfUrl + "' target="_blank" rel="noopener" download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
+            "<a href='" + pdfUrl + "' target='_blank" rel="noopener" download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
           );
         } else {
           showHomePdfStatus(
@@ -629,7 +636,7 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
 
 function syncBuiltInHomeCards(pricesMap = {}) {
   const dict = getDict(getLang());
-  BUILT_IN_HOME_ITEMS.forEach(item => {
+  CORE_PDF_ITEMS.forEach(item => {
     const activePrice = (pricesMap && Object.prototype.hasOwnProperty.call(pricesMap, item.id))
       ? Number(pricesMap[item.id]) || 0
       : item.defaultPriceKes;
@@ -914,6 +921,7 @@ langSelect.addEventListener("change", e => {
 
 applyTheme(getCookie("agro_theme") || localStorage.getItem("agro_theme") || "light");
 applyLanguage(getLang());
+syncBuiltInHomeCards(latestHomePrices);
 </script>
 
 <script type="module">
@@ -931,13 +939,11 @@ const firebaseConfig = {
 };
 const db = getFirestore(initializeApp(firebaseConfig));
 
-const priceMap = new Map();
 try {
   const priceSnap = await getDocs(collection(db, "prices"));
   const pricesObj = {};
   priceSnap.forEach(d => {
     const p = d.data();
-    priceMap.set(d.id, p);
     if (p && p.amount !== undefined) {
       pricesObj[d.id] = Number(p.amount) || 0;
     }
@@ -949,30 +955,6 @@ try {
   syncBuiltInHomeCards({});
 }
 
-const CORE_TITLES_LOWER = new Set([
-  "complete tomato production & value addition manual",
-  "tomato growing guide",
-  "maize & common bean production guide",
-  "maize and bean guide",
-  "dairy cow management guide",
-  "farm record template pack"
-]);
-
-function inferHomePdfTag(title = "", section = "") {
-  const combined = `${title} ${section}`.toLowerCase();
-  if (combined.includes("template") || combined.includes("record") || combined.includes("sheet")) {
-    return "Printable template";
-  }
-  if (combined.includes("dairy") || combined.includes("cow") || combined.includes("livestock") || combined.includes("poultry") || combined.includes("vet")) {
-    return "Livestock guide";
-  }
-  if (combined.includes("tomato") || combined.includes("maize") || combined.includes("bean") || combined.includes("crop") || combined.includes("soil")) {
-    return "Crop guide";
-  }
-  return "Library PDF";
-}
-
-const pdfGrid = document.getElementById("pdfLibraryGrid");
 const gallery = document.getElementById("gallery");
 const loading = document.getElementById("loading-text");
 const galleryMeta = document.getElementById("galleryMeta");
@@ -1052,75 +1034,18 @@ toggleTopBtn.addEventListener("click", toggleGalleryView);
 toggleBottomBtn.addEventListener("click", toggleGalleryView);
 
 try {
-  const snap = await getDocs(query(collection(db, "media"), orderBy("createdAt", "desc")));
+  const snap = await getDocs(collection(db, "media"));
   const items = [];
-  const uploadedCards = [];
-
   snap.forEach(d => {
     const it = d.data();
     const url = it.url || it.imageUrl || it.fileUrl || it.secure_url;
     if (!url) return;
     const title = it.title || it.name || "Agrovision update";
-    const isLibraryPdf = it.type === "pdf" || it.destination === "Library" || /\.pdf(\?|$)/i.test(url);
-
-    if (isLibraryPdf) {
-      if (CORE_TITLES_LOWER.has(title.trim().toLowerCase())) return;
-      const slugId = "pdf_" + title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "_")
-        .replace(/^_|_$/g, "")
-        .slice(0, 40);
-      const syncedPrice = priceMap.get(slugId);
-      const priceKes = syncedPrice && syncedPrice.amount !== undefined
-        ? Number(syncedPrice.amount)
-        : Number(it.price || 0);
-
-      const card = document.createElement("div");
-      card.className = "card uploaded-pdf-card";
-
-      const topDiv = document.createElement("div");
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = inferHomePdfTag(title, it.section || "");
-
-      const h3 = document.createElement("h3");
-      h3.textContent = title;
-
-      const p = document.createElement("p");
-      p.textContent = it.fileName
-        ? `Manual document (${it.fileName})`
-        : "Agrovision library resource.";
-
-      topDiv.append(tag, h3, p);
-
-      const foot = document.createElement("div");
-      foot.className = "card-foot";
-
-      const priceSpan = document.createElement("span");
-      priceSpan.className = "price";
-      priceSpan.textContent = formatKesPrice(priceKes);
-
-      const actionBtn = document.createElement("button");
-      actionBtn.type = "button";
-      actionBtn.className = "btn btn-g";
-      actionBtn.textContent = priceKes > 0 ? "Buy PDF" : "Download PDF";
-      actionBtn.onclick = () => handleHomePdfAccess(d.id, title, priceKes, url);
-
-      foot.append(priceSpan, actionBtn);
-      card.append(topDiv, foot);
-      uploadedCards.push(card);
-      return;
-    }
-
+    const isPdf = it.type === "pdf" || it.destination === "Library" || /\.pdf(\?|$)/i.test(url);
+    if (isPdf) return;
     const isVideo = it.type === "video" || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
     items.push({ url, title, isVideo });
   });
-
-  if (pdfGrid) {
-    pdfGrid.querySelectorAll(".uploaded-pdf-card").forEach(el => el.remove());
-    uploadedCards.reverse().forEach(card => pdfGrid.prepend(card));
-  }
-
   allGalleryItems = items;
   renderGalleryItems();
 } catch (e) {
