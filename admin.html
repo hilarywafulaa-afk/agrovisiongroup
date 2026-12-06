@@ -133,7 +133,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
     </select>
 
     <div class="note-box">
-      <strong>Automatic PDF Routing:</strong> Any <strong>.pdf</strong> file you upload automatically sets <code>destination = "Library"</code> so it goes straight to your Library section.
+      <strong>Automatic PDF Routing:</strong> Any <strong>.pdf</strong> file you upload automatically sets <code>destination = "Library"</code> and uploads via Cloudinary's <code>/raw/upload</code> endpoint. Make sure PDF delivery is allowed in your Cloudinary Security settings.
     </div>
 
     <label for="title">Caption, Title, or Manual Name</label>
@@ -271,7 +271,7 @@ logoutBtn.onclick = async () => {
 function detectResourceType(file) {
   const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
   if (isPdf) {
-    return { cloudinaryEndpointType: "auto", savedType: "pdf", destination: "Library" };
+    return { cloudinaryEndpointType: "raw", savedType: "pdf", destination: "Library" };
   }
   if (file.type.startsWith("video/")) {
     return { cloudinaryEndpointType: "video", savedType: "video", destination: "Media" };
@@ -335,7 +335,6 @@ uploadBtn.onclick = async () => {
       createdAt: serverTimestamp()
     });
 
-    // If a paid PDF is uploaded, also record it in the prices collection for easy management
     if (savedType === "pdf" && price > 0) {
       const pdfDocId = "pdf_" + finalTitle
         .toLowerCase()
