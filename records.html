@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Farm Records & Accounts | Agrovision Group</title>
 <style>
-:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#d5e1d5}
+:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--blue:#1d4ed8;--blue-d:#1e40af;--blue-bg:#eff6ff;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#d5e1d5;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--warn-bg:#fef3c7;--warn-ink:#92400e}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.25}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.container{width:94%;max-width:1150px;margin:0 auto}
+.container{width:94%;max-width:1180px;margin:0 auto}
 header{background:#fff;border-bottom:3px solid var(--g5);padding:12px 0}
 .flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
@@ -38,10 +38,13 @@ nav a:hover{background:var(--g7)}
 .profile{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
 label{display:block;font-size:.82rem;color:var(--mute);font-weight:600}
 input,select,textarea{width:100%;padding:8px 9px;border:1px solid #9bb59b;border-radius:5px;font-size:.95rem;margin-top:3px;background:#fff;font-family:inherit}
-.btn{display:inline-block;padding:9px 16px;border-radius:6px;border:0;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:6px;border:0;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none}
 .btn-g{background:var(--g5);color:#fff}.btn-g:hover{background:var(--g7)}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:var(--blue-d)}
+.btn-n{background:#eef2f6;color:#1e293b;border:1px solid #cbd5e1}.btn-n:hover{background:#e2e8f0}
 .btn-a{background:var(--amber);color:#111}
 .btn-o{background:#fff;color:var(--g7);border:2px solid var(--g5)}
+.btn:disabled{opacity:.48;cursor:not-allowed}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .tabs button{flex:1;min-width:140px;padding:12px;border:2px solid var(--g5);background:#fff;color:var(--g7);font-weight:700;border-radius:8px;cursor:pointer;font-size:1rem}
 .tabs button.on{background:var(--g5);color:#fff}
@@ -70,8 +73,62 @@ tr.tot td{font-weight:700;background:#f7faf7}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:16px}
 .cbox{height:260px;position:relative}
 .warn{background:#fff4e5;border-left:5px solid var(--amber);padding:10px 12px;border-radius:6px;margin:10px 0}
+
+/* Table Banking 4 Visual Zones */
+.tb-stack{display:grid;gap:18px;margin-top:14px}
+.tb-summary-card{background:linear-gradient(135deg,var(--g9),var(--g7));color:#fff;border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(20,61,24,.12)}
+.tb-summary-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.tb-member-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:700}
+.tb-badge.ok{background:#dcfce7;color:#14532d;border-color:#86efac}
+.tb-badge.pending{background:#fef3c7;color:#78350f;border-color:#fcd34d}
+.tb-curr-wrap{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);padding:5px 10px;border-radius:8px}
+.tb-curr-wrap label{color:#e8f2e8;font-size:.78rem;margin:0}
+.tb-curr-wrap select{width:auto;margin:0;padding:4px 8px;font-size:.88rem;font-weight:700;border-radius:6px}
+.tb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.tb-metric{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px}
+.tb-metric small{display:block;font-size:.78rem;opacity:.85;margin-bottom:3px}
+.tb-metric strong{font-size:1.25rem;display:block}
+.tb-metric span{font-size:.78rem;opacity:.85}
+
+.tb-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tb-act-btn{padding:15px 16px;border-radius:10px;font-size:1rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.tb-act-btn small{font-size:.78rem;font-weight:500;opacity:.92}
+
+.tb-meter-card{background:#f9fcf9;border:1px solid var(--line);border-radius:12px;padding:16px}
+.tb-meter-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.tb-meter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+.tb-req-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.tb-req-top{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;margin-bottom:6px}
+.prog-track{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--g5);border-radius:99px;transition:width .25s}
+.prog-fill.warn{background:var(--amber)}
+.tb-split-note{margin-top:12px;background:var(--g1);border-left:4px solid var(--g5);padding:10px 12px;border-radius:6px;font-size:.88rem;color:var(--ink)}
+
+.tb-ledger-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.tb-ledger-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tb-ledger-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1}
+.tb-ledger-filters input,.tb-ledger-filters select{width:auto;min-width:165px;margin:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700}
+.pill-ok{background:var(--ok-bg);color:var(--ok)}
+.pill-warn{background:var(--warn-bg);color:var(--warn-ink)}
+.pill-info{background:var(--blue-bg);color:var(--blue-d)}
+
+.tb-receipt{margin-top:12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px;font-size:.9rem}
+.tb-receipt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+
+/* Modal */
+.tb-modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:14px;z-index:100}
+.tb-modal{background:#fff;border-radius:12px;max-width:480px;width:100%;padding:20px;box-shadow:0 20px 45px rgba(0,0,0,.28);max-height:90vh;overflow-y:auto}
+.tb-modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tb-modal-hd h3{color:var(--g7)}
+.tb-close{background:#f1f5f9;border:0;border-radius:6px;width:32px;height:32px;font-weight:700;cursor:pointer;font-size:1.1rem}
+.tb-modal form{display:grid;gap:10px}
+.tb-calc{background:var(--g1);border-radius:8px;padding:10px 12px;font-size:.86rem}
+
 footer{background:var(--g9);color:#fff;text-align:center;padding:18px 0;margin-top:30px}
 footer a{color:var(--amber);text-decoration:none;margin:0 8px}
+@media(max-width:720px){.tb-actions{grid-template-columns:1fr}}
 @media(max-width:600px){.ln{grid-template-columns:1fr}}
 </style>
 </head>
@@ -85,7 +142,7 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <li><a href="records.html">Farm Records</a></li><li><a href="agronomy.html">Crops &amp; Soil</a></li>
   <li><a href="community.html#services">Services</a></li><li><a href="community.html#marketplace">Marketplace</a></li>
 </ul></div></nav>
-<div class="hero"><div class="container"><h1>Farm records and accounts</h1><p>Fill in your records, keep your books, and download PDF financial statements with graphs.</p></div></div>
+<div class="hero"><div class="container"><h1>Farm records and accounts</h1><p>Fill in your records, keep your books, run table banking, and download PDF financial statements with graphs.</p></div></div>
 
 <main class="container">
 <div class="why-box">
@@ -113,6 +170,7 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <button id="tab-documents" onclick="show('documents')">Financial documents</button>
   <button id="tab-books" onclick="show('books')">Books of accounts</button>
   <button id="tab-statements" onclick="show('statements')">Financial statements</button>
+  <button id="tab-table-banking" onclick="show('table-banking')">Table banking</button>
 </div>
 
 <section class="pane" id="farm-records"><h2>Farm records</h2><p class="note">Pick a record, read its uses and steps, select from the list or type a custom item, and download as PDF.</p><div class="chips" id="recChips"></div><div id="recHost"></div></section>
@@ -128,7 +186,24 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <div class="profile" style="margin-top:0"><label>From<input type="date" id="sFrom"></label><label>To<input type="date" id="sTo"></label>
   <div><button class="btn btn-g" onclick="genStm()">Generate statements</button></div><div><button class="btn btn-a" onclick="stmPdf()">Download PDF with graphs</button></div></div>
   <div id="stmHost"></div></section>
+
+<section class="pane" id="table-banking">
+  <h2>Table banking (Chama &amp; Group Pool)</h2>
+  <p class="note">Save together, check automatic loan eligibility, borrow at 2% reducing-balance monthly interest, and view real-time receipts and statements.</p>
+  <div id="tbHost"></div>
+</section>
 </main>
+
+<div id="tbModalBg" class="tb-modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="tbModalTitle">
+  <div class="tb-modal">
+    <div class="tb-modal-hd">
+      <h3 id="tbModalTitle">Table Banking Action</h3>
+      <button type="button" class="tb-close" id="tbModalClose" aria-label="Close modal">&times;</button>
+    </div>
+    <div id="tbModalBody"></div>
+  </div>
+</div>
+
 <footer><div class="container"><p>&copy; 2026 Agrovision Group, Knowledge That Grows</p><p style="margin-top:6px"><a href="terms.html">Terms &amp; Conditions</a> | <a href="admin.html">Admin Portal</a></p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -156,7 +231,6 @@ const CROPS=['Maize','Beans','Tomatoes','Cabbages','Kales (Sukuma wiki)','Potato
 const UNITS=['kg','bags','crates','litres','bunches','sacks','pieces'];
 const D=['date','Date','date'];
 
-/* Record definitions: [key, [Title, fields, useText, stepsArray]] */
 const R={
   plots:['Fields and plots',[
     ['plot','Plot name','select',withOther(['Main Field','North Plot','South Plot','Greenhouse 1','Kitchen Garden'])],
@@ -341,7 +415,7 @@ const R={
 
   inventory:['Inventory movements',[
     D,
-    ['item','Item','select',withOther(['DAP Fertiliser','CAN Fertiliser','Maize Seed','Dairy Meal',' acaricide / Dip','Packaging Bags'])],
+    ['item','Item','select',withOther(['DAP Fertiliser','CAN Fertiliser','Maize Seed','Dairy Meal','Acaricide / Dip','Packaging Bags'])],
     ['mv','Movement','select',['Received','Issued']],
     ['qty','Quantity','num'],
     ['cost','Unit cost','num']
@@ -405,6 +479,45 @@ const BK_GUIDE={
   }
 };
 
+/* ---------- Table Banking defaults & helpers ---------- */
+const CURRENCIES={
+  KES:{rate:1,symbol:'KES '},
+  USD:{rate:1/129,symbol:'$'},
+  GBP:{rate:1/163,symbol:'£'},
+  EUR:{rate:1/140,symbol:'€'}
+};
+const MIN_BAL_KES=5000;
+const REQ_MONTHS=3;
+const MONTHLY_RATE=0.02;
+const MEMBER_SHARE=0.80;   // 80% of loan interest awarded proportionally to members by savings
+const RESERVE_SHARE=0.20;  // 20% retained in Agrovision reserve for services & operations
+
+function defaultTb(){
+  const d=new Date();
+  const ym=offset=>{
+    const dt=new Date(d.getFullYear(),d.getMonth()-offset,10);
+    return dt.toISOString().slice(0,10);
+  };
+  return {
+    currency:'KES',
+    communityPoolKes:245000,
+    memberSavingsKes:10000,
+    lockedCollateralKes:0,
+    activeLoanPrincipalKes:0,
+    activeLoanInterestDueKes:0,
+    activeLoanMonths:0,
+    otherMembersSavingsKes:90000,
+    memberDividendPoolKes:0,
+    agrovisionReserveKes:0,
+    lastReceipt:null,
+    txns:[
+      {id:'TB-1001',date:ym(2),type:'Deposit',goal:'Regular savings',channel:'M-Pesa',amountKes:3500,feeKes:0,loanBalKes:0,status:'Verified',note:'Monthly deposit (Month 1)'},
+      {id:'TB-1002',date:ym(1),type:'Deposit',goal:'Emergency fund',channel:'M-Pesa',amountKes:3500,feeKes:0,loanBalKes:0,status:'Verified',note:'Monthly deposit (Month 2)'},
+      {id:'TB-1003',date:ym(0),type:'Deposit',goal:'Share capital',channel:'Bank transfer',amountKes:3000,feeKes:0,loanBalKes:0,status:'Verified',note:'Monthly deposit (Month 3)'}
+    ]
+  };
+}
+
 let DB;
 function load(){
   let d={};
@@ -417,6 +530,9 @@ function load(){
   d.n=d.n||{};
   d.acc=d.acc&&d.acc.length?d.acc:DEFACC.map(a=>({...a}));
   Object.keys(R).forEach(k=>{d.rec[k]=d.rec[k]||[]});
+  const def=defaultTb();
+  d.tb=Object.assign({},def,d.tb||{});
+  if(!Array.isArray(d.tb.txns))d.tb.txns=def.txns;
   return d;
 }
 function save(){
@@ -495,7 +611,7 @@ function ptable(d,head,body,cs){
 function need(d,h){if(d.y+h>d.internal.pageSize.getHeight()-40){d.addPage();d.y=40}}
 const ALIGN=n=>{const o={};for(let i=1;i<n;i++)o[i]={halign:'right'};return o};
 
-/* ---------- generic register (with dropdown + custom "Other" input + guide) ---------- */
+/* ---------- generic register ---------- */
 function reg(host,o){
   host.innerHTML='';
   const h=document.createElement('h3');h.textContent=o.title;host.appendChild(h);
@@ -991,7 +1107,7 @@ function bsRows(S){
   r.push(L('Profit or loss to date',S.cum),T('Total equity',S.tq),T('Total liabilities and equity',S.tl+S.tq));return r;
 }
 const rowsHtml=r=>'<div class="tw"><table><tbody>'+r.map(x=>x.k==='h'?'<tr class="h"><td colspan="2">'+esc(x.l)+'</td></tr>':'<tr'+(x.k==='t'?' class="t"':'')+'><td>'+esc(x.l)+'</td><td class="r">'+fmt(x.v)+'</td></tr>').join('')+'</tbody></table></div>';
-const rowsPdf=r=>r.map(x=>x.k==='h'?[{content:x.l,styles:{fontStyle:'bold',fillColor:[232,242,232]}},{content:'',styles:{fillColor:[232,242,232]}}]:[{content:x.l,styles:x.k==='t'?{fontStyle:'bold'}:{}},{content:fmt(x.v),styles:{halign:'right',fontStyle:x.k==='t'?'bold':'normal'}}]);
+const rowsPdf=r=>r.map(x=>x.k==='h'?[{content:x.l,styles:{fontStyle:'bold',fillColor:[232,242,232]}},{content:'',styles:{fillColor:[232,242,232]}}]:[{content:x.l,styles:x.k==='t'?{fontStyle:'bold'}:{}},{content:fmt(x.v),styles:{halign:'right',fontStyle:'bold'}}]);
 const smallTable=(head,rows)=>'<div class="tw"><table><thead><tr>'+head.map((x,i)=>'<th'+(i?' class="r"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(i?' class="r"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 let CH=[],LAST=null;
 function cashParts(S){return{mon:S.mon.map(m=>[m.m,fmt(m.open),fmt(m.in),fmt(m.out),fmt(m.close)]),rin:Object.keys(S.rin).map(k=>[k,fmt(S.rin[k])]),rout:Object.keys(S.rout).map(k=>[k,fmt(S.rout[k])])}}
@@ -1028,9 +1144,548 @@ function stmPdf(){
   d.save('financial-statements-'+S.f+'-to-'+S.t+'.pdf');
 }
 
+/* ---------- Table Banking Engine & UI ---------- */
+let tbFilterText='';
+let tbFilterType='ALL';
+
+function tbCurr(){
+  const code=CURRENCIES[DB.tb.currency]?DB.tb.currency:'KES';
+  return {code,...CURRENCIES[code]};
+}
+function fmtTb(kesAmt){
+  const c=tbCurr();
+  return c.symbol+fmt((+kesAmt||0)*c.rate);
+}
+function toKes(dispAmt){
+  const c=tbCurr();
+  return (+dispAmt||0)/c.rate;
+}
+
+function consecutiveDepositMonths(){
+  const months=new Set(
+    DB.tb.txns
+      .filter(t=>t.type==='Deposit' && t.status==='Verified' && t.date)
+      .map(t=>String(t.date).slice(0,7))
+  );
+  if(!months.size)return 0;
+  const sorted=[...months].sort();
+  let streak=1,maxStreak=1;
+  for(let i=1;i<sorted.length;i++){
+    const [y1,m1]=sorted[i-1].split('-').map(Number);
+    const [y2,m2]=sorted[i].split('-').map(Number);
+    const diff=(y2-y1)*12+(m2-m1);
+    if(diff===1){streak++;maxStreak=Math.max(maxStreak,streak);}
+    else if(diff>1){streak=1;}
+  }
+  return maxStreak;
+}
+
+function tbStats(){
+  const tb=DB.tb;
+  const savings=Math.max(0,+tb.memberSavingsKes||0);
+  const locked=Math.min(savings,Math.max(0,+tb.lockedCollateralKes||0));
+  const unlocked=Math.max(0,savings-locked);
+  const loanDue=(+tb.activeLoanPrincipalKes||0)+(+tb.activeLoanInterestDueKes||0);
+  const streak=consecutiveDepositMonths();
+  const balMet=savings>=MIN_BAL_KES;
+  const actMet=streak>=REQ_MONTHS;
+  const eligible=balMet && actMet && (+tb.activeLoanPrincipalKes||0)<=0.01;
+  const maxLimit=eligible ? Math.min(savings*3, Math.max(0,+tb.communityPoolKes||0)) : 0;
+  const totalGroupSavings=savings+(+tb.otherMembersSavingsKes||0);
+  const memberSharePct=totalGroupSavings>0 ? (savings/totalGroupSavings)*100 : 0;
+  const estMemberDividend=(+tb.memberDividendPoolKes||0)*(totalGroupSavings>0 ? savings/totalGroupSavings : 0);
+
+  return {
+    savings,locked,unlocked,loanDue,streak,balMet,actMet,eligible,
+    maxLimit,totalGroupSavings,memberSharePct,estMemberDividend
+  };
+}
+
+function calcReducingLoan(principalKes, months){
+  const p=+principalKes||0;
+  const m=Math.max(3,Math.min(12,parseInt(months,10)||3));
+  let rem=p;
+  const prinInstallment=p/m;
+  let totalInterest=0;
+  const schedule=[];
+  for(let i=1;i<=m;i++){
+    const interest=rem*MONTHLY_RATE;
+    const payment=prinInstallment+interest;
+    totalInterest+=interest;
+    rem=Math.max(0,rem-prinInstallment);
+    schedule.push({month:i,payment,principal:prinInstallment,interest,balance:rem});
+  }
+  return {
+    months:m,
+    totalInterest,
+    totalRepayable:p+totalInterest,
+    firstInstallment:schedule[0]?schedule[0].payment:0,
+    memberInterestAward:totalInterest*MEMBER_SHARE,
+    agrovisionReserve:totalInterest*RESERVE_SHARE,
+    schedule
+  };
+}
+
+function recordTbTxn({type,goal,channel,amountKes,feeKes,status,note}){
+  const tb=DB.tb;
+  const id='TB-'+Math.floor(1000+Math.random()*9000)+'-'+String(tb.txns.length+1).padStart(2,'0');
+  const loanBalKes=(+tb.activeLoanPrincipalKes||0)+(+tb.activeLoanInterestDueKes||0);
+  const receipt={
+    refId:id,
+    timestamp:new Date().toISOString().replace('T',' ').slice(0,19),
+    type,
+    goal:goal||'—',
+    channel:channel||'Mobile wallet',
+    amountKes:+amountKes||0,
+    feeKes:+feeKes||0,
+    savingsAfterKes:+tb.memberSavingsKes||0,
+    loanBalAfterKes:loanBalKes,
+    status:status||'Verified',
+    note:note||''
+  };
+  tb.lastReceipt=receipt;
+  tb.txns.unshift({
+    id,
+    date:today(),
+    type,
+    goal:goal||'—',
+    channel:channel||'Mobile wallet',
+    amountKes:+amountKes||0,
+    feeKes:+feeKes||0,
+    loanBalKes,
+    status:status||'Verified',
+    note:note||''
+  });
+}
+
+function openTbModal(mode){
+  const st=tbStats();
+  const bg=$('#tbModalBg');
+  const title=$('#tbModalTitle');
+  const body=$('#tbModalBody');
+
+  if(mode==='deposit'){
+    title.textContent='Deposit & Save';
+    body.innerHTML=`
+      <p class="note">Pay directly into your group savings without leaving this page.</p>
+      <form id="tbDepForm">
+        <label>Amount (${tbCurr().code})
+          <input type="number" step="any" min="1" name="amt" required placeholder="e.g. 2000">
+        </label>
+        <label>Savings goal
+          <select name="goal">
+            <option value="Regular savings">Regular savings</option>
+            <option value="Emergency fund">Emergency fund</option>
+            <option value="Share capital">Share capital</option>
+          </select>
+        </label>
+        <label>Payment method
+          <select name="channel">
+            <option value="Mobile money (M-Pesa / Airtel)">Mobile money (M-Pesa / Airtel)</option>
+            <option value="Debit / Credit card">Debit / Credit card</option>
+            <option value="Bank transfer">Bank transfer</option>
+          </select>
+        </label>
+        <label>Note (optional)<input type="text" name="note" placeholder="e.g. Milk sales contribution"></label>
+        <button type="submit" class="btn btn-g">Confirm Deposit</button>
+      </form>
+    `;
+    $('#tbDepForm').onsubmit=e=>{
+      e.preventDefault();
+      const fd=new FormData(e.target);
+      const kes=toKes(fd.get('amt'));
+      if(!(kes>0)){alert('Enter a valid positive amount.');return;}
+      DB.tb.memberSavingsKes=(+DB.tb.memberSavingsKes||0)+kes;
+      DB.tb.communityPoolKes=(+DB.tb.communityPoolKes||0)+kes;
+      recordTbTxn({
+        type:'Deposit',
+        goal:fd.get('goal'),
+        channel:fd.get('channel'),
+        amountKes:kes,
+        feeKes:0,
+        status:'Verified',
+        note:fd.get('note').trim()||'Savings deposit'
+      });
+      save();
+      closeTbModal();
+      tbUI();
+    };
+  }else if(mode==='loan'){
+    if(!st.eligible){
+      alert('Loan request is locked until you meet: (1) minimum savings of KES 5,000 ($40 USD), (2) deposits in 3 consecutive months, and (3) no active unpaid loan.');
+      return;
+    }
+    title.textContent='Request Low-Interest Loan';
+    const maxDisp=((st.maxLimit)*tbCurr().rate).toFixed(2);
+    body.innerHTML=`
+      <p class="note">Up to <b>3x current savings</b> (max available in pool: <b>${fmtTb(st.maxLimit)}</b>) at <b>2% monthly on reducing balance</b>.</p>
+      <form id="tbLoanForm">
+        <label>Loan principal (${tbCurr().code})
+          <input type="number" step="any" min="1" max="${maxDisp}" name="amt" id="lnAmt" value="${Math.min(15000,st.maxLimit)*tbCurr().rate}" required>
+        </label>
+        <label>Repayment window (3–12 months)
+          <select name="months" id="lnMonths">
+            ${[3,4,5,6,7,8,9,10,11,12].map(m=>`<option value="${m}">${m} months</option>`).join('')}
+          </select>
+        </label>
+        <label>Disbursement channel
+          <select name="channel">
+            <option value="Mobile wallet">Mobile wallet</option>
+            <option value="Bank account">Bank account</option>
+            <option value="Card">Card</option>
+          </select>
+        </label>
+        <div class="tb-calc" id="lnCalc"></div>
+        <button type="submit" class="btn btn-b">Disburse Loan</button>
+      </form>
+    `;
+    const updCalc=()=>{
+      const pKes=Math.min(st.maxLimit,Math.max(0,toKes($('#lnAmt').value)));
+      const m=parseInt($('#lnMonths').value,10)||3;
+      const c=calcReducingLoan(pKes,m);
+      $('#lnCalc').innerHTML=`
+        <div><b>Est. total interest (2% reducing):</b> ${fmtTb(c.totalInterest)}</div>
+        <div><b>Total repayable:</b> ${fmtTb(c.totalRepayable)} (Month 1 est.: ${fmtTb(c.firstInstallment)})</div>
+        <div><b>Interest split:</b> ${fmtTb(c.memberInterestAward)} to member savings pool (80%) &bull; ${fmtTb(c.agrovisionReserve)} to Agrovision reserve (20%)</div>
+      `;
+    };
+    $('#lnAmt').oninput=updCalc;
+    $('#lnMonths').onchange=updCalc;
+    updCalc();
+
+    $('#tbLoanForm').onsubmit=e=>{
+      e.preventDefault();
+      const fd=new FormData(e.target);
+      const pKes=toKes(fd.get('amt'));
+      const m=parseInt(fd.get('months'),10)||3;
+      if(!(pKes>0)||pKes>st.maxLimit+0.01){
+        alert('Enter an amount up to your available borrowing limit of '+fmtTb(st.maxLimit)+'.');
+        return;
+      }
+      const calc=calcReducingLoan(pKes,m);
+      DB.tb.activeLoanPrincipalKes=pKes;
+      DB.tb.activeLoanInterestDueKes=calc.totalInterest;
+      DB.tb.activeLoanMonths=m;
+      DB.tb.lockedCollateralKes=Math.min(DB.tb.memberSavingsKes,Math.round(pKes/3));
+      DB.tb.communityPoolKes=Math.max(0,(+DB.tb.communityPoolKes||0)-pKes);
+      DB.tb.memberDividendPoolKes=(+DB.tb.memberDividendPoolKes||0)+calc.memberInterestAward;
+      DB.tb.agrovisionReserveKes=(+DB.tb.agrovisionReserveKes||0)+calc.agrovisionReserve;
+      recordTbTxn({
+        type:'Loan disbursement',
+        goal:m+'-mo @ 2% red.',
+        channel:fd.get('channel'),
+        amountKes:pKes,
+        feeKes:0,
+        status:'Disbursed',
+        note:'Est. interest '+fmtTb(calc.totalInterest)+' (80% members / 20% Agrovision reserve)'
+      });
+      save();
+      closeTbModal();
+      tbUI();
+    };
+  }else if(mode==='withdraw'){
+    title.textContent='Withdraw Unlocked Savings';
+    const unlDisp=(st.unlocked*tbCurr().rate).toFixed(2);
+    body.innerHTML=`
+      <p class="note">Unlocked balance available: <b>${fmtTb(st.unlocked)}</b> (Total savings ${fmtTb(st.savings)} minus collateral ${fmtTb(st.locked)}).</p>
+      <form id="tbWdrForm">
+        <label>Withdrawal amount (${tbCurr().code})
+          <input type="number" step="any" min="1" max="${unlDisp}" name="amt" required placeholder="Enter amount">
+        </label>
+        <label>Payout destination
+          <select name="channel">
+            <option value="Mobile wallet">Mobile wallet</option>
+            <option value="Bank account">Bank account</option>
+            <option value="Card">Card</option>
+          </select>
+        </label>
+        <label>Account / wallet / card reference<input type="text" name="dest" required placeholder="e.g. 07XX XXX XXX or Account #"></label>
+        <div class="tb-calc">Estimated processing fee: <b>1%</b> (retains in group/Agrovision operations).</div>
+        <button type="submit" class="btn btn-n">Send Instant Payout</button>
+      </form>
+    `;
+    $('#tbWdrForm').onsubmit=e=>{
+      e.preventDefault();
+      const fd=new FormData(e.target);
+      const amtKes=toKes(fd.get('amt'));
+      if(!(amtKes>0)||amtKes>st.unlocked+0.01){
+        alert('Withdrawal cannot exceed your unlocked balance of '+fmtTb(st.unlocked)+'.');
+        return;
+      }
+      const feeKes=amtKes*0.01;
+      DB.tb.memberSavingsKes=Math.max(0,(+DB.tb.memberSavingsKes||0)-amtKes);
+      DB.tb.communityPoolKes=Math.max(0,(+DB.tb.communityPoolKes||0)-amtKes);
+      DB.tb.agrovisionReserveKes=(+DB.tb.agrovisionReserveKes||0)+feeKes;
+      recordTbTxn({
+        type:'Withdrawal',
+        goal:'Payout ('+fd.get('dest').trim()+')',
+        channel:fd.get('channel'),
+        amountKes:amtKes,
+        feeKes,
+        status:'Completed',
+        note:'Instant automated payout to '+fd.get('dest').trim()
+      });
+      save();
+      closeTbModal();
+      tbUI();
+    };
+  }
+
+  bg.hidden=false;
+}
+
+function closeTbModal(){
+  $('#tbModalBg').hidden=true;
+}
+$('#tbModalClose').onclick=closeTbModal;
+$('#tbModalBg').onclick=e=>{if(e.target===$('#tbModalBg'))closeTbModal();};
+
+function repayLoanInstallment(){
+  const tb=DB.tb;
+  const due=(+tb.activeLoanPrincipalKes||0)+(+tb.activeLoanInterestDueKes||0);
+  if(due<=0.01){alert('No active loan balance to repay.');return;}
+  const inst=Math.min(due,due/Math.max(1,tb.activeLoanMonths||3));
+  const intPart=Math.min(+tb.activeLoanInterestDueKes||0,inst*0.25);
+  const prinPart=Math.max(0,inst-intPart);
+  tb.activeLoanInterestDueKes=Math.max(0,(+tb.activeLoanInterestDueKes||0)-intPart);
+  tb.activeLoanPrincipalKes=Math.max(0,(+tb.activeLoanPrincipalKes||0)-prinPart);
+  tb.communityPoolKes=(+tb.communityPoolKes||0)+inst;
+  if((+tb.activeLoanPrincipalKes||0)<=0.01){
+    tb.activeLoanPrincipalKes=0;
+    tb.activeLoanInterestDueKes=0;
+    tb.activeLoanMonths=0;
+    tb.lockedCollateralKes=0;
+  }
+  recordTbTxn({
+    type:'Loan repayment',
+    goal:'Reducing loan installment',
+    channel:'Mobile money (M-Pesa)',
+    amountKes:inst,
+    feeKes:0,
+    status:'Verified',
+    note:'Principal '+fmtTb(prinPart)+' + Interest '+fmtTb(intPart)
+  });
+  save();
+  tbUI();
+}
+
+function filteredTbTxns(){
+  const q=tbFilterText.trim().toLowerCase();
+  return DB.tb.txns.filter(t=>{
+    const typeOk=tbFilterType==='ALL'||t.type===tbFilterType;
+    const textOk=!q||[t.id,t.date,t.type,t.goal,t.channel,t.status,t.note].join(' ').toLowerCase().includes(q);
+    return typeOk && textOk;
+  });
+}
+
+function exportTbCsv(){
+  const rows=filteredTbTxns();
+  const c=tbCurr();
+  const lines=[['Reference ID','Date','Type','Goal / Details','Channel','Amount ('+c.code+')','Fee ('+c.code+')','Loan Balance ('+c.code+')','Status','Notes']];
+  rows.forEach(r=>{
+    lines.push([
+      r.id,r.date,r.type,r.goal,r.channel,
+      ((+r.amountKes||0)*c.rate).toFixed(2),
+      ((+r.feeKes||0)*c.rate).toFixed(2),
+      ((+r.loanBalKes||0)*c.rate).toFixed(2),
+      r.status,r.note||''
+    ]);
+  });
+  const csv=lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='table-banking-statement-'+today()+'.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function exportTbPdf(){
+  const st=tbStats();
+  const rows=filteredTbTxns();
+  const d=newPdf('Table Banking Statement','Member Savings: '+fmtTb(st.savings)+'  |  Pool: '+fmtTb(DB.tb.communityPoolKes),true);
+  if(!d)return;
+  ptable(
+    d,
+    ['Ref ID','Date','Type','Goal / Details','Channel','Amount','Fee','Loan Bal.','Status'],
+    rows.map(r=>[r.id,r.date,r.type,r.goal,r.channel,fmtTb(r.amountKes),fmtTb(r.feeKes),fmtTb(r.loanBalKes),r.status]),
+    {5:{halign:'right'},6:{halign:'right'},7:{halign:'right'}}
+  );
+  d.save('table-banking-statement-'+today()+'.pdf');
+}
+
+function tbUI(){
+  const host=$('#tbHost');
+  const st=tbStats();
+  const curr=tbCurr();
+  const balPct=Math.min(100,Math.round((st.savings/MIN_BAL_KES)*100));
+  const actPct=Math.min(100,Math.round((st.streak/REQ_MONTHS)*100));
+
+  host.innerHTML=`
+    <div class="tb-stack">
+      <!-- Zone 1: Account Summary & Status Card -->
+      <div class="tb-summary-card">
+        <div class="tb-summary-top">
+          <div class="tb-member-meta">
+            <div>
+              <div style="font-size:.82rem;opacity:.85">Member Account</div>
+              <div style="font-size:1.1rem;font-weight:700">${esc(DB.profile.owner||DB.profile.name||'Agrovision Member')}</div>
+            </div>
+            <span class="tb-badge ${st.eligible?'ok':'pending'}">${st.eligible?'Active &amp; Loan Eligible':'Active Member'}</span>
+          </div>
+          <div class="tb-curr-wrap">
+            <label for="tbCurrSel">Currency</label>
+            <select id="tbCurrSel" aria-label="Select table banking currency">
+              ${Object.keys(CURRENCIES).map(k=>`<option value="${k}"${curr.code===k?' selected':''}>${k}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="tb-metrics">
+          <div class="tb-metric">
+            <small>Total Savings Balance</small>
+            <strong>${fmtTb(st.savings)}</strong>
+            <span>Unlocked: ${fmtTb(st.unlocked)} &bull; Locked: ${fmtTb(st.locked)}</span>
+          </div>
+          <div class="tb-metric">
+            <small>Available Loan Limit (Up to 3x)</small>
+            <strong>${fmtTb(st.maxLimit)}</strong>
+            <span>2% monthly reducing balance</span>
+          </div>
+          <div class="tb-metric">
+            <small>Active Loan Balance</small>
+            <strong>${fmtTb(st.loanDue)}</strong>
+            <span>${st.loanDue>0?`<button type="button" class="btn btn-a" style="padding:4px 10px;font-size:.78rem;margin-top:4px" id="tbRepayBtn">Pay Installment</button>`:'No active loan'}</span>
+          </div>
+          <div class="tb-metric">
+            <small>Est. Interest Share (${st.memberSharePct.toFixed(1)}%)</small>
+            <strong>${fmtTb(st.estMemberDividend)}</strong>
+            <span>Proportional to your savings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone 2: Primary Action Button Bar -->
+      <div class="tb-actions">
+        <button type="button" class="btn btn-g tb-act-btn" id="tbDepBtn">
+          <span>+ Deposit &amp; Save</span>
+          <small>Mobile money, card or bank transfer</small>
+        </button>
+        <button type="button" class="btn btn-b tb-act-btn" id="tbLoanBtn" ${st.eligible?'':'disabled'}>
+          <span>Request Loan</span>
+          <small>${st.eligible?'Unlocked (up to '+fmtTb(st.maxLimit)+')':'Locked until rules are met'}</small>
+        </button>
+        <button type="button" class="btn btn-n tb-act-btn" id="tbWdrBtn">
+          <span>Withdraw</span>
+          <small>Unlocked: ${fmtTb(st.unlocked)}</small>
+        </button>
+      </div>
+
+      <!-- Zone 3: Group Pool & Eligibility Meter -->
+      <div class="tb-meter-card">
+        <div class="tb-meter-head">
+          <div>
+            <h3 style="color:var(--g7)">Group Pool &amp; Loan Eligibility Meter</h3>
+            <p class="note" style="margin:2px 0 0">Requires <b>3 consecutive active deposit months</b>, <b>KES 5,000 ($40 USD) minimum savings</b>, and no active loan.</p>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:.78rem;color:var(--mute);font-weight:600">Community Liquidity Pool</div>
+            <div style="font-size:1.2rem;font-weight:700;color:var(--g7)">${fmtTb(DB.tb.communityPoolKes)}</div>
+          </div>
+        </div>
+        <div class="tb-meter-grid">
+          <div class="tb-req-box">
+            <div class="tb-req-top">
+              <span>Minimum Balance (${fmtTb(MIN_BAL_KES)})</span>
+              <span>${st.balMet?'Met ('+balPct+'%)':balPct+'%'}</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill ${st.balMet?'':'warn'}" style="width:${balPct}%"></div></div>
+          </div>
+          <div class="tb-req-box">
+            <div class="tb-req-top">
+              <span>Consecutive Activity (${st.streak}/${REQ_MONTHS} mos)</span>
+              <span>${st.actMet?'Met ('+actPct+'%)':actPct+'%'}</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill ${st.actMet?'':'warn'}" style="width:${actPct}%"></div></div>
+          </div>
+        </div>
+        <div class="tb-split-note">
+          <b>Interest &amp; Reserve Split:</b> Loan interest (2% monthly reducing balance) is awarded <b>80% proportionally to members by savings</b> (Member interest pool: <b>${fmtTb(DB.tb.memberDividendPoolKes)}</b>) and <b>20% to Agrovision Reserve</b> for services &amp; operations (Reserve: <b>${fmtTb(DB.tb.agrovisionReserveKes)}</b>).
+        </div>
+      </div>
+
+      <!-- Zone 4: Live Transaction Statement Ledger -->
+      <div class="tb-ledger-card">
+        <div class="tb-ledger-top">
+          <h3 style="color:var(--g7)">Live Transaction Statement Ledger</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-o" style="padding:7px 12px;font-size:.85rem" id="tbCsvBtn">Download CSV</button>
+            <button type="button" class="btn btn-a" style="padding:7px 12px;font-size:.85rem" id="tbPdfBtn">Download PDF Statement</button>
+          </div>
+        </div>
+        <div class="tb-ledger-filters">
+          <input type="search" id="tbSearch" value="${esc(tbFilterText)}" placeholder="Search ref ID, goal, channel or note...">
+          <select id="tbTypeSel" aria-label="Filter by transaction type">
+            ${['ALL','Deposit','Loan disbursement','Loan repayment','Withdrawal'].map(tp=>`<option value="${tp}"${tbFilterType===tp?' selected':''}>${tp==='ALL'?'All transactions':tp}</option>`).join('')}
+          </select>
+        </div>
+        <div class="tw" style="margin-top:10px">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref ID</th><th>Date</th><th>Type</th><th>Goal / Details</th><th>Channel</th>
+                <th class="r">Amount</th><th class="r">Fee</th><th class="r">Loan Bal.</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filteredTbTxns().map(t=>{
+                const pillCls=t.status==='Verified'||t.status==='Completed'?'pill-ok':t.status==='Disbursed'?'pill-info':'pill-warn';
+                return `<tr>
+                  <td><b>${esc(t.id)}</b></td>
+                  <td>${esc(t.date)}</td>
+                  <td>${esc(t.type)}</td>
+                  <td>${esc(t.goal)}${t.note?` <small style="color:var(--mute)">(${esc(t.note)})</small>`:''}</td>
+                  <td>${esc(t.channel)}</td>
+                  <td class="r">${fmtTb(t.amountKes)}</td>
+                  <td class="r">${fmtTb(t.feeKes)}</td>
+                  <td class="r">${fmtTb(t.loanBalKes)}</td>
+                  <td><span class="pill ${pillCls}">${esc(t.status)}</span></td>
+                </tr>`;
+              }).join('') || '<tr><td colspan="9" class="empty">No matching transactions.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+        ${DB.tb.lastReceipt ? `
+          <div class="tb-receipt">
+            <b>Latest Timestamped Receipt</b> — Ref: <b>${esc(DB.tb.lastReceipt.refId)}</b> (${esc(DB.tb.lastReceipt.timestamp)})
+            <div class="tb-receipt-grid">
+              <div><b>Action:</b> ${esc(DB.tb.lastReceipt.type)}</div>
+              <div><b>Channel:</b> ${esc(DB.tb.lastReceipt.channel)}</div>
+              <div><b>Amount:</b> ${fmtTb(DB.tb.lastReceipt.amountKes)}</div>
+              <div><b>Fee:</b> ${fmtTb(DB.tb.lastReceipt.feeKes)}</div>
+              <div><b>Savings Bal.:</b> ${fmtTb(DB.tb.lastReceipt.savingsAfterKes)}</div>
+              <div><b>Loan Bal.:</b> ${fmtTb(DB.tb.lastReceipt.loanBalAfterKes)}</div>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+
+  $('#tbCurrSel').onchange=e=>{DB.tb.currency=e.target.value;save();tbUI();};
+  $('#tbDepBtn').onclick=()=>openTbModal('deposit');
+  $('#tbLoanBtn').onclick=()=>openTbModal('loan');
+  $('#tbWdrBtn').onclick=()=>openTbModal('withdraw');
+  const repBtn=$('#tbRepayBtn');
+  if(repBtn)repBtn.onclick=repayLoanInstallment;
+  $('#tbSearch').oninput=e=>{tbFilterText=e.target.value;tbUI();};
+  $('#tbTypeSel').onchange=e=>{tbFilterType=e.target.value;tbUI();};
+  $('#tbCsvBtn').onclick=exportTbCsv;
+  $('#tbPdfBtn').onclick=exportTbPdf;
+}
+
 /* ---------- tabs, profile & backups ---------- */
 function show(id){
-  ['farm-records','documents','books','statements'].forEach(p=>{
+  ['farm-records','documents','books','statements','table-banking'].forEach(p=>{
     const sec=$('#'+p),tab=$('#tab-'+p);
     if(sec)sec.hidden=(p!==id);
     if(tab)tab.classList.toggle('on',p===id);
@@ -1041,7 +1696,7 @@ $('#po').value=DB.profile.owner||'';
 $('#pc').value=DB.profile.cur||'KES';
 ['pn','po','pc'].forEach((id,idx)=>{
   const keys=['name','owner','cur'];
-  $('#'+id).oninput=e=>{DB.profile[keys[idx]]=e.target.value;save()};
+  $('#'+id).oninput=e=>{DB.profile[keys[idx]]=e.target.value;save();if(id==='po'||id==='pn')tbUI();};
 });
 $('#bk').onclick=()=>{
   const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
@@ -1063,7 +1718,7 @@ $('#rs').onchange=e=>{
       $('#pn').value=DB.profile.name||'';
       $('#po').value=DB.profile.owner||'';
       $('#pc').value=DB.profile.cur||'KES';
-      recUI();docUI();bkUI();
+      recUI();docUI();bkUI();tbUI();
       alert('Backup restored successfully.');
     }catch(err){alert('Invalid backup file.')}
   };
@@ -1076,7 +1731,14 @@ $('#sTo').value=today();
 recUI();
 docUI();
 bkUI();
-show('farm-records');
+tbUI();
+
+const initialTab=(location.hash||'').replace('#','');
+if(['farm-records','documents','books','statements','table-banking'].includes(initialTab)){
+  show(initialTab);
+}else{
+  show('farm-records');
+}
 </script>
 </body>
 </html>
