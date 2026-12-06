@@ -46,8 +46,6 @@ header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:1
 .search input:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
 .search button{background:var(--leaf);color:#fff;border:0;padding:0 16px;border-radius:0 8px 8px 0;font-weight:600;cursor:pointer;transition:background .2s}
 .search button:hover{background:var(--leaf2)}
-html[dir="rtl"] .search input{border:2px solid var(--line);border-left:0;border-radius:0 8px 8px 0}
-html[dir="rtl"] .search button{border-radius:8px 0 0 8px}
 .results{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-height:380px;overflow:auto;z-index:50}
 .results.open{display:block}
 .results a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid var(--line)}
@@ -116,7 +114,6 @@ section{padding:48px 0 8px}
 .card h3{color:var(--deep);font-size:1.1rem;margin-bottom:6px}
 .card p{color:var(--mute);font-size:.93rem}
 .card ul{margin:8px 0 0 18px;color:var(--mute);font-size:.93rem}
-html[dir="rtl"] .card ul{margin:8px 18px 0 0}
 .card li{margin-bottom:3px}
 .card .btn{align-self:flex-start;padding:9px 16px;font-size:.9rem}
 .card.gold,.pdfs .card{border-top-color:var(--maize);background:var(--gold-bg)}
@@ -127,7 +124,6 @@ html[dir="rtl"] .card ul{margin:8px 18px 0 0}
 
 .stm{display:grid;gap:8px;margin-top:10px}
 .stm div{border-left:3px solid var(--maize);padding-left:10px}
-html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);padding-left:0;padding-right:10px}
 .stm dt{font-weight:700;color:var(--deep);font-size:.9rem}
 .stm dd{color:var(--mute);font-size:.85rem}
 
@@ -141,10 +137,17 @@ html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);paddi
 
 .community{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
 .community h3.sub,.chat h3{color:var(--deep);margin-bottom:10px;font-size:1.15rem}
+.gal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.gal-head h3.sub{margin-bottom:0}
 #gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-#gallery div{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-#gallery img,#gallery video{width:100%;height:190px;object-fit:cover;display:block}
-#gallery h3{font-size:.95rem;padding:10px 12px;color:var(--ink);font-family:'Inter',sans-serif}
+.gal-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.gal-card img,.gal-card video{width:100%;height:190px;object-fit:cover;display:block}
+.gal-card img.gal-photo{cursor:zoom-in;transition:transform .2s}
+.gal-card img.gal-photo:hover{transform:scale(1.03)}
+.gal-card h3{font-size:.95rem;padding:10px 12px;color:var(--ink);font-family:'Inter',sans-serif}
+.gal-actions{margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.gal-count{color:var(--mute);font-size:.86rem}
+
 .chat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
 #chatLog{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;padding-right:4px}
 .msg{background:var(--mint);border-radius:10px;padding:9px 12px}
@@ -156,8 +159,8 @@ html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);paddi
 #chatForm input:focus,#chatForm textarea:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
 #chatForm button{justify-self:start}
 
-/* Agricultural Products Health Benefits Modal */
-.modal-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.72);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
+/* Modals (Health Benefits & Full Image Lightbox) */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.78);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
 .modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden}
 .modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -170,6 +173,12 @@ html[dir="rtl"] .stm div{border-left:0;border-right:3px solid var(--maize);paddi
 .benefit-item h4{color:var(--deep);font-family:'Merriweather',Georgia,serif;font-size:1rem;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .benefit-item span.nutri{font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;background:var(--mint);color:var(--deep);padding:2px 8px;border-radius:99px}
 .benefit-item p{color:var(--mute);font-size:.88rem;line-height:1.5}
+
+.lightbox-box{background:#0b140f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:960px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.lightbox-head{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.lightbox-head h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:#fff}
+.lightbox-body{padding:16px;display:flex;align-items:center;justify-content:center;overflow:auto;background:#060c09}
+.lightbox-body img{max-width:100%;max-height:74vh;object-fit:contain;border-radius:8px;display:block}
 
 /* Footer & Colored Social Connect */
 footer{background:#0e3b25;color:#fff;text-align:center;padding:36px 0;margin-top:56px;font-size:.92rem}
@@ -187,7 +196,6 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 .social-btn.youtube{background:#ff0000;color:#fff;border-color:#ff6b6b}
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4);transition:transform .15s,background .15s}
-html[dir="rtl"] .fab{right:auto;left:18px}
 .fab:hover{background:var(--help-d);transform:translateY(-2px)}
 
 /* Cookie Consent Banner */
@@ -228,15 +236,6 @@ html[dir="rtl"] .fab{right:auto;left:18px}
     <select id="langSelect" class="ctrl-select" aria-label="Select Language">
       <option value="en">English</option>
       <option value="sw">Kiswahili</option>
-      <option value="fr">Français (French)</option>
-      <option value="es">Español (Spanish)</option>
-      <option value="ar">العربية (Arabic)</option>
-      <option value="pt">Português (Portuguese)</option>
-      <option value="hi">हिन्दी (Hindi)</option>
-      <option value="zh">中文 (Chinese)</option>
-      <option value="de">Deutsch (German)</option>
-      <option value="ru">Русский (Russian)</option>
-      <option value="ja">日本語 (Japanese)</option>
     </select>
     <button type="button" id="themeToggle" class="ctrl-btn" aria-label="Toggle dark or light theme">Dark Mode</button>
     <div class="auth">
@@ -248,7 +247,7 @@ html[dir="rtl"] .fab{right:auto;left:18px}
 
 <nav aria-label="Main navigation"><div class="container"><ul>
   <li><a href="index.html" data-i18n="navHome">Home</a></li>
-  <li><a href="library.html" data-i18n="navLibrary">PDF Library</a></li>
+  <li><a href="#library" data-i18n="navLibrary">PDF Library</a></li>
   <li><a href="records.html" data-i18n="navRecords">Farm Records</a></li>
   <li><a href="#online-records" data-i18n="navMoney">Money &amp; Accounts</a></li>
   <li><a href="agronomy.html" data-i18n="navCrops">Crops &amp; Soil</a></li>
@@ -266,7 +265,7 @@ html[dir="rtl"] .fab{right:auto;left:18px}
     <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.</p>
     <div class="hero-actions">
       <a href="records.html" class="btn btn-a" data-i18n="heroCta1">Start your farm records</a>
-      <a href="library.html" class="btn btn-w" data-i18n="heroCta2">Browse PDF library</a>
+      <a href="#library" class="btn btn-w" data-i18n="heroCta2">Browse PDF library</a>
       <button type="button" class="btn btn-outline-w" onclick="openBenefitsModal()" data-i18n="heroCta3">Product Health Benefits</button>
     </div>
   </div>
@@ -288,24 +287,7 @@ html[dir="rtl"] .fab{right:auto;left:18px}
     </div>
     <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
   </div>
-  <div class="grid">
-    <div class="card" id="tomato-guide-card">
-      <div><span class="tag" data-i18n="tagCrop">Crop guide</span><h3 id="tomato-guide-title" data-i18n="p1Title">Tomato growing guide</h3><p id="tomato-guide-desc" data-i18n="p1Sub">Nursery to harvest, spacing, feeding, pests and diseases.</p></div>
-      <div class="card-foot"><span class="price" id="price-tomato">Free</span><a id="tomato-guide-link" class="btn btn-g" href="library.html#tomato" data-i18n="seeAllGuides">Open Library</a></div>
-    </div>
-    <div class="card" id="maize-guide-card">
-      <div><span class="tag" data-i18n="tagCrop">Crop guide</span><h3 data-i18n="p2Title">Maize and bean guide</h3><p data-i18n="p2Sub">Seed choice, planting, fertiliser plan and post-harvest storage.</p></div>
-      <div class="card-foot"><span class="price" id="price-maize">Free</span><a class="btn btn-g" href="library.html#maize" data-i18n="seeAllGuides">Open Library</a></div>
-    </div>
-    <div class="card">
-      <div><span class="tag" data-i18n="tagLive">Livestock guide</span><h3 data-i18n="p3Title">Dairy cow management guide</h3><p data-i18n="p3Sub">Feeding rations, breeding cycles, milk hygiene and disease control.</p></div>
-      <div class="card-foot"><span class="price" id="price-dairy">Free</span><a class="btn btn-g" href="library.html#dairy" data-i18n="seeAllGuides">Open Library</a></div>
-    </div>
-    <div class="card">
-      <div><span class="tag" data-i18n="tagTemp">Printable template</span><h3 data-i18n="p4Title">Farm record template pack</h3><p data-i18n="p4Sub">Production, health, labour and sales sheets, ready to print.</p></div>
-      <div class="card-foot"><span class="price" id="price-templates">Free</span><a class="btn btn-g" href="library.html#templates" data-i18n="seeAllGuides">Open Library</a></div>
-    </div>
-  </div>
+  <div class="grid" id="pdfLibraryGrid"></div>
   <p style="margin-top:18px"><a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all guides and templates</a></p>
 </section>
 
@@ -395,7 +377,18 @@ html[dir="rtl"] .fab{right:auto;left:18px}
     </div>
   </div>
   <div class="community">
-    <div><h3 class="sub" data-i18n="galTitle">Field Gallery</h3><p id="loading-text" class="sec-p" data-i18n="galLoad">Loading updates...</p><div id="gallery"></div></div>
+    <div>
+      <div class="gal-head">
+        <h3 class="sub" data-i18n="galTitle">Field Gallery</h3>
+        <button type="button" id="toggleGalleryAll" class="btn btn-o" style="padding:7px 14px;font-size:.86rem" hidden>See all</button>
+      </div>
+      <p id="loading-text" class="sec-p" data-i18n="galLoad">Loading updates...</p>
+      <div id="gallery"></div>
+      <div class="gal-actions" id="galleryMeta" hidden>
+        <span class="gal-count" id="galleryCount"></span>
+        <button type="button" id="toggleGalleryAllBottom" class="btn btn-o" style="padding:7px 14px;font-size:.86rem">See all</button>
+      </div>
+    </div>
     <div class="chat"><h3 data-i18n="chatTitle">Farmers' chat</h3>
       <div id="chatLog" aria-live="polite"><p class="none" data-i18n="chatLoad">Loading messages...</p></div>
       <form id="chatForm">
@@ -457,6 +450,19 @@ html[dir="rtl"] .fab{right:auto;left:18px}
   </div>
 </div>
 
+<!-- Full Image Lightbox Modal -->
+<div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+  <div class="lightbox-box">
+    <div class="lightbox-head">
+      <h3 id="lightboxTitle">Full Photo View</h3>
+      <button type="button" class="modal-close" id="lightboxClose" aria-label="Close full image">&times;</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+</div>
+
 <!-- Cookie Consent Popup -->
 <aside id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
   <div class="cookie-text">
@@ -495,6 +501,93 @@ html[dir="rtl"] .fab{right:auto;left:18px}
 </div></footer>
 
 <script>
+/* Single Source of Truth for PDF Library Items (used by both PDF Library & Browse PDF Library) */
+const PDF_CATALOG = [
+  {
+    id: "tomato",
+    tagKey: "tagCrop",
+    titleKey: "p1Title",
+    subKey: "p1Sub",
+    defaultPriceKes: 30,
+    href: "library.html#tomato"
+  },
+  {
+    id: "maize",
+    tagKey: "tagCrop",
+    titleKey: "p2Title",
+    subKey: "p2Sub",
+    defaultPriceKes: 0,
+    href: "library.html#maize"
+  },
+  {
+    id: "dairy",
+    tagKey: "tagLive",
+    titleKey: "p3Title",
+    subKey: "p3Sub",
+    defaultPriceKes: 0,
+    href: "library.html#dairy"
+  },
+  {
+    id: "templates",
+    tagKey: "tagTemp",
+    titleKey: "p4Title",
+    subKey: "p4Sub",
+    defaultPriceKes: 0,
+    href: "library.html#templates"
+  }
+];
+
+function formatPdfPrice(amt) {
+  const n = Number(amt) || 0;
+  return n > 0 ? `${n.toLocaleString()} KES` : "Free";
+}
+
+function renderPdfLibrary(pricesMap) {
+  const grid = document.getElementById("pdfLibraryGrid");
+  if (!grid) return;
+  const dict = getDict(getLang());
+  grid.innerHTML = "";
+
+  PDF_CATALOG.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `${item.id}-guide-card`;
+
+    const top = document.createElement("div");
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = dict[item.tagKey] || "";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = dict[item.titleKey] || "";
+
+    const p = document.createElement("p");
+    p.textContent = dict[item.subKey] || "";
+
+    top.append(tag, h3, p);
+
+    const foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    const priceEl = document.createElement("span");
+    priceEl.className = "price";
+    priceEl.id = `price-${item.id}`;
+    const resolvedPrice = (pricesMap && Object.prototype.hasOwnProperty.call(pricesMap, item.id))
+      ? pricesMap[item.id]
+      : item.defaultPriceKes;
+    priceEl.textContent = formatPdfPrice(resolvedPrice);
+
+    const link = document.createElement("a");
+    link.className = "btn btn-g";
+    link.href = item.href;
+    link.textContent = dict.openPdf || "Open PDF";
+
+    foot.append(priceEl, link);
+    card.append(top, foot);
+    grid.appendChild(card);
+  });
+}
+
 /* Agricultural Products Health Benefits Modal Controls */
 const benefitsModal = document.getElementById("benefitsModal");
 function openBenefitsModal() {
@@ -505,6 +598,29 @@ function closeBenefitsModal() {
 }
 benefitsModal.addEventListener("click", e => {
   if (e.target === benefitsModal) closeBenefitsModal();
+});
+
+/* Full Image Lightbox Controls */
+const lightboxModal = document.getElementById("lightboxModal");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxClose = document.getElementById("lightboxClose");
+
+function openLightbox(src, title) {
+  lightboxImg.src = src;
+  lightboxImg.alt = title || "Full gallery image";
+  lightboxTitle.textContent = title || "Full Photo View";
+  lightboxModal.classList.add("open");
+}
+
+function closeLightbox() {
+  lightboxModal.classList.remove("open");
+  lightboxImg.src = "";
+}
+
+lightboxClose.addEventListener("click", closeLightbox);
+lightboxModal.addEventListener("click", e => {
+  if (e.target === lightboxModal) closeLightbox();
 });
 
 /* Cookies, Cache, Theme & Multi-Language Logic */
@@ -530,7 +646,7 @@ const BASE_EN = {
   p2Title: "Maize and bean guide", p2Sub: "Seed choice, planting, fertiliser plan and post-harvest storage.",
   p3Title: "Dairy cow management guide", p3Sub: "Feeding rations, breeding cycles, milk hygiene and disease control.",
   p4Title: "Farm record template pack", p4Sub: "Production, health, labour and sales sheets, ready to print.",
-  buyPdf: "Buy PDF", seeAllGuides: "See all guides and templates",
+  openPdf: "Open PDF", seeAllGuides: "See all guides and templates",
   recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
   tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
   r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
@@ -556,6 +672,7 @@ const BASE_EN = {
   tagPro: "For Professionals", j2Title: "Verified consultant or specialist", j2Li1: "Verified badge and ID after credential review", j2Li2: "Get listed for farm visits and online advice", j2Li3: "Earn through bookings: 70% to you, 30% to Agrovision Group", j2Btn: "Apply as a consultant",
   medTitle: "Gallery and community chat", medSub: "See field updates from Agrovision, then chat with other farmers and share what you have learned.",
   galTitle: "Field Gallery", galLoad: "Loading updates...",
+  seeAllBtn: "See all", showLessBtn: "Show less",
   chatTitle: "Farmers' chat", chatLoad: "Loading messages...",
   chatNamePh: "Your name (e.g. John - Kitale)", chatMsgPh: "Share a farming tip or ask a question", chatBtn: "Send message",
   footWa: "Chat on WhatsApp", footTerms: "Terms & Conditions", footAdmin: "Admin Portal",
@@ -592,7 +709,7 @@ const TRANSLATIONS = {
     p2Title: "Mwongozo wa mahindi na maharagwe", p2Sub: "Uchaguzi wa mbegu, upandaji, mbolea na uhifadhi baada ya mavuno.",
     p3Title: "Mwongozo wa ufugaji wa ng'ombe wa maziwa", p3Sub: "Lishe bora, uzazi, usafi wa maziwa na udhibiti wa magonjwa.",
     p4Title: "Kifurushi cha fomu za rekodi za shamba", p4Sub: "Karatasi za uzalishaji, afya, vibarua na mauzo, tayari kuchapishwa.",
-    buyPdf: "Nunua PDF", seeAllGuides: "Ona miongozo na fomu zote",
+    openPdf: "Fungua PDF", seeAllGuides: "Ona miongozo na fomu zote",
     recTitle: "Rekodi na hesabu za mtandaoni", recSub: "Zijaze kwenye simu au kompyuta yoyote. Hifadhi, tafuta na pakua ripoti yoyote kama PDF.",
     tagOps: "Uendeshaji", tagMoney: "Fedha & hesabu", tagGroup: "Fedha za kikundi",
     r1Title: "Rekodi za shamba", r1Li1: "Uzalishaji & mavuno", r1Li2: "Afya ya mifugo & mazao", r1Li3: "Vibarua & mishahara", r1Li4: "Pembejeo na uzalishaji", r1Btn: "Fungua rekodi",
@@ -614,6 +731,7 @@ const TRANSLATIONS = {
     tagPro: "Kwa Wataalamu", j2Title: "Mshauri au mtaalamu aliyethibitishwa", j2Li1: "Beji na kitambulisho kilichothibitishwa baada ya ukaguzi wa vyeti", j2Li2: "Orodheshwa kwa ziara za mashambani na ushauri mtandaoni", j2Li3: "Pata mapato kupitia miadi: 70% kwako, 30% kwa Agrovision Group", j2Btn: "Omba kuwa mshauri",
     medTitle: "Picha na gumzo la jamii", medSub: "Ona taarifa za shambani kutoka Agrovision, kisha zungumza na wakulima wengine na ushiriki uliyojifunza.",
     galTitle: "Picha za Shambani", galLoad: "Inapakia taarifa...",
+    seeAllBtn: "Ona zote", showLessBtn: "Onyesha chache",
     chatTitle: "Gumzo la wakulima", chatLoad: "Inapakia jumbe...",
     chatNamePh: "Jina lako (mf. John - Kitale)", chatMsgPh: "Shiriki ushauri wa kilimo au uliza swali", chatBtn: "Tuma ujumbe",
     footWa: "Zungumza kwenye WhatsApp", footTerms: "Vigezo na Masharti", footAdmin: "Tovuti ya Admin",
@@ -621,105 +739,6 @@ const TRANSLATIONS = {
     cookieTitle: "Tunatumia vidakuzi (cookies) na kache",
     cookieDesc: "Tunatumia vidakuzi na kache kukumbuka lugha yako, mandhari, na kuharakisha upakiaji wa rekodi zako za shamba.",
     cookieAccept: "Kubali Zote", cookieEssential: "Muhimu Pekee", cookieSettings: "Mipangilio ya Vidakuzi"
-  },
-  fr: {
-    slogan: "Le Savoir Qui Fait Grandir",
-    heroBadge: "Conçu pour les Agriculteurs du Monde Entier",
-    heroCta3: "Bienfaits Santé des Produits",
-    svHealthTitle: "Bienfaits santé des produits agricoles",
-    svHealthSub: "Découvrez les bienfaits nutritionnels des cultures, céréales, produits laitiers, œufs, miel et herbes.",
-    svHealthBtn: "Voir les bienfaits santé",
-    benefitsModalTitle: "Bienfaits Santé des Produits Agricoles",
-    benefitsModalSub: "Des produits agricoles sains—cultures, céréales, lait, œufs, miel et herbes—soutiennent la santé et la valeur marchande.",
-    connectTitle: "Rejoignez-Nous"
-  },
-  es: {
-    slogan: "Conocimiento Que Crece",
-    heroBadge: "Hecho para Agricultores de Todo el Mundo",
-    heroCta3: "Beneficios de Productos",
-    svHealthTitle: "Beneficios para la salud de productos agrícolas",
-    svHealthSub: "Explora los beneficios nutricionales de cultivos, granos, lácteos, huevos, miel y hierbas.",
-    svHealthBtn: "Ver beneficios de salud",
-    benefitsModalTitle: "Beneficios para la Salud de Productos Agrícolas",
-    benefitsModalSub: "Los productos agrícolas saludables—cultivos, granos, lácteos, huevos, miel y hierbas—impulsan la salud y el valor comercial.",
-    connectTitle: "Conéctate con Nosotros"
-  },
-  ar: {
-    slogan: "المعرفة التي تنمو",
-    heroBadge: "مصمم للمزارعين حول العالم",
-    heroCta3: "فوائد المنتجات الزراعية",
-    svHealthTitle: "الفوائد الصحية للمنتجات الزراعية",
-    svHealthSub: "اكتشف الفوائد الغذائية للمحاصيل والحبوب والألبان والبيض والعسل والأعشاب الزراعية.",
-    svHealthBtn: "عرض الفوائد الصحية",
-    benefitsModalTitle: "الفوائد الصحية للمنتجات الزراعية",
-    benefitsModalSub: "المنتجات الزراعية الصحية من محاصيل وحبوب وألبان وبيض وعسل وأعشاب تدعم الصحة والقيمة السوقية.",
-    connectTitle: "تواصل معنا"
-  },
-  pt: {
-    slogan: "Conhecimento Que Cresce",
-    heroBadge: "Feito para Agricultores do Mundo Todo",
-    heroCta3: "Benefícios dos Produtos",
-    svHealthTitle: "Benefícios à saúde de produtos agrícolas",
-    svHealthSub: "Explore os benefícios nutricionais de lavouras, grãos, laticínios, ovos, mel e ervas.",
-    svHealthBtn: "Ver benefícios à saúde",
-    benefitsModalTitle: "Benefícios à Saúde de Produtos Agrícolas",
-    benefitsModalSub: "Produtos agrícolas saudáveis—lavouras, grãos, laticínios, ovos, mel e ervas—apoiam a saúde e o valor de mercado.",
-    connectTitle: "Conecte-se Conosco"
-  },
-  hi: {
-    slogan: "ज्ञान जो बढ़ता है",
-    heroBadge: "दुनिया भर के किसानों के लिए निर्मित",
-    heroCta3: "कृषि उत्पादों के लाभ",
-    svHealthTitle: "कृषि उत्पादों के स्वास्थ्य लाभ",
-    svHealthSub: "फ़सलों, अनाजों, डेयरी, अंडों, शहद और जड़ी-बूटियों के पोषण व स्वास्थ्य लाभ जानें।",
-    svHealthBtn: "स्वास्थ्य लाभ देखें",
-    benefitsModalTitle: "कृषि उत्पादों के स्वास्थ्य लाभ",
-    benefitsModalSub: "स्वस्थ कृषि उत्पाद—फ़सल, अनाज, दूध, अंडे, शहद और जड़ी-बूटियाँ—स्वास्थ्य और बाज़ार मूल्य दोनों बढ़ाते हैं।",
-    connectTitle: "हमसे जुड़ें"
-  },
-  zh: {
-    slogan: "知识助农成长",
-    heroBadge: "专为全球农户打造",
-    heroCta3: "农产品健康益处",
-    svHealthTitle: "农产品的健康与营养益处",
-    svHealthSub: "了解作物、谷物、乳制品、蛋类、蜂蜜及草本农产品的营养与健康益处。",
-    svHealthBtn: "查看健康益处",
-    benefitsModalTitle: "农产品的健康益处",
-    benefitsModalSub: "优质农产品——涵盖作物、谷物、乳蛋、蜂蜜与草本——有助于健康饮食并提升市场价值。",
-    connectTitle: "关注与联系我们"
-  },
-  de: {
-    slogan: "Wissen, Das Wächst",
-    heroBadge: "Für Landwirte Weltweit Entwickelt",
-    heroCta3: "Gesundheit & Produkte",
-    svHealthTitle: "Gesundheitsvorteile landwirtschaftlicher Produkte",
-    svHealthSub: "Entdecken Sie Nährwert- und Gesundheitsvorteile von Pflanzen, Getreide, Milch, Eiern, Honig und Kräutern.",
-    svHealthBtn: "Gesundheitsvorteile ansehen",
-    benefitsModalTitle: "Gesundheitsvorteile Landwirtschaftlicher Produkte",
-    benefitsModalSub: "Hochwertige Agrarprodukte—Pflanzen, Getreide, Milchprodukte, Eier, Honig und Kräuter—fördern Gesundheit und Marktwert.",
-    connectTitle: "Vernetzen Sie sich mit uns"
-  },
-  ru: {
-    slogan: "Знания, Которые Растут",
-    heroBadge: "Создано для фермеров по всему миру",
-    heroCta3: "Польза агропродукции",
-    svHealthTitle: "Польза сельскохозяйственной продукции для здоровья",
-    svHealthSub: "Узнайте о пользе культур, зерновых, молочных продуктов, яиц, мёда и трав для здоровья.",
-    svHealthBtn: "Смотреть пользу для здоровья",
-    benefitsModalTitle: "Польза сельскохозяйственной продукции для здоровья",
-    benefitsModalSub: "Полезная агропродукция—культуры, зерно, молочные продукты, яйца, мёд и травы—поддерживает здоровье и ценность урожая.",
-    connectTitle: "Присоединяйтесь к нам"
-  },
-  ja: {
-    slogan: "成長につながる知識",
-    heroBadge: "世界中の農家のために開発",
-    heroCta3: "農産物の健康効果",
-    svHealthTitle: "農産物の健康・栄養効果",
-    svHealthSub: "作物、穀物、乳製品、卵、はちみつ、ハーブなど農産物全般の栄養と健康効果をご紹介します。",
-    svHealthBtn: "健康効果を見る",
-    benefitsModalTitle: "農産物の健康効果",
-    benefitsModalSub: "作物・穀物・乳製品・卵・はちみつ・ハーブなどの農産物は、日々の栄養と市場価値を高めます。",
-    connectTitle: "SNSでつながる"
   }
 };
 
@@ -788,13 +807,15 @@ if (!getCookie("agro_cookie_consent")) {
 /* Theme & Multi-Language Logic */
 const themeToggle = document.getElementById("themeToggle");
 const langSelect = document.getElementById("langSelect");
+let latestPricesMap = {};
 
 function getLang() {
-  return getCookie("agro_lang") || localStorage.getItem("agro_lang") || "en";
+  const saved = getCookie("agro_lang") || localStorage.getItem("agro_lang") || "en";
+  return TRANSLATIONS[saved] ? saved : "en";
 }
 
 function getDict(lang) {
-  return { ...BASE_EN, ...(TRANSLATIONS[lang] || {}) };
+  return TRANSLATIONS[lang] || BASE_EN;
 }
 
 function updateThemeButtonLabel() {
@@ -815,12 +836,13 @@ function applyTheme(theme) {
 }
 
 function applyLanguage(lang) {
-  const dict = getDict(lang);
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  localStorage.setItem("agro_lang", lang);
-  if (hasFullCookieConsent()) setCookie("agro_lang", lang, 180);
-  langSelect.value = lang;
+  const resolvedLang = TRANSLATIONS[lang] ? lang : "en";
+  const dict = getDict(resolvedLang);
+  document.documentElement.lang = resolvedLang;
+  document.documentElement.dir = "ltr";
+  localStorage.setItem("agro_lang", resolvedLang);
+  if (hasFullCookieConsent()) setCookie("agro_lang", resolvedLang, 180);
+  langSelect.value = resolvedLang;
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
@@ -834,7 +856,9 @@ function applyLanguage(lang) {
   if (nameEl) nameEl.placeholder = dict.chatNamePh;
   if (msgEl) msgEl.placeholder = dict.chatMsgPh;
 
+  renderPdfLibrary(latestPricesMap);
   updateThemeButtonLabel();
+  updateGalleryToggleLabels();
 }
 
 themeToggle.addEventListener("click", () => {
@@ -869,55 +893,112 @@ const db = getFirestore(initializeApp(firebaseConfig));
 // Sync prices from Firestore if set in admin.html
 try {
   const priceSnap = await getDocs(collection(db, "prices"));
+  const pricesMap = {};
   priceSnap.forEach(d => {
     const p = d.data();
-    const el = document.getElementById(`price-${d.id}`);
-    if (el && p && p.amount !== undefined) {
-      const amt = Number(p.amount) || 0;
-      el.textContent = amt > 0 ? `${amt.toLocaleString()} KES` : "Free";
+    if (p && p.amount !== undefined) {
+      pricesMap[d.id] = Number(p.amount) || 0;
     }
   });
+  latestPricesMap = pricesMap;
+  renderPdfLibrary(latestPricesMap);
 } catch (e) {
   console.error("Error loading prices:", e);
 }
 
 const gallery = document.getElementById("gallery");
 const loading = document.getElementById("loading-text");
+const galleryMeta = document.getElementById("galleryMeta");
+const galleryCountEl = document.getElementById("galleryCount");
+const toggleTopBtn = document.getElementById("toggleGalleryAll");
+const toggleBottomBtn = document.getElementById("toggleGalleryAllBottom");
+
+const PREVIEW_LIMIT = 4;
+let allGalleryItems = [];
+let showAllGallery = false;
+
+window.updateGalleryToggleLabels = function () {
+  const dict = getDict(getLang());
+  const label = showAllGallery ? dict.showLessBtn : dict.seeAllBtn;
+  toggleTopBtn.textContent = label;
+  toggleBottomBtn.textContent = label;
+  if (allGalleryItems.length > PREVIEW_LIMIT) {
+    galleryCountEl.textContent = showAllGallery
+      ? `Showing all ${allGalleryItems.length} items`
+      : `Showing ${PREVIEW_LIMIT} of ${allGalleryItems.length} items`;
+  } else if (allGalleryItems.length > 0) {
+    galleryCountEl.textContent = `${allGalleryItems.length} item${allGalleryItems.length === 1 ? "" : "s"}`;
+  }
+};
+
+function renderGalleryItems() {
+  gallery.innerHTML = "";
+  if (!allGalleryItems.length) {
+    loading.style.display = "block";
+    loading.textContent = "No gallery photos or videos yet.";
+    galleryMeta.hidden = true;
+    toggleTopBtn.hidden = true;
+    return;
+  }
+
+  loading.style.display = "none";
+  const visibleItems = showAllGallery ? allGalleryItems : allGalleryItems.slice(0, PREVIEW_LIMIT);
+
+  visibleItems.forEach(it => {
+    const card = document.createElement("div");
+    card.className = "gal-card";
+
+    if (it.isVideo) {
+      const vid = document.createElement("video");
+      vid.src = it.url;
+      vid.controls = true;
+      vid.preload = "metadata";
+      card.appendChild(vid);
+    } else {
+      const img = document.createElement("img");
+      img.src = it.url;
+      img.alt = it.title;
+      img.loading = "lazy";
+      img.className = "gal-photo";
+      img.title = "Click to view full image";
+      img.addEventListener("click", () => openLightbox(it.url, it.title));
+      card.appendChild(img);
+    }
+
+    const h = document.createElement("h3");
+    h.textContent = it.title;
+    card.appendChild(h);
+    gallery.appendChild(card);
+  });
+
+  const hasMore = allGalleryItems.length > PREVIEW_LIMIT;
+  toggleTopBtn.hidden = !hasMore;
+  galleryMeta.hidden = !hasMore;
+  updateGalleryToggleLabels();
+}
+
+function toggleGalleryView() {
+  showAllGallery = !showAllGallery;
+  renderGalleryItems();
+}
+toggleTopBtn.addEventListener("click", toggleGalleryView);
+toggleBottomBtn.addEventListener("click", toggleGalleryView);
+
 try {
   const snap = await getDocs(collection(db, "media"));
-  let galleryCount = 0;
-
+  const items = [];
   snap.forEach(d => {
     const it = d.data();
     const url = it.url || it.imageUrl || it.fileUrl || it.secure_url;
     if (!url) return;
     const title = it.title || it.name || "Agrovision update";
     const isPdf = it.type === "pdf" || it.destination === "Library" || /\.pdf(\?|$)/i.test(url);
-    const isVideo = it.type === "video" || /\.(mp4|webm|ogg)$/i.test(url);
-
-    // Exclude PDFs / Library items from the Field Gallery
     if (isPdf) return;
-
-    galleryCount += 1;
-    const card = document.createElement("div");
-    const m = document.createElement(isVideo ? "video" : "img");
-    m.src = url;
-    if (isVideo) { m.controls = true; m.preload = "metadata"; }
-    else { m.alt = title; m.loading = "lazy"; }
-    card.appendChild(m);
-
-    const h = document.createElement("h3");
-    h.textContent = title;
-    card.appendChild(h);
-    gallery.appendChild(card);
+    const isVideo = it.type === "video" || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
+    items.push({ url, title, isVideo });
   });
-
-  if (galleryCount === 0) {
-    loading.style.display = "block";
-    loading.textContent = "No gallery photos or videos yet.";
-  } else {
-    loading.style.display = "none";
-  }
+  allGalleryItems = items;
+  renderGalleryItems();
 } catch (e) {
   console.error("Error loading media:", e);
   loading.textContent = "Unable to load updates right now.";
@@ -998,7 +1079,7 @@ const INDEX = [
  ["Profit and loss account","Income less expenses","records.html#statements","profit loss income statement"],
  ["Balance sheet","Assets, liabilities and equity","records.html#statements","balance sheet assets liabilities"],
  ["Cash analysis","Where your cash came from and went","records.html#statements","cash analysis flow"],
- ["Tomato growing guide (PDF)","Crop guide","library.html#tomato","tomato crop guide pdf"],
+ ["Tomato growing guide (PDF)","Crop guide — 30 KES","library.html#tomato","tomato crop guide pdf 30"],
  ["Maize and bean guide (PDF)","Crop guide","library.html#maize","maize beans crop guide pdf"],
  ["Dairy cow management guide (PDF)","Livestock guide","library.html#dairy","dairy cow milk guide pdf"],
  ["Printable farm record templates (PDF)","Print and fill by hand","library.html#templates","template printable records pdf"],
@@ -1054,6 +1135,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     closeSearch();
     closeBenefitsModal();
+    closeLightbox();
   }
 });
 </script>
