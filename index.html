@@ -34,7 +34,6 @@ a{color:inherit}
 .container{width:92%;max-width:1150px;margin:0 auto}
 .flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 
-/* Header & Search */
 header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:12px 0;transition:background .2s,border-color .2s}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:52px;height:52px;object-fit:contain}
@@ -55,12 +54,10 @@ header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:1
 .results small{color:var(--mute);font-size:.85rem}
 .results .none{padding:14px;color:var(--mute);font-size:.9rem}
 
-/* Header Controls (Language, Theme & Auth) */
 .header-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ctrl-select,.ctrl-btn{background:var(--input-bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
 .ctrl-select:hover,.ctrl-btn:hover{border-color:var(--leaf);background:var(--mint)}
 
-/* Navigation */
 nav{background:var(--leaf);position:sticky;top:0;z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 nav ul{list-style:none;display:flex;overflow-x:auto;scrollbar-width:none}
 nav ul::-webkit-scrollbar{display:none}
@@ -70,7 +67,6 @@ nav a:hover{background:var(--leaf2)}
 nav .help{background:var(--help);font-weight:700}
 nav .help:hover{background:var(--help-d)}
 
-/* Hero */
 .hero{background:linear-gradient(135deg,#0e3b25 0%,#17622f 100%);color:#fff;padding:56px 0 48px}
 .hero .container{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
 .hero-badge{display:inline-block;background:rgba(242,183,5,.18);color:var(--maize);border:1px solid rgba(242,183,5,.4);padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:14px}
@@ -78,7 +74,6 @@ nav .help:hover{background:var(--help-d)}
 .hero p{max-width:560px;margin-bottom:24px;opacity:.92;font-size:1.05rem}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-/* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.95rem;transition:transform .15s,background .15s,box-shadow .15s}
 .btn:active{transform:translateY(1px)}
 .btn-a{background:var(--maize);color:#1a1400}
@@ -94,14 +89,12 @@ nav .help:hover{background:var(--help-d)}
 .auth{display:flex;gap:8px}
 .auth .btn{padding:8px 16px;font-size:.9rem}
 
-/* Hero Quick Links */
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .quick a{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:18px;text-decoration:none;transition:background .2s,transform .2s}
 .quick a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
 .quick b{display:block;font-size:1.02rem;margin-bottom:4px}
 .quick span{font-size:.84rem;opacity:.88;display:block}
 
-/* Sections & Cards */
 section{padding:48px 0 8px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:22px}
 .sec-h{color:var(--deep);font-size:1.55rem;margin-bottom:4px}
@@ -158,7 +151,6 @@ section{padding:48px 0 8px}
 #chatForm input:focus,#chatForm textarea:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
 #chatForm button{justify-self:start}
 
-/* Modals (Health Benefits & Full Image Lightbox) */
 .modal-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.78);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
 .modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden}
@@ -179,7 +171,6 @@ section{padding:48px 0 8px}
 .lightbox-body{padding:16px;display:flex;align-items:center;justify-content:center;overflow:auto;background:#060c09}
 .lightbox-body img{max-width:100%;max-height:74vh;object-fit:contain;border-radius:8px;display:block}
 
-/* Footer & Colored Social Connect */
 footer{background:#0e3b25;color:#fff;text-align:center;padding:36px 0;margin-top:56px;font-size:.92rem}
 footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0 8px;background:none;border:0;font:inherit;cursor:pointer}
 footer a:hover,footer button.link-btn:hover{text-decoration:underline}
@@ -197,7 +188,6 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4);transition:transform .15s,background .15s}
 .fab:hover{background:var(--help-d);transform:translateY(-2px)}
 
-/* Cookie Consent Banner */
 .cookie-banner{position:fixed;left:18px;right:18px;bottom:18px;z-index:80;max-width:760px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--leaf);border-radius:14px;padding:18px 20px;box-shadow:0 14px 36px rgba(0,0,0,.35);display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cookie-banner.show{display:flex}
 .cookie-text{flex:1;min-width:240px}
@@ -281,15 +271,12 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="libTitle">PDF library</h2>
-      <p class="sec-p" data-i18n="libSub">Practical crop guides and printable record templates from the admin portal.</p>
+      <p class="sec-p" data-i18n="libSub">Practical crop guides and printable record templates. Pay once, download immediately.</p>
     </div>
     <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
   </div>
-  <div class="grid" id="pdfLibraryGrid">
-    <p class="sec-p">Loading PDF guides...</p>
-  </div>
+  <div class="grid" id="pdfLibraryGrid"></div>
   <div class="lib-actions">
-    <button type="button" id="toggleHomePdfsBtn" class="btn btn-o" hidden>See all guides and templates</button>
     <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all guides and templates</a>
   </div>
 </section>
@@ -406,7 +393,6 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 </div>
 </main>
 
-<!-- Health Benefits of Agricultural Products Modal -->
 <div id="benefitsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="benefitsModalTitle">
   <div class="modal-box">
     <div class="modal-head">
@@ -453,7 +439,6 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
   </div>
 </div>
 
-<!-- Full Image Lightbox Modal -->
 <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
   <div class="lightbox-box">
     <div class="lightbox-head">
@@ -466,7 +451,6 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
   </div>
 </div>
 
-<!-- Cookie Consent Popup -->
 <aside id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
   <div class="cookie-text">
     <b data-i18n="cookieTitle">We use cookies and cache</b>
@@ -504,65 +488,41 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 </div></footer>
 
 <script>
-/* Uploaded PDFs State (Populated from Firestore media + prices) */
-const HOME_PDF_LIMIT = 4;
-let uploadedPdfItems = [];
-let showAllHomePdfs = false;
+const DEFAULT_HOME_PDFS = [
+  { id: "tomato", tagKey: "tagCrop", titleKey: "p1Title", subKey: "p1Sub", defaultPriceKes: 30, href: "library.html#tomato" },
+  { id: "maize", tagKey: "tagCrop", titleKey: "p2Title", subKey: "p2Sub", defaultPriceKes: 20, href: "library.html#maize" },
+  { id: "dairy", tagKey: "tagLive", titleKey: "p3Title", subKey: "p3Sub", defaultPriceKes: 30, href: "library.html#dairy" },
+  { id: "templates", tagKey: "tagTemp", titleKey: "p4Title", subKey: "p4Sub", defaultPriceKes: 30, href: "library.html#templates" }
+];
+
+let latestPricesMap = {};
+let uploadedPdfCards = [];
 
 function formatPdfPrice(amt) {
   const n = Number(amt) || 0;
   return n > 0 ? `${n.toLocaleString()} KES` : "Free";
 }
 
-function inferPdfTag(title = "", section = "") {
-  const combined = `${title} ${section}`.toLowerCase();
-  const dict = getDict(getLang());
-  if (combined.includes("template") || combined.includes("record") || combined.includes("sheet")) {
-    return dict.tagTemp || "Printable template";
-  }
-  if (combined.includes("dairy") || combined.includes("cow") || combined.includes("livestock") || combined.includes("poultry") || combined.includes("vet")) {
-    return dict.tagLive || "Livestock guide";
-  }
-  return dict.tagCrop || "Crop guide";
-}
-
-function renderPdfLibrary() {
+function renderPdfLibrary(pricesMap = {}) {
   const grid = document.getElementById("pdfLibraryGrid");
-  const toggleBtn = document.getElementById("toggleHomePdfsBtn");
   if (!grid) return;
   const dict = getDict(getLang());
   grid.innerHTML = "";
 
-  if (!uploadedPdfItems.length) {
-    const empty = document.createElement("p");
-    empty.className = "sec-p";
-    empty.textContent = dict.noUploadedPdfs || "No PDFs uploaded yet. Upload PDFs from the Admin portal to display them here.";
-    grid.appendChild(empty);
-    if (toggleBtn) toggleBtn.hidden = true;
-    return;
-  }
-
-  const hasExtra = uploadedPdfItems.length > HOME_PDF_LIMIT;
-  const visibleItems = (hasExtra && !showAllHomePdfs)
-    ? uploadedPdfItems.slice(0, HOME_PDF_LIMIT)
-    : uploadedPdfItems;
-
-  visibleItems.forEach(item => {
+  uploadedPdfCards.forEach(item => {
     const card = document.createElement("div");
     card.className = "card";
 
     const top = document.createElement("div");
     const tag = document.createElement("span");
     tag.className = "tag";
-    tag.textContent = inferPdfTag(item.title, item.section);
+    tag.textContent = dict.tagCrop || "Library PDF";
 
     const h3 = document.createElement("h3");
     h3.textContent = item.title;
 
     const p = document.createElement("p");
-    p.textContent = item.fileName
-      ? `Manual document (${item.fileName})`
-      : "Agrovision library resource.";
+    p.textContent = item.fileName ? `Manual (${item.fileName})` : "Agrovision library PDF.";
 
     top.append(tag, h3, p);
 
@@ -585,32 +545,51 @@ function renderPdfLibrary() {
     grid.appendChild(card);
   });
 
-  if (toggleBtn) {
-    toggleBtn.hidden = !hasExtra;
-    toggleBtn.textContent = showAllHomePdfs
-      ? (dict.showLessBtn || "Show less")
-      : (dict.seeAllGuides || "See all guides and templates");
-  }
+  DEFAULT_HOME_PDFS.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `${item.id}-guide-card`;
+
+    const top = document.createElement("div");
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = dict[item.tagKey] || "";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = dict[item.titleKey] || "";
+
+    const p = document.createElement("p");
+    p.textContent = dict[item.subKey] || "";
+
+    top.append(tag, h3, p);
+
+    const foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    const priceEl = document.createElement("span");
+    priceEl.className = "price";
+    priceEl.id = `price-${item.id}`;
+    const resolvedPrice = (pricesMap && Object.prototype.hasOwnProperty.call(pricesMap, item.id))
+      ? pricesMap[item.id]
+      : item.defaultPriceKes;
+    priceEl.textContent = formatPdfPrice(resolvedPrice);
+
+    const link = document.createElement("a");
+    link.className = "btn btn-g";
+    link.href = item.href;
+    link.textContent = dict.openPdf || "Open PDF";
+
+    foot.append(priceEl, link);
+    card.append(top, foot);
+    grid.appendChild(card);
+  });
 }
 
-document.getElementById("toggleHomePdfsBtn").addEventListener("click", () => {
-  showAllHomePdfs = !showAllHomePdfs;
-  renderPdfLibrary();
-});
-
-/* Agricultural Products Health Benefits Modal Controls */
 const benefitsModal = document.getElementById("benefitsModal");
-function openBenefitsModal() {
-  benefitsModal.classList.add("open");
-}
-function closeBenefitsModal() {
-  benefitsModal.classList.remove("open");
-}
-benefitsModal.addEventListener("click", e => {
-  if (e.target === benefitsModal) closeBenefitsModal();
-});
+function openBenefitsModal() { benefitsModal.classList.add("open"); }
+function closeBenefitsModal() { benefitsModal.classList.remove("open"); }
+benefitsModal.addEventListener("click", e => { if (e.target === benefitsModal) closeBenefitsModal(); });
 
-/* Full Image Lightbox Controls */
 const lightboxModal = document.getElementById("lightboxModal");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxTitle = document.getElementById("lightboxTitle");
@@ -629,11 +608,8 @@ function closeLightbox() {
 }
 
 lightboxClose.addEventListener("click", closeLightbox);
-lightboxModal.addEventListener("click", e => {
-  if (e.target === lightboxModal) closeLightbox();
-});
+lightboxModal.addEventListener("click", e => { if (e.target === lightboxModal) closeLightbox(); });
 
-/* Cookies, Cache, Theme & Multi-Language Logic */
 const BASE_EN = {
   slogan: "Knowledge That Grows",
   searchPlaceholder: "Search records, ledger, guides, health benefits, vets...",
@@ -649,11 +625,14 @@ const BASE_EN = {
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
   q4Title: "Financial statements", q4Sub: "Profit & loss, balance sheet",
-  libTitle: "PDF library", libSub: "Practical crop guides and printable record templates from the admin portal.",
+  libTitle: "PDF library", libSub: "Practical crop guides and printable record templates. Pay once, download immediately.",
   mpesaNote: "Instant M-Pesa & Mobile Money checkout",
   tagCrop: "Crop guide", tagLive: "Livestock guide", tagTemp: "Printable template",
+  p1Title: "Tomato growing guide", p1Sub: "Nursery to harvest, spacing, feeding, pests and diseases.",
+  p2Title: "Maize and bean guide", p2Sub: "Seed choice, planting, fertiliser plan and post-harvest storage.",
+  p3Title: "Dairy cow management guide", p3Sub: "Feeding rations, breeding cycles, milk hygiene and disease control.",
+  p4Title: "Farm record template pack", p4Sub: "Production, health, labour and sales sheets, ready to print.",
   openPdf: "Open PDF", seeAllGuides: "See all guides and templates",
-  noUploadedPdfs: "No PDFs uploaded yet. Upload PDFs from the Admin portal to display them here.",
   recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
   tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
   r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
@@ -709,11 +688,14 @@ const TRANSLATIONS = {
     q2Title: "Ankara & risiti", q2Sub: "Tengeneza na pakua PDF",
     q3Title: "Vitabu vya hesabu", q3Sub: "Leja, kitabu cha fedha, jarida",
     q4Title: "Taarifa za kifedha", q4Sub: "Faida na hasara, mizania",
-    libTitle: "Maktaba ya PDF", libSub: "Miongozo ya kilimo na fomu za rekodi za kuchapisha kutoka tovuti ya admin.",
+    libTitle: "Maktaba ya PDF", libSub: "Miongozo ya kilimo na fomu za rekodi za kuchapisha. Lipa mara moja, pakua mara moja.",
     mpesaNote: "Malipo ya haraka kwa M-Pesa & Mobile Money",
     tagCrop: "Mwongozo wa zao", tagLive: "Mwongozo wa mifugo", tagTemp: "Fomu ya kuchapisha",
+    p1Title: "Mwongozo wa kilimo cha nyanya", p1Sub: "Kitalu hadi mavuno, nafasi, mbolea, wadudu na magonjwa.",
+    p2Title: "Mwongozo wa mahindi na maharagwe", p2Sub: "Uchaguzi wa mbegu, upandaji, mbolea na uhifadhi baada ya mavuno.",
+    p3Title: "Mwongozo wa ufugaji wa ng'ombe wa maziwa", p3Sub: "Lishe bora, uzazi, usafi wa maziwa na udhibiti wa magonjwa.",
+    p4Title: "Kifurushi cha fomu za rekodi za shamba", p4Sub: "Karatasi za uzalishaji, afya, vibarua na mauzo, tayari kuchapishwa.",
     openPdf: "Fungua PDF", seeAllGuides: "Ona miongozo na fomu zote",
-    noUploadedPdfs: "Hakuna PDF zilizopakiwa bado. Pakia PDF kupitia tovuti ya Admin ili zionekane hapa.",
     recTitle: "Rekodi na hesabu za mtandaoni", recSub: "Zijaze kwenye simu au kompyuta yoyote. Hifadhi, tafuta na pakua ripoti yoyote kama PDF.",
     tagOps: "Uendeshaji", tagMoney: "Fedha & hesabu", tagGroup: "Fedha za kikundi",
     r1Title: "Rekodi za shamba", r1Li1: "Uzalishaji & mavuno", r1Li2: "Afya ya mifugo & mazao", r1Li3: "Vibarua & mishahara", r1Li4: "Pembejeo na uzalishaji", r1Btn: "Fungua rekodi",
@@ -746,7 +728,6 @@ const TRANSLATIONS = {
   }
 };
 
-/* Cookie Helpers */
 function setCookie(name, value, days) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
@@ -761,7 +742,6 @@ function deleteCookie(name) {
   document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
 }
 
-/* Browser Cache Activation (Cache API) */
 const CACHE_NAME = "agrovision-cache-v1";
 async function enableSiteCache() {
   if (!("caches" in window)) return;
@@ -778,7 +758,6 @@ async function clearSiteCache() {
   } catch (e) {}
 }
 
-/* Consent Management */
 const cookieBanner = document.getElementById("cookieBanner");
 function hasFullCookieConsent() {
   return getCookie("agro_cookie_consent") === "all";
@@ -808,7 +787,6 @@ if (!getCookie("agro_cookie_consent")) {
   enableSiteCache();
 }
 
-/* Theme & Multi-Language Logic */
 const themeToggle = document.getElementById("themeToggle");
 const langSelect = document.getElementById("langSelect");
 
@@ -859,7 +837,7 @@ function applyLanguage(lang) {
   if (nameEl) nameEl.placeholder = dict.chatNamePh;
   if (msgEl) msgEl.placeholder = dict.chatMsgPh;
 
-  renderPdfLibrary();
+  renderPdfLibrary(latestPricesMap);
   updateThemeButtonLabel();
   updateGalleryToggleLabels();
 }
@@ -873,7 +851,6 @@ langSelect.addEventListener("change", e => {
   applyLanguage(e.target.value);
 });
 
-// Initialize saved theme and language
 applyTheme(getCookie("agro_theme") || localStorage.getItem("agro_theme") || "light");
 applyLanguage(getLang());
 </script>
@@ -892,6 +869,21 @@ const firebaseConfig = {
   measurementId: "G-HR48KDS9L6"
 };
 const db = getFirestore(initializeApp(firebaseConfig));
+
+try {
+  const priceSnap = await getDocs(collection(db, "prices"));
+  const pricesMap = {};
+  priceSnap.forEach(d => {
+    const p = d.data();
+    if (p && p.amount !== undefined) {
+      pricesMap[d.id] = Number(p.amount) || 0;
+    }
+  });
+  latestPricesMap = pricesMap;
+  renderPdfLibrary(latestPricesMap);
+} catch (e) {
+  console.error("Error loading prices:", e);
+}
 
 const gallery = document.getElementById("gallery");
 const loading = document.getElementById("loading-text");
@@ -972,60 +964,34 @@ toggleTopBtn.addEventListener("click", toggleGalleryView);
 toggleBottomBtn.addEventListener("click", toggleGalleryView);
 
 try {
-  const priceMap = new Map();
-  try {
-    const priceSnap = await getDocs(collection(db, "prices"));
-    priceSnap.forEach(d => priceMap.set(d.id, d.data()));
-  } catch (priceErr) {
-    console.error("Error loading prices:", priceErr);
-  }
-
-  const snap = await getDocs(query(collection(db, "media"), orderBy("createdAt", "desc")));
-  const galleryItems = [];
-  const pdfItems = [];
-
+  const snap = await getDocs(collection(db, "media"));
+  const items = [];
+  const pdfs = [];
   snap.forEach(d => {
     const it = d.data();
     const url = it.url || it.imageUrl || it.fileUrl || it.secure_url;
     if (!url) return;
     const title = it.title || it.name || "Agrovision update";
     const isPdf = it.type === "pdf" || it.destination === "Library" || /\.pdf(\?|$)/i.test(url);
-
     if (isPdf) {
-      const slugId = "pdf_" + title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "_")
-        .replace(/^_|_$/g, "")
-        .slice(0, 40);
-      const syncedPrice = priceMap.get(slugId);
-      const priceKes = syncedPrice && syncedPrice.amount !== undefined
-        ? Number(syncedPrice.amount)
-        : Number(it.price || 0);
-
-      pdfItems.push({
-        id: d.id,
+      pdfs.push({
         title,
-        section: it.section || "",
         fileName: it.fileName || "",
-        priceKes,
+        priceKes: Number(it.price || 0),
         url
       });
       return;
     }
-
     const isVideo = it.type === "video" || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
-    galleryItems.push({ url, title, isVideo });
+    items.push({ url, title, isVideo });
   });
-
-  uploadedPdfItems = pdfItems;
-  renderPdfLibrary();
-
-  allGalleryItems = galleryItems;
+  uploadedPdfCards = pdfs;
+  renderPdfLibrary(latestPricesMap);
+  allGalleryItems = items;
   renderGalleryItems();
 } catch (e) {
   console.error("Error loading media:", e);
   loading.textContent = "Unable to load updates right now.";
-  renderPdfLibrary();
 }
 
 const chatLog = document.getElementById("chatLog");
@@ -1103,7 +1069,10 @@ const INDEX = [
  ["Profit and loss account","Income less expenses","records.html#statements","profit loss income statement"],
  ["Balance sheet","Assets, liabilities and equity","records.html#statements","balance sheet assets liabilities"],
  ["Cash analysis","Where your cash came from and went","records.html#statements","cash analysis flow"],
- ["PDF Library","Uploaded guides and templates","library.html","crop guide pdf maize beans dairy cow milk template printable records"],
+ ["Tomato growing guide (PDF)","Crop guide — 30 KES","library.html#tomato","tomato crop guide pdf 30"],
+ ["Maize and bean guide (PDF)","Crop guide — 20 KES","library.html#maize","maize beans crop guide pdf 20"],
+ ["Dairy cow management guide (PDF)","Livestock guide — 30 KES","library.html#dairy","dairy cow milk guide pdf 30"],
+ ["Printable farm record templates (PDF)","Print and fill by hand — 30 KES","library.html#templates","template printable records pdf 30"],
  ["Soil pH and greenhouse white crust","Fix acidic or alkaline soil, remove crust","agronomy.html","soil ph acidic alkaline white crust greenhouse"],
  ["Tractors, vets and consultants","Hire services near you","community.html#services","tractor vet consultant extension hire"],
  ["Marketplace","Advertise or buy produce and inputs","community.html#marketplace","market sell buy produce inputs"],
@@ -1149,15 +1118,9 @@ function runSearch() {
   searchInput.setAttribute("aria-expanded", "true");
 }
 
-document.addEventListener("click", e => {
-  if (!e.target.closest(".search")) closeSearch();
-});
+document.addEventListener("click", e => { if (!e.target.closest(".search")) closeSearch(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    closeSearch();
-    closeBenefitsModal();
-    closeLightbox();
-  }
+  if (e.key === "Escape") { closeSearch(); closeBenefitsModal(); closeLightbox(); }
 });
 </script>
 </body>
