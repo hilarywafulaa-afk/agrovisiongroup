@@ -91,8 +91,6 @@ nav .help:hover{background:var(--help-d)}
 .btn-h:hover{background:var(--help-d)}
 .btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}
 .btn-o:hover{background:var(--mint)}
-.btn-outline-w{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
-.btn-outline-w:hover{background:rgba(255,255,255,.22)}
 .auth{display:flex;gap:8px}
 .auth .btn{padding:8px 16px;font-size:.9rem}
 
@@ -265,8 +263,7 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
     <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.</p>
     <div class="hero-actions">
       <a href="records.html" class="btn btn-a" data-i18n="heroCta1">Start your farm records</a>
-      <a href="#library" class="btn btn-w" data-i18n="heroCta2">Browse PDF library</a>
-      <button type="button" class="btn btn-outline-w" onclick="openBenefitsModal()" data-i18n="heroCta3">Product Health Benefits</button>
+      <button type="button" class="btn btn-w" onclick="openBenefitsModal()" data-i18n="heroCta3">Product Health Benefits</button>
     </div>
   </div>
   <div class="quick">
@@ -501,8 +498,8 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 </div></footer>
 
 <script>
-/* Single Source of Truth for PDF Library Items (used by both PDF Library & Browse PDF Library) */
-const PDF_CATALOG = [
+/* Four Sample PDF Library Cards */
+const PDF_SAMPLES = [
   {
     id: "tomato",
     tagKey: "tagCrop",
@@ -548,7 +545,7 @@ function renderPdfLibrary(pricesMap) {
   const dict = getDict(getLang());
   grid.innerHTML = "";
 
-  PDF_CATALOG.forEach(item => {
+  PDF_SAMPLES.forEach(item => {
     const card = document.createElement("div");
     card.className = "card";
     card.id = `${item.id}-guide-card`;
@@ -634,7 +631,7 @@ const BASE_EN = {
   heroBadge: "Built for Farmers Worldwide",
   heroTitle: "Keep your farm records online and know if your farm is making money",
   heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.",
-  heroCta1: "Start your farm records", heroCta2: "Browse PDF library", heroCta3: "Product Health Benefits",
+  heroCta1: "Start your farm records", heroCta3: "Product Health Benefits",
   q1Title: "Farm records", q1Sub: "Production, health, labour",
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
@@ -693,7 +690,7 @@ const TRANSLATIONS = {
     heroBadge: "Imeundwa kwa Wakulima Duniani Kote",
     heroTitle: "Tunza rekodi za shamba lako mtandaoni na ujue kama shamba linaingiza faida",
     heroSub: "Jaza rekodi za uzalishaji, afya, vibarua na uhasibu kwenye simu yoyote, kisha pakua kama PDF. Nunua miongozo ya mazao, chunguza faida za kiafya za mazao ya kilimo na fomu za kuchapisha popote duniani.",
-    heroCta1: "Anza rekodi za shamba", heroCta2: "Tazama maktaba ya PDF", heroCta3: "Faida za Kiafya za Bidhaa",
+    heroCta1: "Anza rekodi za shamba", heroCta3: "Faida za Kiafya za Bidhaa",
     svHealthTitle: "Faida za kiafya za bidhaa za kilimo", svHealthSub: "Gundua faida za lishe na afya za mazao, nafaka, maziwa, mayai, asali, na mimea ya dawa/viungo.", svHealthBtn: "Ona faida za kiafya",
     benefitsModalTitle: "Faida za Kiafya za Bidhaa za Kilimo",
     benefitsModalSub: "Bidhaa bora za kilimo—kuanzia mazao, nafaka, maziwa, mayai, asali na mimea—huimarisha lishe na thamani sokoni.",
