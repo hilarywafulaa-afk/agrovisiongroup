@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin Media Upload | Agrovision Group</title>
+<title>Admin Media &amp; Price Manager | Agrovision Group</title>
 <style>
 :root{
   --deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;
@@ -15,7 +15,7 @@
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:76px}
 h1,h2,h3,.brand b{font-family:Georgia,'Times New Roman',serif;line-height:1.25}
 :focus-visible{outline:3px solid var(--maize);outline-offset:2px}
-.container{width:92%;max-width:680px;margin:0 auto}
+.container{width:92%;max-width:740px;margin:0 auto}
 .nav-wrap{max-width:1150px}
 .flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 
@@ -47,12 +47,15 @@ input:focus,select:focus{border-color:var(--leaf);background:#fff;outline:none}
 .btn-a{background:var(--maize);color:#1a1400}.btn-a:hover:not(:disabled){background:var(--maize-d)}
 .btn-o{background:#fff;color:var(--deep);border:1.5px solid var(--leaf);width:auto;padding:8px 14px;margin-top:0;text-decoration:none;display:inline-block;font-size:.88rem}
 .btn-m{background:#5d6d63;color:#fff}.btn-m:hover:not(:disabled){background:#445249}
+.btn-sm{width:auto;margin-top:0;padding:8px 14px;font-size:.85rem}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 
 .hidden{display:none}
 .err{color:var(--help);font-size:.9rem;font-weight:600;margin-top:10px}
 .status{font-weight:600;font-size:.92rem;margin-top:12px}
-hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+.note-box{background:var(--mint);border-left:4px solid var(--leaf);padding:10px 14px;border-radius:6px;font-size:.88rem;color:var(--deep);margin-top:10px}
 
 .media-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
 .media-item:last-child{border-bottom:0}
@@ -60,8 +63,17 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 .media-meta a{color:var(--leaf2);font-size:.82rem;text-decoration:none;word-break:break-all}
 .media-meta a:hover{text-decoration:underline}
 .badge{display:inline-block;background:var(--mint);color:var(--deep);font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.badge-lib{background:#fff3cd;color:#664d03}
 .delete-btn{background:var(--help);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:700;font-size:.82rem;cursor:pointer;flex:none}
 .delete-btn:hover{background:var(--help-d)}
+
+.price-row{display:grid;grid-template-columns:1.4fr .9fr .9fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.price-row:last-child{border-bottom:0}
+.price-row input{margin-top:0;padding:8px 10px;font-size:.9rem}
+@media(max-width:620px){
+  .price-row{grid-template-columns:1fr 1fr}
+  .price-row .price-title{grid-column:1/-1}
+}
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4)}
 footer{background:var(--deep);color:#fff;text-align:center;padding:24px 0;margin-top:44px;font-size:.9rem}
@@ -91,7 +103,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
   <!-- LOGIN BOX -->
   <div id="login-box" class="card">
     <h2>Agrovision Admin Login</h2>
-    <p class="sub">Sign in with your administrator email and password to upload and manage website photos, videos, and PDF manuals.</p>
+    <p class="sub">Sign in with your administrator email and password to upload media, manage PDF manuals, and update service prices.</p>
     <label for="email">Admin Email</label>
     <input type="email" id="email" placeholder="admin@agrovision.org" autocomplete="username" />
     <label for="password">Admin Password</label>
@@ -100,7 +112,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
     <p id="login-error" class="err"></p>
   </div>
 
-  <!-- UPLOAD DASHBOARD -->
+  <!-- ADMIN DASHBOARD -->
   <div id="upload-box" class="card gold hidden">
     <div class="flex" style="margin-bottom:8px">
       <div>
@@ -110,13 +122,18 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
       <button type="button" id="logout-btn" class="btn btn-m" style="width:auto;margin-top:0;padding:8px 14px;font-size:.88rem">Log Out</button>
     </div>
 
-    <label for="section-select">Website Section / Topic</label>
+    <label for="section-select">Website Section / Topic (for Photos &amp; Videos)</label>
     <select id="section-select">
       <option value="Tomato Production">Tomato Production</option>
       <option value="General Media">General Media</option>
       <option value="Crops & Soil">Crops &amp; Soil</option>
       <option value="Farm Records">Farm Records</option>
+      <option value="Library">Library</option>
     </select>
+
+    <div class="note-box">
+      <strong>Automatic PDF Routing:</strong> Any <strong>.pdf</strong> file you upload automatically sets <code>destination = "Library"</code> so it goes straight to your Library section.
+    </div>
 
     <label for="title">Caption, Title, or Manual Name</label>
     <input type="text" id="title" placeholder="e.g., Complete Tomato Production & Value Addition Manual" />
@@ -128,8 +145,25 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
     <p id="status" class="status"></p>
 
     <hr />
-    <h3>Manage Uploaded Media &amp; Manuals</h3>
+    <h3>Manage Uploaded Media &amp; Library PDFs</h3>
     <div id="admin-media-list"><p class="sub">No media loaded yet.</p></div>
+
+    <hr />
+    <h3>Manage Service &amp; Product Prices</h3>
+    <p class="sub">Update prices here and click <strong>Save</strong>. Changes save to Firestore (<code>prices</code> collection) immediately.</p>
+
+    <div id="price-manager-list"></div>
+
+    <div style="margin-top:14px">
+      <h3 style="font-size:.98rem;margin-bottom:6px">Add a New Service or Item Price</h3>
+      <div class="price-row" style="border-bottom:0;padding-top:4px">
+        <input type="text" id="new-price-name" placeholder="Item / Service Name (e.g., Maize Shelling)" />
+        <input type="number" id="new-price-amount" placeholder="Price (KES)" min="0" step="any" />
+        <input type="text" id="new-price-unit" placeholder="Unit (e.g., per bag)" />
+        <button type="button" id="add-price-btn" class="btn btn-g btn-sm">Add</button>
+      </div>
+      <p id="price-status" class="status"></p>
+    </div>
   </div>
 
 </main>
@@ -144,7 +178,10 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc,
+  query, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
@@ -159,6 +196,14 @@ const firebaseConfig = {
 const CLOUD_NAME = "uj16kepb";
 const UPLOAD_PRESET = "agrovision_uploads";
 
+// Default services so your price list is ready right away
+const DEFAULT_PRICES = [
+  { id: "tractor_hire", name: "Tractor Hire (Ploughing)", amount: 2500, unit: "per acre" },
+  { id: "soil_testing", name: "Soil Testing & Analysis", amount: 1500, unit: "per sample" },
+  { id: "farm_records_setup", name: "Farm Records & Advisory", amount: 1000, unit: "per session" },
+  { id: "training_manual", name: "Agronomy Training Manual", amount: 500, unit: "per copy" }
+];
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -171,6 +216,8 @@ const logoutBtn = document.getElementById("logout-btn");
 const loginError = document.getElementById("login-error");
 const statusEl = document.getElementById("status");
 const listEl = document.getElementById("admin-media-list");
+const priceListEl = document.getElementById("price-manager-list");
+const priceStatusEl = document.getElementById("price-status");
 
 onAuthStateChanged(auth, (user) => {
   loginBox.classList.toggle("hidden", !!user);
@@ -178,8 +225,10 @@ onAuthStateChanged(auth, (user) => {
   document.getElementById("admin-user-email").textContent = user ? (user.email || "Admin") : "";
   if (user) {
     loadAdminList();
+    loadPrices();
   } else {
     listEl.innerHTML = "";
+    priceListEl.innerHTML = "";
   }
 });
 
@@ -215,12 +264,12 @@ logoutBtn.onclick = async () => {
 function detectResourceType(file) {
   const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
   if (isPdf) {
-    return { cloudinaryEndpointType: "auto", savedType: "pdf" };
+    return { cloudinaryEndpointType: "auto", savedType: "pdf", destination: "Library" };
   }
   if (file.type.startsWith("video/")) {
-    return { cloudinaryEndpointType: "video", savedType: "video" };
+    return { cloudinaryEndpointType: "video", savedType: "video", destination: "Media" };
   }
-  return { cloudinaryEndpointType: "image", savedType: "image" };
+  return { cloudinaryEndpointType: "image", savedType: "image", destination: "Media" };
 }
 
 uploadBtn.onclick = async () => {
@@ -229,7 +278,7 @@ uploadBtn.onclick = async () => {
   const sectionInput = document.getElementById("section-select");
   const file = fileInput.files && fileInput.files[0];
   const title = titleInput.value.trim();
-  const section = sectionInput.value;
+  const selectedSection = sectionInput.value;
 
   if (!file) {
     alert("Please choose a photo, video, or PDF first.");
@@ -242,7 +291,9 @@ uploadBtn.onclick = async () => {
   statusEl.textContent = "Uploading to cloud... please wait.";
 
   try {
-    const { cloudinaryEndpointType, savedType } = detectResourceType(file);
+    const { cloudinaryEndpointType, savedType, destination } = detectResourceType(file);
+    const finalSection = savedType === "pdf" ? "Library" : selectedSection;
+
     const formData = new FormData();
     formData.append("file", file);
     formData.append("upload_preset", UPLOAD_PRESET);
@@ -265,13 +316,17 @@ uploadBtn.onclick = async () => {
       title: title || defaultTitle,
       url: data.secure_url,
       type: savedType,
-      section: section,
+      destination: destination, // "Library" for PDFs, "Media" for photos/videos
+      section: finalSection,
       fileName: file.name,
       createdAt: serverTimestamp()
     });
 
     statusEl.style.color = "var(--leaf2)";
-    statusEl.textContent = "Success! Your " + savedType + " is now uploaded under " + section + ".";
+    statusEl.textContent = savedType === "pdf"
+      ? "Success! Your PDF has been automatically routed to the Library."
+      : `Success! Your ${savedType} is now uploaded under ${finalSection}.`;
+
     titleInput.value = "";
     fileInput.value = "";
     await loadAdminList();
@@ -310,12 +365,11 @@ async function loadAdminList() {
       titleLine.appendChild(strong);
       titleLine.appendChild(document.createTextNode(" (" + (item.type || "media") + ")"));
 
-      if (item.section) {
-        const badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = item.section;
-        titleLine.appendChild(badge);
-      }
+      const dest = item.destination || (item.type === "pdf" ? "Library" : "Media");
+      const destBadge = document.createElement("span");
+      destBadge.className = dest === "Library" ? "badge badge-lib" : "badge";
+      destBadge.textContent = dest === "Library" ? "→ Library" : (item.section || "Media");
+      titleLine.appendChild(destBadge);
 
       meta.appendChild(titleLine);
 
@@ -352,6 +406,135 @@ async function loadAdminList() {
     listEl.innerHTML = '<p class="err">Could not load media: ' + err.message + '</p>';
   }
 }
+
+/* ---------------- PRICE MANAGER ---------------- */
+async function loadPrices() {
+  priceListEl.textContent = "Loading prices...";
+  try {
+    const snap = await getDocs(collection(db, "prices"));
+    const map = new Map();
+
+    DEFAULT_PRICES.forEach((p) => map.set(p.id, { ...p }));
+    snap.forEach((d) => {
+      const data = d.data();
+      map.set(d.id, {
+        id: d.id,
+        name: data.name || d.id,
+        amount: data.amount ?? 0,
+        unit: data.unit || ""
+      });
+    });
+
+    priceListEl.innerHTML = "";
+    map.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "price-row";
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "price-title";
+      const strong = document.createElement("strong");
+      strong.textContent = item.name;
+      titleDiv.appendChild(strong);
+
+      const amountInput = document.createElement("input");
+      amountInput.type = "number";
+      amountInput.min = "0";
+      amountInput.step = "any";
+      amountInput.value = item.amount;
+      amountInput.setAttribute("aria-label", `${item.name} price`);
+
+      const unitInput = document.createElement("input");
+      unitInput.type = "text";
+      unitInput.value = item.unit;
+      unitInput.placeholder = "Unit";
+      unitInput.setAttribute("aria-label", `${item.name} unit`);
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "btn btn-a btn-sm";
+      saveBtn.textContent = "Save";
+
+      saveBtn.onclick = async () => {
+        const numericAmount = Number(amountInput.value);
+        if (Number.isNaN(numericAmount) || numericAmount < 0) {
+          alert("Please enter a valid price.");
+          return;
+        }
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+        priceStatusEl.textContent = "";
+        try {
+          await setDoc(doc(db, "prices", item.id), {
+            name: item.name,
+            amount: numericAmount,
+            unit: unitInput.value.trim(),
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+          priceStatusEl.style.color = "var(--leaf2)";
+          priceStatusEl.textContent = `Updated "${item.name}" to KES ${numericAmount.toLocaleString()}${unitInput.value.trim() ? " " + unitInput.value.trim() : ""}.`;
+        } catch (err) {
+          priceStatusEl.style.color = "var(--help)";
+          priceStatusEl.textContent = "Could not save price: " + err.message;
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save";
+        }
+      };
+
+      row.appendChild(titleDiv);
+      row.appendChild(amountInput);
+      row.appendChild(unitInput);
+      row.appendChild(saveBtn);
+      priceListEl.appendChild(row);
+    });
+  } catch (err) {
+    priceListEl.innerHTML = '<p class="err">Could not load prices: ' + err.message + '</p>';
+  }
+}
+
+document.getElementById("add-price-btn").onclick = async () => {
+  const nameEl = document.getElementById("new-price-name");
+  const amtEl = document.getElementById("new-price-amount");
+  const unitEl = document.getElementById("new-price-unit");
+  const addBtn = document.getElementById("add-price-btn");
+
+  const name = nameEl.value.trim();
+  const amount = Number(amtEl.value);
+  const unit = unitEl.value.trim();
+
+  if (!name || Number.isNaN(amount) || amount < 0) {
+    alert("Please enter a valid item name and price.");
+    return;
+  }
+
+  const docId = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "") || ("item_" + Date.now());
+
+  addBtn.disabled = true;
+  addBtn.textContent = "Adding...";
+  try {
+    await setDoc(doc(db, "prices", docId), {
+      name,
+      amount,
+      unit,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    nameEl.value = "";
+    amtEl.value = "";
+    unitEl.value = "";
+    priceStatusEl.style.color = "var(--leaf2)";
+    priceStatusEl.textContent = `Added "${name}" (KES ${amount.toLocaleString()}).`;
+    await loadPrices();
+  } catch (err) {
+    priceStatusEl.style.color = "var(--help)";
+    priceStatusEl.textContent = "Could not add price: " + err.message;
+  } finally {
+    addBtn.disabled = false;
+    addBtn.textContent = "Add";
+  }
+};
 </script>
 </body>
 </html>
