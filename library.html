@@ -53,8 +53,8 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
         <p>Nursery to harvest, spacing, feeding, pests and diseases.</p>
       </div>
       <div class="foot">
-        <span class="price" id="price-tomato">200 KES</span>
-        <button type="button" class="btn btn-g" id="btn-tomato">Buy PDF</button>
+        <span class="price" id="price-tomato">Free</span>
+        <button type="button" class="btn btn-g" id="btn-tomato">Download PDF</button>
       </div>
     </div>
 
@@ -65,8 +65,8 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
         <p>Seed choice, planting, fertiliser plan and post-harvest storage.</p>
       </div>
       <div class="foot">
-        <span class="price" id="price-maize">150 KES</span>
-        <button type="button" class="btn btn-g" id="btn-maize">Buy PDF</button>
+        <span class="price" id="price-maize">Free</span>
+        <button type="button" class="btn btn-g" id="btn-maize">Download PDF</button>
       </div>
     </div>
 
@@ -77,8 +77,8 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
         <p>Feeding rations, breeding cycles, milk hygiene and disease control.</p>
       </div>
       <div class="foot">
-        <span class="price" id="price-dairy">250 KES</span>
-        <button type="button" class="btn btn-g" id="btn-dairy">Buy PDF</button>
+        <span class="price" id="price-dairy">Free</span>
+        <button type="button" class="btn btn-g" id="btn-dairy">Download PDF</button>
       </div>
     </div>
 
@@ -89,8 +89,8 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
         <p>Production, health, labour and sales sheets, ready to print.</p>
       </div>
       <div class="foot">
-        <span class="price" id="price-templates">10 KES</span>
-        <button type="button" class="btn btn-g" id="btn-templates">Buy PDF</button>
+        <span class="price" id="price-templates">Free</span>
+        <button type="button" class="btn btn-g" id="btn-templates">Download PDF</button>
       </div>
     </div>
   </div>
@@ -124,7 +124,6 @@ const BUILT_IN_ITEMS = [
     tag: "Crop guide",
     title: "Tomato growing guide",
     description: "Nursery to harvest, spacing, feeding, pests and diseases.",
-    defaultPrice: 200,
     pdfUrl: "pdfs/tomato-guide.pdf"
   },
   {
@@ -132,7 +131,6 @@ const BUILT_IN_ITEMS = [
     tag: "Crop guide",
     title: "Maize and bean guide",
     description: "Seed choice, planting, fertiliser plan and post-harvest storage.",
-    defaultPrice: 150,
     pdfUrl: "pdfs/maize-bean-guide.pdf"
   },
   {
@@ -140,7 +138,6 @@ const BUILT_IN_ITEMS = [
     tag: "Livestock guide",
     title: "Dairy cow management guide",
     description: "Feeding rations, breeding cycles, milk hygiene and disease control.",
-    defaultPrice: 250,
     pdfUrl: "pdfs/dairy-cow-guide.pdf"
   },
   {
@@ -148,10 +145,23 @@ const BUILT_IN_ITEMS = [
     tag: "Printable template",
     title: "Farm record template pack",
     description: "Production, health, labour and sales sheets, ready to print.",
-    defaultPrice: 10,
     pdfUrl: "pdfs/farm-record-templates.pdf"
   }
 ];
+
+function inferCategoryTag(title = "", section = "") {
+  const combined = `${title} ${section}`.toLowerCase();
+  if (combined.includes("template") || combined.includes("record") || combined.includes("sheet")) {
+    return "Printable template";
+  }
+  if (combined.includes("dairy") || combined.includes("cow") || combined.includes("livestock") || combined.includes("poultry") || combined.includes("vet")) {
+    return "Livestock guide";
+  }
+  if (combined.includes("tomato") || combined.includes("maize") || combined.includes("bean") || combined.includes("crop") || combined.includes("soil")) {
+    return "Crop guide";
+  }
+  return "Library PDF";
+}
 
 function showStatus(html) {
   const box = document.getElementById("statusBox");
@@ -169,7 +179,7 @@ function wireBuiltInCards(priceMap) {
     const priceDoc = priceMap.get(item.id);
     const activePrice = priceDoc && priceDoc.amount !== undefined
       ? Number(priceDoc.amount)
-      : item.defaultPrice;
+      : 0;
 
     const priceEl = document.getElementById(`price-${item.id}`);
     const btnEl = document.getElementById(`btn-${item.id}`);
@@ -189,13 +199,15 @@ async function renderUploadedLibraryPdfs(priceMap) {
   try {
     const q = query(collection(db, "media"), orderBy("createdAt", "desc"));
     const snap = await getDocs(q);
+    const uploadedCards = [];
 
     snap.forEach((docSnap) => {
       const data = docSnap.data();
       const isLibraryPdf = data.type === "pdf" || data.destination === "Library";
       if (!isLibraryPdf || !data.url) return;
 
-      const pdfPriceDocId = "pdf_" + (data.title || "")
+      const titleText = data.title || "Agrovision Manual";
+      const pdfPriceDocId = "pdf_" + titleText
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "_")
         .replace(/^_|_$/g, "")
@@ -213,10 +225,10 @@ async function renderUploadedLibraryPdfs(priceMap) {
 
       const tag = document.createElement("span");
       tag.className = "tag";
-      tag.textContent = "Library PDF";
+      tag.textContent = inferCategoryTag(titleText, data.section || "");
 
       const h3 = document.createElement("h3");
-      h3.textContent = data.title || "Agrovision Manual";
+      h3.textContent = titleText;
 
       const p = document.createElement("p");
       p.textContent = data.fileName
@@ -238,15 +250,18 @@ async function renderUploadedLibraryPdfs(priceMap) {
       actionBtn.type = "button";
       actionBtn.className = "btn btn-g";
       actionBtn.textContent = priceKes > 0 ? "Buy PDF" : "Download PDF";
-      actionBtn.onclick = () => handlePdfAccess(docSnap.id, h3.textContent, priceKes, data.url);
+      actionBtn.onclick = () => handlePdfAccess(docSnap.id, titleText, priceKes, data.url);
 
       foot.appendChild(priceSpan);
       foot.appendChild(actionBtn);
 
       card.appendChild(topDiv);
       card.appendChild(foot);
-      grid.prepend(card);
+      uploadedCards.push(card);
     });
+
+    // Prepend in reverse so newest uploaded PDFs sit cleanly at the top
+    uploadedCards.reverse().forEach((card) => grid.prepend(card));
   } catch (err) {
     console.error("Failed to load uploaded library PDFs:", err);
   }
