@@ -44,7 +44,7 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
   <div class="top-bar">
     <div>
       <h1>Agrovision PDF Library</h1>
-      <p class="sub">Guides and templates published from the Agrovision admin portal.</p>
+      <p class="sub">Practical crop guides, livestock manuals, and printable record templates from the Agrovision admin portal.</p>
     </div>
     <div class="top-actions">
       <a href="records.html" class="btn btn-o">Farm Records</a>
@@ -79,11 +79,13 @@ const firebaseConfig = {
 
 const PAYSTACK_PUBLIC_KEY = "pk_test_07467be6899392606aebee2d175b8396dbad2f6b";
 const VERIFY_ENDPOINT = "https://YOUR-WORKER-URL.workers.dev/api/verify-payment";
+const PREVIEW_LIMIT = 4;
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 let libraryPdfs = [];
+let showingAll = false;
 
 function inferCategoryTag(title = "", section = "") {
   const combined = `${title} ${section}`.toLowerCase();
@@ -154,19 +156,39 @@ function createPdfCard(item) {
 function renderLibraryGrid() {
   const grid = document.getElementById("libraryGrid");
   const seeAllWrap = document.getElementById("seeAllWrap");
+  const seeAllBtn = document.getElementById("seeAllBtn");
 
   grid.innerHTML = "";
-  seeAllWrap.classList.remove("show");
 
   if (!libraryPdfs.length) {
     grid.innerHTML = '<p class="empty-msg">No PDFs in the library right now. Upload PDFs from the Admin portal to display them here.</p>';
+    seeAllWrap.classList.remove("show");
     return;
   }
 
-  libraryPdfs.forEach((item) => {
+  const hasExtra = libraryPdfs.length > PREVIEW_LIMIT;
+  const visibleItems = (hasExtra && !showingAll)
+    ? libraryPdfs.slice(0, PREVIEW_LIMIT)
+    : libraryPdfs;
+
+  visibleItems.forEach((item) => {
     grid.appendChild(createPdfCard(item));
   });
+
+  if (hasExtra) {
+    seeAllWrap.classList.add("show");
+    seeAllBtn.textContent = showingAll
+      ? "Show fewer"
+      : "See all guides and templates";
+  } else {
+    seeAllWrap.classList.remove("show");
+  }
 }
+
+document.getElementById("seeAllBtn").onclick = () => {
+  showingAll = !showingAll;
+  renderLibraryGrid();
+};
 
 function handlePdfAccess(itemId, title, amountKes, pdfUrl) {
   const numAmount = Number(amountKes) || 0;
