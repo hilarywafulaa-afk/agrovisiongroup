@@ -64,6 +64,7 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .media-meta a:hover{text-decoration:underline}
 .badge{display:inline-block;background:var(--mint);color:var(--deep);font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .badge-lib{background:#fff3cd;color:#664d03}
+.badge-price{background:#e3f2fd;color:#0d47a1}
 .delete-btn{background:var(--help);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:700;font-size:.82rem;cursor:pointer;flex:none}
 .delete-btn:hover{background:var(--help-d)}
 
@@ -141,6 +142,11 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
     <label for="file-input">Photo, Video, or PDF File</label>
     <input type="file" id="file-input" accept="image/*,video/*,.pdf,application/pdf" />
 
+    <div id="pdf-price-wrap">
+      <label for="pdf-price-input">PDF Price in KES (Optional — leave blank or 0 for Free)</label>
+      <input type="number" id="pdf-price-input" placeholder="e.g., 500 (0 = Free)" min="0" step="any" />
+    </div>
+
     <button type="button" id="upload-btn" class="btn btn-a">Upload to Agrovision</button>
     <p id="status" class="status"></p>
 
@@ -196,7 +202,6 @@ const firebaseConfig = {
 const CLOUD_NAME = "uj16kepb";
 const UPLOAD_PRESET = "agrovision_uploads";
 
-// Default services so your price list is ready right away
 const DEFAULT_PRICES = [
   { id: "tractor_hire", name: "Tractor Hire (Ploughing)", amount: 2500, unit: "per acre" },
   { id: "soil_testing", name: "Soil Testing & Analysis", amount: 1500, unit: "per sample" },
@@ -218,6 +223,8 @@ const statusEl = document.getElementById("status");
 const listEl = document.getElementById("admin-media-list");
 const priceListEl = document.getElementById("price-manager-list");
 const priceStatusEl = document.getElementById("price-status");
+const fileInput = document.getElementById("file-input");
+const pdfPriceInput = document.getElementById("pdf-price-input");
 
 onAuthStateChanged(auth, (user) => {
   loginBox.classList.toggle("hidden", !!user);
@@ -273,7 +280,6 @@ function detectResourceType(file) {
 }
 
 uploadBtn.onclick = async () => {
-  const fileInput = document.getElementById("file-input");
   const titleInput = document.getElementById("title");
   const sectionInput = document.getElementById("section-select");
   const file = fileInput.files && fileInput.files[0];
@@ -294,6 +300,10 @@ uploadBtn.onclick = async () => {
     const { cloudinaryEndpointType, savedType, destination } = detectResourceType(file);
     const finalSection = savedType === "pdf" ? "Library" : selectedSection;
 
+    const rawPrice = pdfPriceInput.value.trim();
+    const parsedPrice = savedType === "pdf" && rawPrice !== "" ? Number(rawPrice) : 0;
+    const price = Number.isNaN(parsedPrice) || parsedPrice < 0 ? 0 : parsedPrice;
+
     const formData = new FormData();
     formData.append("file", file);
     formData.append("upload_preset", UPLOAD_PRESET);
@@ -311,24 +321,44 @@ uploadBtn.onclick = async () => {
     const defaultTitle = savedType === "pdf"
       ? file.name.replace(/\.pdf$/i, "")
       : "Agrovision Update";
+    const finalTitle = title || defaultTitle;
 
     await addDoc(collection(db, "media"), {
-      title: title || defaultTitle,
+      title: finalTitle,
       url: data.secure_url,
       type: savedType,
-      destination: destination, // "Library" for PDFs, "Media" for photos/videos
+      destination: destination,
       section: finalSection,
+      price: savedType === "pdf" ? price : 0,
+      isPaid: savedType === "pdf" && price > 0,
       fileName: file.name,
       createdAt: serverTimestamp()
     });
 
+    // If a paid PDF is uploaded, also record it in the prices collection for easy management
+    if (savedType === "pdf" && price > 0) {
+      const pdfDocId = "pdf_" + finalTitle
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_|_$/g, "")
+        .slice(0, 40);
+      await setDoc(doc(db, "prices", pdfDocId), {
+        name: finalTitle + " (PDF)",
+        amount: price,
+        unit: "per download",
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      await loadPrices();
+    }
+
     statusEl.style.color = "var(--leaf2)";
     statusEl.textContent = savedType === "pdf"
-      ? "Success! Your PDF has been automatically routed to the Library."
+      ? `Success! "${finalTitle}" went to the Library (${price > 0 ? "KES " + price.toLocaleString() : "Free"}).`
       : `Success! Your ${savedType} is now uploaded under ${finalSection}.`;
 
     titleInput.value = "";
     fileInput.value = "";
+    pdfPriceInput.value = "";
     await loadAdminList();
   } catch (err) {
     statusEl.style.color = "var(--help)";
@@ -370,6 +400,15 @@ async function loadAdminList() {
       destBadge.className = dest === "Library" ? "badge badge-lib" : "badge";
       destBadge.textContent = dest === "Library" ? "→ Library" : (item.section || "Media");
       titleLine.appendChild(destBadge);
+
+      if (item.type === "pdf") {
+        const priceBadge = document.createElement("span");
+        priceBadge.className = "badge badge-price";
+        priceBadge.textContent = item.price && Number(item.price) > 0
+          ? "KES " + Number(item.price).toLocaleString()
+          : "Free";
+        titleLine.appendChild(priceBadge);
+      }
 
       meta.appendChild(titleLine);
 
