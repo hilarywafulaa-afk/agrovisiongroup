@@ -103,7 +103,6 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 
 <main class="container wrap">
 
-  <!-- LOGIN BOX -->
   <div id="login-box" class="card">
     <h2>Agrovision Admin Login</h2>
     <p class="sub">Sign in with your administrator email and password to upload media, manage PDF manuals, and update service prices.</p>
@@ -115,7 +114,6 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
     <p id="login-error" class="err"></p>
   </div>
 
-  <!-- ADMIN DASHBOARD -->
   <div id="upload-box" class="card gold hidden">
     <div class="flex" style="margin-bottom:8px">
       <div>
@@ -556,7 +554,6 @@ async function loadAdminList() {
   }
 }
 
-/* ---------------- PRICE MANAGER ---------------- */
 async function loadPrices() {
   priceListEl.textContent = "Loading prices...";
   try {
