@@ -93,6 +93,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 
 <nav aria-label="Admin navigation"><div class="container nav-wrap"><ul>
   <li><a href="index.html">Home</a></li>
+  <li><a href="library.html">PDF Library</a></li>
   <li><a href="records.html">Farm Records</a></li>
   <li><a href="agronomy.html">Crops &amp; Soil</a></li>
   <li><a href="community.html">Community</a></li>
@@ -144,7 +145,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 
     <div id="pdf-price-wrap">
       <label for="pdf-price-input">PDF Price in KES (Optional — leave blank or 0 for Free)</label>
-      <input type="number" id="pdf-price-input" placeholder="e.g., 500 (0 = Free)" min="0" step="any" />
+      <input type="number" id="pdf-price-input" placeholder="e.g., 30 or 500 (0 = Free)" min="0" step="any" />
     </div>
 
     <button type="button" id="upload-btn" class="btn btn-a">Upload to Agrovision</button>
@@ -203,6 +204,7 @@ const CLOUD_NAME = "uj16kepb";
 const UPLOAD_PRESET = "agrovision_uploads";
 
 const DEFAULT_PRICES = [
+  { id: "tomato", name: "Tomato Growing Guide (PDF)", amount: 30, unit: "per guide" },
   { id: "tractor_hire", name: "Tractor Hire (Ploughing)", amount: 2500, unit: "per acre" },
   { id: "soil_testing", name: "Soil Testing & Analysis", amount: 1500, unit: "per sample" },
   { id: "farm_records_setup", name: "Farm Records & Advisory", amount: 1000, unit: "per session" },
