@@ -56,6 +56,7 @@ input:focus,select:focus{border-color:var(--leaf);background:#fff;outline:none}
 hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 
 .note-box{background:var(--mint);border-left:4px solid var(--leaf);padding:10px 14px;border-radius:6px;font-size:.88rem;color:var(--deep);margin-top:10px}
+.seed-box{background:#fffdf2;border:1px solid #ead68a;border-left:4px solid var(--maize);padding:14px;border-radius:8px;margin-top:14px}
 
 .media-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
 .media-item:last-child{border-bottom:0}
@@ -145,11 +146,20 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 
     <div id="pdf-price-wrap">
       <label for="pdf-price-input">PDF Price in KES (Optional — leave blank or 0 for Free)</label>
-      <input type="number" id="pdf-price-input" placeholder="e.g., 30 or 500 (0 = Free)" min="0" step="any" />
+      <input type="number" id="pdf-price-input" placeholder="e.g., 30 or 20 (0 = Free)" min="0" step="any" />
     </div>
 
     <button type="button" id="upload-btn" class="btn btn-a">Upload to Agrovision</button>
     <p id="status" class="status"></p>
+
+    <div class="seed-box">
+      <h3 style="margin-bottom:4px">Ascertain Core Library PDFs &amp; Prices</h3>
+      <p class="sub" style="margin-bottom:10px">
+        Ensures <strong>Tomato Growing Guide</strong> (30 KES), <strong>Maize and Bean Guide</strong> (20 KES), <strong>Dairy Cow Management Guide</strong> (30 KES), and <strong>Farm Record Template Pack</strong> (30 KES) are registered in Firestore (<code>media</code> &amp; <code>prices</code>) without creating duplicates.
+      </p>
+      <button type="button" id="seed-pdfs-btn" class="btn btn-g btn-sm">Ensure 4 Core PDFs &amp; Prices in Firestore</button>
+      <p id="seed-status" class="status" style="margin-top:8px"></p>
+    </div>
 
     <hr />
     <h3>Manage Uploaded Media &amp; Library PDFs</h3>
@@ -203,8 +213,54 @@ const firebaseConfig = {
 const CLOUD_NAME = "uj16kepb";
 const UPLOAD_PRESET = "agrovision_uploads";
 
+const CORE_PDF_GUIDES = [
+  {
+    mediaDocId: "core_pdf_tomato",
+    priceDocId: "tomato",
+    title: "Complete Tomato Production & Value Addition Manual",
+    price: 30,
+    unit: "per guide",
+    url: "pdfs/tomato-guide.pdf",
+    fileName: "Complete Tomato Production & Value Addition Manual.pdf",
+    section: "Library"
+  },
+  {
+    mediaDocId: "core_pdf_maize",
+    priceDocId: "maize",
+    title: "Maize & Common Bean Production Guide",
+    price: 20,
+    unit: "per guide",
+    url: "pdfs/maize-bean-guide.pdf",
+    fileName: "AgroVision Maize & Common Bean Production Guide.pdf",
+    section: "Library"
+  },
+  {
+    mediaDocId: "core_pdf_dairy",
+    priceDocId: "dairy",
+    title: "Dairy Cow Management Guide",
+    price: 30,
+    unit: "per guide",
+    url: "pdfs/dairy-cow-guide.pdf",
+    fileName: "Dairy Cow Management Guide (2).pdf",
+    section: "Library"
+  },
+  {
+    mediaDocId: "core_pdf_templates",
+    priceDocId: "templates",
+    title: "Farm Record Template Pack",
+    price: 30,
+    unit: "per pack",
+    url: "pdfs/farm-record-templates.pdf",
+    fileName: "Farm Record Template Pack.pdf",
+    section: "Library"
+  }
+];
+
 const DEFAULT_PRICES = [
   { id: "tomato", name: "Tomato Growing Guide (PDF)", amount: 30, unit: "per guide" },
+  { id: "maize", name: "Maize & Common Bean Production Guide (PDF)", amount: 20, unit: "per guide" },
+  { id: "dairy", name: "Dairy Cow Management Guide (PDF)", amount: 30, unit: "per guide" },
+  { id: "templates", name: "Farm Record Template Pack (PDF)", amount: 30, unit: "per pack" },
   { id: "tractor_hire", name: "Tractor Hire (Ploughing)", amount: 2500, unit: "per acre" },
   { id: "soil_testing", name: "Soil Testing & Analysis", amount: 1500, unit: "per sample" },
   { id: "farm_records_setup", name: "Farm Records & Advisory", amount: 1000, unit: "per session" },
@@ -220,8 +276,10 @@ const uploadBox = document.getElementById("upload-box");
 const loginBtn = document.getElementById("login-btn");
 const uploadBtn = document.getElementById("upload-btn");
 const logoutBtn = document.getElementById("logout-btn");
+const seedPdfsBtn = document.getElementById("seed-pdfs-btn");
 const loginError = document.getElementById("login-error");
 const statusEl = document.getElementById("status");
+const seedStatusEl = document.getElementById("seed-status");
 const listEl = document.getElementById("admin-media-list");
 const priceListEl = document.getElementById("price-manager-list");
 const priceStatusEl = document.getElementById("price-status");
@@ -367,6 +425,57 @@ uploadBtn.onclick = async () => {
   } finally {
     uploadBtn.disabled = false;
     uploadBtn.textContent = "Upload to Agrovision";
+  }
+};
+
+seedPdfsBtn.onclick = async () => {
+  seedPdfsBtn.disabled = true;
+  seedPdfsBtn.textContent = "Checking & syncing...";
+  seedStatusEl.style.color = "var(--leaf2)";
+  seedStatusEl.textContent = "Checking Firestore media and prices...";
+
+  try {
+    const existingMediaSnap = await getDocs(collection(db, "media"));
+    const existingTitles = new Set();
+    existingMediaSnap.forEach((d) => {
+      const t = (d.data().title || "").trim().toLowerCase();
+      if (t) existingTitles.add(t);
+    });
+
+    for (const guide of CORE_PDF_GUIDES) {
+      await setDoc(doc(db, "prices", guide.priceDocId), {
+        name: guide.title + " (PDF)",
+        amount: guide.price,
+        unit: guide.unit,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      const normalizedTitle = guide.title.toLowerCase();
+      if (!existingTitles.has(normalizedTitle)) {
+        await setDoc(doc(db, "media", guide.mediaDocId), {
+          title: guide.title,
+          url: guide.url,
+          type: "pdf",
+          destination: "Library",
+          section: guide.section,
+          price: guide.price,
+          isPaid: guide.price > 0,
+          fileName: guide.fileName,
+          createdAt: serverTimestamp()
+        }, { merge: true });
+      }
+    }
+
+    seedStatusEl.style.color = "var(--leaf2)";
+    seedStatusEl.textContent = "Verified! All 4 PDF guides and prices (30 KES, 20 KES, 30 KES, 30 KES) are now present in Firestore.";
+    await loadAdminList();
+    await loadPrices();
+  } catch (err) {
+    seedStatusEl.style.color = "var(--help)";
+    seedStatusEl.textContent = "Could not sync core PDFs: " + err.message;
+  } finally {
+    seedPdfsBtn.disabled = false;
+    seedPdfsBtn.textContent = "Ensure 4 Core PDFs & Prices in Firestore";
   }
 };
 
