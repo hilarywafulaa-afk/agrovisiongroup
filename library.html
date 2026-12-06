@@ -69,8 +69,8 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
         <p>Seed choice, planting, fertiliser plan and post-harvest storage.</p>
       </div>
       <div class="foot">
-        <span class="price" id="price-maize">Free</span>
-        <button type="button" class="btn btn-g" id="btn-maize">Download PDF</button>
+        <span class="price" id="price-maize">20 KES</span>
+        <button type="button" class="btn btn-g" id="btn-maize">Buy PDF</button>
       </div>
     </div>
 
@@ -81,8 +81,8 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
         <p>Feeding rations, breeding cycles, milk hygiene and disease control.</p>
       </div>
       <div class="foot">
-        <span class="price" id="price-dairy">Free</span>
-        <button type="button" class="btn btn-g" id="btn-dairy">Download PDF</button>
+        <span class="price" id="price-dairy">30 KES</span>
+        <button type="button" class="btn btn-g" id="btn-dairy">Buy PDF</button>
       </div>
     </div>
 
@@ -93,8 +93,8 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
         <p>Production, health, labour and sales sheets, ready to print.</p>
       </div>
       <div class="foot">
-        <span class="price" id="price-templates">Free</span>
-        <button type="button" class="btn btn-g" id="btn-templates">Download PDF</button>
+        <span class="price" id="price-templates">30 KES</span>
+        <button type="button" class="btn btn-g" id="btn-templates">Buy PDF</button>
       </div>
     </div>
   </div>
@@ -117,7 +117,7 @@ const firebaseConfig = {
 };
 
 const PAYSTACK_PUBLIC_KEY = "pk_test_07467be6899392606aebee2d175b8396dbad2f6b";
-const VERIFY_ENDPOINT = "https://YOUR-WORKER-URL.workers.dev/api/verify-payment"; // Replace with your deployed Worker URL
+const VERIFY_ENDPOINT = "https://YOUR-WORKER-URL.workers.dev/api/verify-payment";
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -137,7 +137,7 @@ const BUILT_IN_ITEMS = [
     title: "Maize and bean guide",
     description: "Seed choice, planting, fertiliser plan and post-harvest storage.",
     pdfUrl: "pdfs/maize-bean-guide.pdf",
-    defaultPriceKes: 0
+    defaultPriceKes: 20
   },
   {
     id: "dairy",
@@ -145,7 +145,7 @@ const BUILT_IN_ITEMS = [
     title: "Dairy cow management guide",
     description: "Feeding rations, breeding cycles, milk hygiene and disease control.",
     pdfUrl: "pdfs/dairy-cow-guide.pdf",
-    defaultPriceKes: 0
+    defaultPriceKes: 30
   },
   {
     id: "templates",
@@ -153,9 +153,18 @@ const BUILT_IN_ITEMS = [
     title: "Farm record template pack",
     description: "Production, health, labour and sales sheets, ready to print.",
     pdfUrl: "pdfs/farm-record-templates.pdf",
-    defaultPriceKes: 0
+    defaultPriceKes: 30
   }
 ];
+
+const CORE_TITLES_LOWER = new Set([
+  "complete tomato production & value addition manual",
+  "tomato growing guide",
+  "maize & common bean production guide",
+  "maize and bean guide",
+  "dairy cow management guide",
+  "farm record template pack"
+]);
 
 function inferCategoryTag(title = "", section = "") {
   const combined = `${title} ${section}`.toLowerCase();
@@ -215,6 +224,8 @@ async function renderUploadedLibraryPdfs(priceMap) {
       if (!isLibraryPdf || !data.url) return;
 
       const titleText = data.title || "Agrovision Manual";
+      if (CORE_TITLES_LOWER.has(titleText.trim().toLowerCase())) return;
+
       const pdfPriceDocId = "pdf_" + titleText
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "_")
