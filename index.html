@@ -291,19 +291,19 @@ html[dir="rtl"] .fab{right:auto;left:18px}
   <div class="grid">
     <div class="card" id="tomato-guide-card">
       <div><span class="tag" data-i18n="tagCrop">Crop guide</span><h3 id="tomato-guide-title" data-i18n="p1Title">Tomato growing guide</h3><p id="tomato-guide-desc" data-i18n="p1Sub">Nursery to harvest, spacing, feeding, pests and diseases.</p></div>
-      <div class="card-foot"><span class="price" id="price-tomato">20 KES</span><a id="tomato-guide-link" class="btn btn-g" href="library.html#tomato" data-i18n="buyPdf">Buy PDF</a></div>
+      <div class="card-foot"><span class="price" id="price-tomato">Free</span><a id="tomato-guide-link" class="btn btn-g" href="library.html#tomato" data-i18n="seeAllGuides">Open Library</a></div>
     </div>
     <div class="card" id="maize-guide-card">
       <div><span class="tag" data-i18n="tagCrop">Crop guide</span><h3 data-i18n="p2Title">Maize and bean guide</h3><p data-i18n="p2Sub">Seed choice, planting, fertiliser plan and post-harvest storage.</p></div>
-      <div class="card-foot"><span class="price" id="price-maize">20 KES</span><a class="btn btn-g" href="library.html#maize" data-i18n="buyPdf">Buy PDF</a></div>
+      <div class="card-foot"><span class="price" id="price-maize">Free</span><a class="btn btn-g" href="library.html#maize" data-i18n="seeAllGuides">Open Library</a></div>
     </div>
     <div class="card">
       <div><span class="tag" data-i18n="tagLive">Livestock guide</span><h3 data-i18n="p3Title">Dairy cow management guide</h3><p data-i18n="p3Sub">Feeding rations, breeding cycles, milk hygiene and disease control.</p></div>
-      <div class="card-foot"><span class="price" id="price-dairy">250 KES</span><a class="btn btn-g" href="library.html#dairy" data-i18n="buyPdf">Buy PDF</a></div>
+      <div class="card-foot"><span class="price" id="price-dairy">Free</span><a class="btn btn-g" href="library.html#dairy" data-i18n="seeAllGuides">Open Library</a></div>
     </div>
     <div class="card">
       <div><span class="tag" data-i18n="tagTemp">Printable template</span><h3 data-i18n="p4Title">Farm record template pack</h3><p data-i18n="p4Sub">Production, health, labour and sales sheets, ready to print.</p></div>
-      <div class="card-foot"><span class="price" id="price-templates">10 KES</span><a class="btn btn-g" href="library.html#templates" data-i18n="buyPdf">Buy PDF</a></div>
+      <div class="card-foot"><span class="price" id="price-templates">Free</span><a class="btn btn-g" href="library.html#templates" data-i18n="seeAllGuides">Open Library</a></div>
     </div>
   </div>
   <p style="margin-top:18px"><a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all guides and templates</a></p>
@@ -895,18 +895,6 @@ try {
     const isPdf = it.type === "pdf" || it.destination === "Library" || /\.pdf(\?|$)/i.test(url);
     const isVideo = it.type === "video" || /\.(mp4|webm|ogg)$/i.test(url);
 
-    if (isPdf && it.section === "Tomato Production") {
-      const titleEl = document.getElementById("tomato-guide-title");
-      const linkEl = document.getElementById("tomato-guide-link");
-      if (titleEl) titleEl.textContent = title;
-      if (linkEl) {
-        linkEl.href = url;
-        linkEl.target = "_blank";
-        linkEl.rel = "noopener";
-        linkEl.textContent = "Download PDF";
-      }
-    }
-
     // Exclude PDFs / Library items from the Field Gallery
     if (isPdf) return;
 
@@ -1010,9 +998,9 @@ const INDEX = [
  ["Profit and loss account","Income less expenses","records.html#statements","profit loss income statement"],
  ["Balance sheet","Assets, liabilities and equity","records.html#statements","balance sheet assets liabilities"],
  ["Cash analysis","Where your cash came from and went","records.html#statements","cash analysis flow"],
- ["Tomato growing guide (PDF)","Paid crop guide","library.html#tomato","tomato crop guide pdf"],
- ["Maize and bean guide (PDF)","Paid crop guide","library.html#maize","maize beans crop guide pdf"],
- ["Dairy cow management guide (PDF)","Paid guide","library.html#dairy","dairy cow milk guide pdf"],
+ ["Tomato growing guide (PDF)","Crop guide","library.html#tomato","tomato crop guide pdf"],
+ ["Maize and bean guide (PDF)","Crop guide","library.html#maize","maize beans crop guide pdf"],
+ ["Dairy cow management guide (PDF)","Livestock guide","library.html#dairy","dairy cow milk guide pdf"],
  ["Printable farm record templates (PDF)","Print and fill by hand","library.html#templates","template printable records pdf"],
  ["Soil pH and greenhouse white crust","Fix acidic or alkaline soil, remove crust","agronomy.html","soil ph acidic alkaline white crust greenhouse"],
  ["Tractors, vets and consultants","Hire services near you","community.html#services","tractor vet consultant extension hire"],
