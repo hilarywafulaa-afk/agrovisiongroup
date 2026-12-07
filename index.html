@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Keep farm records online, track profits, download crop guides, explore health benefits of agricultural products, and connect with vets and agronomists worldwide." />
+<meta name="description" content="Empowering growers from East Africa and Madagascar to farming communities worldwide. Keep farm records online, track profits, download crop guides, explore health benefits of agricultural products, and connect with vets and agronomists worldwide." />
 <title>Agrovision Group | Knowledge That Grows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,8 @@ nav .help:hover{background:var(--help-d)}
 
 .hero{background:linear-gradient(135deg,#0e3b25 0%,#17622f 100%);color:#fff;padding:56px 0 48px}
 .hero .container{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
-.hero-badge{display:inline-block;background:rgba(242,183,5,.18);color:var(--maize);border:1px solid rgba(242,183,5,.4);padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:14px}
+.hero-badge{display:inline-block;background:rgba(242,183,5,.18);color:var(--maize);border:1px solid rgba(242,183,5,.4);padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:10px}
+.reach-line{font-size:.9rem;font-weight:600;color:var(--maize);margin-bottom:12px;letter-spacing:.15px}
 .hero h1{font-size:2.1rem;margin-bottom:14px}
 .hero p{max-width:560px;margin-bottom:24px;opacity:.92;font-size:1.05rem}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
@@ -169,7 +170,16 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 .connect-wrap{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.15)}
 .connect-title{font-family:'Merriweather',Georgia,serif;font-size:1.05rem;color:#fff;margin-bottom:12px}
 .social-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
-.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#fff;margin:0!important}
+
+@keyframes iconShake{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  20%{transform:rotate(-13deg) scale(1.08)}
+  40%{transform:rotate(13deg) scale(1.08)}
+  60%{transform:rotate(-8deg) scale(1.05)}
+  80%{transform:rotate(8deg) scale(1.05)}
+}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#fff;margin:0!important;transition:transform .2s ease,box-shadow .2s ease}
+.social-btn:hover,.social-btn:focus-visible{animation:iconShake .45s ease-in-out;box-shadow:0 6px 16px rgba(0,0,0,.38)}
 .social-btn svg{width:21px;height:21px;fill:currentColor;display:block}
 .social-btn.tiktok{background:#010101;border-color:#25f4ee}
 .social-btn.facebook{background:#1877f2;border-color:#6aa8ff}
@@ -245,6 +255,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 <div class="hero"><div class="container">
   <div>
     <span class="hero-badge" data-i18n="heroBadge">Built for Farmers Worldwide</span>
+    <p class="reach-line" data-i18n="reachLine">Empowering growers from East Africa and Madagascar to farming communities worldwide</p>
     <h1 data-i18n="heroTitle">Keep your farm records online and know if your farm is making money</h1>
     <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.</p>
     <div class="hero-actions">
@@ -266,7 +277,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="libTitle">PDF library</h2>
-      <p class="sec-p" data-i18n="libSub">Core guides and templates ready here. Click See all to view all guides and templates uploaded through the admin portal.</p>
+      <p class="sec-p" data-i18n="libSub">Core guides and templates ready here. Click See all PDFs and templates to view all guides and templates uploaded through the admin portal.</p>
     </div>
     <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
   </div>
@@ -320,7 +331,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
     </div>
   </div>
   <div class="lib-actions">
-    <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all</a>
+    <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all PDFs and templates</a>
   </div>
   <div id="homePdfStatus" class="status-box" aria-live="polite"></div>
 </section>
@@ -355,9 +366,9 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
       </div>
       <a class="btn btn-a" href="records.html#statements" data-i18n="r4Btn">Generate statements</a>
     </div>
-    <div class="card" id="table-banking">
+    <div class="card gold" id="table-banking">
       <div><span class="tag" data-i18n="tagGroup">Group finance</span><h3 data-i18n="r5Title">Table banking (Chama)</h3><ul><li data-i18n="r5Li1">Member contributions</li><li data-i18n="r5Li2">Loans and repayments</li><li data-i18n="r5Li3">Fines and welfare</li><li data-i18n="r5Li4">Meeting minutes</li></ul></div>
-      <a class="btn btn-g" href="records.html#table-banking" data-i18n="r5Btn">Open table banking</a>
+      <a class="btn btn-a" href="records.html#table-banking" data-i18n="r5Btn">Open table banking</a>
     </div>
   </div>
 </section>
@@ -629,6 +640,7 @@ const BASE_EN = {
   navMoney: "Money & Accounts", navCrops: "Crops & Soil", navServices: "Services",
   navMarket: "Marketplace", navGallery: "Gallery & Chat", navHelp: "WhatsApp Help",
   heroBadge: "Built for Farmers Worldwide",
+  reachLine: "Empowering growers from East Africa and Madagascar to farming communities worldwide",
   heroTitle: "Keep your farm records online and know if your farm is making money",
   heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.",
   heroCta1: "Start your farm records", heroCta3: "Product Health Benefits",
@@ -636,14 +648,14 @@ const BASE_EN = {
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
   q4Title: "Financial statements", q4Sub: "Profit & loss, balance sheet",
-  libTitle: "PDF library", libSub: "Core guides and templates ready here. Click See all to view all guides and templates uploaded through the admin portal.",
+  libTitle: "PDF library", libSub: "Core guides and templates ready here. Click See all PDFs and templates to view all guides and templates uploaded through the admin portal.",
   mpesaNote: "Instant M-Pesa & Mobile Money checkout",
   tagCrop: "Crop guide", tagLive: "Livestock guide", tagTemp: "Printable template",
   p1Title: "Tomato growing guide", p1Sub: "Nursery to harvest, spacing, feeding, pests and diseases.",
   p2Title: "Maize and bean guide", p2Sub: "Seed choice, planting, fertiliser plan and post-harvest storage.",
   p3Title: "Dairy cow management guide", p3Sub: "Feeding rations, breeding cycles, milk hygiene and disease control.",
   p4Title: "Farm record template pack", p4Sub: "Production, health, labour and sales sheets, ready to print.",
-  buyPdf: "Buy PDF", downloadPdf: "Download PDF", seeAllGuides: "See all",
+  buyPdf: "Buy PDF", downloadPdf: "Download PDF", seeAllGuides: "See all PDFs and templates",
   recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
   tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
   r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
@@ -688,9 +700,10 @@ const TRANSLATIONS = {
     navMoney: "Fedha & Hesabu", navCrops: "Mazao & Udongo", navServices: "Huduma",
     navMarket: "Soko", navGallery: "Picha & Gumzo", navHelp: "Msaada WhatsApp",
     heroBadge: "Imeundwa kwa Wakulima Duniani Kote",
+    reachLine: "Kuwawezesha wakulima kutoka Afrika Mashariki na Madagaska hadi jamii za wakulima duniani kote",
     heroTitle: "Tunza rekodi za shamba lako mtandaoni na ujue kama shamba linaingiza faida",
     heroCta1: "Anza rekodi za shamba", heroCta3: "Faida za Kiafya za Bidhaa",
-    buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona zote",
+    buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona PDF na violezo vyote",
     seeAllBtn: "Ona zote", showLessBtn: "Onyesha chache",
     chatBtn: "Tuma ujumbe", themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga"
   },
@@ -701,9 +714,10 @@ const TRANSLATIONS = {
     navMoney: "Finance & Comptes", navCrops: "Cultures & Sol", navServices: "Services",
     navMarket: "Marché", navGallery: "Galerie & Chat", navHelp: "Aide WhatsApp",
     heroBadge: "Conçu pour les agriculteurs du monde entier",
+    reachLine: "Accompagner les cultivateurs d'Afrique de l'Est et de Madagascar jusqu'aux communautés agricoles du monde entier",
     heroTitle: "Tenez vos registres agricoles en ligne et sachez si votre ferme est rentable",
     heroCta1: "Commencer vos registres", heroCta3: "Bienfaits santé des produits",
-    buyPdf: "Acheter PDF", downloadPdf: "Télécharger PDF", seeAllGuides: "Voir tout",
+    buyPdf: "Acheter PDF", downloadPdf: "Télécharger PDF", seeAllGuides: "Voir tous les PDF et modèles",
     seeAllBtn: "Voir tout", showLessBtn: "Réduire",
     chatBtn: "Envoyer", themeDark: "Mode sombre", themeLight: "Mode clair"
   },
@@ -714,9 +728,10 @@ const TRANSLATIONS = {
     navMoney: "Finanzas y Cuentas", navCrops: "Cultivos y Suelo", navServices: "Servicios",
     navMarket: "Mercado", navGallery: "Galería y Chat", navHelp: "Ayuda WhatsApp",
     heroBadge: "Hecho para agricultores de todo el mundo",
+    reachLine: "Impulsando a productores desde África Oriental y Madagascar hasta comunidades agrícolas de todo el mundo",
     heroTitle: "Lleva tus registros agrícolas en línea y sabe si tu finca genera ganancias",
     heroCta1: "Iniciar registros", heroCta3: "Beneficios de productos",
-    buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todo",
+    buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todos los PDF y plantillas",
     seeAllBtn: "Ver todo", showLessBtn: "Ver menos",
     chatBtn: "Enviar mensaje", themeDark: "Modo oscuro", themeLight: "Modo claro"
   },
@@ -727,9 +742,10 @@ const TRANSLATIONS = {
     navMoney: "المالية والحسابات", navCrops: "المحاصيل والتربة", navServices: "الخدمات",
     navMarket: "السوق", navGallery: "المعرض والدردشة", navHelp: "مساعدة واتساب",
     heroBadge: "مصمم للمزارعين حول العالم",
+    reachLine: "تمكين المزارعين من شرق أفريقيا ومدغشقر إلى المجتمعات الزراعية حول العالم",
     heroTitle: "احتفظ بسجلات مزرعتك عبر الإنترنت واعرف ما إذا كانت تحقق أرباحاً",
     heroCta1: "ابدأ سجلات المزرعة", heroCta3: "الفوائد الصحية للمنتجات",
-    buyPdf: "شراء PDF", downloadPdf: "تحميل PDF", seeAllGuides: "عرض الكل",
+    buyPdf: "شراء PDF", downloadPdf: "تحميل PDF", seeAllGuides: "عرض جميع ملفات PDF والقوالب",
     seeAllBtn: "عرض الكل", showLessBtn: "عرض أقل",
     chatBtn: "إرسال", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح"
   },
@@ -740,9 +756,10 @@ const TRANSLATIONS = {
     navMoney: "Finanças e Contas", navCrops: "Culturas e Solo", navServices: "Serviços",
     navMarket: "Mercado", navGallery: "Galeria e Chat", navHelp: "Ajuda WhatsApp",
     heroBadge: "Feito para agricultores do mundo todo",
+    reachLine: "Capacitando produtores da África Oriental e Madagascar até comunidades agrícolas em todo o mundo",
     heroTitle: "Mantenha seus registros agrícolas online e saiba se a fazenda dá lucro",
     heroCta1: "Iniciar registros", heroCta3: "Benefícios dos produtos",
-    buyPdf: "Comprar PDF", downloadPdf: "Baixar PDF", seeAllGuides: "Ver tudo",
+    buyPdf: "Comprar PDF", downloadPdf: "Baixar PDF", seeAllGuides: "Ver todos os PDFs e modelos",
     seeAllBtn: "Ver tudo", showLessBtn: "Mostrar menos",
     chatBtn: "Enviar mensagem", themeDark: "Modo escuro", themeLight: "Modo claro"
   },
@@ -755,7 +772,7 @@ const TRANSLATIONS = {
     heroBadge: "दुनिया भर के किसानों के लिए",
     heroTitle: "अपने खेत का रिकॉर्ड ऑनलाइन रखें और जानें कि खेती में मुनाफ़ा हो रहा है या नहीं",
     heroCta1: "रिकॉर्ड शुरू करें", heroCta3: "उत्पादों के स्वास्थ्य लाभ",
-    buyPdf: "PDF खरीदें", downloadPdf: "PDF डाउनलोड करें", seeAllGuides: "सभी देखें",
+    buyPdf: "PDF खरीदें", downloadPdf: "PDF डाउनलोड करें", seeAllGuides: "सभी PDF और टेम्पलेट देखें",
     seeAllBtn: "सभी देखें", showLessBtn: "कम दिखाएं",
     chatBtn: "संदेश भेजें", themeDark: "डार्क मोड", themeLight: "लाइट मोड"
   },
@@ -768,7 +785,7 @@ const TRANSLATIONS = {
     heroBadge: "为全球农场主打造",
     heroTitle: "在线保存农场记录，清楚了解农场是否盈利",
     heroCta1: "开始记录", heroCta3: "农产品健康益处",
-    buyPdf: "购买 PDF", downloadPdf: "下载 PDF", seeAllGuides: "查看全部",
+    buyPdf: "购买 PDF", downloadPdf: "下载 PDF", seeAllGuides: "查看所有 PDF 和模板",
     seeAllBtn: "查看全部", showLessBtn: "收起",
     chatBtn: "发送消息", themeDark: "深色模式", themeLight: "浅色模式"
   },
@@ -781,7 +798,7 @@ const TRANSLATIONS = {
     heroBadge: "Für Landwirte weltweit entwickelt",
     heroTitle: "Führen Sie Ihre Betriebsdaten online und erkennen Sie, ob Ihr Hof Gewinn macht",
     heroCta1: "Aufzeichnungen starten", heroCta3: "Gesundheitsnutzen",
-    buyPdf: "PDF kaufen", downloadPdf: "PDF herunterladen", seeAllGuides: "Alle ansehen",
+    buyPdf: "PDF kaufen", downloadPdf: "PDF herunterladen", seeAllGuides: "Alle PDFs und Vorlagen ansehen",
     seeAllBtn: "Alle ansehen", showLessBtn: "Weniger anzeigen",
     chatBtn: "Nachricht senden", themeDark: "Dunkelmodus", themeLight: "Hellmodus"
   },
@@ -794,7 +811,7 @@ const TRANSLATIONS = {
     heroBadge: "Создано для фермеров по всему миру",
     heroTitle: "Ведите учёт хозяйства онлайн и узнайте, приносит ли оно прибыль",
     heroCta1: "Начать учёт", heroCta3: "Польза сельхозпродукции",
-    buyPdf: "Купить PDF", downloadPdf: "Скачать PDF", seeAllGuides: "Смотреть все",
+    buyPdf: "Купить PDF", downloadPdf: "Скачать PDF", seeAllGuides: "Все PDF и шаблоны",
     seeAllBtn: "Смотреть все", showLessBtn: "Свернуть",
     chatBtn: "Отправить", themeDark: "Тёмная тема", themeLight: "Светлая тема"
   },
@@ -807,7 +824,7 @@ const TRANSLATIONS = {
     heroBadge: "世界中の農家のために",
     heroTitle: "農場記録をオンラインで管理し、利益が出ているか確認しましょう",
     heroCta1: "記録を始める", heroCta3: "農産物の健康効果",
-    buyPdf: "PDFを購入", downloadPdf: "PDFをダウンロード", seeAllGuides: "すべて見る",
+    buyPdf: "PDFを購入", downloadPdf: "PDFをダウンロード", seeAllGuides: "すべてのPDFとテンプレートを見る",
     seeAllBtn: "すべて見る", showLessBtn: "表示を減らす",
     chatBtn: "送信する", themeDark: "ダークモード", themeLight: "ライトモード"
   }
@@ -942,7 +959,6 @@ const firebaseConfig = {
 };
 const db = getFirestore(initializeApp(firebaseConfig));
 
-// Log lightweight page visit once per browser session for admin visitor stats
 try {
   if (!sessionStorage.getItem("agro_visit_logged")) {
     sessionStorage.setItem("agro_visit_logged", "1");
