@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Farm Records & Accounts | Agrovision Group</title>
+<title>Farm Records &amp; Accounts | Agrovision Group</title>
 <style>
-:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--blue:#1d4ed8;--blue-d:#1e40af;--blue-bg:#eff6ff;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#d5e1d5;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--warn-bg:#fef3c7;--warn-ink:#92400e}
+:root{--g9:#143d18;--g7:#1b5e20;--g5:#2e7d32;--g1:#e8f2e8;--amber:#f59e0b;--gold:#f2b705;--gold-bg:#fffdf5;--gold-line:#eab308;--blue:#1d4ed8;--blue-d:#1e40af;--blue-bg:#eff6ff;--ink:#1f2d1f;--mute:#556655;--bg:#f4f7f4;--line:#d5e1d5;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--warn-bg:#fef3c7;--warn-ink:#92400e}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -42,14 +42,18 @@ input,select,textarea{width:100%;padding:8px 9px;border:1px solid #9bb59b;border
 .btn-g{background:var(--g5);color:#fff}.btn-g:hover{background:var(--g7)}
 .btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:var(--blue-d)}
 .btn-n{background:#eef2f6;color:#1e293b;border:1px solid #cbd5e1}.btn-n:hover{background:#e2e8f0}
-.btn-a{background:var(--amber);color:#111}
+.btn-a{background:var(--amber);color:#111}.btn-a:hover{background:#d97706;color:#fff}
 .btn-o{background:#fff;color:var(--g7);border:2px solid var(--g5)}
 .btn:disabled{opacity:.48;cursor:not-allowed}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .tabs button{flex:1;min-width:140px;padding:12px;border:2px solid var(--g5);background:#fff;color:var(--g7);font-weight:700;border-radius:8px;cursor:pointer;font-size:1rem}
 .tabs button.on{background:var(--g5);color:#fff}
+.tabs button#tab-table-banking{border-color:#d97706;background:#fffdf5;color:#78350f}
+.tabs button#tab-table-banking.on{background:linear-gradient(135deg,#d97706,#f59e0b);color:#1a1400;border-color:#b45309}
 .pane{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:30px}
+.pane#table-banking{background:var(--gold-bg);border:1.5px solid #fcd34d;border-top:5px solid var(--gold)}
 .pane>h2{color:var(--g7);margin-bottom:4px}
+.pane#table-banking>h2{color:#78350f}
 .note{color:var(--mute);font-size:.92rem;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 14px}
 .chips b{width:100%;font-size:.85rem;color:var(--mute);margin-top:6px}
@@ -58,7 +62,7 @@ input,select,textarea{width:100%;padding:8px 9px;border:1px solid #9bb59b;border
 .rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;margin:10px 0;padding:12px;background:var(--g1);border-radius:8px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .tools input{max-width:260px;margin:0}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th{background:var(--g5);color:#fff;text-align:left;padding:8px;white-space:nowrap}
 td{padding:7px 8px;border:1px solid #c5d6c5}th{border:1px solid var(--g7)}
@@ -74,38 +78,47 @@ tr.tot td{font-weight:700;background:#f7faf7}
 .cbox{height:260px;position:relative}
 .warn{background:#fff4e5;border-left:5px solid var(--amber);padding:10px 12px;border-radius:6px;margin:10px 0}
 
+/* Global Table Banking Registration Box (Goldish) */
+.tb-reg-card{background:linear-gradient(180deg,#fffbeb 0%,#fffdf5 100%);border:1.5px solid #f59e0b;border-top:5px solid #d97706;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 6px 18px rgba(180,83,9,.08)}
+.tb-reg-pill{display:inline-block;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:.78rem;font-weight:700;padding:3px 11px;border-radius:99px;margin-bottom:8px}
+.tb-reg-card h3{color:#78350f;margin-bottom:6px}
+.tb-reg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.tb-fx-bar{background:#fef3c7;border-left:4px solid #d97706;color:#78350f;padding:10px 12px;border-radius:6px;font-size:.88rem;font-weight:600;margin-top:12px}
+.tb-privacy-note{font-size:.83rem;color:#78350f;margin-top:8px}
+.tb-lookup-box{margin-top:14px;background:#fff;border:1px solid #fcd34d;border-left:4px solid #d97706;border-radius:8px;padding:14px}
+
 /* Table Banking 4 Visual Zones */
 .tb-stack{display:grid;gap:18px;margin-top:14px}
-.tb-summary-card{background:linear-gradient(135deg,var(--g9),var(--g7));color:#fff;border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(20,61,24,.12)}
+.tb-summary-card{background:linear-gradient(135deg,#78350f 0%,#b45309 55%,#d97706 100%);color:#fff;border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(120,53,15,.16)}
 .tb-summary-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px}
 .tb-member-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tb-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:700}
+.tb-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:700}
 .tb-badge.ok{background:#dcfce7;color:#14532d;border-color:#86efac}
 .tb-badge.pending{background:#fef3c7;color:#78350f;border-color:#fcd34d}
 .tb-curr-wrap{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);padding:5px 10px;border-radius:8px}
-.tb-curr-wrap label{color:#e8f2e8;font-size:.78rem;margin:0}
+.tb-curr-wrap label{color:#fef3c7;font-size:.78rem;margin:0}
 .tb-curr-wrap select{width:auto;margin:0;padding:4px 8px;font-size:.88rem;font-weight:700;border-radius:6px}
 .tb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
-.tb-metric{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px}
-.tb-metric small{display:block;font-size:.78rem;opacity:.85;margin-bottom:3px}
+.tb-metric{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:12px 14px}
+.tb-metric small{display:block;font-size:.78rem;opacity:.9;margin-bottom:3px}
 .tb-metric strong{font-size:1.25rem;display:block}
-.tb-metric span{font-size:.78rem;opacity:.85}
+.tb-metric span{font-size:.78rem;opacity:.9}
 
 .tb-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tb-act-btn{padding:15px 16px;border-radius:10px;font-size:1rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 .tb-act-btn small{font-size:.78rem;font-weight:500;opacity:.92}
 
-.tb-meter-card{background:#f9fcf9;border:1px solid var(--line);border-radius:12px;padding:16px}
+.tb-meter-card{background:#fff;border:1px solid #fcd34d;border-radius:12px;padding:16px}
 .tb-meter-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .tb-meter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
-.tb-req-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.tb-req-box{background:#fffdf5;border:1px solid #fde68a;border-radius:8px;padding:12px}
 .tb-req-top{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;margin-bottom:6px}
 .prog-track{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}
 .prog-fill{height:100%;background:var(--g5);border-radius:99px;transition:width .25s}
 .prog-fill.warn{background:var(--amber)}
-.tb-split-note{margin-top:12px;background:var(--g1);border-left:4px solid var(--g5);padding:10px 12px;border-radius:6px;font-size:.88rem;color:var(--ink)}
+.tb-split-note{margin-top:12px;background:#fef3c7;border-left:4px solid #d97706;padding:10px 12px;border-radius:6px;font-size:.88rem;color:#78350f}
 
-.tb-ledger-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.tb-ledger-card{background:#fff;border:1px solid #fcd34d;border-radius:12px;padding:16px}
 .tb-ledger-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .tb-ledger-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1}
 .tb-ledger-filters input,.tb-ledger-filters select{width:auto;min-width:165px;margin:0}
@@ -114,7 +127,7 @@ tr.tot td{font-weight:700;background:#f7faf7}
 .pill-warn{background:var(--warn-bg);color:var(--warn-ink)}
 .pill-info{background:var(--blue-bg);color:var(--blue-d)}
 
-.tb-receipt{margin-top:12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px;font-size:.9rem}
+.tb-receipt{margin-top:12px;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px;font-size:.9rem}
 .tb-receipt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
 
 /* Modal */
@@ -142,7 +155,7 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <li><a href="records.html">Farm Records</a></li><li><a href="agronomy.html">Crops &amp; Soil</a></li>
   <li><a href="community.html#services">Services</a></li><li><a href="community.html#marketplace">Marketplace</a></li>
 </ul></div></nav>
-<div class="hero"><div class="container"><h1>Farm records and accounts</h1><p>Fill in your records, keep your books, run table banking, and download PDF financial statements with graphs.</p></div></div>
+<div class="hero"><div class="container"><h1>Farm records and accounts</h1><p>Fill in your records, keep your books, run global multi-currency table banking, and download PDF financial statements with graphs.</p></div></div>
 
 <main class="container">
 <div class="why-box">
@@ -170,7 +183,7 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <button id="tab-documents" onclick="show('documents')">Financial documents</button>
   <button id="tab-books" onclick="show('books')">Books of accounts</button>
   <button id="tab-statements" onclick="show('statements')">Financial statements</button>
-  <button id="tab-table-banking" onclick="show('table-banking')">Table banking</button>
+  <button id="tab-table-banking" onclick="show('table-banking')">Table banking (Chama)</button>
 </div>
 
 <section class="pane" id="farm-records"><h2>Farm records</h2><p class="note">Pick a record, read its uses and steps, select from the list or type a custom item, and download as PDF.</p><div class="chips" id="recChips"></div><div id="recHost"></div></section>
@@ -188,8 +201,119 @@ footer a{color:var(--amber);text-decoration:none;margin:0 8px}
   <div id="stmHost"></div></section>
 
 <section class="pane" id="table-banking">
-  <h2>Table banking (Chama &amp; Group Pool)</h2>
-  <p class="note">Save together, check automatic loan eligibility, borrow at 2% reducing-balance monthly interest, and view real-time receipts and statements.</p>
+  <h2>Table banking (Chama &amp; Global Group Pool)</h2>
+  <p class="note">Empowering growers from East Africa and Madagascar to farming communities worldwide. Register with your Agrovision Member or Specialist Serial Number in your preferred currency, save together, check automatic loan eligibility, and borrow at 2% reducing-balance monthly interest.</p>
+
+  <!-- Global Multi-Currency Member Registration (Gold Card) -->
+  <div class="tb-reg-card" id="tbRegSection">
+    <span class="tb-reg-pill">Empowering growers from East Africa &amp; Madagascar to farming communities worldwide</span>
+    <h3>Join Global Table Banking (Chama)</h3>
+    <p class="note" style="margin-bottom:8px">
+      Open to verified Agrovision Members and Consultants/Specialists anywhere in the world. You must enter your valid <strong>Membership Serial Number</strong> (e.g. <code>AVG-...</code>) or <strong>Consultant/Specialist Serial Number</strong> (e.g. <code>SPEC-...</code>) before registration is accepted.
+    </p>
+
+    <form id="tbGlobalRegForm">
+      <div class="tb-reg-grid">
+        <label>Serial Type *
+          <select id="tbRegSerialType" required>
+            <option value="member">Farmer Member Serial (AVG-...)</option>
+            <option value="specialist">Consultant / Specialist Serial (SPEC-...)</option>
+          </select>
+        </label>
+
+        <label>Member or Consultant Serial Number *
+          <input id="tbRegSerial" placeholder="e.g. AVG-2026-4821 or SPEC-173..." required style="text-transform:uppercase" />
+        </label>
+
+        <label>Full Legal Name *
+          <input id="tbRegName" placeholder="Must match your Agrovision registration" required />
+        </label>
+
+        <label>Private Access PIN (4–6 digits) *
+          <input id="tbRegPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" placeholder="Create PIN to view your own info" required />
+        </label>
+      </div>
+
+      <div class="tb-reg-grid">
+        <label>Country / Region *
+          <select id="tbRegCountry" required>
+            <option value="Kenya" data-curr="KES">Kenya (East Africa)</option>
+            <option value="Tanzania" data-curr="TZS">Tanzania (East Africa)</option>
+            <option value="Uganda" data-curr="UGX">Uganda (East Africa)</option>
+            <option value="Madagascar" data-curr="MGA">Madagascar</option>
+            <option value="Rwanda" data-curr="USD">Rwanda / East Africa</option>
+            <option value="South Africa" data-curr="ZAR">South Africa</option>
+            <option value="Nigeria" data-curr="NGN">Nigeria</option>
+            <option value="India" data-curr="INR">India</option>
+            <option value="United States / Americas" data-curr="USD">United States / Americas</option>
+            <option value="United Kingdom" data-curr="GBP">United Kingdom</option>
+            <option value="European Union" data-curr="EUR">European Union</option>
+            <option value="Worldwide (Other Country)" data-curr="USD">Worldwide (Other Country)</option>
+          </select>
+        </label>
+
+        <label>Preferred Currency *
+          <select id="tbRegCurrency" required>
+            <option value="KES">KES — Kenyan Shilling</option>
+            <option value="TZS">TZS — Tanzanian Shilling</option>
+            <option value="UGX">UGX — Ugandan Shilling</option>
+            <option value="MGA">MGA — Malagasy Ariary</option>
+            <option value="USD">USD — US Dollar</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — British Pound</option>
+            <option value="ZAR">ZAR — South African Rand</option>
+            <option value="NGN">NGN — Nigerian Naira</option>
+            <option value="INR">INR — Indian Rupee</option>
+          </select>
+        </label>
+
+        <label>Monthly Contribution Target (Chosen Currency) *
+          <input id="tbRegMonthly" type="number" min="1" step="any" placeholder="e.g. 1500" required />
+        </label>
+
+        <label>Phone / WhatsApp (Private) *
+          <input id="tbRegPhone" placeholder="+254 / +255 / +256 / +261 / +1..." required />
+        </label>
+      </div>
+
+      <div class="tb-reg-grid">
+        <label>Email Address (Private) *
+          <input id="tbRegEmail" type="email" placeholder="you@example.com" required />
+        </label>
+
+        <label>Primary Farming / Specialty Focus
+          <input id="tbRegFocus" placeholder="e.g. Dairy, Horticulture, Agronomy" />
+        </label>
+      </div>
+
+      <div class="tb-fx-bar" id="tbRegFxBar">
+        Multi-currency conversion ready: choose your country and monthly contribution to preview automatic base-ledger conversion (KES &amp; USD).
+      </div>
+
+      <p class="tb-privacy-note">
+        <strong>Privacy Guarantee:</strong> Your personal details (phone, email, serial record) are stored securely and are visible <strong>only to you (with your PIN) and the Agrovision Admin</strong>—never to the public.
+      </p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button type="submit" class="btn btn-a" id="tbRegSubmitBtn">Verify Serial &amp; Register Member</button>
+        <button type="button" class="btn btn-o" id="tbToggleLookupBtn">View My Private Member Record</button>
+      </div>
+      <div id="tbRegStatus" role="status" aria-live="polite" style="margin-top:10px;font-weight:700;font-size:.92rem"></div>
+    </form>
+
+    <!-- Private Owner-Only Lookup -->
+    <div class="tb-lookup-box" id="tbOwnerLookupBox" hidden>
+      <h4 style="color:#78350f;margin-bottom:6px">Private Owner Record Access (Admin &amp; Owner Only)</h4>
+      <p class="note" style="margin-bottom:8px">Enter your serial number and private PIN to view your personal registration details.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+        <label style="flex:1;min-width:170px">Serial Number<input id="tbLookupSerial" placeholder="AVG-... or SPEC-..." style="text-transform:uppercase" /></label>
+        <label style="flex:1;min-width:140px">Private PIN<input id="tbLookupPin" type="password" placeholder="4–6 digit PIN" /></label>
+        <button type="button" class="btn btn-g" id="tbRunLookupBtn">Unlock My Info</button>
+      </div>
+      <div id="tbLookupOutput" style="margin-top:10px;font-size:.9rem"></div>
+    </div>
+  </div>
+
   <div id="tbHost"></div>
 </section>
 </main>
@@ -479,18 +603,26 @@ const BK_GUIDE={
   }
 };
 
-/* ---------- Table Banking defaults & helpers ---------- */
+/* ---------- Multi-Currency Table Banking Engine (KES Base) ---------- */
 const CURRENCIES={
   KES:{rate:1,symbol:'KES '},
+  TZS:{rate:20.64,symbol:'TZS '},
+  UGX:{rate:28.5,symbol:'UGX '},
+  MGA:{rate:35.8,symbol:'MGA '},
   USD:{rate:1/129,symbol:'$'},
+  EUR:{rate:1/140,symbol:'€'},
   GBP:{rate:1/163,symbol:'£'},
-  EUR:{rate:1/140,symbol:'€'}
+  ZAR:{rate:0.141,symbol:'ZAR '},
+  NGN:{rate:12.1,symbol:'₦'},
+  INR:{rate:0.655,symbol:'₹'}
 };
+window.AGRO_CURRENCIES = CURRENCIES;
+
 const MIN_BAL_KES=5000;
 const REQ_MONTHS=3;
 const MONTHLY_RATE=0.02;
-const MEMBER_SHARE=0.80;   // 80% of loan interest awarded proportionally to members by savings
-const RESERVE_SHARE=0.20;  // 20% retained in Agrovision reserve for services & operations
+const MEMBER_SHARE=0.80;
+const RESERVE_SHARE=0.20;
 
 function defaultTb(){
   const d=new Date();
@@ -500,6 +632,7 @@ function defaultTb(){
   };
   return {
     currency:'KES',
+    registeredSerial:'',
     communityPoolKes:245000,
     memberSavingsKes:10000,
     lockedCollateralKes:0,
@@ -1267,7 +1400,7 @@ function openTbModal(mode){
   if(mode==='deposit'){
     title.textContent='Deposit & Save';
     body.innerHTML=`
-      <p class="note">Pay directly into your group savings without leaving this page.</p>
+      <p class="note">Pay directly into your group savings in ${tbCurr().code}.</p>
       <form id="tbDepForm">
         <label>Amount (${tbCurr().code})
           <input type="number" step="any" min="1" name="amt" required placeholder="e.g. 2000">
@@ -1281,12 +1414,12 @@ function openTbModal(mode){
         </label>
         <label>Payment method
           <select name="channel">
-            <option value="Mobile money (M-Pesa / Airtel)">Mobile money (M-Pesa / Airtel)</option>
+            <option value="Mobile money (M-Pesa / Airtel / Tigo / MTN)">Mobile money (M-Pesa / Airtel / Tigo / MTN)</option>
             <option value="Debit / Credit card">Debit / Credit card</option>
             <option value="Bank transfer">Bank transfer</option>
           </select>
         </label>
-        <label>Note (optional)<input type="text" name="note" placeholder="e.g. Milk sales contribution"></label>
+        <label>Note (optional)<input type="text" name="note" placeholder="e.g. Monthly contribution"></label>
         <button type="submit" class="btn btn-g">Confirm Deposit</button>
       </form>
     `;
@@ -1304,7 +1437,7 @@ function openTbModal(mode){
         amountKes:kes,
         feeKes:0,
         status:'Verified',
-        note:fd.get('note').trim()||'Savings deposit'
+        note:fd.get('note').trim()||'Savings deposit ('+tbCurr().code+')'
       });
       save();
       closeTbModal();
@@ -1312,7 +1445,7 @@ function openTbModal(mode){
     };
   }else if(mode==='loan'){
     if(!st.eligible){
-      alert('Loan request is locked until you meet: (1) minimum savings of KES 5,000 ($40 USD), (2) deposits in 3 consecutive months, and (3) no active unpaid loan.');
+      alert('Loan request is locked until you meet: (1) minimum savings of '+fmtTb(MIN_BAL_KES)+', (2) deposits in 3 consecutive months, and (3) no active unpaid loan.');
       return;
     }
     title.textContent='Request Low-Interest Loan';
@@ -1321,7 +1454,7 @@ function openTbModal(mode){
       <p class="note">Up to <b>3x current savings</b> (max available in pool: <b>${fmtTb(st.maxLimit)}</b>) at <b>2% monthly on reducing balance</b>.</p>
       <form id="tbLoanForm">
         <label>Loan principal (${tbCurr().code})
-          <input type="number" step="any" min="1" max="${maxDisp}" name="amt" id="lnAmt" value="${Math.min(15000,st.maxLimit)*tbCurr().rate}" required>
+          <input type="number" step="any" min="1" max="${maxDisp}" name="amt" id="lnAmt" value="${(Math.min(15000,st.maxLimit)*tbCurr().rate).toFixed(2)}" required>
         </label>
         <label>Repayment window (3–12 months)
           <select name="months" id="lnMonths">
@@ -1399,7 +1532,7 @@ function openTbModal(mode){
             <option value="Card">Card</option>
           </select>
         </label>
-        <label>Account / wallet / card reference<input type="text" name="dest" required placeholder="e.g. 07XX XXX XXX or Account #"></label>
+        <label>Account / wallet / card reference<input type="text" name="dest" required placeholder="e.g. +254 / +255 / +256 / +261 or Account #"></label>
         <div class="tb-calc">Estimated processing fee: <b>1%</b> (retains in group/Agrovision operations).</div>
         <button type="submit" class="btn btn-n">Send Instant Payout</button>
       </form>
@@ -1459,7 +1592,7 @@ function repayLoanInstallment(){
   recordTbTxn({
     type:'Loan repayment',
     goal:'Reducing loan installment',
-    channel:'Mobile money (M-Pesa)',
+    channel:'Mobile money',
     amountKes:inst,
     feeKes:0,
     status:'Verified',
@@ -1520,21 +1653,22 @@ function tbUI(){
   const curr=tbCurr();
   const balPct=Math.min(100,Math.round((st.savings/MIN_BAL_KES)*100));
   const actPct=Math.min(100,Math.round((st.streak/REQ_MONTHS)*100));
+  const serialBadge=DB.tb.registeredSerial ? ` &bull; Serial: ${esc(DB.tb.registeredSerial)}` : '';
 
   host.innerHTML=`
     <div class="tb-stack">
-      <!-- Zone 1: Account Summary & Status Card -->
+      <!-- Zone 1: Account Summary & Status Card (Gold Theme) -->
       <div class="tb-summary-card">
         <div class="tb-summary-top">
           <div class="tb-member-meta">
             <div>
-              <div style="font-size:.82rem;opacity:.85">Member Account</div>
+              <div style="font-size:.82rem;opacity:.9">Table Banking Member Account${serialBadge}</div>
               <div style="font-size:1.1rem;font-weight:700">${esc(DB.profile.owner||DB.profile.name||'Agrovision Member')}</div>
             </div>
             <span class="tb-badge ${st.eligible?'ok':'pending'}">${st.eligible?'Active &amp; Loan Eligible':'Active Member'}</span>
           </div>
           <div class="tb-curr-wrap">
-            <label for="tbCurrSel">Currency</label>
+            <label for="tbCurrSel">Display Currency</label>
             <select id="tbCurrSel" aria-label="Select table banking currency">
               ${Object.keys(CURRENCIES).map(k=>`<option value="${k}"${curr.code===k?' selected':''}>${k}</option>`).join('')}
             </select>
@@ -1554,7 +1688,7 @@ function tbUI(){
           <div class="tb-metric">
             <small>Active Loan Balance</small>
             <strong>${fmtTb(st.loanDue)}</strong>
-            <span>${st.loanDue>0?`<button type="button" class="btn btn-a" style="padding:4px 10px;font-size:.78rem;margin-top:4px" id="tbRepayBtn">Pay Installment</button>`:'No active loan'}</span>
+            <span>${st.loanDue>0?`<button type="button" class="btn btn-w" style="padding:4px 10px;font-size:.78rem;margin-top:4px;background:#fff;color:#78350f" id="tbRepayBtn">Pay Installment</button>`:'No active loan'}</span>
           </div>
           <div class="tb-metric">
             <small>Est. Interest Share (${st.memberSharePct.toFixed(1)}%)</small>
@@ -1584,12 +1718,12 @@ function tbUI(){
       <div class="tb-meter-card">
         <div class="tb-meter-head">
           <div>
-            <h3 style="color:var(--g7)">Group Pool &amp; Loan Eligibility Meter</h3>
-            <p class="note" style="margin:2px 0 0">Requires <b>3 consecutive active deposit months</b>, <b>KES 5,000 ($40 USD) minimum savings</b>, and no active loan.</p>
+            <h3 style="color:#78350f">Group Pool &amp; Loan Eligibility Meter</h3>
+            <p class="note" style="margin:2px 0 0">Requires <b>3 consecutive active deposit months</b>, <b>${fmtTb(MIN_BAL_KES)} minimum savings</b>, and no active loan.</p>
           </div>
           <div style="text-align:right">
             <div style="font-size:.78rem;color:var(--mute);font-weight:600">Community Liquidity Pool</div>
-            <div style="font-size:1.2rem;font-weight:700;color:var(--g7)">${fmtTb(DB.tb.communityPoolKes)}</div>
+            <div style="font-size:1.2rem;font-weight:700;color:#78350f">${fmtTb(DB.tb.communityPoolKes)}</div>
           </div>
         </div>
         <div class="tb-meter-grid">
@@ -1616,7 +1750,7 @@ function tbUI(){
       <!-- Zone 4: Live Transaction Statement Ledger -->
       <div class="tb-ledger-card">
         <div class="tb-ledger-top">
-          <h3 style="color:var(--g7)">Live Transaction Statement Ledger</h3>
+          <h3 style="color:#78350f">Live Transaction Statement Ledger</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn btn-o" style="padding:7px 12px;font-size:.85rem" id="tbCsvBtn">Download CSV</button>
             <button type="button" class="btn btn-a" style="padding:7px 12px;font-size:.85rem" id="tbPdfBtn">Download PDF Statement</button>
@@ -1682,6 +1816,15 @@ function tbUI(){
   $('#tbCsvBtn').onclick=exportTbCsv;
   $('#tbPdfBtn').onclick=exportTbPdf;
 }
+window.refreshTbUI = tbUI;
+window.setTbRegisteredMember = function(name, serial, currency){
+  if(name) DB.profile.owner = name;
+  if(serial) DB.tb.registeredSerial = serial;
+  if(currency && CURRENCIES[currency]) DB.tb.currency = currency;
+  save();
+  if($('#po')) $('#po').value = DB.profile.owner || '';
+  tbUI();
+};
 
 /* ---------- tabs, profile & backups ---------- */
 function show(id){
@@ -1739,6 +1882,207 @@ if(['farm-records','documents','books','statements','table-banking'].includes(in
 }else{
   show('farm-records');
 }
+</script>
+
+<!-- Firebase Global Multi-Currency Table Banking Registration & Private Owner Access -->
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
+  authDomain: "agrovision-28cac.firebaseapp.com",
+  projectId: "agrovision-28cac",
+  storageBucket: "agrovision-28cac.firebasestorage.app",
+  messagingSenderId: "338526051939",
+  appId: "1:338526051939:web:48222cf9006bab7f9da256",
+  measurementId: "G-HR48KDS9L6"
+};
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const RATES = window.AGRO_CURRENCIES || {
+  KES:{rate:1,symbol:'KES '}, TZS:{rate:20.64,symbol:'TZS '}, UGX:{rate:28.5,symbol:'UGX '},
+  MGA:{rate:35.8,symbol:'MGA '}, USD:{rate:1/129,symbol:'$'}, EUR:{rate:1/140,symbol:'€'},
+  GBP:{rate:1/163,symbol:'£'}, ZAR:{rate:0.141,symbol:'ZAR '}, NGN:{rate:12.1,symbol:'₦'}, INR:{rate:0.655,symbol:'₹'}
+};
+
+function formatCurr(amt, code) {
+  const entry = RATES[code] || { rate: 1, symbol: code + ' ' };
+  return entry.symbol + Number(amt || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function convertToKes(amt, code) {
+  const entry = RATES[code] || { rate: 1 };
+  return Number((Number(amt || 0) / entry.rate).toFixed(2));
+}
+
+async function hashSecret(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+const countrySel = document.getElementById("tbRegCountry");
+const currSel = document.getElementById("tbRegCurrency");
+const monthlyIn = document.getElementById("tbRegMonthly");
+const fxBar = document.getElementById("tbRegFxBar");
+
+function updateFxBanner() {
+  const code = currSel.value || "KES";
+  const amt = Number(monthlyIn.value) || 0;
+  if (amt <= 0) {
+    fxBar.textContent = `Currency selected: ${code}. Enter your monthly contribution target to see automatic base-ledger conversion (KES & USD).`;
+    return;
+  }
+  const kes = convertToKes(amt, code);
+  const usd = kes * (RATES.USD ? RATES.USD.rate : 1 / 129);
+  fxBar.textContent = `Monthly Target: ${formatCurr(amt, code)} ≈ ${formatCurr(kes, "KES")} (Base Chama Pool) | ≈ ${formatCurr(usd, "USD")}`;
+}
+
+countrySel.addEventListener("change", () => {
+  const opt = countrySel.options[countrySel.selectedIndex];
+  const suggested = opt && opt.getAttribute("data-curr");
+  if (suggested && RATES[suggested]) currSel.value = suggested;
+  updateFxBanner();
+});
+currSel.addEventListener("change", updateFxBanner);
+monthlyIn.addEventListener("input", updateFxBanner);
+
+async function verifySerialNumber(serialType, rawSerial) {
+  const serial = rawSerial.trim().toUpperCase();
+  if (!serial) return { ok: false, msg: "Please enter your Membership or Consultant/Specialist Serial Number." };
+
+  const colName = serialType === "specialist" ? "specialists" : "members";
+  const fieldName = serialType === "specialist" ? "id" : "serial";
+
+  try {
+    const q = query(collection(db, colName), where(fieldName, "==", serial));
+    const snap = await getDocs(q);
+    if (!snap.empty) {
+      return { ok: true, data: snap.docs[0].data() };
+    }
+  } catch (e) {}
+
+  try {
+    const localKey = serialType === "specialist" ? "agro_specialists" : "agro_members";
+    const list = JSON.parse(localStorage.getItem(localKey) || "[]");
+    const hit = list.find(item => ((item.serial || item.id || "").toUpperCase() === serial));
+    if (hit) return { ok: true, data: hit };
+  } catch (e) {}
+
+  return {
+    ok: false,
+    msg: serialType === "specialist"
+      ? `Consultant/Specialist Serial "${serial}" was not found. Apply on the Community page first to receive your serial number.`
+      : `Member Serial "${serial}" was not found. Join Free on the Community page first to generate your Member ID serial number.`
+  };
+}
+
+document.getElementById("tbGlobalRegForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const statusEl = document.getElementById("tbRegStatus");
+  const submitBtn = document.getElementById("tbRegSubmitBtn");
+  submitBtn.disabled = true;
+  statusEl.style.color = "#78350f";
+  statusEl.textContent = "Verifying your Agrovision Serial Number...";
+
+  const serialType = document.getElementById("tbRegSerialType").value;
+  const serial = document.getElementById("tbRegSerial").value.trim().toUpperCase();
+  const fullName = document.getElementById("tbRegName").value.trim();
+  const pin = document.getElementById("tbRegPin").value.trim();
+  const country = countrySel.value;
+  const currency = currSel.value;
+  const monthlyLocal = Number(monthlyIn.value) || 0;
+  const phone = document.getElementById("tbRegPhone").value.trim();
+  const email = document.getElementById("tbRegEmail").value.trim();
+  const focus = document.getElementById("tbRegFocus").value.trim();
+
+  const verification = await verifySerialNumber(serialType, serial);
+  if (!verification.ok) {
+    statusEl.style.color = "#b91c1c";
+    statusEl.textContent = verification.msg;
+    submitBtn.disabled = false;
+    return;
+  }
+
+  try {
+    const pinHash = await hashSecret(`${serial}:${pin}`);
+    const monthlyBaseKes = convertToKes(monthlyLocal, currency);
+
+    await setDoc(doc(db, "chama_members", serial), {
+      serial,
+      serialType,
+      fullName,
+      country,
+      currency,
+      monthlyShareLocal: monthlyLocal,
+      monthlyShareBaseKes: monthlyBaseKes,
+      phone,
+      email,
+      focus,
+      pinHash,
+      status: "Active",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    if (typeof window.setTbRegisteredMember === "function") {
+      window.setTbRegisteredMember(fullName, serial, currency);
+    }
+
+    statusEl.style.color = "#15803d";
+    statusEl.textContent = `Registration accepted for ${fullName} (${serial}) from ${country} in ${currency}. Your personal contact information is locked privately for you and the Admin.`;
+    e.target.reset();
+    updateFxBanner();
+  } catch (err) {
+    statusEl.style.color = "#b91c1c";
+    statusEl.textContent = "Registration could not be saved: " + err.message;
+  }
+  submitBtn.disabled = false;
+});
+
+document.getElementById("tbToggleLookupBtn").addEventListener("click", () => {
+  const box = document.getElementById("tbOwnerLookupBox");
+  box.hidden = !box.hidden;
+});
+
+document.getElementById("tbRunLookupBtn").addEventListener("click", async () => {
+  const serial = document.getElementById("tbLookupSerial").value.trim().toUpperCase();
+  const pin = document.getElementById("tbLookupPin").value.trim();
+  const out = document.getElementById("tbLookupOutput");
+  if (!serial || !pin) {
+    out.style.color = "#b91c1c";
+    out.textContent = "Please enter both your serial number and private PIN.";
+    return;
+  }
+  out.style.color = "#78350f";
+  out.textContent = "Unlocking private record...";
+  try {
+    const snap = await getDoc(doc(db, "chama_members", serial));
+    if (!snap.exists()) {
+      out.style.color = "#b91c1c";
+      out.textContent = "No Table Banking registration found for serial " + serial + ".";
+      return;
+    }
+    const data = snap.data();
+    const checkHash = await hashSecret(`${serial}:${pin}`);
+    if (checkHash !== data.pinHash) {
+      out.style.color = "#b91c1c";
+      out.textContent = "Incorrect PIN. Private information remains hidden.";
+      return;
+    }
+    out.style.color = "#14291c";
+    out.innerHTML = `
+      <strong>Verified Private Member Record (${data.serial})</strong><br/>
+      Full Name: ${data.fullName} &bull; Country: ${data.country}<br/>
+      Monthly Contribution: ${formatCurr(data.monthlyShareLocal, data.currency)} (≈ ${formatCurr(data.monthlyShareBaseKes, "KES")})<br/>
+      Private Phone: ${data.phone} &bull; Private Email: ${data.email}
+    `;
+  } catch (err) {
+    out.style.color = "#b91c1c";
+    out.textContent = "Unable to unlock record: " + err.message;
+  }
+});
 </script>
 </body>
 </html>
