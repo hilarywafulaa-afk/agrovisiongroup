@@ -40,11 +40,11 @@ header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:1
 .brand img{width:52px;height:52px;object-fit:contain}
 .brand b{font-size:1.25rem;color:var(--deep);display:block;letter-spacing:.3px}
 .slogan{color:var(--leaf);font-style:italic;font-size:.85rem;font-weight:500}
-.search{position:relative;width:100%;max-width:360px}
+.search{position:relative;width:100%;max-width:340px}
 .search form{display:flex}
-.search input{flex:1;padding:10px 14px;border:2px solid var(--line);border-right:0;border-radius:8px 0 0 8px;font:inherit;font-size:.95rem;min-width:0;background:var(--input-bg);color:var(--ink);transition:border-color .2s,background .2s}
+.search input{flex:1;padding:10px 14px;border:2px solid var(--line);border-right:0;border-radius:8px 0 0 8px;font:inherit;font-size:.95rem;min-width:0;background:var(--input-bg);color:var(--ink)}
 .search input:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
-.search button{background:var(--leaf);color:#fff;border:0;padding:0 16px;border-radius:0 8px 8px 0;font-weight:600;cursor:pointer;transition:background .2s}
+.search button{background:var(--leaf);color:#fff;border:0;padding:0 16px;border-radius:0 8px 8px 0;font-weight:600;cursor:pointer}
 .search button:hover{background:var(--leaf2)}
 .results{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-height:380px;overflow:auto;z-index:50}
 .results.open{display:block}
@@ -56,14 +56,14 @@ header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:1
 .results .none{padding:14px;color:var(--mute);font-size:.9rem}
 
 .header-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ctrl-select,.ctrl-btn{background:var(--input-bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.ctrl-select,.ctrl-btn{background:var(--input-bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
 .ctrl-select:hover,.ctrl-btn:hover{border-color:var(--leaf);background:var(--mint)}
 
 nav{background:var(--leaf);position:sticky;top:0;z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 nav ul{list-style:none;display:flex;overflow-x:auto;scrollbar-width:none}
 nav ul::-webkit-scrollbar{display:none}
 nav li{flex:none}
-nav a{display:block;color:#fff;text-decoration:none;padding:12px 15px;font-weight:500;font-size:.95rem;white-space:nowrap;transition:background .15s}
+nav a{display:block;color:#fff;text-decoration:none;padding:12px 15px;font-weight:500;font-size:.95rem;white-space:nowrap}
 nav a:hover{background:var(--leaf2)}
 nav .help{background:var(--help);font-weight:700}
 nav .help:hover{background:var(--help-d)}
@@ -75,24 +75,18 @@ nav .help:hover{background:var(--help-d)}
 .hero p{max-width:560px;margin-bottom:24px;opacity:.92;font-size:1.05rem}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.95rem;transition:transform .15s,background .15s,box-shadow .15s}
-.btn:active{transform:translateY(1px)}
-.btn-a{background:var(--maize);color:#1a1400}
-.btn-a:hover{background:var(--maize-d)}
-.btn-w{background:#fff;color:#0e3b25}
-.btn-w:hover{background:#e6f3e8}
-.btn-g{background:var(--leaf);color:#fff}
-.btn-g:hover{background:var(--leaf2)}
-.btn-h{background:var(--help);color:#fff}
-.btn-h:hover{background:var(--help-d)}
-.btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}
-.btn-o:hover{background:var(--mint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.95rem}
+.btn-a{background:var(--maize);color:#1a1400}.btn-a:hover{background:var(--maize-d)}
+.btn-w{background:#fff;color:#0e3b25}.btn-w:hover{background:#e6f3e8}
+.btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
+.btn-h{background:var(--help);color:#fff}.btn-h:hover{background:var(--help-d)}
+.btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
 .auth{display:flex;gap:8px}
 .auth .btn{padding:8px 16px;font-size:.9rem}
 
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quick a{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:18px;text-decoration:none;transition:background .2s,transform .2s}
-.quick a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.quick a{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:18px;text-decoration:none}
+.quick a:hover{background:rgba(255,255,255,.18)}
 .quick b{display:block;font-size:1.02rem;margin-bottom:4px}
 .quick span{font-size:.84rem;opacity:.88;display:block}
 
@@ -101,8 +95,7 @@ section{padding:48px 0 8px}
 .sec-h{color:var(--deep);font-size:1.55rem;margin-bottom:4px}
 .sec-p{color:var(--mute);max-width:680px;font-size:.98rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,background .2s}
-.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:var(--shadow)}
 .card h3{color:var(--deep);font-size:1.1rem;margin-bottom:6px}
 .card p{color:var(--mute);font-size:.93rem}
 .card ul{margin:8px 0 0 18px;color:var(--mute);font-size:.93rem}
@@ -137,8 +130,7 @@ section{padding:48px 0 8px}
 #gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .gal-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .gal-card img,.gal-card video{width:100%;height:190px;object-fit:cover;display:block}
-.gal-card img.gal-photo{cursor:zoom-in;transition:transform .2s}
-.gal-card img.gal-photo:hover{transform:scale(1.03)}
+.gal-card img.gal-photo{cursor:zoom-in}
 .gal-card h3{font-size:.95rem;padding:10px 12px;color:var(--ink);font-family:'Inter',sans-serif}
 .gal-actions{margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .gal-count{color:var(--mute);font-size:.86rem}
@@ -151,16 +143,14 @@ section{padding:48px 0 8px}
 #chatLog .none{color:var(--mute);font-size:.92rem}
 #chatForm{display:grid;gap:10px}
 #chatForm input,#chatForm textarea{padding:10px 12px;border:2px solid var(--line);border-radius:8px;font:inherit;font-size:.93rem;background:var(--input-bg);color:var(--ink)}
-#chatForm input:focus,#chatForm textarea:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
 #chatForm button{justify-self:start}
 
 .modal-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.78);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
-.modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden}
+.modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
 .modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .modal-head h2{color:var(--deep);font-size:1.35rem}
 .modal-close{background:var(--input-bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:36px;height:36px;font-size:1.25rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.modal-close:hover{background:var(--mint);border-color:var(--leaf)}
 .modal-body{padding:20px 22px;overflow-y:auto;display:grid;gap:16px}
 .benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .benefit-item{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--maize);border-radius:10px;padding:14px 16px}
@@ -168,7 +158,7 @@ section{padding:48px 0 8px}
 .benefit-item span.nutri{font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;background:var(--mint);color:var(--deep);padding:2px 8px;border-radius:99px}
 .benefit-item p{color:var(--mute);font-size:.88rem;line-height:1.5}
 
-.lightbox-box{background:#0b140f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:960px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.lightbox-box{background:#0b140f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:960px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
 .lightbox-head{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.12)}
 .lightbox-head h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:#fff}
 .lightbox-body{padding:16px;display:flex;align-items:center;justify-content:center;overflow:auto;background:#060c09}
@@ -176,21 +166,17 @@ section{padding:48px 0 8px}
 
 footer{background:#0e3b25;color:#fff;text-align:center;padding:36px 0;margin-top:56px;font-size:.92rem}
 footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0 8px;background:none;border:0;font:inherit;cursor:pointer}
-footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 .connect-wrap{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.15)}
-.connect-title{font-family:'Merriweather',Georgia,serif;font-size:1.05rem;color:#fff;margin-bottom:12px;letter-spacing:.3px}
+.connect-title{font-family:'Merriweather',Georgia,serif;font-size:1.05rem;color:#fff;margin-bottom:12px}
 .social-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
-.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#fff;margin:0!important;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .18s,box-shadow .18s}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#fff;margin:0!important}
 .social-btn svg{width:21px;height:21px;fill:currentColor;display:block}
-.social-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 18px rgba(0,0,0,.38);text-decoration:none!important}
-.social-btn.tiktok{background:#010101;color:#fff;border-color:#25f4ee}
-.social-btn.facebook{background:#1877f2;color:#fff;border-color:#6aa8ff}
-.social-btn.instagram{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);color:#fff;border-color:#f8a5c2}
-.social-btn.youtube{background:#ff0000;color:#fff;border-color:#ff6b6b}
+.social-btn.tiktok{background:#010101;border-color:#25f4ee}
+.social-btn.facebook{background:#1877f2;border-color:#6aa8ff}
+.social-btn.instagram{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);border-color:#f8a5c2}
+.social-btn.youtube{background:#ff0000;border-color:#ff6b6b}
 
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4);transition:transform .15s,background .15s}
-.fab:hover{background:var(--help-d);transform:translateY(-2px)}
-
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4)}
 .cookie-banner{position:fixed;left:18px;right:18px;bottom:18px;z-index:80;max-width:760px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--leaf);border-radius:14px;padding:18px 20px;box-shadow:0 14px 36px rgba(0,0,0,.35);display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cookie-banner.show{display:flex}
 .cookie-text{flex:1;min-width:240px}
@@ -199,15 +185,12 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
 .cookie-actions{display:flex;gap:8px;flex-wrap:wrap}
 .cookie-actions .btn{padding:9px 15px;font-size:.88rem}
 
-@media(max-width:980px){
-  .search{order:3;max-width:100%}
-}
+@media(max-width:980px){.search{order:3;max-width:100%}}
 @media(max-width:820px){
   .hero .container,.split,.community{grid-template-columns:1fr}
   .hero{padding:38px 0 34px}
   .hero h1{font-size:1.65rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -228,6 +211,15 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
     <select id="langSelect" class="ctrl-select" aria-label="Select Language">
       <option value="en">English</option>
       <option value="sw">Kiswahili</option>
+      <option value="fr">Français (French)</option>
+      <option value="es">Español (Spanish)</option>
+      <option value="ar">العربية (Arabic)</option>
+      <option value="pt">Português (Portuguese)</option>
+      <option value="hi">हिन्दी (Hindi)</option>
+      <option value="zh">中文 (Chinese)</option>
+      <option value="de">Deutsch (German)</option>
+      <option value="ru">Русский (Russian)</option>
+      <option value="ja">日本語 (Japanese)</option>
     </select>
     <button type="button" id="themeToggle" class="ctrl-btn" aria-label="Toggle dark or light theme">Dark Mode</button>
     <div class="auth">
@@ -274,7 +266,7 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="libTitle">PDF library</h2>
-      <p class="sec-p" data-i18n="libSub">Sample guides and templates ready here. Click See all to view additional manuals uploaded through the admin portal.</p>
+      <p class="sec-p" data-i18n="libSub">Core guides and templates ready here. Click See all to view all guides and templates uploaded through the admin portal.</p>
     </div>
     <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
   </div>
@@ -407,7 +399,7 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
   </div>
   <div class="split">
     <div class="card"><div><span class="tag" data-i18n="tagFarmer">For Farmers</span><h3 data-i18n="j1Title">Member (free registration)</h3><ul><li data-i18n="j1Li1">Member ID card with photo, serial number and QR code</li><li data-i18n="j1Li2">Post produce ads and share field stories</li><li data-i18n="j1Li3">Join group training and collective marketing</li></ul></div><a class="btn btn-g" href="community.html#member-id" data-i18n="j1Btn">Join free and get your ID</a></div>
-    <div class="card gold"><div><span class="tag" data-i18n="tagPro">For Professionals</span><h3 data-i18n="j2Title">Verified consultant or specialist</h3><ul><li data-i18n="j2Li1">Verified badge and ID after credential review</li><li data-i18n="j2Li2">Get listed for farm visits and online advice</li><li data-i18n="j2Li3">Earn through bookings: 70% to you, 30% to Agrovision Group</li></ul></div><a class="btn btn-a" href="community.html#services" data-i18n="j2Btn">Apply as a consultant</a></div>
+    <div class="card gold"><div><span class="tag" data-i18n="tagPro">For Professionals</span><h3 data-i18n="j2Title">Verified consultant or specialist</h3><ul><li data-i18n="j2Li1">Verified badge and ID after credential review</li><li data-i18n="j2Li2">Get listed for farm visits and online advice</li><li data-i18n="j2Li3">Earn through bookings: 70% to you, 30% to Agrovision Group</li></ul></div><a class="btn btn-a" href="community.html#consultants" data-i18n="j2Btn">Apply as a consultant</a></div>
   </div>
 </section>
 
@@ -454,38 +446,12 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
     <div class="modal-body">
       <p class="sec-p" data-i18n="benefitsModalSub">Wholesome agricultural products—from crops and grains to dairy, eggs, honey, and herbs—support balanced nutrition and stronger market value.</p>
       <div class="benefit-grid">
-        <div class="benefit-item">
-          <h4>Fresh Vegetables &amp; Greens <span class="nutri">Vitamins &amp; Minerals</span></h4>
-          <p>Provide essential vitamins A, C, and K, dietary fiber, folate, and antioxidants that support immunity, digestion, and cellular health.</p>
-        </div>
-        <div class="benefit-item">
-          <h4>Grains &amp; Legumes <span class="nutri">Energy &amp; Protein</span></h4>
-          <p>Deliver sustained energy, plant protein, B-vitamins, iron, and fiber that support muscle repair, heart health, and steady blood sugar.</p>
-        </div>
-        <div class="benefit-item">
-          <h4>Fruits &amp; Berries <span class="nutri">Antioxidants &amp; Hydration</span></h4>
-          <p>Supply natural hydration, potassium, vitamin C, and polyphenols that help protect cardiovascular health and aid daily recovery.</p>
-        </div>
-        <div class="benefit-item">
-          <h4>Dairy &amp; Milk Products <span class="nutri">Calcium &amp; Protein</span></h4>
-          <p>Rich sources of bioavailable calcium, phosphorus, high-quality protein, and vitamin B12 for strong bones, teeth, and tissue growth.</p>
-        </div>
-        <div class="benefit-item">
-          <h4>Poultry &amp; Eggs <span class="nutri">Complete Protein &amp; Choline</span></h4>
-          <p>Offer complete amino acids, iron, and choline to support brain function, child development, and everyday physical strength.</p>
-        </div>
-        <div class="benefit-item">
-          <h4>Honey &amp; Bee Products <span class="nutri">Natural Nutrients</span></h4>
-          <p>Raw honey and hive products contain natural antioxidants and beneficial plant compounds traditionally used to soothe throats and support wellness.</p>
-        </div>
-        <div class="benefit-item">
-          <h4>Herbs, Spices &amp; Leaves <span class="nutri">Bioactive Compounds</span></h4>
-          <p>Culinary and medicinal farm plants contribute aromatic compounds and antioxidants that add flavor while supporting digestion and general vitality.</p>
-        </div>
-        <div class="benefit-item">
-          <h4>Nuts &amp; Oilseeds <span class="nutri">Healthy Fats &amp; Vit E</span></h4>
-          <p>Provide unsaturated fatty acids, vitamin E, and magnesium that support heart health, skin integrity, and sustained energy.</p>
-        </div>
+        <div class="benefit-item"><h4>Fresh Vegetables &amp; Greens <span class="nutri">Vitamins &amp; Minerals</span></h4><p>Provide essential vitamins A, C, and K, dietary fiber, folate, and antioxidants that support immunity and digestion.</p></div>
+        <div class="benefit-item"><h4>Grains &amp; Legumes <span class="nutri">Energy &amp; Protein</span></h4><p>Deliver sustained energy, plant protein, B-vitamins, iron, and fiber for muscle repair and steady energy.</p></div>
+        <div class="benefit-item"><h4>Fruits &amp; Berries <span class="nutri">Antioxidants &amp; Hydration</span></h4><p>Supply natural hydration, potassium, vitamin C, and polyphenols for daily wellness.</p></div>
+        <div class="benefit-item"><h4>Dairy &amp; Milk Products <span class="nutri">Calcium &amp; Protein</span></h4><p>Rich sources of calcium, phosphorus, protein, and vitamin B12 for strong bones and growth.</p></div>
+        <div class="benefit-item"><h4>Poultry &amp; Eggs <span class="nutri">Complete Protein &amp; Choline</span></h4><p>Offer complete amino acids, iron, and choline to support brain function and physical strength.</p></div>
+        <div class="benefit-item"><h4>Honey &amp; Bee Products <span class="nutri">Natural Nutrients</span></h4><p>Raw honey and hive products contain natural antioxidants traditionally used to soothe throats and support wellness.</p></div>
       </div>
     </div>
   </div>
@@ -497,9 +463,7 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
       <h3 id="lightboxTitle">Full Photo View</h3>
       <button type="button" class="modal-close" id="lightboxClose" aria-label="Close full image">&times;</button>
     </div>
-    <div class="lightbox-body">
-      <img id="lightboxImg" src="" alt="" />
-    </div>
+    <div class="lightbox-body"><img id="lightboxImg" src="" alt="" /></div>
   </div>
 </div>
 
@@ -520,18 +484,10 @@ footer a:hover,footer button.link-btn:hover{text-decoration:underline}
   <div class="connect-wrap">
     <p class="connect-title" data-i18n="connectTitle">Connect With Us</p>
     <div class="social-links">
-      <a class="social-btn tiktok" href="https://www.tiktok.com/@agrovision.org?_r=1&_t=ZS-9Bve93Es5C9" target="_blank" rel="noopener" aria-label="Agrovision on TikTok" title="TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-      </a>
-      <a class="social-btn facebook" href="https://www.facebook.com/agrovisiongrouporg" target="_blank" rel="noopener" aria-label="Agrovision on Facebook" title="Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-      </a>
-      <a class="social-btn instagram" href="https://www.instagram.com/agrovisiongroup254?knvt=dm1rdDN0Zm1xY21y&utm_source=qr" target="_blank" rel="noopener" aria-label="Agrovision on Instagram" title="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-      </a>
-      <a class="social-btn youtube" href="https://youtube.com/@agrovision-y4n?si=VEb1A03yflebqjtT" target="_blank" rel="noopener" aria-label="Agrovision on YouTube" title="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-      </a>
+      <a class="social-btn tiktok" href="https://www.tiktok.com/@agrovision.org?_r=1&_t=ZS-9Bve93Es5C9" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+      <a class="social-btn facebook" href="https://www.facebook.com/agrovisiongrouporg" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+      <a class="social-btn instagram" href="https://www.instagram.com/agrovisiongroup254?knvt=dm1rdDN0Zm1xY21y&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
+      <a class="social-btn youtube" href="https://youtube.com/@agrovision-y4n?si=VEb1A03yflebqjtT" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
     </div>
   </div>
   <p><a href="https://wa.me/254733248390" target="_blank" rel="noopener" data-i18n="footWa">Chat on WhatsApp</a> | <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a></p>
@@ -582,7 +538,7 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
 
   if (typeof PaystackPop === "undefined") {
     showHomePdfStatus(
-      `Payment window could not load right now. Please check your connection or open <a href="library.html#${itemId}" style="text-decoration:underline;font-weight:600">the PDF library page</a>.`
+      `Payment window could not load right now. Please open <a href="library.html#${itemId}" style="text-decoration:underline;font-weight:600">the PDF library page</a>.`
     );
     return;
   }
@@ -594,38 +550,31 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
     email: email.trim(),
     amount: expectedSmallestUnit,
     currency: "KES",
-    metadata: {
-      itemId: itemId,
-      itemTitle: title,
-      expectedAmountKes: numAmount
-    },
+    metadata: { itemId, itemTitle: title, expectedAmountKes: numAmount },
     onSuccess: async function(transaction) {
-      showHomePdfStatus("Payment received (Ref: <strong>" + transaction.reference + "</strong>). Verifying payment...");
+      const ref = transaction.reference;
+      showHomePdfStatus("Payment received (Ref: <strong>" + ref + "</strong>). Verifying payment...");
+      if (VERIFY_ENDPOINT.includes("YOUR-WORKER-URL")) {
+        showHomePdfStatus(
+          "<strong>Payment Recorded (Test Mode — Ref: " + ref + "):</strong> " +
+          "<a href='" + pdfUrl + "' target='_blank' rel='noopener' download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
+        );
+        return;
+      }
       try {
-        const verifyUrl =
-          VERIFY_ENDPOINT +
-          "?reference=" + encodeURIComponent(transaction.reference) +
-          "&expectedAmount=" + encodeURIComponent(expectedSmallestUnit);
-
+        const verifyUrl = VERIFY_ENDPOINT + "?reference=" + encodeURIComponent(ref) + "&expectedAmount=" + encodeURIComponent(expectedSmallestUnit);
         const res = await fetch(verifyUrl);
         const data = await res.json();
-
         if (res.ok && data.verified) {
           showHomePdfStatus(
             "<strong>Payment Verified!</strong> Your guide <strong>" + title + "</strong> is ready: " +
-            "<a href='" + pdfUrl + "' target='_blank' rel="noopener" download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
+            "<a href='" + pdfUrl + "' target='_blank' rel='noopener' download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
           );
         } else {
-          showHomePdfStatus(
-            "Payment could not be verified (" + (data.message || data.error || "check details") + "). " +
-            "Contact support with reference: <strong>" + transaction.reference + "</strong>."
-          );
+          showHomePdfStatus("Payment could not be verified (" + (data.message || data.error || "check details") + "). Ref: <strong>" + ref + "</strong>.");
         }
       } catch (err) {
-        showHomePdfStatus(
-          "Could not reach verification server for reference <strong>" + transaction.reference + "</strong>. " +
-          "Please check your worker URL and try again or contact support."
-        );
+        showHomePdfStatus("Could not reach verification server for reference <strong>" + ref + "</strong>.");
       }
     },
     onCancel: function() {
@@ -637,17 +586,14 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
 function syncBuiltInHomeCards(pricesMap = {}) {
   const dict = getDict(getLang());
   CORE_PDF_ITEMS.forEach(item => {
-    const activePrice = (pricesMap && Object.prototype.hasOwnProperty.call(pricesMap, item.id))
+    const activePrice = Object.prototype.hasOwnProperty.call(pricesMap, item.id)
       ? Number(pricesMap[item.id]) || 0
       : item.defaultPriceKes;
-
     const priceEl = document.getElementById(`price-${item.id}`);
     const btnEl = document.getElementById(`btn-${item.id}`);
     if (priceEl) priceEl.textContent = formatKesPrice(activePrice);
     if (btnEl) {
-      btnEl.textContent = activePrice > 0
-        ? (dict.buyPdf || "Buy PDF")
-        : (dict.downloadPdf || "Download PDF");
+      btnEl.textContent = activePrice > 0 ? (dict.buyPdf || "Buy PDF") : (dict.downloadPdf || "Download PDF");
       btnEl.onclick = () => handleHomePdfAccess(item.id, item.title, activePrice, item.pdfUrl);
     }
   });
@@ -669,18 +615,15 @@ function openLightbox(src, title) {
   lightboxTitle.textContent = title || "Full Photo View";
   lightboxModal.classList.add("open");
 }
-
 function closeLightbox() {
   lightboxModal.classList.remove("open");
   lightboxImg.src = "";
 }
-
 lightboxClose.addEventListener("click", closeLightbox);
 lightboxModal.addEventListener("click", e => { if (e.target === lightboxModal) closeLightbox(); });
 
 const BASE_EN = {
-  slogan: "Knowledge That Grows",
-  searchPlaceholder: "Search records, ledger, guides, health benefits, vets...",
+  slogan: "Knowledge That Grows", searchPlaceholder: "Search records, ledger, guides, health benefits, vets...",
   searchBtn: "Search", loginBtn: "Log in", joinBtn: "Join Free",
   navHome: "Home", navLibrary: "PDF Library", navRecords: "Farm Records",
   navMoney: "Money & Accounts", navCrops: "Crops & Soil", navServices: "Services",
@@ -693,7 +636,7 @@ const BASE_EN = {
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
   q4Title: "Financial statements", q4Sub: "Profit & loss, balance sheet",
-  libTitle: "PDF library", libSub: "Sample guides and templates ready here. Click See all to view additional manuals uploaded through the admin portal.",
+  libTitle: "PDF library", libSub: "Core guides and templates ready here. Click See all to view all guides and templates uploaded through the admin portal.",
   mpesaNote: "Instant M-Pesa & Mobile Money checkout",
   tagCrop: "Crop guide", tagLive: "Livestock guide", tagTemp: "Printable template",
   p1Title: "Tomato growing guide", p1Sub: "Nursery to harvest, spacing, feeding, pests and diseases.",
@@ -725,8 +668,7 @@ const BASE_EN = {
   tagFarmer: "For Farmers", j1Title: "Member (free registration)", j1Li1: "Member ID card with photo, serial number and QR code", j1Li2: "Post produce ads and share field stories", j1Li3: "Join group training and collective marketing", j1Btn: "Join free and get your ID",
   tagPro: "For Professionals", j2Title: "Verified consultant or specialist", j2Li1: "Verified badge and ID after credential review", j2Li2: "Get listed for farm visits and online advice", j2Li3: "Earn through bookings: 70% to you, 30% to Agrovision Group", j2Btn: "Apply as a consultant",
   medTitle: "Gallery and community chat", medSub: "See field updates from Agrovision, then chat with other farmers and share what you have learned.",
-  galTitle: "Field Gallery", galLoad: "Loading updates...",
-  seeAllBtn: "See all", showLessBtn: "Show less",
+  galTitle: "Field Gallery", galLoad: "Loading updates...", seeAllBtn: "See all", showLessBtn: "Show less",
   chatTitle: "Farmers' chat", chatLoad: "Loading messages...",
   chatNamePh: "Your name (e.g. John - Kitale)", chatMsgPh: "Share a farming tip or ask a question", chatBtn: "Send message",
   footWa: "Chat on WhatsApp", footTerms: "Terms & Conditions", footAdmin: "Admin Portal",
@@ -739,6 +681,7 @@ const BASE_EN = {
 const TRANSLATIONS = {
   en: BASE_EN,
   sw: {
+    ...BASE_EN,
     slogan: "Maarifa Yanayokuza", searchPlaceholder: "Tafuta rekodi, leja, miongozo, faida za kiafya...",
     searchBtn: "Tafuta", loginBtn: "Ingia", joinBtn: "Jiunge Bure",
     navHome: "Nyumbani", navLibrary: "Maktaba ya PDF", navRecords: "Rekodi za Shamba",
@@ -746,53 +689,127 @@ const TRANSLATIONS = {
     navMarket: "Soko", navGallery: "Picha & Gumzo", navHelp: "Msaada WhatsApp",
     heroBadge: "Imeundwa kwa Wakulima Duniani Kote",
     heroTitle: "Tunza rekodi za shamba lako mtandaoni na ujue kama shamba linaingiza faida",
-    heroSub: "Jaza rekodi za uzalishaji, afya, vibarua na uhasibu kwenye simu yoyote, kisha pakua kama PDF. Nunua miongozo ya mazao, chunguza faida za kiafya za mazao ya kilimo na fomu za kuchapisha popote duniani.",
     heroCta1: "Anza rekodi za shamba", heroCta3: "Faida za Kiafya za Bidhaa",
-    svHealthTitle: "Faida za kiafya za bidhaa za kilimo", svHealthSub: "Gundua faida za lishe na afya za mazao, nafaka, maziwa, mayai, asali, na mimea ya dawa/viungo.", svHealthBtn: "Ona faida za kiafya",
-    benefitsModalTitle: "Faida za Kiafya za Bidhaa za Kilimo",
-    benefitsModalSub: "Bidhaa bora za kilimo—kuanzia mazao, nafaka, maziwa, mayai, asali na mimea—huimarisha lishe na thamani sokoni.",
-    connectTitle: "Ungana Nasi",
-    q1Title: "Rekodi za shamba", q1Sub: "Uzalishaji, afya, vibarua",
-    q2Title: "Ankara & risiti", q2Sub: "Tengeneza na pakua PDF",
-    q3Title: "Vitabu vya hesabu", q3Sub: "Leja, kitabu cha fedha, jarida",
-    q4Title: "Taarifa za kifedha", q4Sub: "Faida na hasara, mizania",
-    libTitle: "Maktaba ya PDF", libSub: "Miongozo ya mfano ipo hapa. Bonyeza Ona zote kuona miongozo mingine iliyopakiwa kupitia tovuti ya admin.",
-    mpesaNote: "Malipo ya haraka kwa M-Pesa & Mobile Money",
-    tagCrop: "Mwongozo wa zao", tagLive: "Mwongozo wa mifugo", tagTemp: "Fomu ya kuchapisha",
-    p1Title: "Mwongozo wa kilimo cha nyanya", p1Sub: "Kitalu hadi mavuno, nafasi, mbolea, wadudu na magonjwa.",
-    p2Title: "Mwongozo wa mahindi na maharagwe", p2Sub: "Uchaguzi wa mbegu, upandaji, mbolea na uhifadhi baada ya mavuno.",
-    p3Title: "Mwongozo wa ufugaji wa ng'ombe wa maziwa", p3Sub: "Lishe bora, uzazi, usafi wa maziwa na udhibiti wa magonjwa.",
-    p4Title: "Kifurushi cha fomu za rekodi za shamba", p4Sub: "Karatasi za uzalishaji, afya, vibarua na mauzo, tayari kuchapishwa.",
     buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona zote",
-    recTitle: "Rekodi na hesabu za mtandaoni", recSub: "Zijaze kwenye simu au kompyuta yoyote. Hifadhi, tafuta na pakua ripoti yoyote kama PDF.",
-    tagOps: "Uendeshaji", tagMoney: "Fedha & hesabu", tagGroup: "Fedha za kikundi",
-    r1Title: "Rekodi za shamba", r1Li1: "Uzalishaji & mavuno", r1Li2: "Afya ya mifugo & mazao", r1Li3: "Vibarua & mishahara", r1Li4: "Pembejeo na uzalishaji", r1Btn: "Fungua rekodi",
-    r2Title: "Nyaraka za kifedha", r2Li1: "Ankara & taarifa ya mteja", r2Li2: "Risiti ya malipo", r2Li3: "Hati ya uwasilishaji", r2Li4: "Agizo la ununuzi (LPO)", r2Btn: "Tengeneza waraka",
-    r3Title: "Vitabu vya hesabu", r3Li1: "Kitabu cha fedha taslimu", r3Li2: "Leja kuu", r3Li3: "Maingizo ya jarida", r3Li4: "Stoo ya pembejeo & mazao", r3Btn: "Fungua vitabu",
-    r4Title: "Taarifa za kifedha", s1Dt: "Faida na hasara", s1Dd: "Mapato ukitoa matumizi kwa kipindi", s2Dt: "Mizania (Balance sheet)", s2Dd: "Unachomiliki na unachodaiwa", s3Dt: "Uchambuzi wa fedha", s3Dd: "Fedha zilikotoka na zilikoenda", r4Btn: "Tengeneza taarifa",
-    r5Title: "Table banking (Chama)", r5Li1: "Michango ya wanachama", r5Li2: "Mikopo na marejesho", r5Li3: "Faini na ustawi", r5Li4: "Muhtasari wa vikao", r5Btn: "Fungua table banking",
-    srvTitle: "Mazao, udongo na huduma za karibu", srvSub: "Ushauri wa kilimo, faida za kiafya za bidhaa za kilimo, pamoja na wataalamu na vifaa karibu na shamba lako.",
-    sv1Title: "Mazao, pH ya udongo na vitalu (greenhouses)", sv1Sub: "Miongozo salama ya mazao, kurekebisha udongo wenye tindikali au magadi, na kuondoa ukoko mweupe.", sv1Btn: "Chunguza agronomia",
-    sv2Title: "Matrekta, madaktari wa mifugo na washauri", sv2Sub: "Kodisha matrekta na zana, au weka miadi na maafisa ugani na madaktari karibu nawe.", sv2Btn: "Tazama huduma",
-    sv3Title: "Soko", sv3Sub: "Tangaza mazao au pembejeo za kilimo ukiweka kiasi, eneo na mawasiliano ya moja kwa moja.", sv3Btn: "Fungua soko",
-    sv4Title: "Uzoefu wa wakulima", sv4Sub: "Hadithi halisi za shambani, mafanikio ya mavuno, na masomo kutoka kwa wakulima.", sv4Btn: "Soma na shiriki",
-    helpTitle: "Dawati la Msaada", helpSub: "Umekwama kwenye rekodi, malipo ya M-Pesa au kupakua? Tuma ujumbe moja kwa moja WhatsApp au barua pepe.",
-    waSub: "Tuma ujumbe au picha ya tatizo moja kwa moja kwa dawati letu la msaada.", waBtn: "Fungua Gumzo la WhatsApp",
-    emTitle: "Barua pepe", emSub: "Kwa maswali marefu. Tunajibu ndani ya siku moja ya kazi.", emBtn: "Tuma barua pepe",
-    helpHours: "Saa za msaada: Jumatatu hadi Jumamosi, saa 2:00 asubuhi hadi saa 12:00 jioni (Saa za Afrika Mashariki).",
-    joinTitle: "Jiunge na Agrovision Group", joinSub: "Chagua jinsi unavyotaka kushiriki katika mtandao.",
-    tagFarmer: "Kwa Wakulima", j1Title: "Mwanachama (usajili wa bure)", j1Li1: "Kadi ya uanachama yenye picha, namba ya usajili na msimbo wa QR", j1Li2: "Tangaza mazao na shiriki hadithi za shambani", j1Li3: "Jiunge na mafunzo ya vikundi na masoko ya pamoja", j1Btn: "Jiunge bure upate kitambulisho",
-    tagPro: "Kwa Wataalamu", j2Title: "Mshauri au mtaalamu aliyethibitishwa", j2Li1: "Beji na kitambulisho kilichothibitishwa baada ya ukaguzi wa vyeti", j2Li2: "Orodheshwa kwa ziara za mashambani na ushauri mtandaoni", j2Li3: "Pata mapato kupitia miadi: 70% kwako, 30% kwa Agrovision Group", j2Btn: "Omba kuwa mshauri",
-    medTitle: "Picha na gumzo la jamii", medSub: "Ona taarifa za shambani kutoka Agrovision, kisha zungumza na wakulima wengine na ushiriki uliyojifunza.",
-    galTitle: "Picha za Shambani", galLoad: "Inapakia taarifa...",
     seeAllBtn: "Ona zote", showLessBtn: "Onyesha chache",
-    chatTitle: "Gumzo la wakulima", chatLoad: "Inapakia jumbe...",
-    chatNamePh: "Jina lako (mf. John - Kitale)", chatMsgPh: "Shiriki ushauri wa kilimo au uliza swali", chatBtn: "Tuma ujumbe",
-    footWa: "Zungumza kwenye WhatsApp", footTerms: "Vigezo na Masharti", footAdmin: "Tovuti ya Admin",
-    themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga",
-    cookieTitle: "Tunatumia vidakuzi (cookies) na kache",
-    cookieDesc: "Tunatumia vidakuzi na kache kukumbuka lugha yako, mandhari, na kuharakisha upakiaji wa rekodi zako za shamba.",
-    cookieAccept: "Kubali Zote", cookieEssential: "Muhimu Pekee", cookieSettings: "Mipangilio ya Vidakuzi"
+    chatBtn: "Tuma ujumbe", themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga"
+  },
+  fr: {
+    ...BASE_EN,
+    searchBtn: "Rechercher", loginBtn: "Connexion", joinBtn: "Inscription gratuite",
+    navHome: "Accueil", navLibrary: "Bibliothèque PDF", navRecords: "Registres agricoles",
+    navMoney: "Finance & Comptes", navCrops: "Cultures & Sol", navServices: "Services",
+    navMarket: "Marché", navGallery: "Galerie & Chat", navHelp: "Aide WhatsApp",
+    heroBadge: "Conçu pour les agriculteurs du monde entier",
+    heroTitle: "Tenez vos registres agricoles en ligne et sachez si votre ferme est rentable",
+    heroCta1: "Commencer vos registres", heroCta3: "Bienfaits santé des produits",
+    buyPdf: "Acheter PDF", downloadPdf: "Télécharger PDF", seeAllGuides: "Voir tout",
+    seeAllBtn: "Voir tout", showLessBtn: "Réduire",
+    chatBtn: "Envoyer", themeDark: "Mode sombre", themeLight: "Mode clair"
+  },
+  es: {
+    ...BASE_EN,
+    searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Únete gratis",
+    navHome: "Inicio", navLibrary: "Biblioteca PDF", navRecords: "Registros agrícolas",
+    navMoney: "Finanzas y Cuentas", navCrops: "Cultivos y Suelo", navServices: "Servicios",
+    navMarket: "Mercado", navGallery: "Galería y Chat", navHelp: "Ayuda WhatsApp",
+    heroBadge: "Hecho para agricultores de todo el mundo",
+    heroTitle: "Lleva tus registros agrícolas en línea y sabe si tu finca genera ganancias",
+    heroCta1: "Iniciar registros", heroCta3: "Beneficios de productos",
+    buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todo",
+    seeAllBtn: "Ver todo", showLessBtn: "Ver menos",
+    chatBtn: "Enviar mensaje", themeDark: "Modo oscuro", themeLight: "Modo claro"
+  },
+  ar: {
+    ...BASE_EN,
+    slogan: "المعرفة التي تنمو", searchBtn: "بحث", loginBtn: "تسجيل الدخول", joinBtn: "انضم مجاناً",
+    navHome: "الرئيسية", navLibrary: "مكتبة PDF", navRecords: "سجلات المزرعة",
+    navMoney: "المالية والحسابات", navCrops: "المحاصيل والتربة", navServices: "الخدمات",
+    navMarket: "السوق", navGallery: "المعرض والدردشة", navHelp: "مساعدة واتساب",
+    heroBadge: "مصمم للمزارعين حول العالم",
+    heroTitle: "احتفظ بسجلات مزرعتك عبر الإنترنت واعرف ما إذا كانت تحقق أرباحاً",
+    heroCta1: "ابدأ سجلات المزرعة", heroCta3: "الفوائد الصحية للمنتجات",
+    buyPdf: "شراء PDF", downloadPdf: "تحميل PDF", seeAllGuides: "عرض الكل",
+    seeAllBtn: "عرض الكل", showLessBtn: "عرض أقل",
+    chatBtn: "إرسال", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح"
+  },
+  pt: {
+    ...BASE_EN,
+    searchBtn: "Buscar", loginBtn: "Entrar", joinBtn: "Entrar grátis",
+    navHome: "Início", navLibrary: "Biblioteca PDF", navRecords: "Registros agrícolas",
+    navMoney: "Finanças e Contas", navCrops: "Culturas e Solo", navServices: "Serviços",
+    navMarket: "Mercado", navGallery: "Galeria e Chat", navHelp: "Ajuda WhatsApp",
+    heroBadge: "Feito para agricultores do mundo todo",
+    heroTitle: "Mantenha seus registros agrícolas online e saiba se a fazenda dá lucro",
+    heroCta1: "Iniciar registros", heroCta3: "Benefícios dos produtos",
+    buyPdf: "Comprar PDF", downloadPdf: "Baixar PDF", seeAllGuides: "Ver tudo",
+    seeAllBtn: "Ver tudo", showLessBtn: "Mostrar menos",
+    chatBtn: "Enviar mensagem", themeDark: "Modo escuro", themeLight: "Modo claro"
+  },
+  hi: {
+    ...BASE_EN,
+    searchBtn: "खोजें", loginBtn: "लॉग इन", joinBtn: "निःशुल्क जुड़ें",
+    navHome: "होम", navLibrary: "PDF लाइब्रेरी", navRecords: "खेत रिकॉर्ड",
+    navMoney: "हिसाब-किताब", navCrops: "फसल और मिट्टी", navServices: "सेवाएं",
+    navMarket: "बाज़ार", navGallery: "गैलरी और चैट", navHelp: "WhatsApp सहायता",
+    heroBadge: "दुनिया भर के किसानों के लिए",
+    heroTitle: "अपने खेत का रिकॉर्ड ऑनलाइन रखें और जानें कि खेती में मुनाफ़ा हो रहा है या नहीं",
+    heroCta1: "रिकॉर्ड शुरू करें", heroCta3: "उत्पादों के स्वास्थ्य लाभ",
+    buyPdf: "PDF खरीदें", downloadPdf: "PDF डाउनलोड करें", seeAllGuides: "सभी देखें",
+    seeAllBtn: "सभी देखें", showLessBtn: "कम दिखाएं",
+    chatBtn: "संदेश भेजें", themeDark: "डार्क मोड", themeLight: "लाइट मोड"
+  },
+  zh: {
+    ...BASE_EN,
+    searchBtn: "搜索", loginBtn: "登录", joinBtn: "免费加入",
+    navHome: "首页", navLibrary: "PDF 资料库", navRecords: "农场记录",
+    navMoney: "财务与账目", navCrops: "作物与土壤", navServices: "服务",
+    navMarket: "集市", navGallery: "图库与聊天", navHelp: "WhatsApp 帮助",
+    heroBadge: "为全球农场主打造",
+    heroTitle: "在线保存农场记录，清楚了解农场是否盈利",
+    heroCta1: "开始记录", heroCta3: "农产品健康益处",
+    buyPdf: "购买 PDF", downloadPdf: "下载 PDF", seeAllGuides: "查看全部",
+    seeAllBtn: "查看全部", showLessBtn: "收起",
+    chatBtn: "发送消息", themeDark: "深色模式", themeLight: "浅色模式"
+  },
+  de: {
+    ...BASE_EN,
+    searchBtn: "Suchen", loginBtn: "Anmelden", joinBtn: "Kostenlos mitmachen",
+    navHome: "Startseite", navLibrary: "PDF-Bibliothek", navRecords: "Betriebsdaten",
+    navMoney: "Finanzen & Buchhaltung", navCrops: "Pflanzen & Boden", navServices: "Dienste",
+    navMarket: "Marktplatz", navGallery: "Galerie & Chat", navHelp: "WhatsApp-Hilfe",
+    heroBadge: "Für Landwirte weltweit entwickelt",
+    heroTitle: "Führen Sie Ihre Betriebsdaten online und erkennen Sie, ob Ihr Hof Gewinn macht",
+    heroCta1: "Aufzeichnungen starten", heroCta3: "Gesundheitsnutzen",
+    buyPdf: "PDF kaufen", downloadPdf: "PDF herunterladen", seeAllGuides: "Alle ansehen",
+    seeAllBtn: "Alle ansehen", showLessBtn: "Weniger anzeigen",
+    chatBtn: "Nachricht senden", themeDark: "Dunkelmodus", themeLight: "Hellmodus"
+  },
+  ru: {
+    ...BASE_EN,
+    searchBtn: "Поиск", loginBtn: "Войти", joinBtn: "Вступить бесплатно",
+    navHome: "Главная", navLibrary: "Библиотека PDF", navRecords: "Учёт хозяйства",
+    navMoney: "Финансы и учёт", navCrops: "Культуры и почва", navServices: "Услуги",
+    navMarket: "Маркетплейс", navGallery: "Галерея и чат", navHelp: "Помощь в WhatsApp",
+    heroBadge: "Создано для фермеров по всему миру",
+    heroTitle: "Ведите учёт хозяйства онлайн и узнайте, приносит ли оно прибыль",
+    heroCta1: "Начать учёт", heroCta3: "Польза сельхозпродукции",
+    buyPdf: "Купить PDF", downloadPdf: "Скачать PDF", seeAllGuides: "Смотреть все",
+    seeAllBtn: "Смотреть все", showLessBtn: "Свернуть",
+    chatBtn: "Отправить", themeDark: "Тёмная тема", themeLight: "Светлая тема"
+  },
+  ja: {
+    ...BASE_EN,
+    searchBtn: "検索", loginBtn: "ログイン", joinBtn: "無料参加",
+    navHome: "ホーム", navLibrary: "PDF ライブラリ", navRecords: "農場記録",
+    navMoney: "会計・財務", navCrops: "作物と土壌", navServices: "サービス",
+    navMarket: "マーケット", navGallery: "ギャラリー＆チャット", navHelp: "WhatsApp ヘルプ",
+    heroBadge: "世界中の農家のために",
+    heroTitle: "農場記録をオンラインで管理し、利益が出ているか確認しましょう",
+    heroCta1: "記録を始める", heroCta3: "農産物の健康効果",
+    buyPdf: "PDFを購入", downloadPdf: "PDFをダウンロード", seeAllGuides: "すべて見る",
+    seeAllBtn: "すべて見る", showLessBtn: "表示を減らす",
+    chatBtn: "送信する", themeDark: "ダークモード", themeLight: "ライトモード"
   }
 };
 
@@ -800,17 +817,15 @@ function setCookie(name, value, days) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
 }
-
 function getCookie(name) {
   const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
   return match ? decodeURIComponent(match[2]) : null;
 }
-
 function deleteCookie(name) {
   document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
 }
 
-const CACHE_NAME = "agrovision-cache-v1";
+const CACHE_NAME = "agrovision-cache-v2";
 async function enableSiteCache() {
   if (!("caches" in window)) return;
   try {
@@ -818,18 +833,13 @@ async function enableSiteCache() {
     await cache.addAll(["./", "index.html"]);
   } catch (e) {}
 }
-
 async function clearSiteCache() {
   if (!("caches" in window)) return;
-  try {
-    await caches.delete(CACHE_NAME);
-  } catch (e) {}
+  try { await caches.delete(CACHE_NAME); } catch (e) {}
 }
 
 const cookieBanner = document.getElementById("cookieBanner");
-function hasFullCookieConsent() {
-  return getCookie("agro_cookie_consent") === "all";
-}
+function hasFullCookieConsent() { return getCookie("agro_cookie_consent") === "all"; }
 
 function applyCookieChoice(choice) {
   setCookie("agro_cookie_consent", choice, 180);
@@ -844,7 +854,6 @@ function applyCookieChoice(choice) {
     clearSiteCache();
   }
 }
-
 document.getElementById("cookieAccept").addEventListener("click", () => applyCookieChoice("all"));
 document.getElementById("cookieEssential").addEventListener("click", () => applyCookieChoice("essential"));
 document.getElementById("openCookieSettings").addEventListener("click", () => cookieBanner.classList.add("show"));
@@ -862,10 +871,7 @@ function getLang() {
   const saved = getCookie("agro_lang") || localStorage.getItem("agro_lang") || "en";
   return TRANSLATIONS[saved] ? saved : "en";
 }
-
-function getDict(lang) {
-  return TRANSLATIONS[lang] || BASE_EN;
-}
+function getDict(lang) { return TRANSLATIONS[lang] || BASE_EN; }
 
 function updateThemeButtonLabel() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -888,7 +894,7 @@ function applyLanguage(lang) {
   const resolvedLang = TRANSLATIONS[lang] ? lang : "en";
   const dict = getDict(resolvedLang);
   document.documentElement.lang = resolvedLang;
-  document.documentElement.dir = "ltr";
+  document.documentElement.dir = resolvedLang === "ar" ? "rtl" : "ltr";
   localStorage.setItem("agro_lang", resolvedLang);
   if (hasFullCookieConsent()) setCookie("agro_lang", resolvedLang, 180);
   langSelect.value = resolvedLang;
@@ -907,17 +913,14 @@ function applyLanguage(lang) {
 
   syncBuiltInHomeCards(latestHomePrices);
   updateThemeButtonLabel();
-  updateGalleryToggleLabels();
+  if (typeof window.updateGalleryToggleLabels === "function") window.updateGalleryToggleLabels();
 }
 
 themeToggle.addEventListener("click", () => {
   const current = document.documentElement.getAttribute("data-theme");
   applyTheme(current === "dark" ? "light" : "dark");
 });
-
-langSelect.addEventListener("change", e => {
-  applyLanguage(e.target.value);
-});
+langSelect.addEventListener("change", e => applyLanguage(e.target.value));
 
 applyTheme(getCookie("agro_theme") || localStorage.getItem("agro_theme") || "light");
 applyLanguage(getLang());
@@ -939,19 +942,28 @@ const firebaseConfig = {
 };
 const db = getFirestore(initializeApp(firebaseConfig));
 
+// Log lightweight page visit once per browser session for admin visitor stats
+try {
+  if (!sessionStorage.getItem("agro_visit_logged")) {
+    sessionStorage.setItem("agro_visit_logged", "1");
+    addDoc(collection(db, "site_visits"), {
+      page: "index",
+      lang: document.documentElement.lang || "en",
+      createdAt: serverTimestamp()
+    }).catch(() => {});
+  }
+} catch (e) {}
+
 try {
   const priceSnap = await getDocs(collection(db, "prices"));
   const pricesObj = {};
   priceSnap.forEach(d => {
     const p = d.data();
-    if (p && p.amount !== undefined) {
-      pricesObj[d.id] = Number(p.amount) || 0;
-    }
+    if (p && p.amount !== undefined) pricesObj[d.id] = Number(p.amount) || 0;
   });
   latestHomePrices = pricesObj;
   syncBuiltInHomeCards(latestHomePrices);
 } catch (e) {
-  console.error("Error loading prices:", e);
   syncBuiltInHomeCards({});
 }
 
@@ -989,67 +1001,54 @@ function renderGalleryItems() {
     toggleTopBtn.hidden = true;
     return;
   }
-
   loading.style.display = "none";
   const visibleItems = showAllGallery ? allGalleryItems : allGalleryItems.slice(0, PREVIEW_LIMIT);
-
   visibleItems.forEach(it => {
     const card = document.createElement("div");
     card.className = "gal-card";
-
     if (it.isVideo) {
       const vid = document.createElement("video");
-      vid.src = it.url;
-      vid.controls = true;
-      vid.preload = "metadata";
+      vid.src = it.url; vid.controls = true; vid.preload = "metadata";
       card.appendChild(vid);
     } else {
       const img = document.createElement("img");
-      img.src = it.url;
-      img.alt = it.title;
-      img.loading = "lazy";
-      img.className = "gal-photo";
-      img.title = "Click to view full image";
+      img.src = it.url; img.alt = it.title; img.loading = "lazy"; img.className = "gal-photo";
       img.addEventListener("click", () => openLightbox(it.url, it.title));
       card.appendChild(img);
     }
-
     const h = document.createElement("h3");
     h.textContent = it.title;
     card.appendChild(h);
     gallery.appendChild(card);
   });
-
   const hasMore = allGalleryItems.length > PREVIEW_LIMIT;
   toggleTopBtn.hidden = !hasMore;
   galleryMeta.hidden = !hasMore;
-  updateGalleryToggleLabels();
+  window.updateGalleryToggleLabels();
 }
 
-function toggleGalleryView() {
-  showAllGallery = !showAllGallery;
-  renderGalleryItems();
-}
+function toggleGalleryView() { showAllGallery = !showAllGallery; renderGalleryItems(); }
 toggleTopBtn.addEventListener("click", toggleGalleryView);
 toggleBottomBtn.addEventListener("click", toggleGalleryView);
 
 try {
   const snap = await getDocs(collection(db, "media"));
+  const seen = new Set();
   const items = [];
   snap.forEach(d => {
     const it = d.data();
     const url = it.url || it.imageUrl || it.fileUrl || it.secure_url;
-    if (!url) return;
-    const title = it.title || it.name || "Agrovision update";
+    if (!url || seen.has(url)) return;
     const isPdf = it.type === "pdf" || it.destination === "Library" || /\.pdf(\?|$)/i.test(url);
     if (isPdf) return;
+    seen.add(url);
+    const title = it.title || it.name || "Agrovision update";
     const isVideo = it.type === "video" || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
     items.push({ url, title, isVideo });
   });
   allGalleryItems = items;
   renderGalleryItems();
 } catch (e) {
-  console.error("Error loading media:", e);
   loading.textContent = "Unable to load updates right now.";
 }
 
@@ -1059,9 +1058,7 @@ let lastSent = 0;
 
 function chatNote(t) {
   chatLog.innerHTML = "";
-  const p = document.createElement("p");
-  p.className = "none";
-  p.textContent = t;
+  const p = document.createElement("p"); p.className = "none"; p.textContent = t;
   chatLog.appendChild(p);
 }
 
@@ -1083,21 +1080,14 @@ try {
 
 chatForm.addEventListener("submit", async e => {
   e.preventDefault();
-  if (Date.now() - lastSent < 10000) {
-    alert("Please wait a few seconds before sending another message.");
-    return;
-  }
+  if (Date.now() - lastSent < 10000) { alert("Please wait a few seconds before sending another message."); return; }
   const name = document.getElementById("chatName").value.trim();
   const text = document.getElementById("chatMsg").value.trim();
   if (!name || !text) return;
   const btn = chatForm.querySelector("button");
   btn.disabled = true;
   try {
-    await addDoc(collection(db, "chat"), {
-      name: name.slice(0, 30),
-      text: text.slice(0, 500),
-      createdAt: serverTimestamp()
-    });
+    await addDoc(collection(db, "chat"), { name: name.slice(0, 30), text: text.slice(0, 500), createdAt: serverTimestamp() });
     lastSent = Date.now();
     document.getElementById("chatMsg").value = "";
   } catch (err) {
@@ -1147,40 +1137,29 @@ function closeSearch() {
   resultsBox.classList.remove("open");
   searchInput.setAttribute("aria-expanded", "false");
 }
-
 function runSearch() {
   const q = searchInput.value.trim().toLowerCase();
   if (!q) { closeSearch(); resultsBox.innerHTML = ""; return; }
   const words = q.split(/\s+/);
-  const hits = INDEX.filter(it => {
-    const t = (it[0] + " " + it[1] + " " + it[3]).toLowerCase();
-    return words.every(w => t.includes(w));
-  });
+  const hits = INDEX.filter(it => words.every(w => (it[0] + " " + it[1] + " " + it[3]).toLowerCase().includes(w)));
   resultsBox.innerHTML = "";
   if (!hits.length) {
-    const n = document.createElement("div");
-    n.className = "none";
+    const n = document.createElement("div"); n.className = "none";
     n.textContent = `Nothing found for "${q}". Try a shorter word, such as ledger or dairy.`;
     resultsBox.appendChild(n);
   } else {
     hits.slice(0, 8).forEach(it => {
-      const a = document.createElement("a");
-      a.href = it[2];
-      a.setAttribute("role", "option");
+      const a = document.createElement("a"); a.href = it[2]; a.setAttribute("role", "option");
       const s = document.createElement("strong"); s.textContent = it[0];
       const m = document.createElement("small"); m.textContent = it[1];
-      a.append(s, m);
-      resultsBox.appendChild(a);
+      a.append(s, m); resultsBox.appendChild(a);
     });
   }
   resultsBox.classList.add("open");
   searchInput.setAttribute("aria-expanded", "true");
 }
-
 document.addEventListener("click", e => { if (!e.target.closest(".search")) closeSearch(); });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeSearch(); closeBenefitsModal(); closeLightbox(); }
-});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSearch(); closeBenefitsModal(); closeLightbox(); } });
 </script>
 </body>
 </html>
