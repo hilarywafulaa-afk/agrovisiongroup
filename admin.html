@@ -238,7 +238,7 @@ const firebaseConfig = {
 };
 
 const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUDINARY_CLOUD_NAME";
-const CLOUDINARY_UPLOAD_PRESET = "YOUR_UNSIGNED_UPLOAD_PRESET";
+const CLOUDINARY_UPLOAD_PRESET = "uj16kepb";
 
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -336,8 +336,12 @@ document.getElementById("uploadForm").addEventListener("submit", async (e) => {
     showStatus(statusEl, "Please choose a file first.", "err");
     return;
   }
-  if (CLOUDINARY_CLOUD_NAME.includes("YOUR_CLOUDINARY")) {
-    showStatus(statusEl, "Configure CLOUDINARY_CLOUD_NAME and CLOUDINARY_UPLOAD_PRESET in admin.html before uploading.", "err");
+  if (!CLOUDINARY_CLOUD_NAME || CLOUDINARY_CLOUD_NAME.includes("YOUR_CLOUDINARY")) {
+    showStatus(statusEl, "Configure CLOUDINARY_CLOUD_NAME in admin.html before uploading.", "err");
+    return;
+  }
+  if (!CLOUDINARY_UPLOAD_PRESET || CLOUDINARY_UPLOAD_PRESET.includes("YOUR_UNSIGNED")) {
+    showStatus(statusEl, "Configure CLOUDINARY_UPLOAD_PRESET in admin.html before uploading.", "err");
     return;
   }
 
