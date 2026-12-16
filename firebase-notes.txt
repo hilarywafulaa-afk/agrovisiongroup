@@ -1,0 +1,9 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
+  authDomain: "agrovision-28cac.firebaseapp.com",
+  projectId: "agrovision-28cac",
+  storageBucket: "agrovision-28cac.firebasestorage.app",
+  messagingSenderId: "338526051939",
+  appId: "1:338526051939:web:48222cf9006bab7f9da256",
+  measurementId: "G-HR48KDS9L6"
+};
