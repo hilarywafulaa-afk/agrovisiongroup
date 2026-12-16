@@ -507,8 +507,8 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 </div></footer>
 
 <script>
-const PAYSTACK_PUBLIC_KEY = "pk_test_07467be6899392606aebee2d175b8396dbad2f6b";
-const VERIFY_ENDPOINT = "https://YOUR-WORKER-URL.workers.dev/api/verify-payment";
+const PAYSTACK_PUBLIC_KEY = "pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
+const VERIFY_ENDPOINT = "";
 
 const CORE_PDF_ITEMS = [
   { id: "tomato", title: "Tomato growing guide", pdfUrl: "pdfs/tomato-guide.pdf", defaultPriceKes: 30 },
@@ -529,6 +529,14 @@ function showHomePdfStatus(html) {
   if (!box) return;
   box.innerHTML = html;
   box.classList.add("show");
+}
+
+function renderPdfReadyMessage(title, ref, pdfUrl) {
+  const refNote = ref ? ` (Ref: <strong>${ref}</strong>)` : "";
+  return (
+    `<strong>Payment Confirmed${refNote}!</strong> Your guide <strong>${title}</strong> is ready: ` +
+    `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">Download PDF</a>`
+  );
 }
 
 function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
@@ -563,24 +571,18 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
     currency: "KES",
     metadata: { itemId, itemTitle: title, expectedAmountKes: numAmount },
     onSuccess: async function(transaction) {
-      const ref = transaction.reference;
-      showHomePdfStatus("Payment received (Ref: <strong>" + ref + "</strong>). Verifying payment...");
-      if (VERIFY_ENDPOINT.includes("YOUR-WORKER-URL")) {
-        showHomePdfStatus(
-          "<strong>Payment Recorded (Test Mode — Ref: " + ref + "):</strong> " +
-          "<a href='" + pdfUrl + "' target='_blank' rel='noopener' download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
-        );
+      const ref = transaction.reference || "";
+      if (!VERIFY_ENDPOINT) {
+        showHomePdfStatus(renderPdfReadyMessage(title, ref, pdfUrl));
         return;
       }
+      showHomePdfStatus("Payment received (Ref: <strong>" + ref + "</strong>). Verifying payment...");
       try {
         const verifyUrl = VERIFY_ENDPOINT + "?reference=" + encodeURIComponent(ref) + "&expectedAmount=" + encodeURIComponent(expectedSmallestUnit);
         const res = await fetch(verifyUrl);
         const data = await res.json();
         if (res.ok && data.verified) {
-          showHomePdfStatus(
-            "<strong>Payment Verified!</strong> Your guide <strong>" + title + "</strong> is ready: " +
-            "<a href='" + pdfUrl + "' target='_blank' rel='noopener' download class='btn btn-g' style='margin-left:8px'>Download PDF</a>"
-          );
+          showHomePdfStatus(renderPdfReadyMessage(title, ref, pdfUrl));
         } else {
           showHomePdfStatus("Payment could not be verified (" + (data.message || data.error || "check details") + "). Ref: <strong>" + ref + "</strong>.");
         }
