@@ -3,548 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin Portal | Agrovision Group</title>
-<style>
-:root{
-  --deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;
-  --maize:#f2b705;--maize-d:#d9a300;--gold-bg:#fffdf5;
-  --ink:#14291c;--mute:#4d6155;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5;
-  --err:#b91c1c;--err-bg:#fef2f2;--ok:#15803d;--ok-bg:#dcfce7;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:48px}
-h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.25}
-:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
-.container{width:94%;max-width:1160px;margin:0 auto}
-header{background:#fff;border-bottom:3px solid var(--leaf);padding:12px 0}
-.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.brand img{width:48px;height:48px;object-fit:contain}
-.brand b{font-family:Georgia,serif;font-size:1.25rem;color:var(--deep);display:block}
-.slogan{color:var(--leaf);font-style:italic;font-size:.86rem}
-
-.hero{background:linear-gradient(135deg,var(--deep),var(--leaf2));color:#fff;padding:24px 0}
-.hero h1{font-size:1.65rem;margin-bottom:4px}
-.hero p{opacity:.92;font-size:.95rem}
-
-.panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:20px;margin-top:20px;box-shadow:0 4px 14px rgba(14,59,37,.06)}
-.panel.gold{border-top-color:var(--maize);background:var(--gold-bg)}
-.panel h2{color:var(--deep);font-size:1.25rem;margin-bottom:6px}
-.note{color:var(--mute);font-size:.9rem;margin-bottom:14px}
-
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:18px}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-label{display:block;font-size:.84rem;font-weight:600;color:var(--mute)}
-input,select{width:100%;padding:9px 10px;border:1.5px solid #9bb59b;border-radius:7px;font:inherit;font-size:.94rem;margin-top:4px;background:#fff;color:var(--ink)}
-input:focus,select:focus{border-color:var(--leaf);outline:none}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:7px;border:0;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none}
-.btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
-.btn-a{background:var(--maize);color:#1a1400}.btn-a:hover{background:var(--maize-d)}
-.btn-o{background:#fff;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
-.btn-d{background:var(--err);color:#fff;padding:6px 11px;font-size:.82rem}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-
-.status-msg{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.9rem;font-weight:600}
-.status-msg.ok{background:var(--ok-bg);color:var(--ok)}
-.status-msg.err{background:var(--err-bg);color:var(--err)}
-.status-msg.info{background:var(--mint);color:var(--deep)}
-
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-th{background:var(--leaf);color:#fff;text-align:left;padding:9px 10px;white-space:nowrap}
-td{padding:8px 10px;border:1px solid #d5e1d5;vertical-align:middle}
-th.r,td.r{text-align:right}
-
-.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
-.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
-.stat-box small{display:block;color:var(--mute);font-size:.78rem;font-weight:600}
-.stat-box strong{font-size:1.25rem;color:var(--deep)}
-
-footer{background:var(--deep);color:#fff;text-align:center;padding:20px 0;margin-top:36px;font-size:.9rem}
-footer a{color:var(--maize);text-decoration:none;margin:0 8px}
-</style>
-</head>
-<body>
-
-<header><div class="container flex">
-  <a class="brand" href="index.html">
-    <img src="logo.png" alt="Agrovision logo" onerror="this.style.display='none'" />
-    <span><b>AGROVISION GROUP</b><span class="slogan">Knowledge That Grows</span></span>
-  </a>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a class="btn btn-o" href="index.html">Home</a>
-    <a class="btn btn-o" href="library.html">PDF Library</a>
-    <a class="btn btn-o" href="records.html">Farm Records</a>
-    <button type="button" class="btn btn-d" id="logoutBtn" hidden>Log out</button>
-  </div>
-</div></header>
-
-<div class="hero"><div class="container">
-  <h1>Agrovision Admin Portal</h1>
-  <p>Manage field photos and videos, publish PDF guides and prices, and inspect private Table Banking &amp; member records.</p>
-</div></div>
-
-<main class="container">
-
-  <section class="panel" id="loginPanel">
-    <h2>Administrator Sign In</h2>
-    <p class="note">Sign in with your authorized Agrovision admin credentials to upload media, update guide prices, and view private records.</p>
-    <form id="loginForm" class="form-grid" style="max-width:680px;align-items:end">
-      <label>Admin Email
-        <input type="email" id="adminEmail" required placeholder="admin@agrovisiongroup.org" />
-      </label>
-      <label>Password
-        <input type="password" id="adminPass" required placeholder="••••••••" />
-      </label>
-      <div>
-        <button type="submit" class="btn btn-g" id="loginBtn">Sign in</button>
-      </div>
-    </form>
-    <div id="loginStatus" class="status-msg info" hidden></div>
-  </section>
-
-  <div id="adminWorkspace" hidden>
-
-    <div class="stats-row">
-      <div class="stat-box"><small>Gallery &amp; Library Media</small><strong id="statMedia">0</strong></div>
-      <div class="stat-box"><small>Table Banking Members</small><strong id="statChama">0</strong></div>
-      <div class="stat-box"><small>Registered Farmers</small><strong id="statMembers">0</strong></div>
-      <div class="stat-box"><small>Verified Consultants</small><strong id="statSpecs">0</strong></div>
-    </div>
-
-    <div class="grid-2">
-      <section class="panel">
-        <h2>Upload Photo, Video, or PDF Guide</h2>
-        <p class="note">Uploads to Cloudinary and saves metadata to Firestore (<code>media</code>). PDFs appear automatically on Home and Library.</p>
-        <form id="uploadForm" style="display:grid;gap:12px">
-          <div class="form-grid">
-            <label>Title *
-              <input type="text" id="mediaTitle" required placeholder="e.g. Tomato Blight Control Guide" />
-            </label>
-            <label>Media Type *
-              <select id="mediaType" required>
-                <option value="photo">Photo (Field Gallery)</option>
-                <option value="video">Video (Field Gallery)</option>
-                <option value="pdf">PDF Guide / Template (Library)</option>
-              </select>
-            </label>
-          </div>
-          <div class="form-grid" id="pdfPriceRow" hidden>
-            <label>Price (KES — 0 for Free)
-              <input type="number" id="mediaPrice" min="0" step="1" value="30" />
-            </label>
-            <label>Category Tag
-              <input type="text" id="mediaTag" placeholder="e.g. Crop guide" />
-            </label>
-          </div>
-          <label>Select File *
-            <input type="file" id="mediaFile" accept="image/*,video/*,application/pdf" required />
-          </label>
-          <div>
-            <button type="submit" class="btn btn-g" id="uploadBtn">Upload &amp; Publish</button>
-          </div>
-        </form>
-        <div id="uploadStatus" class="status-msg info" hidden></div>
-      </section>
-
-      <section class="panel gold">
-        <h2>Core PDF Guide Prices (KES)</h2>
-        <p class="note">Update prices for core guides in Firestore (<code>prices</code>).</p>
-        <form id="pricesForm" style="display:grid;gap:12px">
-          <div class="form-grid">
-            <label>Tomato Growing Guide (KES)
-              <input type="number" id="price-tomato" min="0" step="1" value="30" />
-            </label>
-            <label>Maize &amp; Bean Guide (KES)
-              <input type="number" id="price-maize" min="0" step="1" value="20" />
-            </label>
-            <label>Dairy Cow Guide (KES)
-              <input type="number" id="price-dairy" min="0" step="1" value="30" />
-            </label>
-            <label>Record Template Pack (KES)
-              <input type="number" id="price-templates" min="0" step="1" value="30" />
-            </label>
-          </div>
-          <div>
-            <button type="submit" class="btn btn-a" id="savePricesBtn">Save Prices</button>
-          </div>
-        </form>
-        <div id="pricesStatus" class="status-msg info" hidden></div>
-      </section>
-    </div>
-
-    <section class="panel">
-      <h2>Published Media &amp; Library Items</h2>
-      <p class="note">Remove outdated or test items from Firestore.</p>
-      <div class="tw">
-        <table>
-          <thead>
-            <tr><th>Title</th><th>Type</th><th>Destination</th><th class="r">Price (KES)</th><th>Preview / Link</th><th>Action</th></tr>
-          </thead>
-          <tbody id="mediaTableBody">
-            <tr><td colspan="6" style="text-align:center;color:var(--mute)">Loading media...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="panel gold">
-      <h2>Private Table Banking Registrations (Admin Only)</h2>
-      <p class="note">Private member contact details and serial verification records from <code>chama_members</code>. Never exposed on public pages.</p>
-      <div class="tw">
-        <table>
-          <thead>
-            <tr><th>Serial</th><th>Name</th><th>Country</th><th>Currency</th><th class="r">Monthly Target</th><th>Phone</th><th>Email</th><th>Status</th></tr>
-          </thead>
-          <tbody id="chamaTableBody">
-            <tr><td colspan="8" style="text-align:center;color:var(--mute)">Loading registrations...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </div>
-</main>
-
-<footer><div class="container">
-  <p>&copy; 2026 Agrovision Group, Knowledge That Grows</p>
-  <p style="margin-top:6px"><a href="index.html">Home</a> | <a href="records.html">Farm Records</a> | <a href="terms.html">Terms &amp; Conditions</a></p>
-</div></footer>
-
-<script type="module">
-import { initializeApp, getApps } from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js)";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js)";
-import {
-  getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc,
-  query, orderBy, serverTimestamp
-} from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js)";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
-  authDomain: "agrovision-28cac.firebaseapp.com",
-  projectId: "agrovision-28cac",
-  storageBucket: "agrovision-28cac.firebasestorage.app",
-  messagingSenderId: "338526051939",
-  appId: "1:338526051939:web:48222cf9006bab7f9da256",
-  measurementId: "G-HR48KDS9L6"
-};
-
-// Replace "YOUR_CLOUDINARY_CLOUD_NAME" with your real Cloudinary cloud name before uploading
-const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUDINARY_CLOUD_NAME";
-const CLOUDINARY_UPLOAD_PRESET = "uj16kepb";
-
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const loginPanel = document.getElementById("loginPanel");
-const workspace = document.getElementById("adminWorkspace");
-const logoutBtn = document.getElementById("logoutBtn");
-const loginStatus = document.getElementById("loginStatus");
-
-function showStatus(el, msg, kind = "info") {
-  el.textContent = msg;
-  el.className = `status-msg ${kind}`;
-  el.hidden = false;
-}
-
-const mediaTypeSel = document.getElementById("mediaType");
-const pdfPriceRow = document.getElementById("pdfPriceRow");
-mediaTypeSel.addEventListener("change", () => {
-  pdfPriceRow.hidden = mediaTypeSel.value !== "pdf";
-});
-
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const btn = document.getElementById("loginBtn");
-  btn.disabled = true;
-  showStatus(loginStatus, "Signing in...", "info");
-  try {
-    const email = document.getElementById("adminEmail").value.trim();
-    const pass = document.getElementById("adminPass").value;
-    await signInWithEmailAndPassword(auth, email, pass);
-  } catch (err) {
-    showStatus(loginStatus, "Sign in failed: " + err.message, "err");
-  }
-  btn.disabled = false;
-});
-
-logoutBtn.addEventListener("click", async () => {
-  await signOut(auth);
-});
-
-onAuthStateChanged(auth, async (user) => {
-  if (user) {
-    loginPanel.hidden = true;
-    workspace.hidden = false;
-    logoutBtn.hidden = false;
-    await Promise.all([loadPrices(), loadMedia(), loadStatsAndChama()]);
-  } else {
-    loginPanel.hidden = false;
-    workspace.hidden = true;
-    logoutBtn.hidden = true;
-  }
-});
-
-async function loadPrices() {
-  const ids = ["tomato", "maize", "dairy", "templates"];
-  for (const id of ids) {
-    try {
-      const snap = await getDoc(doc(db, "prices", id));
-      if (snap.exists() && snap.data().amount !== undefined) {
-        document.getElementById(`price-${id}`).value = snap.data().amount;
-      }
-    } catch (e) {}
-  }
-}
-
-document.getElementById("pricesForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const statusEl = document.getElementById("pricesStatus");
-  const btn = document.getElementById("savePricesBtn");
-  btn.disabled = true;
-  showStatus(statusEl, "Saving prices...", "info");
-  const ids = ["tomato", "maize", "dairy", "templates"];
-  try {
-    for (const id of ids) {
-      const val = Math.max(0, Number(document.getElementById(`price-${id}`).value) || 0);
-      await setDoc(doc(db, "prices", id), { amount: val, updatedAt: serverTimestamp() }, { merge: true });
-    }
-    showStatus(statusEl, "Guide prices updated.", "ok");
-  } catch (err) {
-    showStatus(statusEl, "Could not save prices: " + err.message, "err");
-  }
-  btn.disabled = false;
-});
-
-document.getElementById("uploadForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const statusEl = document.getElementById("uploadStatus");
-  const btn = document.getElementById("uploadBtn");
-  const title = document.getElementById("mediaTitle").value.trim();
-  const type = mediaTypeSel.value;
-  const file = document.getElementById("mediaFile").files[0];
-
-  if (!file) {
-    showStatus(statusEl, "Please choose a file first.", "err");
-    return;
-  }
-  if (!CLOUDINARY_CLOUD_NAME || CLOUDINARY_CLOUD_NAME.includes("YOUR_CLOUDINARY")) {
-    showStatus(statusEl, "Configure CLOUDINARY_CLOUD_NAME in admin.html before uploading.", "err");
-    return;
-  }
-  if (!CLOUDINARY_UPLOAD_PRESET || CLOUDINARY_UPLOAD_PRESET.includes("YOUR_UNSIGNED")) {
-    showStatus(statusEl, "Configure CLOUDINARY_UPLOAD_PRESET in admin.html before uploading.", "err");
-    return;
-  }
-
-  btn.disabled = true;
-  showStatus(statusEl, "Uploading file to Cloudinary...", "info");
-
-  try {
-    const fd = new FormData();
-    fd.append("file", file);
-    fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-    const resourceType = type === "video" ? "video" : "auto";
-    const res = await fetch(`[https://api.cloudinary.com/v1_1/$](https://api.cloudinary.com/v1_1/$){CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`, {
-      method: "POST",
-      body: fd
-    });
-    const data = await res.json();
-    if (!res.ok || !data.secure_url) {
-      throw new Error(data.error?.message || "Cloudinary upload failed");
-    }
-
-    const price = type === "pdf" ? Math.max(0, Number(document.getElementById("mediaPrice").value) || 0) : 0;
-    const tag = type === "pdf" ? (document.getElementById("mediaTag").value.trim() || "PDF guide") : "";
-    const destination = type === "pdf" ? "Library" : "Gallery";
-
-    await addDoc(collection(db, "media"), {
-      title,
-      type,
-      destination,
-      price,
-      tag,
-      url: data.secure_url,
-      publicId: data.public_id || "",
-      createdAt: serverTimestamp()
-    });
-
-    showStatus(statusEl, `Published "${title}" to ${destination}.`, "ok");
-    e.target.reset();
-    pdfPriceRow.hidden = true;
-    await loadMedia();
-  } catch (err) {
-    showStatus(statusEl, "Upload failed: " + err.message, "err");
-  }
-  btn.disabled = false;
-});
-
-async function loadMedia() {
-  const tbody = document.getElementById("mediaTableBody");
-  try {
-    const snap = await getDocs(query(collection(db, "media"), orderBy("createdAt", "desc")));
-    document.getElementById("statMedia").textContent = snap.size;
-    if (snap.empty) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--mute)">No media items uploaded yet.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = "";
-    snap.forEach(d => {
-      const it = d.data();
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${it.title || "Untitled"}</strong></td>
-        <td>${it.type || "photo"}</td>
-        <td>${it.destination || (it.type === "pdf" ? "Library" : "Gallery")}</td>
-        <td class="r">${it.type === "pdf" ? ((it.price || 0) > 0 ? `${it.price} KES` : "Free") : "—"}</td>
-        <td><a href="${it.url}" target="_blank" rel="noopener">Open file</a></td>
-        <td><button type="button" class="btn-d" data-del="${d.id}">Delete</button></td>
-      `;
-      tr.querySelector("[data-del]").addEventListener("click", async () => {
-        if (!confirm(`Delete "${it.title || "this item"}"?`)) return;
-        await deleteDoc(doc(db, "media", d.id));
-        await loadMedia();
-      });
-      tbody.appendChild(tr);
-    });
-  } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--err)">Could not load media: ${err.message}</td></tr>`;
-  }
-}
-
-async function loadStatsAndChama() {
-  const chamaBody = document.getElementById("chamaTableBody");
-  try {
-    const [chamaSnap, memSnap, specSnap] = await Promise.all([
-      getDocs(collection(db, "chama_members")),
-      getDocs(collection(db, "members")),
-      getDocs(collection(db, "specialists"))
-    ]);
-    document.getElementById("statChama").textContent = chamaSnap.size;
-    document.getElementById("statMembers").textContent = memSnap.size;
-    document.getElementById("statSpecs").textContent = specSnap.size;
-
-    if (chamaSnap.empty) {
-      chamaBody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--mute)">No Table Banking registrations yet.</td></tr>';
-      return;
-    }
-    chamaBody.innerHTML = "";
-    chamaSnap.forEach(d => {
-      const m = d.data();
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${m.serial || d.id}</strong></td>
-        <td>${m.fullName || ""}</td>
-        <td>${m.country || ""}</td>
-        <td>${m.currency || "KES"}</td>
-        <td class="r">${Number(m.monthlyShareLocal || 0).toLocaleString()}</td>
-        <td>${m.phone || ""}</td>
-        <td>${m.email || ""}</td>
-        <td>${m.status || "Active"}</td>
-      `;
-      chamaBody.appendChild(tr);
-    });
-  } catch (err) {
-    chamaBody.innerHTML = `<tr><td colspan="8" style="color:var(--err)">Unable to load private registrations: ${err.message}</td></tr>`;
-  }
-}
-</script>
-</body>
-</html>
-How to Verify After Deploying
-Upload a test PDF in admin.html with Media Type set to PDF Guide / Template (Library) and a valid file, then refresh index.html—the PDF card should render with its title, price, and Buy PDF or Download PDF button (no empty box).   
-index (26).html
-+ 1
-
-Switch the language selector in index.html to Kiswahili, Français, Español, العربية, etc.—page sections, buttons, modal items, and PDF action labels update together.   
-index (26).html
-
-Hover over the social icons in the footer—they no longer shake.   
-index (26).html
-
-i want you to improve language. remove the hardcoded pdf. i want the animtion the icon shake of apps remain i want pictures and words be animated to have motion
-
-Your updated HTML file is ready
-
-HTML icon
-index
- HTML 
-Here is what was updated in index.html based on your uploaded files:
-
-Full 11-Language Translations: Completed full translations across English, Kiswahili, French, Spanish, Arabic (with RTL layout), Portuguese, Hindi, Chinese, German, Russian, and Japanese—covering all sections, cards, the Product Health Benefits modal, Paystack payment prompts, cookie banner, and footer labels.   
-index (26).html
-
-Removed Hardcoded PDFs: Removed the 4 static CORE_PDF_ITEMS cards (Tomato, Maize & Bean, Dairy Cow, Templates) from the HTML, JS, and search index. The PDF Library grid now dynamically loads and renders only PDFs uploaded through your Admin Portal from Firestore's media collection.   
-index (26).html
-+ 1
-
-Kept App Icon Shake Animation: Preserved the @keyframes iconShake animation on the social media app icons (TikTok, Facebook, Instagram, YouTube) and extended it to the floating WhatsApp help button on hover/focus.   
-index (26).html
-
-Added Motion to Pictures & Words:
-
-Staggered fade-and-rise entrance animations on the hero badge, headline, reach line, paragraph, buttons, and quick links.
-
-Scroll-triggered reveal animations (IntersectionObserver) for every page section as you scroll down.
-
-Subtle floating motion on the header logo, gentle hover lift on cards, and smooth zoom/scale motion on gallery images.
-
-Respects prefers-reduced-motion for accessibility.
-
-
-index (26).html
-so admin has no issue
-
-Because I don't have the earlier messages from this chat in view, I can't confirm whether there are any hidden issues without knowing what you're looking at—such as an admin dashboard or portal (admin.html), authentication, database rules, media uploads, or permissions.
-
-If you want to double-check a specific part of it, tell me which screen or feature you're testing and what behavior you expect to see (or any error or quirk you noticed), and we can walk through verifying it.
-
-but i shared it too
-
-If you shared it in an earlier message or another thread, it isn't visible in this view—so I still can't see the code, link, or error you're referring to.
-
-You can paste the relevant snippet, URL, or error message directly here, or run through these quick checks to verify the admin side yourself:
-
-Check the browser console and network tab
-
-Open your page, press F12 (or right-click and choose Inspect), and open the Console and Network tabs while testing the admin action.
-
-Verification: No red error messages appear in the Console, and requests return a 200 or 204 status rather than 401, 403, or 404.
-
-Verify admin authentication and role permissions
-
-Sign in with a standard (non-admin) account and an admin account, and confirm how admin access is enforced (for example, custom claims, a role field in your database, or backend/rule checks).
-
-Verification: Non-admin users are blocked or redirected as expected, while signed-in admins can load and submit admin actions without permission-denied errors.
-
-Test data read/write and media upload flows end to end
-
-Perform a test create, update, or upload in the admin view, then refresh the page.
-
-Verification: The change persists after a full reload and appears in the expected storage/database location without broken links or missing fields.
-
-Paste whatever you shared or tell me which admin action is acting up, and we can check it right away.
-
-
-Limit reached. Resets 4:44 AM
-Limit reached · Resets 4:44 AM
-See usage
-Upgrade
-
-
-
-
-
-Gemini is AI and can make mistakes.
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Empowering growers from East Africa and Madagascar to farming communities worldwide. Keep farm records online, track profits, download crop guides, explore health benefits of agricultural products, and connect with vets and agronomists worldwide." />
 <title>Agrovision Group | Knowledge That Grows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -570,52 +28,23 @@ Gemini is AI and can make mistakes.
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:84px;transition:background .2s,color .2s;overflow-x:hidden}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:84px;transition:background .2s,color .2s}
 h1,h2,h3,.brand b,.quick b{font-family:'Merriweather',Georgia,serif;line-height:1.3}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--maize);outline-offset:2px}
 .container{width:92%;max-width:1150px;margin:0 auto}
 .flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 
-/* Motion & Scroll Reveal Animations */
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(22px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes floatSlow{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-}
-@keyframes subtlePulse{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.03)}
-}
-@keyframes iconShake{
-  0%,100%{transform:rotate(0deg) scale(1)}
-  20%{transform:rotate(-13deg) scale(1.08)}
-  40%{transform:rotate(13deg) scale(1.08)}
-  60%{transform:rotate(-8deg) scale(1.05)}
-  80%{transform:rotate(8deg) scale(1.05)}
-}
-.hero-anim{opacity:0;animation:fadeUp .75s cubic-bezier(.22,1,.36,1) forwards}
-.hero-anim.delay-1{animation-delay:.1s}
-.hero-anim.delay-2{animation-delay:.2s}
-.hero-anim.delay-3{animation-delay:.3s}
-.hero-anim.delay-4{animation-delay:.4s}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
-.reveal.in-view{opacity:1;transform:translateY(0)}
-
 header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:12px 0;transition:background .2s,border-color .2s}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:52px;height:52px;object-fit:contain;animation:floatSlow 4.5s ease-in-out infinite;transition:transform .25s ease}
-.brand:hover img{transform:scale(1.08) rotate(-3deg)}
+.brand img{width:52px;height:52px;object-fit:contain}
 .brand b{font-size:1.25rem;color:var(--deep);display:block;letter-spacing:.3px}
 .slogan{color:var(--leaf);font-style:italic;font-size:.85rem;font-weight:500}
 .search{position:relative;width:100%;max-width:340px}
 .search form{display:flex}
 .search input{flex:1;padding:10px 14px;border:2px solid var(--line);border-right:0;border-radius:8px 0 0 8px;font:inherit;font-size:.95rem;min-width:0;background:var(--input-bg);color:var(--ink)}
 .search input:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
-.search button{background:var(--leaf);color:#fff;border:0;padding:0 16px;border-radius:0 8px 8px 0;font-weight:600;cursor:pointer;transition:background .2s}
+.search button{background:var(--leaf);color:#fff;border:0;padding:0 16px;border-radius:0 8px 8px 0;font-weight:600;cursor:pointer}
 .search button:hover{background:var(--leaf2)}
 .results{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-height:380px;overflow:auto;z-index:50}
 .results.open{display:block}
@@ -627,28 +56,27 @@ header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:1
 .results .none{padding:14px;color:var(--mute);font-size:.9rem}
 
 .header-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ctrl-select,.ctrl-btn{background:var(--input-bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.ctrl-select,.ctrl-btn{background:var(--input-bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
 .ctrl-select:hover,.ctrl-btn:hover{border-color:var(--leaf);background:var(--mint)}
 
 nav{background:var(--leaf);position:sticky;top:0;z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 nav ul{list-style:none;display:flex;overflow-x:auto;scrollbar-width:none}
 nav ul::-webkit-scrollbar{display:none}
 nav li{flex:none}
-nav a{display:block;color:#fff;text-decoration:none;padding:12px 15px;font-weight:500;font-size:.95rem;white-space:nowrap;transition:background .2s}
+nav a{display:block;color:#fff;text-decoration:none;padding:12px 15px;font-weight:500;font-size:.95rem;white-space:nowrap}
 nav a:hover{background:var(--leaf2)}
 nav .help{background:var(--help);font-weight:700}
 nav .help:hover{background:var(--help-d)}
 
 .hero{background:linear-gradient(135deg,#0e3b25 0%,#17622f 100%);color:#fff;padding:56px 0 48px}
 .hero .container{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
-.hero-badge{display:inline-block;background:rgba(242,183,5,.18);color:var(--maize);border:1px solid rgba(242,183,5,.4);padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:10px;animation:subtlePulse 3.5s ease-in-out infinite}
+.hero-badge{display:inline-block;background:rgba(242,183,5,.18);color:var(--maize);border:1px solid rgba(242,183,5,.4);padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:10px}
 .reach-line{font-size:.9rem;font-weight:600;color:var(--maize);margin-bottom:12px;letter-spacing:.15px}
 .hero h1{font-size:2.1rem;margin-bottom:14px}
 .hero p{max-width:560px;margin-bottom:24px;opacity:.92;font-size:1.05rem}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.95rem;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
-.btn:hover{transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.95rem}
 .btn-a{background:var(--maize);color:#1a1400}.btn-a:hover{background:var(--maize-d)}
 .btn-w{background:#fff;color:#0e3b25}.btn-w:hover{background:#e6f3e8}
 .btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
@@ -658,8 +86,8 @@ nav .help:hover{background:var(--help-d)}
 .auth .btn{padding:8px 16px;font-size:.9rem}
 
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quick a{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:18px;text-decoration:none;transition:transform .25s ease,background .25s ease,border-color .25s ease}
-.quick a:hover{background:rgba(255,255,255,.18);transform:translateY(-4px);border-color:rgba(242,183,5,.6)}
+.quick a{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:18px;text-decoration:none}
+.quick a:hover{background:rgba(255,255,255,.18)}
 .quick b{display:block;font-size:1.02rem;margin-bottom:4px}
 .quick span{font-size:.84rem;opacity:.88;display:block}
 
@@ -668,8 +96,7 @@ section{padding:48px 0 8px}
 .sec-h{color:var(--deep);font-size:1.55rem;margin-bottom:4px}
 .sec-p{color:var(--mute);max-width:680px;font-size:.98rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:var(--shadow);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:var(--shadow)}
 .card h3{color:var(--deep);font-size:1.1rem;margin-bottom:6px}
 .card p{color:var(--mute);font-size:.93rem}
 .card ul{margin:8px 0 0 18px;color:var(--mute);font-size:.93rem}
@@ -682,8 +109,7 @@ section{padding:48px 0 8px}
 .mpesa-note{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--deep);padding:5px 12px;border-radius:8px;font-size:.85rem;font-weight:600}
 .lib-actions{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .status-box{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:10px;padding:16px 20px;display:none}
-.status-box.show{display:block;animation:fadeUp .35s ease}
-.empty-pdf-note{grid-column:1/-1;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:20px;text-align:center}
+.status-box.show{display:block}
 
 .stm{display:grid;gap:8px;margin-top:10px}
 .stm div{border-left:3px solid var(--maize);padding-left:10px}
@@ -693,8 +119,7 @@ section{padding:48px 0 8px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .helpline{background:var(--card);border:2px solid var(--help);border-radius:14px;padding:28px;box-shadow:var(--shadow)}
 .helpline .grid{margin-top:18px}
-.hcard{background:var(--help-bg);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:transform .25s ease}
-.hcard:hover{transform:translateY(-3px)}
+.hcard{background:var(--help-bg);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .hcard h3{color:var(--help);font-size:1.05rem}
 .hcard p{color:var(--mute);font-size:.92rem}
 .hours{margin-top:16px;color:var(--mute);font-size:.9rem}
@@ -704,10 +129,8 @@ section{padding:48px 0 8px}
 .gal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .gal-head h3.sub{margin-bottom:0}
 #gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-.gal-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease}
-.gal-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
-.gal-card img,.gal-card video{width:100%;height:190px;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.gal-card:hover img{transform:scale(1.06)}
+.gal-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.gal-card img,.gal-card video{width:100%;height:190px;object-fit:cover;display:block}
 .gal-card img.gal-photo{cursor:zoom-in}
 .gal-card h3{font-size:.95rem;padding:10px 12px;color:var(--ink);font-family:'Inter',sans-serif}
 .gal-actions{margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -715,7 +138,7 @@ section{padding:48px 0 8px}
 
 .chat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
 #chatLog{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;padding-right:4px}
-.msg{background:var(--mint);border-radius:10px;padding:9px 12px;animation:fadeUp .3s ease}
+.msg{background:var(--mint);border-radius:10px;padding:9px 12px}
 .msg b{color:var(--deep);font-size:.85rem;display:block;margin-bottom:2px}
 .msg p{overflow-wrap:anywhere;font-size:.92rem}
 #chatLog .none{color:var(--mute);font-size:.92rem}
@@ -725,19 +148,18 @@ section{padding:48px 0 8px}
 
 .modal-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.78);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
-.modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;animation:fadeUp .3s ease}
+.modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
 .modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .modal-head h2{color:var(--deep);font-size:1.35rem}
 .modal-close{background:var(--input-bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:36px;height:36px;font-size:1.25rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .modal-body{padding:20px 22px;overflow-y:auto;display:grid;gap:16px}
 .benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.benefit-item{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--maize);border-radius:10px;padding:14px 16px;transition:transform .2s ease}
-.benefit-item:hover{transform:translateY(-2px)}
-.benefit-item h4{color:var(--deep);font-family:'Merriweather',Georgia,serif;font-size:1rem;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.benefit-item{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--maize);border-radius:10px;padding:14px 16px}
+.benefit-item h4{color:var(--deep);font-family:'Merriweather',Georgia,serif;font-size:1rem;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .benefit-item span.nutri{font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;background:var(--mint);color:var(--deep);padding:2px 8px;border-radius:99px}
 .benefit-item p{color:var(--mute);font-size:.88rem;line-height:1.5}
 
-.lightbox-box{background:#0b140f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:960px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;animation:fadeUp .28s ease}
+.lightbox-box{background:#0b140f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:960px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
 .lightbox-head{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.12)}
 .lightbox-head h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:#fff}
 .lightbox-body{padding:16px;display:flex;align-items:center;justify-content:center;overflow:auto;background:#060c09}
@@ -749,7 +171,13 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 .connect-title{font-family:'Merriweather',Georgia,serif;font-size:1.05rem;color:#fff;margin-bottom:12px}
 .social-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
 
-/* Social App Icon Shake Preserved */
+@keyframes iconShake{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  20%{transform:rotate(-13deg) scale(1.08)}
+  40%{transform:rotate(13deg) scale(1.08)}
+  60%{transform:rotate(-8deg) scale(1.05)}
+  80%{transform:rotate(8deg) scale(1.05)}
+}
 .social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#fff;margin:0!important;transition:transform .2s ease,box-shadow .2s ease}
 .social-btn:hover,.social-btn:focus-visible{animation:iconShake .45s ease-in-out;box-shadow:0 6px 16px rgba(0,0,0,.38)}
 .social-btn svg{width:21px;height:21px;fill:currentColor;display:block}
@@ -758,19 +186,15 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 .social-btn.instagram{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);border-color:#f8a5c2}
 .social-btn.youtube{background:#ff0000;border-color:#ff6b6b}
 
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4);transition:transform .2s ease}
-.fab:hover{animation:iconShake .45s ease-in-out}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4)}
 .cookie-banner{position:fixed;left:18px;right:18px;bottom:18px;z-index:80;max-width:760px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--leaf);border-radius:14px;padding:18px 20px;box-shadow:0 14px 36px rgba(0,0,0,.35);display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.cookie-banner.show{display:flex;animation:fadeUp .35s ease}
+.cookie-banner.show{display:flex}
 .cookie-text{flex:1;min-width:240px}
 .cookie-text b{display:block;color:var(--deep);font-size:1rem;margin-bottom:4px}
 .cookie-text p{color:var(--mute);font-size:.88rem;line-height:1.45}
 .cookie-actions{display:flex;gap:8px;flex-wrap:wrap}
 .cookie-actions .btn{padding:9px 15px;font-size:.88rem}
 
-@media(prefers-reduced-motion:reduce){
-  .hero-anim,.hero-badge,.brand img,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
-}
 @media(max-width:980px){.search{order:3;max-width:100%}}
 @media(max-width:820px){
   .hero .container,.split,.community{grid-template-columns:1fr}
@@ -830,16 +254,16 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 <main>
 <div class="hero"><div class="container">
   <div>
-    <span class="hero-badge hero-anim" data-i18n="heroBadge">Built for Farmers Worldwide</span>
-    <p class="reach-line hero-anim delay-1" data-i18n="reachLine">Empowering growers from East Africa and Madagascar to farming communities worldwide</p>
-    <h1 class="hero-anim delay-2" data-i18n="heroTitle">Keep your farm records online and know if your farm is making money</h1>
-    <p class="hero-anim delay-3" data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.</p>
-    <div class="hero-actions hero-anim delay-4">
+    <span class="hero-badge" data-i18n="heroBadge">Built for Farmers Worldwide</span>
+    <p class="reach-line" data-i18n="reachLine">Empowering growers from East Africa and Madagascar to farming communities worldwide</p>
+    <h1 data-i18n="heroTitle">Keep your farm records online and know if your farm is making money</h1>
+    <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.</p>
+    <div class="hero-actions">
       <a href="records.html" class="btn btn-a" data-i18n="heroCta1">Start your farm records</a>
       <button type="button" class="btn btn-w" onclick="openBenefitsModal()" data-i18n="heroCta3">Product Health Benefits</button>
     </div>
   </div>
-  <div class="quick hero-anim delay-2">
+  <div class="quick">
     <a href="records.html#farm-records"><b data-i18n="q1Title">Farm records</b><span data-i18n="q1Sub">Production, health, labour</span></a>
     <a href="records.html#documents"><b data-i18n="q2Title">Invoices &amp; receipts</b><span data-i18n="q2Sub">Create and download PDF</span></a>
     <a href="records.html#books"><b data-i18n="q3Title">Books of accounts</b><span data-i18n="q3Sub">Ledger, cash book, journal</span></a>
@@ -849,16 +273,62 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 
 <div class="container">
 
-<section id="library" class="pdfs reveal">
+<section id="library" class="pdfs">
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="libTitle">PDF library</h2>
-      <p class="sec-p" data-i18n="libSub">PDF guides and templates published through the Agrovision Admin Portal.</p>
+      <p class="sec-p" data-i18n="libSub">Core guides and templates ready here. Click See all PDFs and templates to view all guides and templates uploaded through the admin portal.</p>
     </div>
     <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
   </div>
   <div class="grid" id="pdfLibraryGrid">
-    <p class="empty-pdf-note" data-i18n="pdfLoading">Loading uploaded PDF guides...</p>
+    <div class="card" id="tomato">
+      <div>
+        <span class="tag" data-i18n="tagCrop">Crop guide</span>
+        <h3 data-i18n="p1Title">Tomato growing guide</h3>
+        <p data-i18n="p1Sub">Nursery to harvest, spacing, feeding, pests and diseases.</p>
+      </div>
+      <div class="card-foot">
+        <span class="price" id="price-tomato">30 KES</span>
+        <button type="button" class="btn btn-g" id="btn-tomato" data-i18n="buyPdf">Buy PDF</button>
+      </div>
+    </div>
+
+    <div class="card" id="maize">
+      <div>
+        <span class="tag" data-i18n="tagCrop">Crop guide</span>
+        <h3 data-i18n="p2Title">Maize and bean guide</h3>
+        <p data-i18n="p2Sub">Seed choice, planting, fertiliser plan and post-harvest storage.</p>
+      </div>
+      <div class="card-foot">
+        <span class="price" id="price-maize">20 KES</span>
+        <button type="button" class="btn btn-g" id="btn-maize" data-i18n="buyPdf">Buy PDF</button>
+      </div>
+    </div>
+
+    <div class="card" id="dairy">
+      <div>
+        <span class="tag" data-i18n="tagLive">Livestock guide</span>
+        <h3 data-i18n="p3Title">Dairy cow management guide</h3>
+        <p data-i18n="p3Sub">Feeding rations, breeding cycles, milk hygiene and disease control.</p>
+      </div>
+      <div class="card-foot">
+        <span class="price" id="price-dairy">30 KES</span>
+        <button type="button" class="btn btn-g" id="btn-dairy" data-i18n="buyPdf">Buy PDF</button>
+      </div>
+    </div>
+
+    <div class="card" id="templates">
+      <div>
+        <span class="tag" data-i18n="tagTemp">Printable template</span>
+        <h3 data-i18n="p4Title">Farm record template pack</h3>
+        <p data-i18n="p4Sub">Production, health, labour and sales sheets, ready to print.</p>
+      </div>
+      <div class="card-foot">
+        <span class="price" id="price-templates">30 KES</span>
+        <button type="button" class="btn btn-g" id="btn-templates" data-i18n="buyPdf">Buy PDF</button>
+      </div>
+    </div>
   </div>
   <div class="lib-actions">
     <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all PDFs and templates</a>
@@ -866,7 +336,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   <div id="homePdfStatus" class="status-box" aria-live="polite"></div>
 </section>
 
-<section id="online-records" class="reveal">
+<section id="online-records">
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="recTitle">Online records and accounts</h2>
@@ -903,7 +373,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   </div>
 </section>
 
-<section id="services" class="reveal">
+<section id="services">
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="srvTitle">Crops, soil and local services</h2>
@@ -919,7 +389,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   </div>
 </section>
 
-<section id="helpline" class="reveal">
+<section id="helpline">
   <div class="helpline">
     <h2 class="sec-h" style="color:var(--help)" data-i18n="helpTitle">Helpline</h2>
     <p class="sec-p" data-i18n="helpSub">Stuck with a record, an M-Pesa payment or a download? Message our team directly on WhatsApp or send an email.</p>
@@ -931,7 +401,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   </div>
 </section>
 
-<section id="join-network" class="reveal">
+<section id="join-network">
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="joinTitle">Join Agrovision Group</h2>
@@ -944,7 +414,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   </div>
 </section>
 
-<section id="media" class="reveal">
+<section id="media">
   <div class="sec-head">
     <div>
       <h2 class="sec-h" data-i18n="medTitle">Gallery and community chat</h2>
@@ -987,12 +457,12 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
     <div class="modal-body">
       <p class="sec-p" data-i18n="benefitsModalSub">Wholesome agricultural products—from crops and grains to dairy, eggs, honey, and herbs—support balanced nutrition and stronger market value.</p>
       <div class="benefit-grid">
-        <div class="benefit-item"><h4><span data-i18n="b1Title">Fresh Vegetables &amp; Greens</span> <span class="nutri" data-i18n="b1Badge">Vitamins &amp; Minerals</span></h4><p data-i18n="b1Desc">Provide essential vitamins A, C, and K, dietary fiber, folate, and antioxidants that support immunity and digestion.</p></div>
-        <div class="benefit-item"><h4><span data-i18n="b2Title">Grains &amp; Legumes</span> <span class="nutri" data-i18n="b2Badge">Energy &amp; Protein</span></h4><p data-i18n="b2Desc">Deliver sustained energy, plant protein, B-vitamins, iron, and fiber for muscle repair and steady energy.</p></div>
-        <div class="benefit-item"><h4><span data-i18n="b3Title">Fruits &amp; Berries</span> <span class="nutri" data-i18n="b3Badge">Antioxidants &amp; Hydration</span></h4><p data-i18n="b3Desc">Supply natural hydration, potassium, vitamin C, and polyphenols for daily wellness.</p></div>
-        <div class="benefit-item"><h4><span data-i18n="b4Title">Dairy &amp; Milk Products</span> <span class="nutri" data-i18n="b4Badge">Calcium &amp; Protein</span></h4><p data-i18n="b4Desc">Rich sources of calcium, phosphorus, protein, and vitamin B12 for strong bones and growth.</p></div>
-        <div class="benefit-item"><h4><span data-i18n="b5Title">Poultry &amp; Eggs</span> <span class="nutri" data-i18n="b5Badge">Complete Protein &amp; Choline</span></h4><p data-i18n="b5Desc">Offer complete amino acids, iron, and choline to support brain function and physical strength.</p></div>
-        <div class="benefit-item"><h4><span data-i18n="b6Title">Honey &amp; Bee Products</span> <span class="nutri" data-i18n="b6Badge">Natural Nutrients</span></h4><p data-i18n="b6Desc">Raw honey and hive products contain natural antioxidants traditionally used to soothe throats and support wellness.</p></div>
+        <div class="benefit-item"><h4>Fresh Vegetables &amp; Greens <span class="nutri">Vitamins &amp; Minerals</span></h4><p>Provide essential vitamins A, C, and K, dietary fiber, folate, and antioxidants that support immunity and digestion.</p></div>
+        <div class="benefit-item"><h4>Grains &amp; Legumes <span class="nutri">Energy &amp; Protein</span></h4><p>Deliver sustained energy, plant protein, B-vitamins, iron, and fiber for muscle repair and steady energy.</p></div>
+        <div class="benefit-item"><h4>Fruits &amp; Berries <span class="nutri">Antioxidants &amp; Hydration</span></h4><p>Supply natural hydration, potassium, vitamin C, and polyphenols for daily wellness.</p></div>
+        <div class="benefit-item"><h4>Dairy &amp; Milk Products <span class="nutri">Calcium &amp; Protein</span></h4><p>Rich sources of calcium, phosphorus, protein, and vitamin B12 for strong bones and growth.</p></div>
+        <div class="benefit-item"><h4>Poultry &amp; Eggs <span class="nutri">Complete Protein &amp; Choline</span></h4><p>Offer complete amino acids, iron, and choline to support brain function and physical strength.</p></div>
+        <div class="benefit-item"><h4>Honey &amp; Bee Products <span class="nutri">Natural Nutrients</span></h4><p>Raw honey and hive products contain natural antioxidants traditionally used to soothe throats and support wellness.</p></div>
       </div>
     </div>
   </div>
@@ -1040,13 +510,18 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 const PAYSTACK_PUBLIC_KEY = "pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
 const VERIFY_ENDPOINT = "https://blue-credit-1c05.agrovisiongroup254.workers.dev/api/verify-payment";
 
-let uploadedPdfItems = [];
-let pdfLoadFinished = false;
+const CORE_PDF_ITEMS = [
+  { id: "tomato", title: "Tomato growing guide", pdfUrl: "pdfs/tomato-guide.pdf", defaultPriceKes: 30 },
+  { id: "maize", title: "Maize and bean guide", pdfUrl: "pdfs/maize-bean-guide.pdf", defaultPriceKes: 20 },
+  { id: "dairy", title: "Dairy cow management guide", pdfUrl: "pdfs/dairy-cow-guide.pdf", defaultPriceKes: 30 },
+  { id: "templates", title: "Farm record template pack", pdfUrl: "pdfs/farm-record-templates.pdf", defaultPriceKes: 30 }
+];
+
+let latestHomePrices = {};
 
 function formatKesPrice(amt) {
-  const dict = getDict(getLang());
   const n = Number(amt) || 0;
-  return n > 0 ? `${n.toLocaleString()} KES` : (dict.freeLabel || "Free");
+  return n > 0 ? `${n.toLocaleString()} KES` : "Free";
 }
 
 function showHomePdfStatus(html) {
@@ -1057,34 +532,32 @@ function showHomePdfStatus(html) {
 }
 
 function renderPdfReadyMessage(title, ref, pdfUrl) {
-  const dict = getDict(getLang());
   const refNote = ref ? ` (Ref: <strong>${ref}</strong>)` : "";
   return (
-    `<strong>${dict.payConfirmed || "Payment Confirmed"}${refNote}!</strong> ` +
-    `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">${dict.downloadPdf || "Download PDF"}</a>`
+    `<strong>Payment Confirmed${refNote}!</strong> Your guide <strong>${title}</strong> is ready: ` +
+    `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">Download PDF</a>`
   );
 }
 
 function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
-  const dict = getDict(getLang());
   const numAmount = Number(amountKes) || 0;
   if (numAmount <= 0) {
     showHomePdfStatus(
-      `<strong>${dict.freeReady || "Free Resource Ready"}:</strong> <strong>${title}</strong> — ` +
-      `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">${dict.downloadPdf || "Download PDF"}</a>`
+      `<strong>Free Resource Ready:</strong> <strong>${title}</strong> — ` +
+      `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">Download PDF</a>`
     );
     return;
   }
 
-  const email = prompt(dict.emailPrompt || "Enter your email address to receive your payment receipt and PDF download:");
+  const email = prompt("Enter your email address to receive your payment receipt and PDF download:");
   if (!email || !email.includes("@")) {
-    alert(dict.emailInvalid || "Please enter a valid email address.");
+    alert("Please enter a valid email address.");
     return;
   }
 
   if (typeof PaystackPop === "undefined") {
     showHomePdfStatus(
-      `${dict.payLoadErr || "Payment window could not load right now."} <a href="library.html" style="text-decoration:underline;font-weight:600">${dict.seeAllGuides || "See all PDFs and templates"}</a>.`
+      `Payment window could not load right now. Please open <a href="library.html#${itemId}" style="text-decoration:underline;font-weight:600">the PDF library page</a>.`
     );
     return;
   }
@@ -1103,7 +576,7 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
         showHomePdfStatus(renderPdfReadyMessage(title, ref, pdfUrl));
         return;
       }
-      showHomePdfStatus(`${dict.verifying || "Verifying payment..."} (Ref: <strong>${ref}</strong>)`);
+      showHomePdfStatus("Payment received (Ref: <strong>" + ref + "</strong>). Verifying payment...");
       try {
         const verifyUrl = VERIFY_ENDPOINT + "?reference=" + encodeURIComponent(ref) + "&expectedAmount=" + encodeURIComponent(expectedSmallestUnit);
         const res = await fetch(verifyUrl);
@@ -1111,81 +584,33 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
         if (res.ok && data.verified) {
           showHomePdfStatus(renderPdfReadyMessage(title, ref, pdfUrl));
         } else {
-          showHomePdfStatus(`${dict.verifyFail || "Payment could not be verified"} (${data.message || data.error || "check details"}). Ref: <strong>${ref}</strong>.`);
+          showHomePdfStatus("Payment could not be verified (" + (data.message || data.error || "check details") + "). Ref: <strong>" + ref + "</strong>.");
         }
       } catch (err) {
-        showHomePdfStatus(`${dict.verifyNetErr || "Could not reach verification server"} — <strong>${ref}</strong>.`);
+        showHomePdfStatus("Could not reach verification server for reference <strong>" + ref + "</strong>.");
       }
     },
     onCancel: function() {
-      showHomePdfStatus(dict.payCancelled || "Payment was cancelled. No charge was made.");
+      showHomePdfStatus("Payment was cancelled. No charge was made.");
     }
   });
 }
 
-function renderUploadedPdfs(items = uploadedPdfItems) {
-  const grid = document.getElementById("pdfLibraryGrid");
-  if (!grid) return;
+function syncBuiltInHomeCards(pricesMap = {}) {
   const dict = getDict(getLang());
-  grid.innerHTML = "";
-
-  if (!pdfLoadFinished) {
-    const p = document.createElement("p");
-    p.className = "empty-pdf-note";
-    p.textContent = dict.pdfLoading || "Loading uploaded PDF guides...";
-    grid.appendChild(p);
-    return;
-  }
-
-  const validItems = items.filter(it => it && it.url && it.title);
-  if (!validItems.length) {
-    const p = document.createElement("p");
-    p.className = "empty-pdf-note";
-    p.textContent = dict.pdfEmpty || "No PDFs uploaded from Admin yet.";
-    grid.appendChild(p);
-    return;
-  }
-
-  validItems.forEach(item => {
-    const priceNum = Math.max(0, Number(item.price) || 0);
-    const card = document.createElement("div");
-    card.className = "card";
-    if (item.id) card.id = item.id;
-
-    const top = document.createElement("div");
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = item.tag || (dict.tagPdf || "PDF guide");
-
-    const h3 = document.createElement("h3");
-    h3.textContent = item.title;
-
-    top.append(tag, h3);
-
-    const foot = document.createElement("div");
-    foot.className = "card-foot";
-
-    const priceEl = document.createElement("span");
-    priceEl.className = "price";
-    priceEl.textContent = formatKesPrice(priceNum);
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn btn-g";
-    btn.textContent = priceNum > 0 ? (dict.buyPdf || "Buy PDF") : (dict.downloadPdf || "Download PDF");
-    btn.addEventListener("click", () => handleHomePdfAccess(item.id, item.title, priceNum, item.url));
-
-    foot.append(priceEl, btn);
-    card.append(top, foot);
-    grid.appendChild(card);
+  CORE_PDF_ITEMS.forEach(item => {
+    const activePrice = Object.prototype.hasOwnProperty.call(pricesMap, item.id)
+      ? Number(pricesMap[item.id]) || 0
+      : item.defaultPriceKes;
+    const priceEl = document.getElementById(`price-${item.id}`);
+    const btnEl = document.getElementById(`btn-${item.id}`);
+    if (priceEl) priceEl.textContent = formatKesPrice(activePrice);
+    if (btnEl) {
+      btnEl.textContent = activePrice > 0 ? (dict.buyPdf || "Buy PDF") : (dict.downloadPdf || "Download PDF");
+      btnEl.onclick = () => handleHomePdfAccess(item.id, item.title, activePrice, item.pdfUrl);
+    }
   });
 }
-
-window.setUploadedPdfs = function(items) {
-  uploadedPdfItems = Array.isArray(items) ? items : [];
-  pdfLoadFinished = true;
-  renderUploadedPdfs(uploadedPdfItems);
-};
 
 const benefitsModal = document.getElementById("benefitsModal");
 function openBenefitsModal() { benefitsModal.classList.add("open"); }
@@ -1225,17 +650,14 @@ const BASE_EN = {
   q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
   q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
   q4Title: "Financial statements", q4Sub: "Profit & loss, balance sheet",
-  libTitle: "PDF library", libSub: "PDF guides and templates published through the Agrovision Admin Portal.",
+  libTitle: "PDF library", libSub: "Core guides and templates ready here. Click See all PDFs and templates to view all guides and templates uploaded through the admin portal.",
   mpesaNote: "Instant M-Pesa & Mobile Money checkout",
-  pdfLoading: "Loading uploaded PDF guides...", pdfEmpty: "No PDFs uploaded from Admin yet.",
-  tagPdf: "PDF guide", freeLabel: "Free",
+  tagCrop: "Crop guide", tagLive: "Livestock guide", tagTemp: "Printable template",
+  p1Title: "Tomato growing guide", p1Sub: "Nursery to harvest, spacing, feeding, pests and diseases.",
+  p2Title: "Maize and bean guide", p2Sub: "Seed choice, planting, fertiliser plan and post-harvest storage.",
+  p3Title: "Dairy cow management guide", p3Sub: "Feeding rations, breeding cycles, milk hygiene and disease control.",
+  p4Title: "Farm record template pack", p4Sub: "Production, health, labour and sales sheets, ready to print.",
   buyPdf: "Buy PDF", downloadPdf: "Download PDF", seeAllGuides: "See all PDFs and templates",
-  freeReady: "Free Resource Ready", payConfirmed: "Payment Confirmed",
-  emailPrompt: "Enter your email address to receive your payment receipt and PDF download:",
-  emailInvalid: "Please enter a valid email address.",
-  payLoadErr: "Payment window could not load right now.",
-  verifying: "Verifying payment...", verifyFail: "Payment could not be verified",
-  verifyNetErr: "Could not reach verification server", payCancelled: "Payment was cancelled. No charge was made.",
   recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
   tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
   r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
@@ -1251,12 +673,6 @@ const BASE_EN = {
   sv4Title: "Farmer experiences", sv4Sub: "Real field stories, harvest wins, and lessons from farmers across the globe.", sv4Btn: "Read and share",
   benefitsModalTitle: "Health Benefits of Agricultural Products",
   benefitsModalSub: "Wholesome agricultural products—from crops and grains to dairy, eggs, honey, and herbs—support balanced nutrition and stronger market value.",
-  b1Title: "Fresh Vegetables & Greens", b1Badge: "Vitamins & Minerals", b1Desc: "Provide essential vitamins A, C, and K, dietary fiber, folate, and antioxidants that support immunity and digestion.",
-  b2Title: "Grains & Legumes", b2Badge: "Energy & Protein", b2Desc: "Deliver sustained energy, plant protein, B-vitamins, iron, and fiber for muscle repair and steady energy.",
-  b3Title: "Fruits & Berries", b3Badge: "Antioxidants & Hydration", b3Desc: "Supply natural hydration, potassium, vitamin C, and polyphenols for daily wellness.",
-  b4Title: "Dairy & Milk Products", b4Badge: "Calcium & Protein", b4Desc: "Rich sources of calcium, phosphorus, protein, and vitamin B12 for strong bones and growth.",
-  b5Title: "Poultry & Eggs", b5Badge: "Complete Protein & Choline", b5Desc: "Offer complete amino acids, iron, and choline to support brain function and physical strength.",
-  b6Title: "Honey & Bee Products", b6Badge: "Natural Nutrients", b6Desc: "Raw honey and hive products contain natural antioxidants traditionally used to soothe throats and support wellness.",
   connectTitle: "Connect With Us",
   helpTitle: "Helpline", helpSub: "Stuck with a record, an M-Pesa payment or a download? Message our team directly on WhatsApp or send an email.",
   waSub: "Send a message or a photo of the problem straight to our support desk.", waBtn: "Open WhatsApp Chat",
@@ -1280,7 +696,7 @@ const TRANSLATIONS = {
   en: BASE_EN,
   sw: {
     ...BASE_EN,
-    slogan: "Maarifa Yanayokuza", searchPlaceholder: "Tafuta rekodi, leja, miongozo, faida za kiafya, madaktari...",
+    slogan: "Maarifa Yanayokuza", searchPlaceholder: "Tafuta rekodi, leja, miongozo, faida za kiafya...",
     searchBtn: "Tafuta", loginBtn: "Ingia", joinBtn: "Jiunge Bure",
     navHome: "Nyumbani", navLibrary: "Maktaba ya PDF", navRecords: "Rekodi za Shamba",
     navMoney: "Fedha & Hesabu", navCrops: "Mazao & Udongo", navServices: "Huduma",
@@ -1288,65 +704,13 @@ const TRANSLATIONS = {
     heroBadge: "Imeundwa kwa Wakulima Duniani Kote",
     reachLine: "Kuwawezesha wakulima kutoka Afrika Mashariki na Madagaska hadi jamii za wakulima duniani kote",
     heroTitle: "Tunza rekodi za shamba lako mtandaoni na ujue kama shamba linaingiza faida",
-    heroSub: "Jaza rekodi za uzalishaji, afya, kazi na uhasibu kwenye simu yoyote, kisha zipakue kama PDF. Nunua miongozo ya mazao, chunguza faida za kiafya za mazao ya kilimo, na upate violezo vya kuchapisha popote duniani.",
     heroCta1: "Anza rekodi za shamba", heroCta3: "Faida za Kiafya za Bidhaa",
-    q1Title: "Rekodi za shamba", q1Sub: "Uzalishaji, afya, kazi",
-    q2Title: "Ankara na risiti", q2Sub: "Unda na pakua PDF",
-    q3Title: "Vitabu vya hesabu", q3Sub: "Leja, kitabu cha fedha, jarida",
-    q4Title: "Taarifa za fedha", q4Sub: "Faida na hasara, mizania",
-    libTitle: "Maktaba ya PDF", libSub: "Miongozo ya PDF na violezo vilivyochapishwa kupitia Admin Portal.",
-    mpesaNote: "Malipo ya haraka ya M-Pesa na Mobile Money",
-    pdfLoading: "Inapakia miongozo ya PDF iliyopakiwa...", pdfEmpty: "Hakuna PDF iliyopakiwa na Admin bado.",
-    tagPdf: "Mwongozo wa PDF", freeLabel: "Bure",
     buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona PDF na violezo vyote",
-    freeReady: "Rasilimali ya Bure Tayari", payConfirmed: "Malipo Yamethibitishwa",
-    emailPrompt: "Weka barua pepe yako kupokea risiti na upakuaji wa PDF:",
-    emailInvalid: "Tafadhali weka barua pepe sahihi.",
-    payLoadErr: "Dirisha la malipo halijafunguka sasa.",
-    verifying: "Inathibitisha malipo...", verifyFail: "Malipo hayajathibitishwa",
-    verifyNetErr: "Imeshindwa kufikia seva ya uthibitisho", payCancelled: "Malipo yamesitishwa. Hakuna kilichokatwa.",
-    recTitle: "Rekodi na hesabu za mtandaoni", recSub: "Zijaze kwenye simu au kompyuta yoyote. Hifadhi, tafuta na pakua ripoti yoyote kama PDF.",
-    tagOps: "Uendeshaji", tagMoney: "Fedha na hesabu", tagGroup: "Fedha za kikundi",
-    r1Title: "Rekodi za shamba", r1Li1: "Uzalishaji na mavuno", r1Li2: "Afya ya wanyama na mazao", r1Li3: "Kazi na mishahara", r1Li4: "Pembejeo na uzalishaji", r1Btn: "Fungua rekodi",
-    r2Title: "Nyaraka za kifedha", r2Li1: "Ankara na taarifa ya mteja", r2Li2: "Risiti ya malipo", r2Li3: "Hati ya uwasilishaji", r2Li4: "Agizo la ununuzi (LPO)", r2Btn: "Unda hati",
-    r3Title: "Vitabu vya hesabu", r3Li1: "Kitabu cha fedha", r3Li2: "Leja kuu", r3Li3: "Maingizo ya jarida", r3Li4: "Stakabadhi ya pembejeo na mazao", r3Btn: "Fungua vitabu",
-    r4Title: "Taarifa za fedha", s1Dt: "Faida na hasara", s1Dd: "Mapato ukitoa gharama kwa kipindi", s2Dt: "Mizania", s2Dd: "Unachomiliki na unachodaiwa", s3Dt: "Uchambuzi wa fedha taslimu", s3Dd: "Fedha zilitoka wapi na zilienda wapi", r4Btn: "Tengeneza taarifa",
-    r5Title: "Table banking (Chama)", r5Li1: "Michango ya wanachama", r5Li2: "Mikopo na marejesho", r5Li3: "Faini na ustawi", r5Li4: "Muhtasari wa mikutano", r5Btn: "Fungua table banking",
-    srvTitle: "Mazao, udongo na huduma za karibu", srvSub: "Ushauri wa kilimo, faida za kiafya za bidhaa za kilimo, pamoja na wataalamu na vifaa karibu na shamba lako.",
-    sv1Title: "Mazao, pH ya udongo na vitalu", sv1Sub: "Miongozo salama ya mazao, kurekebisha udongo wenye asidi au alkali, na kuondoa ukoko mweupe.", sv1Btn: "Chunguza kilimo",
-    svHealthTitle: "Faida za kiafya za bidhaa za kilimo", svHealthSub: "Chunguza faida za lishe na afya katika mboga, nafaka, maziwa, mayai, asali na mimea.", svHealthBtn: "Ona faida za kiafya",
-    sv2Title: "Matrekta, madaktari wa mifugo na washauri", sv2Sub: "Kodi matrekta na zana, au weka nafasi ya daktari wa mifugo au mshauri karibu nawe.", sv2Btn: "Tazama huduma",
-    sv3Title: "Soko", sv3Sub: "Tangaza mazao au pembejeo za shamba pamoja na wingi, mahali na mawasiliano.", sv3Btn: "Fungua soko",
-    sv4Title: "Uzoefu wa wakulima", sv4Sub: "Hadithi halisi za shambani, mafanikio ya mavuno na mafunzo kutoka kwa wakulima duniani kote.", sv4Btn: "Soma na shiriki",
-    benefitsModalTitle: "Faida za Kiafya za Bidhaa za Kilimo",
-    benefitsModalSub: "Bidhaa bora za kilimo—kuanzia mboga na nafaka hadi maziwa, mayai, asali na mimea—zinasaidia lishe bora na thamani kubwa sokoni.",
-    b1Title: "Mboga Mbichi na Majani", b1Badge: "Vitamini na Madini", b1Desc: "Hutoa vitamini A, C na K, nyuzinyuzi, folate na vioksidishaji vinavyosaidia kinga na usagaji chakula.",
-    b2Title: "Nafaka na Jamii ya Kunde", b2Badge: "Nguvu na Protini", b2Desc: "Huleta nguvu endelevu, protini ya mimea, vitamini B, chuma na nyuzinyuzi.",
-    b3Title: "Matunda na Beri", b3Badge: "Vioksidishaji na Maji", b3Desc: "Hutoa unyevu wa asili, potasiamu, vitamini C na polifenoli kwa afya ya kila siku.",
-    b4Title: "Maziwa na Bidhaa za Maziwa", b4Badge: "Kalsiamu na Protini", b4Desc: "Chanzo kizuri cha kalsiamu, fosforasi, protini na vitamini B12 kwa mifupa imara na ukuaji.",
-    b5Title: "Kuku na Mayai", b5Badge: "Protini Kamili na Kolini", b5Desc: "Hutoa amino asidi kamili, chuma na kolini kwa afya ya ubongo na nguvu za mwili.",
-    b6Title: "Asali na Bidhaa za Nyuki", b6Badge: "Virutubishi vya Asili", b6Desc: "Asali mbichi ina vioksidishaji vya asili vinavyosaidia kutuliza koo na afya kwa ujumla.",
-    connectTitle: "Ungana Nasi",
-    helpTitle: "Dawati la Msaada", helpSub: "Umekwama kwenye rekodi, malipo ya M-Pesa au upakuaji? Tuma ujumbe WhatsApp au barua pepe.",
-    waSub: "Tuma ujumbe au picha ya tatizo moja kwa moja kwa timu yetu ya msaada.", waBtn: "Fungua Chat ya WhatsApp",
-    emTitle: "Barua Pepe", emSub: "Kwa maswali marefu zaidi. Tunajibu ndani ya siku moja ya kazi.", emBtn: "Tuma barua pepe",
-    helpHours: "Saa za msaada: Jumatatu hadi Jumamosi, 8:00 asubuhi hadi 6:00 jioni (Saa za Afrika Mashariki / UTC+3).",
-    joinTitle: "Jiunge na Agrovision Group", joinSub: "Chagua jinsi unavyotaka kushiriki katika mtandao.",
-    tagFarmer: "Kwa Wakulima", j1Title: "Mwanachama (usajili wa bure)", j1Li1: "Kadi ya kitambulisho yenye picha, namba ya mfululizo na msimbo wa QR", j1Li2: "Chapisha matangazo ya mazao na hadithi za shamba", j1Li3: "Jiunge na mafunzo ya pamoja na uuzaji wa pamoja", j1Btn: "Jiunge bure na upate kitambulisho",
-    tagPro: "Kwa Wataalamu", j2Title: "Mshauri au mtaalamu aliyethibitishwa", j2Li1: "Beji iliyothibitishwa na kitambulisho baada ya ukaguzi", j2Li2: "Orodheshwa kwa ziara za shamba na ushauri mtandaoni", j2Li3: "Pata mapato kupitia nafasi: 70% kwako, 30% kwa Agrovision Group", j2Btn: "Omba kuwa mshauri",
-    medTitle: "Picha na gumzo la jamii", medSub: "Tazama taarifa za shamba kutoka Agrovision, kisha zungumza na wakulima wengine na ushiriki ulichojifunza.",
-    galTitle: "Picha za Shamba", galLoad: "Inapakia taarifa...", seeAllBtn: "Ona zote", showLessBtn: "Onyesha chache",
-    chatTitle: "Gumzo la wakulima", chatLoad: "Inapakia ujumbe...",
-    chatNamePh: "Jina lako (mf. John - Kitale)", chatMsgPh: "Shiriki kidokezo cha kilimo au uliza swali", chatBtn: "Tuma ujumbe",
-    footWa: "Ongea WhatsApp", footTerms: "Sheria na Masharti", footAdmin: "Tovuti ya Admin",
-    themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga",
-    cookieTitle: "Tunatumia vidakuzi na akiba",
-    cookieDesc: "Tunatumia vidakuzi na akiba ya ndani kukumbuka lugha na mandhari yako na kuharakisha upakiaji.",
-    cookieAccept: "Kubali Zote", cookieEssential: "Muhimu Pekee", cookieSettings: "Mipangilio ya Vidakuzi"
+    seeAllBtn: "Ona zote", showLessBtn: "Onyesha chache",
+    chatBtn: "Tuma ujumbe", themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga"
   },
   fr: {
     ...BASE_EN,
-    slogan: "Le Savoir Qui Grandit", searchPlaceholder: "Rechercher dossiers, grand livre, guides, bienfaits santé...",
     searchBtn: "Rechercher", loginBtn: "Connexion", joinBtn: "Inscription gratuite",
     navHome: "Accueil", navLibrary: "Bibliothèque PDF", navRecords: "Registres agricoles",
     navMoney: "Finance & Comptes", navCrops: "Cultures & Sol", navServices: "Services",
@@ -1354,65 +718,13 @@ const TRANSLATIONS = {
     heroBadge: "Conçu pour les agriculteurs du monde entier",
     reachLine: "Accompagner les cultivateurs d'Afrique de l'Est et de Madagascar jusqu'aux communautés agricoles du monde entier",
     heroTitle: "Tenez vos registres agricoles en ligne et sachez si votre ferme est rentable",
-    heroSub: "Remplissez vos registres de production, santé, main-d'œuvre et comptabilité sur téléphone, puis téléchargez-les en PDF. Achetez des guides, explorez les bienfaits santé et accédez aux modèles imprimables.",
     heroCta1: "Commencer vos registres", heroCta3: "Bienfaits santé des produits",
-    q1Title: "Registres agricoles", q1Sub: "Production, santé, main-d'œuvre",
-    q2Title: "Factures & reçus", q2Sub: "Créer et télécharger en PDF",
-    q3Title: "Livres comptables", q3Sub: "Grand livre, caisse, journal",
-    q4Title: "États financiers", q4Sub: "Pertes & profits, bilan",
-    libTitle: "Bibliothèque PDF", libSub: "Guides PDF et modèles publiés via le portail administrateur.",
-    mpesaNote: "Paiement instantané M-Pesa et Mobile Money",
-    pdfLoading: "Chargement des guides PDF...", pdfEmpty: "Aucun PDF publié par l'administrateur pour l'instant.",
-    tagPdf: "Guide PDF", freeLabel: "Gratuit",
     buyPdf: "Acheter PDF", downloadPdf: "Télécharger PDF", seeAllGuides: "Voir tous les PDF et modèles",
-    freeReady: "Ressource gratuite prête", payConfirmed: "Paiement confirmé",
-    emailPrompt: "Entrez votre adresse e-mail pour recevoir votre reçu et le téléchargement PDF :",
-    emailInvalid: "Veuillez saisir une adresse e-mail valide.",
-    payLoadErr: "Impossible de charger la fenêtre de paiement.",
-    verifying: "Vérification du paiement...", verifyFail: "Paiement non vérifié",
-    verifyNetErr: "Impossible de joindre le serveur de vérification", payCancelled: "Paiement annulé. Aucun débit effectué.",
-    recTitle: "Registres et comptes en ligne", recSub: "Remplissez-les sur téléphone ou ordinateur. Enregistrez, recherchez et téléchargez en PDF.",
-    tagOps: "Opérations", tagMoney: "Finance & comptes", tagGroup: "Finances de groupe",
-    r1Title: "Registres agricoles", r1Li1: "Production et rendements", r1Li2: "Santé animale et végétale", r1Li3: "Main-d'œuvre et salaires", r1Li4: "Intrants et élevage", r1Btn: "Ouvrir les registres",
-    r2Title: "Documents financiers", r2Li1: "Facture et relevé client", r2Li2: "Reçu de paiement", r2Li3: "Bon de livraison", r2Li4: "Bon de commande (LPO)", r2Btn: "Créer un document",
-    r3Title: "Livres comptables", r3Li1: "Livre de caisse", r3Li2: "Grand livre général", r3Li3: "Écritures de journal", r3Li4: "Stock d'intrants et récoltes", r3Btn: "Ouvrir les livres",
-    r4Title: "États financiers", s1Dt: "Compte de résultat", s1Dd: "Revenus moins charges sur une période", s2Dt: "Bilan", s2Dd: "Ce que vous possédez et ce que vous devez", s3Dt: "Analyse de trésorerie", s3Dd: "Provenance et utilisation des liquidités", r4Btn: "Générer les états",
-    r5Title: "Tontine / Table banking (Chama)", r5Li1: "Cotisations des membres", r5Li2: "Prêts et remboursements", r5Li3: "Amendes et solidarité", r5Li4: "Comptes rendus de réunions", r5Btn: "Ouvrir table banking",
-    srvTitle: "Cultures, sol et services locaux", srvSub: "Conseils agronomiques, bienfaits des produits agricoles, spécialistes et équipements près de chez vous.",
-    sv1Title: "Cultures, pH du sol et serres", sv1Sub: "Guides de culture, correction des sols acides ou alcalins et nettoyage des croûtes blanches.", sv1Btn: "Explorer l'agronomie",
-    svHealthTitle: "Bienfaits santé des produits agricoles", svHealthSub: "Découvrez les apports nutritionnels des légumes, céréales, produits laitiers, œufs, miel et herbes.", svHealthBtn: "Voir les bienfaits santé",
-    sv2Title: "Tracteurs, vétérinaires et consultants", sv2Sub: "Louez du matériel ou réservez un vétérinaire ou conseiller agricole à proximité.", sv2Btn: "Parcourir les services",
-    sv3Title: "Marché", sv3Sub: "Publiez des annonces de récoltes ou d'intrants avec quantité, lieu et contact.", sv3Btn: "Ouvrir le marché",
-    sv4Title: "Expériences d'agriculteurs", sv4Sub: "Récits de terrain, réussites de récolte et conseils d'agriculteurs du monde entier.", sv4Btn: "Lire et partager",
-    benefitsModalTitle: "Bienfaits Santé des Produits Agricoles",
-    benefitsModalSub: "Des produits agricoles sains—cultures, céréales, laitages, œufs, miel et herbes—soutiennent la nutrition et la valeur marchande.",
-    b1Title: "Légumes frais et feuilles vertes", b1Badge: "Vitamines & Minéraux", b1Desc: "Apportent vitamines A, C et K, fibres, folates et antioxydants pour l'immunité et la digestion.",
-    b2Title: "Céréales et légumineuses", b2Badge: "Énergie & Protéines", b2Desc: "Fournissent énergie durable, protéines végétales, vitamines B, fer et fibres.",
-    b3Title: "Fruits et baies", b3Badge: "Antioxydants & Hydratation", b3Desc: "Apportent hydratation naturelle, potassium, vitamine C et polyphénols.",
-    b4Title: "Produits laitiers", b4Badge: "Calcium & Protéines", b4Desc: "Riches en calcium, phosphore, protéines et vitamine B12 pour des os solides.",
-    b5Title: "Volaille et œufs", b5Badge: "Protéines complètes & Choline", b5Desc: "Offrent acides aminés complets, fer et choline pour la vitalité et le cerveau.",
-    b6Title: "Miel et produits de la ruche", b6Badge: "Nutriments naturels", b6Desc: "Le miel brut contient des antioxydants naturels apaisants pour la gorge et le bien-être.",
-    connectTitle: "Suivez-nous",
-    helpTitle: "Assistance", helpSub: "Un souci avec un registre, un paiement M-Pesa ou un téléchargement ? Contactez-nous sur WhatsApp ou par e-mail.",
-    waSub: "Envoyez un message ou une photo du problème directement à notre équipe.", waBtn: "Ouvrir WhatsApp",
-    emTitle: "E-mail", emSub: "Pour les questions détaillées. Réponse sous un jour ouvré.", emBtn: "Envoyer un e-mail",
-    helpHours: "Horaires : du lundi au samedi, de 8h00 à 18h00 (Heure d'Afrique de l'Est / UTC+3).",
-    joinTitle: "Rejoindre Agrovision Group", joinSub: "Choisissez comment participer au réseau.",
-    tagFarmer: "Agriculteurs", j1Title: "Membre (inscription gratuite)", j1Li1: "Carte de membre avec photo, numéro de série et code QR", j1Li2: "Publier des annonces et partager des récits de terrain", j1Li3: "Participer aux formations et ventes groupées", j1Btn: "S'inscrire gratuitement",
-    tagPro: "Professionnels", j2Title: "Consultant ou spécialiste vérifié", j2Li1: "Badge vérifié et identifiant après contrôle des titres", j2Li2: "Visibilité pour visites d'exploitation et conseil en ligne", j2Li3: "Revenus sur réservations : 70 % pour vous, 30 % pour Agrovision Group", j2Btn: "Devenir consultant",
-    medTitle: "Galerie et discussion communautaire", medSub: "Découvrez les actualités terrain d'Agrovision, échangez avec d'autres agriculteurs et partagez vos retours.",
-    galTitle: "Galerie terrain", galLoad: "Chargement des actualités...", seeAllBtn: "Voir tout", showLessBtn: "Réduire",
-    chatTitle: "Discussion des agriculteurs", chatLoad: "Chargement des messages...",
-    chatNamePh: "Votre nom (ex. Jean - Kitale)", chatMsgPh: "Partagez un conseil ou posez une question", chatBtn: "Envoyer",
-    footWa: "Discuter sur WhatsApp", footTerms: "Conditions générales", footAdmin: "Portail Admin",
-    themeDark: "Mode sombre", themeLight: "Mode clair",
-    cookieTitle: "Cookies et cache",
-    cookieDesc: "Nous utilisons des cookies et le cache local pour mémoriser votre langue, votre thème et accélérer l'affichage.",
-    cookieAccept: "Tout accepter", cookieEssential: "Essentiels uniquement", cookieSettings: "Paramètres des cookies"
+    seeAllBtn: "Voir tout", showLessBtn: "Réduire",
+    chatBtn: "Envoyer", themeDark: "Mode sombre", themeLight: "Mode clair"
   },
   es: {
     ...BASE_EN,
-    slogan: "Conocimiento Que Crece", searchPlaceholder: "Buscar registros, libro mayor, guías, beneficios de salud...",
     searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Únete gratis",
     navHome: "Inicio", navLibrary: "Biblioteca PDF", navRecords: "Registros agrícolas",
     navMoney: "Finanzas y Cuentas", navCrops: "Cultivos y Suelo", navServices: "Servicios",
@@ -1420,131 +732,27 @@ const TRANSLATIONS = {
     heroBadge: "Hecho para agricultores de todo el mundo",
     reachLine: "Impulsando a productores desde África Oriental y Madagascar hasta comunidades agrícolas de todo el mundo",
     heroTitle: "Lleva tus registros agrícolas en línea y sabe si tu finca genera ganancias",
-    heroSub: "Completa registros de producción, salud, mano de obra y contabilidad en cualquier teléfono y descárgalos en PDF. Compra guías, explora beneficios nutricionales y usa plantillas imprimibles.",
     heroCta1: "Iniciar registros", heroCta3: "Beneficios de productos",
-    q1Title: "Registros agrícolas", q1Sub: "Producción, salud, mano de obra",
-    q2Title: "Facturas y recibos", q2Sub: "Crear y descargar en PDF",
-    q3Title: "Libros contables", q3Sub: "Libro mayor, caja, diario",
-    q4Title: "Estados financieros", q4Sub: "Ganancias y pérdidas, balance",
-    libTitle: "Biblioteca PDF", libSub: "Guías PDF y plantillas publicadas desde el portal de administración.",
-    mpesaNote: "Pago rápido con M-Pesa y Mobile Money",
-    pdfLoading: "Cargando guías PDF...", pdfEmpty: "Aún no hay PDFs subidos desde Admin.",
-    tagPdf: "Guía PDF", freeLabel: "Gratis",
     buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todos los PDF y plantillas",
-    freeReady: "Recurso gratuito listo", payConfirmed: "Pago confirmado",
-    emailPrompt: "Ingresa tu correo electrónico para recibir el recibo y la descarga del PDF:",
-    emailInvalid: "Por favor ingresa un correo electrónico válido.",
-    payLoadErr: "No se pudo cargar la ventana de pago.",
-    verifying: "Verificando pago...", verifyFail: "No se pudo verificar el pago",
-    verifyNetErr: "No se pudo conectar al servidor de verificación", payCancelled: "Pago cancelado. No se realizó ningún cargo.",
-    recTitle: "Registros y cuentas en línea", recSub: "Complétalos en teléfono o computadora. Guarda, busca y descarga cualquier informe en PDF.",
-    tagOps: "Operaciones", tagMoney: "Finanzas y cuentas", tagGroup: "Finanzas grupales",
-    r1Title: "Registros agrícolas", r1Li1: "Producción y rendimientos", r1Li2: "Sanidad animal y vegetal", r1Li3: "Mano de obra y salarios", r1Li4: "Insumos y cría", r1Btn: "Abrir registros",
-    r2Title: "Documentos financieros", r2Li1: "Factura y estado de cuenta", r2Li2: "Recibo de pago", r2Li3: "Guía de entrega", r2Li4: "Orden de compra (LPO)", r2Btn: "Crear documento",
-    r3Title: "Libros contables", r3Li1: "Libro de caja", r3Li2: "Libro mayor", r3Li3: "Asientos de diario", r3Li4: "Inventario de insumos y cosecha", r3Btn: "Abrir libros",
-    r4Title: "Estados financieros", s1Dt: "Pérdidas y ganancias", s1Dd: "Ingresos menos gastos de un período", s2Dt: "Balance general", s2Dd: "Lo que posees y lo que debes", s3Dt: "Análisis de efectivo", s3Dd: "Origen y destino del efectivo", r4Btn: "Generar estados",
-    r5Title: "Banca comunal / Table banking (Chama)", r5Li1: "Aportes de socios", r5Li2: "Préstamos y pagos", r5Li3: "Multas y bienestar", r5Li4: "Actas de reuniones", r5Btn: "Abrir table banking",
-    srvTitle: "Cultivos, suelo y servicios locales", srvSub: "Asesoría agronómica, beneficios de productos agrícolas, especialistas y equipos cerca de tu finca.",
-    sv1Title: "Cultivos, pH del suelo e invernaderos", sv1Sub: "Guías de cultivos, corrección de suelos ácidos o alcalinos y limpieza de costras blancas.", sv1Btn: "Explorar agronomía",
-    svHealthTitle: "Beneficios de productos agrícolas", svHealthSub: "Explora beneficios nutricionales en verduras, granos, lácteos, huevos, miel y hierbas.", svHealthBtn: "Ver beneficios de salud",
-    sv2Title: "Tractores, veterinarios y asesores", sv2Sub: "Alquila maquinaria o agenda veterinarios y extensionistas cerca de ti.", sv2Btn: "Ver servicios",
-    sv3Title: "Mercado", sv3Sub: "Publica cosechas o insumos con cantidad, ubicación y contacto directo.", sv3Btn: "Abrir mercado",
-    sv4Title: "Experiencias de agricultores", sv4Sub: "Historias reales de campo, logros de cosecha y aprendizajes de productores.", sv4Btn: "Leer y compartir",
-    benefitsModalTitle: "Beneficios de Salud de Productos Agrícolas",
-    benefitsModalSub: "Los productos agrícolas—cultivos, granos, lácteos, huevos, miel y hierbas—apoyan una buena nutrición y mejor valor comercial.",
-    b1Title: "Verduras frescas y hojas verdes", b1Badge: "Vitaminas y Minerales", b1Desc: "Aportan vitaminas A, C y K, fibra, folato y antioxidantes para la inmunidad y digestión.",
-    b2Title: "Granos y legumbres", b2Badge: "Energía y Proteína", b2Desc: "Brindan energía sostenida, proteína vegetal, vitaminas B, hierro y fibra.",
-    b3Title: "Frutas y bayas", b3Badge: "Antioxidantes e Hidratación", b3Desc: "Aportan hidratación natural, potasio, vitamina C y polifenoles.",
-    b4Title: "Lácteos", b4Badge: "Calcio y Proteína", b4Desc: "Fuente de calcio, fósforo, proteína y vitamina B12 para huesos fuertes.",
-    b5Title: "Aves y huevos", b5Badge: "Proteína completa y Colina", b5Desc: "Ofrecen aminoácidos completos, hierro y colina para la energía y función cerebral.",
-    b6Title: "Miel y productos apícolas", b6Badge: "Nutrientes naturales", b6Desc: "La miel cruda contiene antioxidantes naturales para el bienestar diario.",
-    connectTitle: "Conéctate con nosotros",
-    helpTitle: "Ayuda", helpSub: "¿Problemas con un registro, pago M-Pesa o descarga? Escríbenos por WhatsApp o correo.",
-    waSub: "Envía un mensaje o foto del problema directamente a soporte.", waBtn: "Abrir WhatsApp",
-    emTitle: "Correo electrónico", emSub: "Para consultas detalladas. Respondemos en un día hábil.", emBtn: "Enviar correo",
-    helpHours: "Horario: lunes a sábado, de 8:00 am a 6:00 pm (Hora de África Oriental / UTC+3).",
-    joinTitle: "Únete a Agrovision Group", joinSub: "Elige cómo participar en la red.",
-    tagFarmer: "Agricultores", j1Title: "Miembro (registro gratuito)", j1Li1: "Credencial con foto, número de serie y código QR", j1Li2: "Publicar anuncios de cosechas y experiencias", j1Li3: "Capacitación grupal y comercialización colectiva", j1Btn: "Unirme gratis",
-    tagPro: "Profesionales", j2Title: "Consultor o especialista verificado", j2Li1: "Insignia verificada tras revisión de credenciales", j2Li2: "Listado para visitas en finca y asesoría en línea", j2Li3: "Ganancias por reservas: 70 % para ti, 30 % para Agrovision Group", j2Btn: "Postular como consultor",
-    medTitle: "Galería y chat comunitario", medSub: "Mira novedades de campo de Agrovision, conversa con otros agricultores y comparte lo aprendido.",
-    galTitle: "Galería de campo", galLoad: "Cargando novedades...", seeAllBtn: "Ver todo", showLessBtn: "Ver menos",
-    chatTitle: "Chat de agricultores", chatLoad: "Cargando mensajes...",
-    chatNamePh: "Tu nombre (ej. Juan - Kitale)", chatMsgPh: "Comparte un consejo agrícola o haz una pregunta", chatBtn: "Enviar mensaje",
-    footWa: "Chatear en WhatsApp", footTerms: "Términos y Condiciones", footAdmin: "Portal Admin",
-    themeDark: "Modo oscuro", themeLight: "Modo claro",
-    cookieTitle: "Usamos cookies y caché",
-    cookieDesc: "Usamos cookies y caché local para recordar tu idioma, tema y cargar más rápido.",
-    cookieAccept: "Aceptar todo", cookieEssential: "Solo esenciales", cookieSettings: "Configuración de cookies"
+    seeAllBtn: "Ver todo", showLessBtn: "Ver menos",
+    chatBtn: "Enviar mensaje", themeDark: "Modo oscuro", themeLight: "Modo claro"
   },
   ar: {
     ...BASE_EN,
-    slogan: "المعرفة التي تنمو", searchPlaceholder: "ابحث في السجلات والأدلة والفوائد الصحية...",
-    searchBtn: "بحث", loginBtn: "تسجيل الدخول", joinBtn: "انضم مجاناً",
+    slogan: "المعرفة التي تنمو", searchBtn: "بحث", loginBtn: "تسجيل الدخول", joinBtn: "انضم مجاناً",
     navHome: "الرئيسية", navLibrary: "مكتبة PDF", navRecords: "سجلات المزرعة",
     navMoney: "المالية والحسابات", navCrops: "المحاصيل والتربة", navServices: "الخدمات",
     navMarket: "السوق", navGallery: "المعرض والدردشة", navHelp: "مساعدة واتساب",
     heroBadge: "مصمم للمزارعين حول العالم",
     reachLine: "تمكين المزارعين من شرق أفريقيا ومدغشقر إلى المجتمعات الزراعية حول العالم",
     heroTitle: "احتفظ بسجلات مزرعتك عبر الإنترنت واعرف ما إذا كانت تحقق أرباحاً",
-    heroSub: "أدخل سجلات الإنتاج والصحة والعمل والمحاسبة من أي هاتف وحمّلها بصيغة PDF، وتصفح الأدلة والفوائد الصحية للمنتجات الزراعية.",
     heroCta1: "ابدأ سجلات المزرعة", heroCta3: "الفوائد الصحية للمنتجات",
-    q1Title: "سجلات المزرعة", q1Sub: "الإنتاج والصحة والعمل",
-    q2Title: "الفواتير والإيصالات", q2Sub: "إنشاء وتحميل PDF",
-    q3Title: "دفاتر الحسابات", q3Sub: "الأستاذ والصندوق واليومية",
-    q4Title: "القوائم المالية", q4Sub: "الأرباح والخسائر والميزانية",
-    libTitle: "مكتبة PDF", libSub: "أدلة PDF وقوالب منشورة عبر لوحة الإدارة.",
-    mpesaNote: "دفع فوري عبر M-Pesa والمحافظ الإلكترونية",
-    pdfLoading: "جاري تحميل ملفات PDF...", pdfEmpty: "لا توجد ملفات PDF مرفوعة من الإدارة بعد.",
-    tagPdf: "دليل PDF", freeLabel: "مجاني",
     buyPdf: "شراء PDF", downloadPdf: "تحميل PDF", seeAllGuides: "عرض جميع ملفات PDF والقوالب",
-    freeReady: "مورد مجاني جاهز", payConfirmed: "تم تأكيد الدفع",
-    emailPrompt: "أدخل بريدك الإلكتروني لاستلام الإيصال ورابط تحميل PDF:",
-    emailInvalid: "يرجى إدخال بريد إلكتروني صحيح.",
-    payLoadErr: "تعذر تحميل نافذة الدفع الآن.",
-    verifying: "جاري التحقق من الدفع...", verifyFail: "تعذر التحقق من الدفع",
-    verifyNetErr: "تعذر الوصول إلى خادم التحقق", payCancelled: "تم إلغاء الدفع ولم يتم خصم أي مبلغ.",
-    recTitle: "السجلات والحسابات عبر الإنترنت", recSub: "أدخل بياناتك من الهاتف أو الحاسوب واحفظ وحمّل التقارير بصيغة PDF.",
-    tagOps: "العمليات", tagMoney: "المالية والحسابات", tagGroup: "التمويل الجماعي",
-    r1Title: "سجلات المزرعة", r1Li1: "الإنتاج والمحاصيل", r1Li2: "صحة الحيوان والنبات", r1Li3: "العمالة والأجور", r1Li4: "المدخلات والتربية", r1Btn: "فتح السجلات",
-    r2Title: "المستندات المالية", r2Li1: "فاتورة وكشف حساب العميل", r2Li2: "إيصال الدفع", r2Li3: "إشعار التسليم", r2Li4: "أمر شراء (LPO)", r2Btn: "إنشاء مستند",
-    r3Title: "دفاتر الحسابات", r3Li1: "دفتر النقدية", r3Li2: "دفتر الأستاذ العام", r3Li3: "قيود اليومية", r3Li4: "مخزون المدخلات والمحصول", r3Btn: "فتح الدفاتر",
-    r4Title: "القوائم المالية", s1Dt: "الأرباح والخسائر", s1Dd: "الإيرادات مطروحاً منها المصروفات", s2Dt: "الميزانية العمومية", s2Dd: "الأصول والالتزامات", s3Dt: "تحليل التدفق النقدي", s3Dd: "مصادر ومصارف النقد", r4Btn: "إصدار القوائم",
-    r5Title: "الادخار الجماعي (Chama)", r5Li1: "مساهمات الأعضاء", r5Li2: "القروض والسداد", r5Li3: "الغرامات والتكافل", r5Li4: "محاضر الاجتماعات", r5Btn: "فتح الادخار الجماعي",
-    srvTitle: "المحاصيل والتربة والخدمات المحلية", srvSub: "إرشاد زراعي وفوائد صحية للمنتجات الزراعية ومختصون ومعدات قريبة من مزرعتك.",
-    sv1Title: "المحاصيل وحموضة التربة والبيوت المحمية", sv1Sub: "أدلة زراعية ومعالجة التربة الحمضية أو القلوية وإزالة القشرة البيضاء.", sv1Btn: "استكشاف الزراعة",
-    svHealthTitle: "الفوائد الصحية للمنتجات الزراعية", svHealthSub: "تعرف على الفوائد الغذائية في الخضروات والحبوب والألبان والبيض والعسل والأعشاب.", svHealthBtn: "عرض الفوائد الصحية",
-    sv2Title: "الجرارات والأطباء البيطريون والاستشاريون", sv2Sub: "استأجر معدات أو احجز طبيباً بيطرياً أو مرشداً زراعياً.", sv2Btn: "تصفح الخدمات",
-    sv3Title: "السوق", sv3Sub: "أعلن عن المنتجات أو المدخلات مع الكمية والموقع والتواصل المباشر.", sv3Btn: "فتح السوق",
-    sv4Title: "تجارب المزارعين", sv4Sub: "قصص واقعية من الحقول ونجاحات الحصاد ودروس من المزارعين.", sv4Btn: "اقرأ وشارك",
-    benefitsModalTitle: "الفوائد الصحية للمنتجات الزراعية",
-    benefitsModalSub: "تدعم المنتجات الزراعية المتنوعة التغذية السليمة وتزيد القيمة السوقية.",
-    b1Title: "الخضروات الطازجة والأوراق الخضراء", b1Badge: "فيتامينات ومعادن", b1Desc: "توفر فيتامينات A وC وK والألياف ومضادات الأكسدة لدعم المناعة والهضم.",
-    b2Title: "الحبوب والبقوليات", b2Badge: "طاقة وبروتين", b2Desc: "تمنح طاقة مستدامة وبروتيناً نباتياً وفيتامينات B والحديد والألياف.",
-    b3Title: "الفواكه والتوت", b3Badge: "مضادات أكسدة وترطيب", b3Desc: "توفر ترطيباً طبيعياً والبوتاسيوم وفيتامين C.",
-    b4Title: "الألبان ومنتجاتها", b4Badge: "كالسيوم وبروتين", b4Desc: "مصدر للكالسيوم والفوسفور والبروتين وفيتامين B12 لصحة العظام.",
-    b5Title: "الدواجن والبيض", b5Badge: "بروتين كامل وكولين", b5Desc: "توفر أحماضاً أمينية كاملة والحديد والكولين.",
-    b6Title: "العسل ومنتجات المنحل", b6Badge: "عناصر طبيعية", b6Desc: "يحتوي العسل الخام على مضادات أكسدة طبيعية لدعم الصحة العامة.",
-    connectTitle: "تواصل معنا",
-    helpTitle: "الدعم الفني", helpSub: "تواجه مشكلة في السجلات أو الدفع أو التحميل؟ راسلنا عبر واتساب أو البريد.",
-    waSub: "أرسل رسالة أو صورة للمشكلة مباشرة إلى فريق الدعم.", waBtn: "فتح واتساب",
-    emTitle: "البريد الإلكتروني", emSub: "للاستفسارات المفصلة ونرد خلال يوم عمل واحد.", emBtn: "إرسال بريد",
-    helpHours: "ساعات العمل: من الاثنين إلى السبت، 8:00 صباحاً إلى 6:00 مساءً (توقيت شرق أفريقيا / UTC+3).",
-    joinTitle: "انضم إلى Agrovision Group", joinSub: "اختر طريقة مشاركتك في الشبكة.",
-    tagFarmer: "للمزارعين", j1Title: "عضو (تسجيل مجاني)", j1Li1: "بطاقة عضوية بصورة ورقم تسلسلي ورمز QR", j1Li2: "نشر إعلانات المحاصيل والقصص الميدانية", j1Li3: "الانضمام للتدريب والتسويق الجماعي", j1Btn: "انضم مجاناً واحصل على بطاقتك",
-    tagPro: "للمتخصصين", j2Title: "مستشار أو مختص معتمد", j2Li1: "شارة موثقة بعد مراجعة المؤهلات", j2Li2: "إدراجك للزيارات الميدانية والاستشارات عبر الإنترنت", j2Li3: "الأرباح من الحجوزات: 70% لك و30% لـ Agrovision Group", j2Btn: "التقديم كمستشار",
-    medTitle: "المعرض ودردشة المجتمع", medSub: "شاهد تحديثات الحقول وتواصل مع المزارعين وشارك خبراتك.",
-    galTitle: "معرض الحقول", galLoad: "جاري تحميل التحديثات...", seeAllBtn: "عرض الكل", showLessBtn: "عرض أقل",
-    chatTitle: "دردشة المزارعين", chatLoad: "جاري تحميل الرسائل...",
-    chatNamePh: "اسمك (مثال: جون - كيتالي)", chatMsgPh: "شارك نصيحة زراعية أو اطرح سؤالاً", chatBtn: "إرسال",
-    footWa: "دردشة واتساب", footTerms: "الشروط والأحكام", footAdmin: "بوابة الإدارة",
-    themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح",
-    cookieTitle: "نستخدم ملفات تعريف الارتباط والتخزين المؤقت",
-    cookieDesc: "نستخدم ملفات تعريف الارتباط والتخزين المحلي لحفظ اللغة والسمة وتسريع التحميل.",
-    cookieAccept: "قبول الكل", cookieEssential: "الضرورية فقط", cookieSettings: "إعدادات الكوكيز"
+    seeAllBtn: "عرض الكل", showLessBtn: "عرض أقل",
+    chatBtn: "إرسال", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح"
   },
   pt: {
     ...BASE_EN,
-    slogan: "Conhecimento Que Cresce", searchPlaceholder: "Buscar registros, razão, guias, benefícios à saúde...",
     searchBtn: "Buscar", loginBtn: "Entrar", joinBtn: "Entrar grátis",
     navHome: "Início", navLibrary: "Biblioteca PDF", navRecords: "Registros agrícolas",
     navMoney: "Finanças e Contas", navCrops: "Culturas e Solo", navServices: "Serviços",
@@ -1552,391 +760,75 @@ const TRANSLATIONS = {
     heroBadge: "Feito para agricultores do mundo todo",
     reachLine: "Capacitando produtores da África Oriental e Madagascar até comunidades agrícolas em todo o mundo",
     heroTitle: "Mantenha seus registros agrícolas online e saiba se a fazenda dá lucro",
-    heroSub: "Preencha registros de produção, saúde, mão de obra e contabilidade no celular, baixe em PDF, compre guias e explore benefícios nutricionais.",
     heroCta1: "Iniciar registros", heroCta3: "Benefícios dos produtos",
-    q1Title: "Registros agrícolas", q1Sub: "Produção, saúde, mão de obra",
-    q2Title: "Faturas e recibos", q2Sub: "Criar e baixar em PDF",
-    q3Title: "Livros contábeis", q3Sub: "Razão, caixa, diário",
-    q4Title: "Demonstrativos financeiros", q4Sub: "Lucros e perdas, balanço",
-    libTitle: "Biblioteca PDF", libSub: "Guias em PDF e modelos publicados no portal administrativo.",
-    mpesaNote: "Checkout rápido com M-Pesa e Mobile Money",
-    pdfLoading: "Carregando guias em PDF...", pdfEmpty: "Nenhum PDF enviado pelo Admin ainda.",
-    tagPdf: "Guia PDF", freeLabel: "Grátis",
     buyPdf: "Comprar PDF", downloadPdf: "Baixar PDF", seeAllGuides: "Ver todos os PDFs e modelos",
-    freeReady: "Recurso gratuito pronto", payConfirmed: "Pagamento confirmado",
-    emailPrompt: "Digite seu e-mail para receber o comprovante e baixar o PDF:",
-    emailInvalid: "Digite um endereço de e-mail válido.",
-    payLoadErr: "Não foi possível carregar a janela de pagamento.",
-    verifying: "Verificando pagamento...", verifyFail: "Não foi possível verificar o pagamento",
-    verifyNetErr: "Falha ao conectar ao servidor de verificação", payCancelled: "Pagamento cancelado. Nenhuma cobrança feita.",
-    recTitle: "Registros e contas online", recSub: "Preencha no celular ou computador. Salve, pesquise e baixe em PDF.",
-    tagOps: "Operações", tagMoney: "Finanças e contas", tagGroup: "Finanças em grupo",
-    r1Title: "Registros agrícolas", r1Li1: "Produção e colheitas", r1Li2: "Saúde animal e vegetal", r1Li3: "Mão de obra e salários", r1Li4: "Insumos e manejo", r1Btn: "Abrir registros",
-    r2Title: "Documentos financeiros", r2Li1: "Fatura e extrato do cliente", r2Li2: "Recibo de pagamento", r2Li3: "Guia de entrega", r2Li4: "Pedido de compra (LPO)", r2Btn: "Criar documento",
-    r3Title: "Livros contábeis", r3Li1: "Livro caixa", r3Li2: "Razão geral", r3Li3: "Lançamentos no diário", r3Li4: "Estoque de insumos e produção", r3Btn: "Abrir livros",
-    r4Title: "Demonstrativos financeiros", s1Dt: "Lucros e perdas", s1Dd: "Receitas menos despesas no período", s2Dt: "Balanço patrimonial", s2Dd: "Ativos e passivos", s3Dt: "Análise de caixa", s3Dd: "Entradas e saídas de caixa", r4Btn: "Gerar demonstrativos",
-    r5Title: "Table banking (Chama)", r5Li1: "Contribuições dos membros", r5Li2: "Empréstimos e pagamentos", r5Li3: "Multas e bem-estar", r5Li4: "Atas de reuniões", r5Btn: "Abrir table banking",
-    srvTitle: "Culturas, solo e serviços locais", srvSub: "Agronomia, benefícios de produtos agrícolas, especialistas e equipamentos perto de você.",
-    sv1Title: "Culturas, pH do solo e estufas", sv1Sub: "Guias de cultivo, correção de solo ácido ou alcalino e limpeza de crosta branca.", sv1Btn: "Explorar agronomia",
-    svHealthTitle: "Benefícios dos produtos agrícolas", svHealthSub: "Veja benefícios nutricionais de hortaliças, grãos, laticínios, ovos, mel e ervas.", svHealthBtn: "Ver benefícios de saúde",
-    sv2Title: "Tratores, veterinários e consultores", sv2Sub: "Alugue equipamentos ou agende veterinários e técnicos próximos.", sv2Btn: "Ver serviços",
-    sv3Title: "Mercado", sv3Sub: "Anuncie colheitas ou insumos com quantidade, local e contato direto.", sv3Btn: "Abrir mercado",
-    sv4Title: "Experiências de agricultores", sv4Sub: "Histórias reais de campo, conquistas e aprendizados de produtores.", sv4Btn: "Ler e compartilhar",
-    benefitsModalTitle: "Benefícios de Saúde dos Produtos Agrícolas",
-    benefitsModalSub: "Produtos agrícolas variados apoiam uma boa nutrição e agregam valor no mercado.",
-    b1Title: "Verduras e folhas frescas", b1Badge: "Vitaminas e Minerais", b1Desc: "Fornecem vitaminas A, C e K, fibras, folato e antioxidantes.",
-    b2Title: "Grãos e leguminosas", b2Badge: "Energia e Proteína", b2Desc: "Oferecem energia contínua, proteína vegetal, vitaminas B, ferro e fibras.",
-    b3Title: "Frutas e frutas vermelhas", b3Badge: "Antioxidantes e Hidratação", b3Desc: "Fornecem hidratação natural, potássio, vitamina C e polifenóis.",
-    b4Title: "Laticínios", b4Badge: "Cálcio e Proteína", b4Desc: "Fontes de cálcio, fósforo, proteína e vitamina B12.",
-    b5Title: "Aves e ovos", b5Badge: "Proteína completa e Colina", b5Desc: "Oferecem aminoácidos completos, ferro e colina.",
-    b6Title: "Mel e produtos apícolas", b6Badge: "Nutrientes naturais", b6Desc: "O mel cru contém antioxidantes naturais para o bem-estar.",
-    connectTitle: "Conecte-se conosco",
-    helpTitle: "Suporte", helpSub: "Dúvidas com registros, M-Pesa ou download? Fale conosco pelo WhatsApp ou e-mail.",
-    waSub: "Envie mensagem ou foto do problema direto para o suporte.", waBtn: "Abrir WhatsApp",
-    emTitle: "E-mail", emSub: "Para dúvidas detalhadas. Respondemos em até um dia útil.", emBtn: "Enviar e-mail",
-    helpHours: "Atendimento: segunda a sábado, 8h às 18h (Horário da África Oriental / UTC+3).",
-    joinTitle: "Participe do Agrovision Group", joinSub: "Escolha como participar da rede.",
-    tagFarmer: "Agricultores", j1Title: "Membro (cadastro gratuito)", j1Li1: "Carteira de membro com foto, número de série e QR code", j1Li2: "Publicar anúncios e relatos de campo", j1Li3: "Participar de treinamentos e vendas coletivas", j1Btn: "Cadastrar grátis",
-    tagPro: "Profissionais", j2Title: "Consultor ou especialista verificado", j2Li1: "Selo verificado após análise de credenciais", j2Li2: "Listagem para visitas técnicas e consultoria online", j2Li3: "Ganhos por reservas: 70% para você, 30% para Agrovision Group", j2Btn: "Candidatar-se a consultor",
-    medTitle: "Galeria e chat da comunidade", medSub: "Veja novidades de campo, converse com agricultores e compartilhe experiências.",
-    galTitle: "Galeria de campo", galLoad: "Carregando atualizações...", seeAllBtn: "Ver tudo", showLessBtn: "Mostrar menos",
-    chatTitle: "Chat dos agricultores", chatLoad: "Carregando mensagens...",
-    chatNamePh: "Seu nome (ex. João - Kitale)", chatMsgPh: "Compartilhe uma dica agrícola ou faça uma pergunta", chatBtn: "Enviar mensagem",
-    footWa: "Conversar no WhatsApp", footTerms: "Termos e Condições", footAdmin: "Portal Admin",
-    themeDark: "Modo escuro", themeLight: "Modo claro",
-    cookieTitle: "Usamos cookies e cache",
-    cookieDesc: "Usamos cookies e cache local para lembrar idioma, tema e acelerar o carregamento.",
-    cookieAccept: "Aceitar tudo", cookieEssential: "Apenas essenciais", cookieSettings: "Configurações de cookies"
+    seeAllBtn: "Ver tudo", showLessBtn: "Mostrar menos",
+    chatBtn: "Enviar mensagem", themeDark: "Modo escuro", themeLight: "Modo claro"
   },
   hi: {
     ...BASE_EN,
-    slogan: "ज्ञान जो बढ़ता है", searchPlaceholder: "रिकॉर्ड, खाता-बही, गाइड, स्वास्थ्य लाभ खोजें...",
     searchBtn: "खोजें", loginBtn: "लॉग इन", joinBtn: "निःशुल्क जुड़ें",
     navHome: "होम", navLibrary: "PDF लाइब्रेरी", navRecords: "खेत रिकॉर्ड",
     navMoney: "हिसाब-किताब", navCrops: "फसल और मिट्टी", navServices: "सेवाएं",
     navMarket: "बाज़ार", navGallery: "गैलरी और चैट", navHelp: "WhatsApp सहायता",
     heroBadge: "दुनिया भर के किसानों के लिए",
-    reachLine: "पूर्वी अफ्रीका और मेडागास्कर से लेकर दुनिया भर के किसान समुदायों तक सशक्तिकरण",
     heroTitle: "अपने खेत का रिकॉर्ड ऑनलाइन रखें और जानें कि खेती में मुनाफ़ा हो रहा है या नहीं",
-    heroSub: "किसी भी फ़ोन पर उत्पादन, स्वास्थ्य, श्रम और लेखा रिकॉर्ड भरें और PDF डाउनलोड करें, गाइड खरीदें और कृषि उत्पादों के स्वास्थ्य लाभ जानें।",
     heroCta1: "रिकॉर्ड शुरू करें", heroCta3: "उत्पादों के स्वास्थ्य लाभ",
-    q1Title: "खेत रिकॉर्ड", q1Sub: "उत्पादन, स्वास्थ्य, श्रम",
-    q2Title: "चालान और रसीदें", q2Sub: "PDF बनाएं और डाउनलोड करें",
-    q3Title: "लेखा बही", q3Sub: "खाता-बही, रोकड़ बही, जर्नल",
-    q4Title: "वित्तीय विवरण", q4Sub: "लाभ-हानि, तुलन पत्र",
-    libTitle: "PDF लाइब्रेरी", libSub: "एडमिन पोर्टल से प्रकाशित PDF गाइड और टेम्पलेट।",
-    mpesaNote: "तुरंत M-Pesa और मोबाइल मनी भुगतान",
-    pdfLoading: "अपलोड की गई PDF गाइड लोड हो रही हैं...", pdfEmpty: "एडमिन द्वारा अभी कोई PDF अपलोड नहीं की गई है।",
-    tagPdf: "PDF गाइड", freeLabel: "निःशुल्क",
     buyPdf: "PDF खरीदें", downloadPdf: "PDF डाउनलोड करें", seeAllGuides: "सभी PDF और टेम्पलेट देखें",
-    freeReady: "निःशुल्क संसाधन तैयार", payConfirmed: "भुगतान की पुष्टि हुई",
-    emailPrompt: "रसीद और PDF डाउनलोड लिंक पाने के लिए अपना ईमेल दर्ज करें:",
-    emailInvalid: "कृपया एक मान्य ईमेल पता दर्ज करें।",
-    payLoadErr: "भुगतान विंडो अभी लोड नहीं हो सकी।",
-    verifying: "भुगतान सत्यापित किया जा रहा है...", verifyFail: "भुगतान सत्यापित नहीं हो सका",
-    verifyNetErr: "सत्यापन सर्वर से संपर्क नहीं हो सका", payCancelled: "भुगतान रद्द कर दिया गया। कोई शुल्क नहीं लिया गया।",
-    recTitle: "ऑनलाइन रिकॉर्ड और खाते", recSub: "फ़ोन या कंप्यूटर पर भरें। सहेजें, खोजें और PDF डाउनलोड करें।",
-    tagOps: "संचालन", tagMoney: "हिसाब-किताब", tagGroup: "समूह वित्त",
-    r1Title: "खेत रिकॉर्ड", r1Li1: "उत्पादन और उपज", r1Li2: "पशु और फसल स्वास्थ्य", r1Li3: "श्रम और मज़दूरी", r1Li4: "इनपुट और प्रजनन", r1Btn: "रिकॉर्ड खोलें",
-    r2Title: "वित्तीय दस्तावेज़", r2Li1: "ग्राहक चालान और विवरण", r2Li2: "भुगतान रसीद", r2Li3: "डिलीवरी नोट", r2Li4: "क्रय आदेश (LPO)", r2Btn: "दस्तावेज़ बनाएं",
-    r3Title: "लेखा बही", r3Li1: "रोकड़ बही", r3Li2: "सामान्य खाता-बही", r3Li3: "जर्नल प्रविष्टियां", r3Li4: "इनपुट और उपज स्टॉक", r3Btn: "बही खोलें",
-    r4Title: "वित्तीय विवरण", s1Dt: "लाभ और हानि", s1Dd: "अवधि के लिए आय घटा व्यय", s2Dt: "तुलन पत्र", s2Dd: "संपत्ति और देनदारियां", s3Dt: "नकदी विश्लेषण", s3Dd: "नकदी कहां से आई और कहां गई", r4Btn: "विवरण बनाएं",
-    r5Title: "टेबल बैंकिंग (Chama)", r5Li1: "सदस्य अंशदान", r5Li2: "ऋण और पुनर्भुगतान", r5Li3: "जुर्माना और कल्याण", r5Li4: "बैठक विवरण", r5Btn: "टेबल बैंकिंग खोलें",
-    srvTitle: "फसल, मिट्टी और स्थानीय सेवाएं", srvSub: "कृषि सलाह, कृषि उत्पादों के स्वास्थ्य लाभ और नज़दीकी विशेषज्ञ व उपकरण।",
-    sv1Title: "फसल, मिट्टी का pH और ग्रीनहाउस", sv1Sub: "फसल गाइड, अम्लीय या क्षारीय मिट्टी सुधार और सफ़ेद पपड़ी हटाना।", sv1Btn: "कृषि देखें",
-    svHealthTitle: "उत्पादों के स्वास्थ्य लाभ", svHealthSub: "सब्ज़ियों, अनाज, डेयरी, अंडे, शहद और जड़ी-बूटियों के पोषण लाभ जानें।", svHealthBtn: "स्वास्थ्य लाभ देखें",
-    sv2Title: "ट्रैक्टर, पशु चिकित्सक और सलाहकार", sv2Sub: "उपकरण किराए पर लें या नज़दीकी विशेषज्ञ बुक करें।", sv2Btn: "सेवाएं देखें",
-    sv3Title: "बाज़ार", sv3Sub: "मात्रा, स्थान और संपर्क के साथ उपज या इनपुट का विज्ञापन करें।", sv3Btn: "बाज़ार खोलें",
-    sv4Title: "किसानों के अनुभव", sv4Sub: "खेत की सच्ची कहानियां, फसल की सफलताएं और सीख।", sv4Btn: "पढ़ें और साझा करें",
-    benefitsModalTitle: "कृषि उत्पादों के स्वास्थ्य लाभ",
-    benefitsModalSub: "फसल, अनाज, डेयरी, अंडे, शहद और जड़ी-बूटियां संतुलित पोषण और बेहतर बाज़ार मूल्य देती हैं।",
-    b1Title: "ताज़ी सब्ज़ियां और साग", b1Badge: "विटामिन और खनिज", b1Desc: "विटामिन A, C और K, फाइबर, फोलेट और एंटीऑक्सीडेंट प्रदान करते हैं।",
-    b2Title: "अनाज और दालें", b2Badge: "ऊर्जा और प्रोटीन", b2Desc: "स्थायी ऊर्जा, पौधों का प्रोटीन, विटामिन B, आयरन और फाइबर देते हैं।",
-    b3Title: "फल और बेरी", b3Badge: "एंटीऑक्सीडेंट और जलयोजन", b3Desc: "प्राकृतिक जलयोजन, पोटेशियम, विटामिन C और पॉलीफेनॉल देते हैं।",
-    b4Title: "डेयरी और दूध उत्पाद", b4Badge: "कैल्शियम और प्रोटीन", b4Desc: "कैल्शियम, फॉस्फोरस, प्रोटीन और विटामिन B12 के अच्छे स्रोत हैं।",
-    b5Title: "पोल्ट्री और अंडे", b5Badge: "पूर्ण प्रोटीन और कोलीन", b5Desc: "पूरे अमीनो एसिड, आयरन और कोलीन प्रदान करते हैं।",
-    b6Title: "शहद और मधुमक्खी उत्पाद", b6Badge: "प्राकृतिक पोषक तत्व", b6Desc: "कच्चे शहद में प्राकृतिक एंटीऑक्सीडेंट होते हैं।",
-    connectTitle: "हमसे जुड़ें",
-    helpTitle: "सहायता केंद्र", helpSub: "रिकॉर्ड, M-Pesa भुगतान या डाउनलोड में समस्या है? WhatsApp या ईमेल पर संपर्क करें।",
-    waSub: "समस्या का संदेश या फ़ोटो सीधे हमारी सहायता टीम को भेजें।", waBtn: "WhatsApp चैट खोलें",
-    emTitle: "ईमेल", emSub: "विस्तृत प्रश्नों के लिए। एक कार्यदिवस में उत्तर देते हैं।", emBtn: "ईमेल भेजें",
-    helpHours: "सहायता समय: सोमवार से शनिवार, सुबह 8:00 से शाम 6:00 बजे तक (पूर्वी अफ्रीका समय / UTC+3)।",
-    joinTitle: "Agrovision Group से जुड़ें", joinSub: "नेटवर्क में जुड़ने का तरीका चुनें।",
-    tagFarmer: "किसानों के लिए", j1Title: "सदस्य (निःशुल्क पंजीकरण)", j1Li1: "फ़ोटो, सीरियल नंबर और QR कोड के साथ सदस्य आईडी कार्ड", j1Li2: "उपज विज्ञापन पोस्ट करें और अनुभव साझा करें", j1Li3: "समूह प्रशिक्षण और सामूहिक विपणन में भाग लें", j1Btn: "निःशुल्क जुड़ें और आईडी पाएं",
-    tagPro: "पेशेवरों के लिए", j2Title: "सत्यापित सलाहकार या विशेषज्ञ", j2Li1: "योग्यता समीक्षा के बाद सत्यापित बैज और आईडी", j2Li2: "खेत भ्रमण और ऑनलाइन सलाह के लिए सूचीबद्ध हों", j2Li3: "बुकिंग से कमाई: 70% आपको, 30% Agrovision Group को", j2Btn: "सलाहकार के लिए आवेदन करें",
-    medTitle: "गैलरी और सामुदायिक चैट", medSub: "खेत के अपडेट देखें, अन्य किसानों से बात करें और अनुभव साझा करें।",
-    galTitle: "फ़ील्ड गैलरी", galLoad: "अपडेट लोड हो रहे हैं...", seeAllBtn: "सभी देखें", showLessBtn: "कम दिखाएं",
-    chatTitle: "किसानों की चैट", chatLoad: "संदेश लोड हो रहे हैं...",
-    chatNamePh: "आपका नाम (जैसे जॉन - किताले)", chatMsgPh: "खेती की टिप साझा करें या प्रश्न पूछें", chatBtn: "संदेश भेजें",
-    footWa: "WhatsApp पर चैट करें", footTerms: "नियम और शर्तें", footAdmin: "एडमिन पोर्टल",
-    themeDark: "डार्क मोड", themeLight: "लाइट मोड",
-    cookieTitle: "हम कुकीज़ और कैश का उपयोग करते हैं",
-    cookieDesc: "भाषा, थीम याद रखने और तेज़ लोडिंग के लिए कुकीज़ और स्थानीय कैश का उपयोग किया जाता है।",
-    cookieAccept: "सभी स्वीकार करें", cookieEssential: "केवल आवश्यक", cookieSettings: "कुकी सेटिंग्स"
+    seeAllBtn: "सभी देखें", showLessBtn: "कम दिखाएं",
+    chatBtn: "संदेश भेजें", themeDark: "डार्क मोड", themeLight: "लाइट मोड"
   },
   zh: {
     ...BASE_EN,
-    slogan: "增长的知识", searchPlaceholder: "搜索记录、账簿、指南、健康益处...",
     searchBtn: "搜索", loginBtn: "登录", joinBtn: "免费加入",
     navHome: "首页", navLibrary: "PDF 资料库", navRecords: "农场记录",
     navMoney: "财务与账目", navCrops: "作物与土壤", navServices: "服务",
     navMarket: "集市", navGallery: "图库与聊天", navHelp: "WhatsApp 帮助",
     heroBadge: "为全球农场主打造",
-    reachLine: "赋能从东非和马达加斯加到全球各地的农业种植者",
     heroTitle: "在线保存农场记录，清楚了解农场是否盈利",
-    heroSub: "在手机上填写生产、健康、劳工和会计记录并导出 PDF，购买种植指南，了解农产品健康益处并打印模板。",
     heroCta1: "开始记录", heroCta3: "农产品健康益处",
-    q1Title: "农场记录", q1Sub: "生产、健康、劳工",
-    q2Title: "发票与收据", q2Sub: "创建并下载 PDF",
-    q3Title: "会计账簿", q3Sub: "总账、现金日记账、日记账",
-    q4Title: "财务报表", q4Sub: "损益表、资产负债表",
-    libTitle: "PDF 资料库", libSub: "通过管理后台发布的 PDF 指南和模板。",
-    mpesaNote: "支持 M-Pesa 与移动支付即时结算",
-    pdfLoading: "正在加载已上传的 PDF 指南...", pdfEmpty: "管理员尚未上传任何 PDF。",
-    tagPdf: "PDF 指南", freeLabel: "免费",
     buyPdf: "购买 PDF", downloadPdf: "下载 PDF", seeAllGuides: "查看所有 PDF 和模板",
-    freeReady: "免费资源已就绪", payConfirmed: "支付已确认",
-    emailPrompt: "请输入您的电子邮箱以接收收据和 PDF 下载链接：",
-    emailInvalid: "请输入有效的电子邮箱地址。",
-    payLoadErr: "当前无法加载支付窗口。",
-    verifying: "正在验证支付...", verifyFail: "无法验证支付",
-    verifyNetErr: "无法连接验证服务器", payCancelled: "已取消支付，未产生费用。",
-    recTitle: "在线记录与账目", recSub: "在手机或电脑上填写，随时保存、搜索并导出 PDF。",
-    tagOps: "运营", tagMoney: "财务与账目", tagGroup: "互助理财",
-    r1Title: "农场记录", r1Li1: "生产与产量", r1Li2: "动植物健康", r1Li3: "劳工与工资", r1Li4: "农资与繁育", r1Btn: "打开记录",
-    r2Title: "财务单据", r2Li1: "客户发票与对账单", r2Li2: "收款收据", r2Li3: "送货单", r2Li4: "采购订单 (LPO)", r2Btn: "创建单据",
-    r3Title: "会计账簿", r3Li1: "现金日记账", r3Li2: "总分类账", r3Li3: "日记账分录", r3Li4: "农资与产出库存", r3Btn: "打开账簿",
-    r4Title: "财务报表", s1Dt: "损益表", s1Dd: "特定期间收入减支出", s2Dt: "资产负债表", s2Dd: "资产与负债状况", s3Dt: "现金分析", s3Dd: "现金流入与流出", r4Btn: "生成报表",
-    r5Title: "互助储蓄会 / Table banking (Chama)", r5Li1: "成员缴款", r5Li2: "贷款与还款", r5Li3: "罚款与互助金", r5Li4: "会议纪要", r5Btn: "打开互助会",
-    srvTitle: "作物、土壤与本地服务", srvSub: "农艺指导、农产品健康益处，以及身边的专家与农机服务。",
-    sv1Title: "作物、土壤 pH 与温室", sv1Sub: "种植指南、改良酸性或碱性土壤、清理温室白霜。", sv1Btn: "探索农艺",
-    svHealthTitle: "农产品健康益处", svHealthSub: "了解蔬菜、谷物、乳制品、蛋类、蜂蜜与草药的营养价值。", svHealthBtn: "查看健康益处",
-    sv2Title: "拖拉机、兽医与顾问", sv2Sub: "租赁农机设备或预约附近的兽医与农技人员。", sv2Btn: "浏览服务",
-    sv3Title: "集市", sv3Sub: "发布农产品或农资供求信息，注明数量、地点与联系方式。", sv3Btn: "打开集市",
-    sv4Title: "农户经验", sv4Sub: "来自世界各地农户的真实田间故事、丰收经验与心得。", sv4Btn: "阅读与分享",
-    benefitsModalTitle: "农产品健康益处",
-    benefitsModalSub: "丰富的农产品有助于均衡营养并提升市场价值。",
-    b1Title: "新鲜蔬菜与绿叶菜", b1Badge: "维生素与矿物质", b1Desc: "富含维生素 A、C、K、膳食纤维、叶酸与抗氧化物。",
-    b2Title: "谷物与豆类", b2Badge: "能量与蛋白", b2Desc: "提供持久能量、植物蛋白、B 族维生素、铁与纤维。",
-    b3Title: "水果与浆果", b3Badge: "抗氧化物与补水", b3Desc: "补充天然水分、钾、维生素 C 与多酚。",
-    b4Title: "乳制品", b4Badge: "钙与蛋白", b4Desc: "富含钙、磷、蛋白质与维生素 B12，有益骨骼健康。",
-    b5Title: "禽肉与蛋类", b5Badge: "完全蛋白与胆碱", b5Desc: "提供完整氨基酸、铁与胆碱，支持大脑与体能。",
-    b6Title: "蜂蜜与蜂产品", b6Badge: "天然营养", b6Desc: "原蜜含有天然抗氧化物，有助于日常养护。",
-    connectTitle: "关注我们",
-    helpTitle: "帮助中心", helpSub: "记录、M-Pesa 支付或下载遇到问题？请通过 WhatsApp 或邮件联系我们。",
-    waSub: "直接向支持团队发送消息或问题照片。", waBtn: "打开 WhatsApp",
-    emTitle: "电子邮件", emSub: "适合详细咨询，通常一个工作日内回复。", emBtn: "发送邮件",
-    helpHours: "服务时间：周一至周六 8:00 - 18:00（东非时间 / UTC+3）。",
-    joinTitle: "加入 Agrovision Group", joinSub: "选择您参与网络的方式。",
-    tagFarmer: "面向农户", j1Title: "会员（免费注册）", j1Li1: "含照片、编号和二维码的会员卡", j1Li2: "发布农产品信息与田间故事", j1Li3: "参与集体培训与联合销售", j1Btn: "免费加入并获取编号",
-    tagPro: "面向专业人士", j2Title: "认证顾问或专家", j2Li1: "资质审核后获得认证徽章与编号", j2Li2: "入驻提供实地走访与在线指导", j2Li3: "预约分成：70% 归您，30% 归 Agrovision Group", j2Btn: "申请成为顾问",
-    medTitle: "图库与社区聊天", medSub: "查看田间动态，与其他农户交流并分享经验。",
-    galTitle: "田间图库", galLoad: "正在加载动态...", seeAllBtn: "查看全部", showLessBtn: "收起",
-    chatTitle: "农户聊天室", chatLoad: "正在加载消息...",
-    chatNamePh: "您的姓名（如：John - Kitale）", chatMsgPh: "分享种植技巧或提出问题", chatBtn: "发送消息",
-    footWa: "WhatsApp 联系", footTerms: "条款与条件", footAdmin: "管理后台",
-    themeDark: "深色模式", themeLight: "浅色模式",
-    cookieTitle: "我们使用 Cookie 与缓存",
-    cookieDesc: "我们使用 Cookie 和本地缓存记住语言、主题并加快加载速度。",
-    cookieAccept: "全部接受", cookieEssential: "仅必要项", cookieSettings: "Cookie 设置"
+    seeAllBtn: "查看全部", showLessBtn: "收起",
+    chatBtn: "发送消息", themeDark: "深色模式", themeLight: "浅色模式"
   },
   de: {
     ...BASE_EN,
-    slogan: "Wissen, das wächst", searchPlaceholder: "Aufzeichnungen, Hauptbuch, Leitfäden, Gesundheitsnutzen...",
     searchBtn: "Suchen", loginBtn: "Anmelden", joinBtn: "Kostenlos mitmachen",
     navHome: "Startseite", navLibrary: "PDF-Bibliothek", navRecords: "Betriebsdaten",
     navMoney: "Finanzen & Buchhaltung", navCrops: "Pflanzen & Boden", navServices: "Dienste",
     navMarket: "Marktplatz", navGallery: "Galerie & Chat", navHelp: "WhatsApp-Hilfe",
     heroBadge: "Für Landwirte weltweit entwickelt",
-    reachLine: "Stärkung von Erzeugern aus Ostafrika und Madagaskar bis zu landwirtschaftlichen Gemeinschaften weltweit",
     heroTitle: "Führen Sie Ihre Betriebsdaten online und erkennen Sie, ob Ihr Hof Gewinn macht",
-    heroSub: "Erfassen Sie Produktions-, Gesundheits-, Arbeits- und Buchhaltungsdaten am Smartphone, laden Sie PDFs herunter, kaufen Sie Leitfäden und nutzen Sie Druckvorlagen.",
     heroCta1: "Aufzeichnungen starten", heroCta3: "Gesundheitsnutzen",
-    q1Title: "Betriebsdaten", q1Sub: "Produktion, Gesundheit, Arbeit",
-    q2Title: "Rechnungen & Belege", q2Sub: "Als PDF erstellen und laden",
-    q3Title: "Buchführungsbücher", q3Sub: "Hauptbuch, Kasse, Journal",
-    q4Title: "Finanzberichte", q4Sub: "Gewinn & Verlust, Bilanz",
-    libTitle: "PDF-Bibliothek", libSub: "Über das Admin-Portal veröffentlichte PDF-Leitfäden und Vorlagen.",
-    mpesaNote: "Sofortige M-Pesa- & Mobile-Money-Zahlung",
-    pdfLoading: "Lade hochgeladene PDF-Leitfäden...", pdfEmpty: "Noch keine PDFs über Admin hochgeladen.",
-    tagPdf: "PDF-Leitfaden", freeLabel: "Kostenlos",
     buyPdf: "PDF kaufen", downloadPdf: "PDF herunterladen", seeAllGuides: "Alle PDFs und Vorlagen ansehen",
-    freeReady: "Kostenlose Ressource bereit", payConfirmed: "Zahlung bestätigt",
-    emailPrompt: "Geben Sie Ihre E-Mail-Adresse für Beleg und PDF-Download ein:",
-    emailInvalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    payLoadErr: "Zahlungsfenster konnte derzeit nicht geladen werden.",
-    verifying: "Zahlung wird geprüft...", verifyFail: "Zahlung konnte nicht bestätigt werden",
-    verifyNetErr: "Prüfserver nicht erreichbar", payCancelled: "Zahlung abgebrochen. Es wurde nichts berechnet.",
-    recTitle: "Online-Aufzeichnungen & Buchhaltung", recSub: "Am Smartphone oder PC ausfüllen, speichern, suchen und als PDF laden.",
-    tagOps: "Betrieb", tagMoney: "Finanzen & Buchhaltung", tagGroup: "Gruppenfinanzen",
-    r1Title: "Betriebsdaten", r1Li1: "Produktion & Erträge", r1Li2: "Tier- & Pflanzengesundheit", r1Li3: "Arbeit & Löhne", r1Li4: "Betriebsmittel & Zucht", r1Btn: "Aufzeichnungen öffnen",
-    r2Title: "Finanzdokumente", r2Li1: "Kundenrechnung & Auszug", r2Li2: "Zahlungsbeleg", r2Li3: "Lieferschein", r2Li4: "Bestellung (LPO)", r2Btn: "Dokument erstellen",
-    r3Title: "Buchführungsbücher", r3Li1: "Kassenbuch", r3Li2: "Hauptbuch", r3Li3: "Journalbuchungen", r3Li4: "Lagerbestand", r3Btn: "Bücher öffnen",
-    r4Title: "Finanzberichte", s1Dt: "Gewinn und Verlust", s1Dd: "Erträge abzüglich Aufwendungen", s2Dt: "Bilanz", s2Dd: "Vermögen und Verbindlichkeiten", s3Dt: "Cashflow-Analyse", s3Dd: "Mittelherkunft und -verwendung", r4Btn: "Berichte erstellen",
-    r5Title: "Table Banking (Chama)", r5Li1: "Mitgliederbeiträge", r5Li2: "Kredite & Rückzahlungen", r5Li3: "Strafen & Sozialfonds", r5Li4: "Sitzungsprotokolle", r5Btn: "Table Banking öffnen",
-    srvTitle: "Pflanzen, Boden & lokale Dienste", srvSub: "Agrarberatung, Gesundheitsnutzen von Agrarprodukten sowie Fachleute und Geräte in der Nähe.",
-    sv1Title: "Pflanzen, Boden-pH & Gewächshäuser", sv1Sub: "Anbauleitfäden, saure oder alkalische Böden korrigieren, weiße Krusten entfernen.", sv1Btn: "Agronomie entdecken",
-    svHealthTitle: "Gesundheitsnutzen von Agrarprodukten", svHealthSub: "Nährwert- und Gesundheitsvorteile von Gemüse, Getreide, Milch, Eiern, Honig und Kräutern.", svHealthBtn: "Gesundheitsnutzen ansehen",
-    sv2Title: "Traktoren, Tierärzte & Berater", sv2Sub: "Maschinen mieten oder Tierärzte und Berater in Ihrer Nähe buchen.", sv2Btn: "Dienste ansehen",
-    sv3Title: "Marktplatz", sv3Sub: "Ernte oder Betriebsmittel mit Menge, Ort und Kontakt anbieten.", sv3Btn: "Marktplatz öffnen",
-    sv4Title: "Erfahrungen von Landwirten", sv4Sub: "Echte Feldberichte, Ernteerfolge und Erkenntnisse aus aller Welt.", sv4Btn: "Lesen & teilen",
-    benefitsModalTitle: "Gesundheitsnutzen von Agrarprodukten",
-    benefitsModalSub: "Vielfältige Agrarprodukte fördern eine ausgewogene Ernährung und steigern den Marktwert.",
-    b1Title: "Frisches Gemüse & Blattgemüse", b1Badge: "Vitamine & Mineralstoffe", b1Desc: "Liefern Vitamine A, C und K, Ballaststoffe, Folat und Antioxidantien.",
-    b2Title: "Getreide & Hülsenfrüchte", b2Badge: "Energie & Protein", b2Desc: "Bieten nachhaltige Energie, pflanzliches Eiweiß, B-Vitamine, Eisen und Ballaststoffe.",
-    b3Title: "Obst & Beeren", b3Badge: "Antioxidantien & Flüssigkeit", b3Desc: "Liefern Flüssigkeit, Kalium, Vitamin C und Polyphenole.",
-    b4Title: "Milch & Milchprodukte", b4Badge: "Calcium & Protein", b4Desc: "Reich an Calcium, Phosphor, Eiweiß und Vitamin B12.",
-    b5Title: "Geflügel & Eier", b5Badge: "Vollwertiges Protein & Cholin", b5Desc: "Liefern vollständige Aminosäuren, Eisen und Cholin.",
-    b6Title: "Honig & Bienenprodukte", b6Badge: "Natürliche Nährstoffe", b6Desc: "Rohhonig enthält natürliche Antioxidantien für das Wohlbefinden.",
-    connectTitle: "Verbinden Sie sich mit uns",
-    helpTitle: "Hilfe & Support", helpSub: "Fragen zu Aufzeichnungen, M-Pesa oder Downloads? Schreiben Sie uns per WhatsApp oder E-Mail.",
-    waSub: "Senden Sie Nachricht oder Foto direkt an unser Support-Team.", waBtn: "WhatsApp öffnen",
-    emTitle: "E-Mail", emSub: "Für ausführlichere Fragen. Antwort meist innerhalb eines Werktags.", emBtn: "E-Mail senden",
-    helpHours: "Supportzeiten: Montag bis Samstag, 8:00 bis 18:00 Uhr (Ostafrikanische Zeit / UTC+3).",
-    joinTitle: "Agrovision Group beitreten", joinSub: "Wählen Sie Ihre Rolle im Netzwerk.",
-    tagFarmer: "Für Landwirte", j1Title: "Mitglied (kostenlose Registrierung)", j1Li1: "Mitgliedsausweis mit Foto, Seriennummer und QR-Code", j1Li2: "Angebote schalten und Feldberichte teilen", j1Li3: "Gruppenschulungen und gemeinsame Vermarktung", j1Btn: "Kostenlos anmelden",
-    tagPro: "Für Fachkräfte", j2Title: "Geprüfter Berater oder Spezialist", j2Li1: "Verifiziertes Abzeichen nach Nachweisprüfung", j2Li2: "Eintrag für Hofbesuche und Online-Beratung", j2Li3: "Vergütung bei Buchungen: 70 % an Sie, 30 % an Agrovision Group", j2Btn: "Als Berater bewerben",
-    medTitle: "Galerie & Community-Chat", medSub: "Aktuelle Feldmeldungen ansehen, mit Landwirten chatten und Erfahrungen teilen.",
-    galTitle: "Feldgalerie", galLoad: "Lade Updates...", seeAllBtn: "Alle ansehen", showLessBtn: "Weniger anzeigen",
-    chatTitle: "Bauern-Chat", chatLoad: "Lade Nachrichten...",
-    chatNamePh: "Ihr Name (z. B. John - Kitale)", chatMsgPh: "Tipps teilen oder eine Frage stellen", chatBtn: "Senden",
-    footWa: "WhatsApp-Chat", footTerms: "Nutzungsbedingungen", footAdmin: "Admin-Portal",
-    themeDark: "Dunkelmodus", themeLight: "Hellmodus",
-    cookieTitle: "Cookies und Cache",
-    cookieDesc: "Wir nutzen Cookies und lokalen Cache für Sprache, Design und schnellere Ladezeiten.",
-    cookieAccept: "Alle akzeptieren", cookieEssential: "Nur erforderliche", cookieSettings: "Cookie-Einstellungen"
+    seeAllBtn: "Alle ansehen", showLessBtn: "Weniger anzeigen",
+    chatBtn: "Nachricht senden", themeDark: "Dunkelmodus", themeLight: "Hellmodus"
   },
   ru: {
     ...BASE_EN,
-    slogan: "Знания, которые растут", searchPlaceholder: "Поиск записей, книги учёта, руководств, пользы...",
     searchBtn: "Поиск", loginBtn: "Войти", joinBtn: "Вступить бесплатно",
     navHome: "Главная", navLibrary: "Библиотека PDF", navRecords: "Учёт хозяйства",
     navMoney: "Финансы и учёт", navCrops: "Культуры и почва", navServices: "Услуги",
     navMarket: "Маркетплейс", navGallery: "Галерея и чат", navHelp: "Помощь в WhatsApp",
     heroBadge: "Создано для фермеров по всему миру",
-    reachLine: "Поддержка производителей от Восточной Африки и Мадагаскара до фермерских сообществ по всему миру",
     heroTitle: "Ведите учёт хозяйства онлайн и узнайте, приносит ли оно прибыль",
-    heroSub: "Заполняйте данные о производстве, здоровье, труде и финансах с телефона, скачивайте PDF, покупайте руководства и используйте шаблоны.",
     heroCta1: "Начать учёт", heroCta3: "Польза сельхозпродукции",
-    q1Title: "Учёт хозяйства", q1Sub: "Производство, здоровье, труд",
-    q2Title: "Счета и чеки", q2Sub: "Создание и скачивание PDF",
-    q3Title: "Книги учёта", q3Sub: "Главная книга, касса, журнал",
-    q4Title: "Финансовые отчёты", q4Sub: "Прибыль и убытки, баланс",
-    libTitle: "Библиотека PDF", libSub: "PDF-руководства и шаблоны, опубликованные через портал администратора.",
-    mpesaNote: "Быстрая оплата через M-Pesa и Mobile Money",
-    pdfLoading: "Загрузка PDF-руководств...", pdfEmpty: "Администратор ещё не загрузил PDF-файлы.",
-    tagPdf: "PDF-руководство", freeLabel: "Бесплатно",
     buyPdf: "Купить PDF", downloadPdf: "Скачать PDF", seeAllGuides: "Все PDF и шаблоны",
-    freeReady: "Бесплатный материал готов", payConfirmed: "Оплата подтверждена",
-    emailPrompt: "Введите ваш e-mail для получения чека и ссылки на скачивание PDF:",
-    emailInvalid: "Введите корректный адрес электронной почты.",
-    payLoadErr: "Не удалось загрузить окно оплаты.",
-    verifying: "Проверка оплаты...", verifyFail: "Не удалось подтвердить оплату",
-    verifyNetErr: "Нет связи с сервером проверки", payCancelled: "Оплата отменена. Списаний не было.",
-    recTitle: "Онлайн-учёт и бухгалтерия", recSub: "Заполняйте на телефоне или ПК, сохраняйте, ищите и скачивайте отчёты в PDF.",
-    tagOps: "Операции", tagMoney: "Финансы и учёт", tagGroup: "Групповые финансы",
-    r1Title: "Учёт хозяйства", r1Li1: "Производство и урожайность", r1Li2: "Здоровье животных и растений", r1Li3: "Труд и оплата", r1Li4: "Ресурсы и разведение", r1Btn: "Открыть учёт",
-    r2Title: "Финансовые документы", r2Li1: "Счёт и акт сверки клиента", r2Li2: "Квитанция об оплате", r2Li3: "Накладная на доставку", r2Li4: "Заказ поставщику (LPO)", r2Btn: "Создать документ",
-    r3Title: "Книги учёта", r3Li1: "Кассовая книга", r3Li2: "Главная книга", r3Li3: "Журнал проводок", r3Li4: "Учёт запасов и урожая", r3Btn: "Открыть книги",
-    r4Title: "Финансовые отчёты", s1Dt: "Прибыли и убытки", s1Dd: "Доходы минус расходы за период", s2Dt: "Баланс", s2Dd: "Активы и обязательства", s3Dt: "Анализ денежных средств", s3Dd: "Откуда пришли и куда ушли средства", r4Btn: "Сформировать отчёты",
-    r5Title: "Групповая касса / Table banking (Chama)", r5Li1: "Взносы участников", r5Li2: "Займы и возвраты", r5Li3: "Штрафы и взаимопомощь", r5Li4: "Протоколы встреч", r5Btn: "Открыть групповую кассу",
-    srvTitle: "Культуры, почва и местные услуги", srvSub: "Агрономия, польза сельхозпродукции, специалисты и техника рядом с хозяйством.",
-    sv1Title: "Культуры, pH почвы и теплицы", sv1Sub: "Руководства по выращиванию, коррекция pH почвы и удаление белого налёта.", sv1Btn: "Перейти в агрономию",
-    svHealthTitle: "Польза сельхозпродукции", svHealthSub: "Пищевая ценность овощей, зерновых, молочных продуктов, яиц, мёда и трав.", svHealthBtn: "Смотреть пользу",
-    sv2Title: "Тракторы, ветеринары и консультанты", sv2Sub: "Аренда техники или запись к ветеринару и агроконсультанту рядом.", sv2Btn: "Смотреть услуги",
-    sv3Title: "Маркетплейс", sv3Sub: "Размещайте объявления об урожае или ресурсах с объёмом, местом и контактами.", sv3Btn: "Открыть маркетплейс",
-    sv4Title: "Опыт фермеров", sv4Sub: "Реальные истории с полей, успехи урожая и практические советы.", sv4Btn: "Читать и делиться",
-    benefitsModalTitle: "Польза Сельхозпродукции для Здоровья",
-    benefitsModalSub: "Разнообразная сельхозпродукция поддерживает сбалансированное питание и повышает ценность на рынке.",
-    b1Title: "Свежие овощи и зелень", b1Badge: "Витамины и минералы", b1Desc: "Источники витаминов A, C и K, клетчатки, фолатов и антиоксидантов.",
-    b2Title: "Зерновые и бобовые", b2Badge: "Энергия и белок", b2Desc: "Дают устойчивую энергию, растительный белок, витамины группы B, железо и клетчатку.",
-    b3Title: "Фрукты и ягоды", b3Badge: "Антиоксиданты и гидратация", b3Desc: "Обеспечивают гидратацию, калий, витамин C и полифенолы.",
-    b4Title: "Молочные продукты", b4Badge: "Кальций и белок", b4Desc: "Богаты кальцием, фосфором, белком и витамином B12.",
-    b5Title: "Птица и яйца", b5Badge: "Полноценный белок и холин", b5Desc: "Содержат полный набор аминокислот, железо и холин.",
-    b6Title: "Мёд и продукты пчеловодства", b6Badge: "Природные нутриенты", b6Desc: "Натуральный мёд содержит антиоксиданты для поддержания тонуса.",
-    connectTitle: "Свяжитесь с нами",
-    helpTitle: "Поддержка", helpSub: "Возник вопрос по записям, оплате M-Pesa или загрузке? Напишите в WhatsApp или на почту.",
-    waSub: "Отправьте сообщение или фото проблемы напрямую в службу поддержки.", waBtn: "Открыть WhatsApp",
-    emTitle: "Электронная почта", emSub: "Для подробных вопросов. Отвечаем в течение одного рабочего дня.", emBtn: "Написать письмо",
-    helpHours: "Часы работы: пн–сб, с 8:00 до 18:00 (время Восточной Африки / UTC+3).",
-    joinTitle: "Присоединяйтесь к Agrovision Group", joinSub: "Выберите формат участия в сообществе.",
-    tagFarmer: "Фермерам", j1Title: "Участник (бесплатная регистрация)", j1Li1: "Карта участника с фото, серийным номером и QR-кодом", j1Li2: "Публикация объявлений и историй с полей", j1Li3: "Участие в обучении и совместных продажах", j1Btn: "Вступить бесплатно",
-    tagPro: "Специалистам", j2Title: "Проверенный консультант или эксперт", j2Li1: "Значок проверки после подтверждения квалификации", j2Li2: "Размещение для выездов и онлайн-консультаций", j2Li3: "Доход с бронирований: 70% вам, 30% Agrovision Group", j2Btn: "Подать заявку консультанта",
-    medTitle: "Галерея и чат сообщества", medSub: "Смотрите новости с полей, общайтесь с фермерами и делитесь опытом.",
-    galTitle: "Полевая галерея", galLoad: "Загрузка обновлений...", seeAllBtn: "Смотреть все", showLessBtn: "Свернуть",
-    chatTitle: "Чат фермеров", chatLoad: "Загрузка сообщений...",
-    chatNamePh: "Ваше имя (напр. Джон - Китале)", chatMsgPh: "Поделитесь советом или задайте вопрос", chatBtn: "Отправить",
-    footWa: "Чат в WhatsApp", footTerms: "Условия использования", footAdmin: "Портал администратора",
-    themeDark: "Тёмная тема", themeLight: "Светлая тема",
-    cookieTitle: "Мы используем cookie и кэш",
-    cookieDesc: "Cookie и локальный кэш сохраняют язык, тему и ускоряют загрузку страниц.",
-    cookieAccept: "Принять все", cookieEssential: "Только необходимые", cookieSettings: "Настройки cookie"
+    seeAllBtn: "Смотреть все", showLessBtn: "Свернуть",
+    chatBtn: "Отправить", themeDark: "Тёмная тема", themeLight: "Светлая тема"
   },
   ja: {
     ...BASE_EN,
-    slogan: "育つ知識", searchPlaceholder: "記録・帳簿・ガイド・健康効果を検索...",
     searchBtn: "検索", loginBtn: "ログイン", joinBtn: "無料参加",
     navHome: "ホーム", navLibrary: "PDF ライブラリ", navRecords: "農場記録",
     navMoney: "会計・財務", navCrops: "作物と土壌", navServices: "サービス",
     navMarket: "マーケット", navGallery: "ギャラリー＆チャット", navHelp: "WhatsApp ヘルプ",
     heroBadge: "世界中の農家のために",
-    reachLine: "東アフリカやマダガスカルから世界中の農業コミュニティへ広がる支援",
     heroTitle: "農場記録をオンラインで管理し、利益が出ているか確認しましょう",
-    heroSub: "スマホから生産・健康・労務・会計記録を入力してPDF出力、ガイド購入、農産物の健康効果の確認、テンプレート印刷が可能です。",
     heroCta1: "記録を始める", heroCta3: "農産物の健康効果",
-    q1Title: "農場記録", q1Sub: "生産・健康・労務",
-    q2Title: "請求書・領収書", q2Sub: "PDF作成とダウンロード",
-    q3Title: "会計帳簿", q3Sub: "総勘定元帳・現金出納帳・仕訳帳",
-    q4Title: "財務諸表", q4Sub: "損益計算書・貸借対照表",
-    libTitle: "PDF ライブラリ", libSub: "管理ポータルから公開されたPDFガイドとテンプレート。",
-    mpesaNote: "M-Pesa・モバイルマネー即時決済",
-    pdfLoading: "アップロード済みPDFガイドを読み込み中...", pdfEmpty: "管理者からアップロードされたPDFはまだありません。",
-    tagPdf: "PDFガイド", freeLabel: "無料",
     buyPdf: "PDFを購入", downloadPdf: "PDFをダウンロード", seeAllGuides: "すべてのPDFとテンプレートを見る",
-    freeReady: "無料リソースの準備完了", payConfirmed: "決済が完了しました",
-    emailPrompt: "領収書とPDFダウンロード案内を受け取るメールアドレスを入力してください：",
-    emailInvalid: "有効なメールアドレスを入力してください。",
-    payLoadErr: "決済画面を読み込めませんでした。",
-    verifying: "決済を確認中...", verifyFail: "決済を確認できませんでした",
-    verifyNetErr: "確認サーバーに接続できませんでした", payCancelled: "決済がキャンセルされました。請求はありません。",
-    recTitle: "オンライン記録と会計", recSub: "スマホやPCで入力し、保存・検索してPDFでダウンロードできます。",
-    tagOps: "運営管理", tagMoney: "会計・財務", tagGroup: "グループ財務",
-    r1Title: "農場記録", r1Li1: "生産量と収穫", r1Li2: "家畜・作物の健康", r1Li3: "労務と賃金", r1Li4: "資材と繁殖", r1Btn: "記録を開く",
-    r2Title: "財務書類", r2Li1: "顧客請求書・取引明細", r2Li2: "入金領収書", r2Li3: "納品書", r2Li4: "発注書 (LPO)", r2Btn: "書類を作成",
-    r3Title: "会計帳簿", r3Li1: "現金出納帳", r3Li2: "総勘定元帳", r3Li3: "仕訳帳", r3Li4: "資材・収穫在庫", r3Btn: "帳簿を開く",
-    r4Title: "財務諸表", s1Dt: "損益計算書", s1Dd: "一定期間の収益から費用を差し引いた結果", s2Dt: "貸借対照表", s2Dd: "資産と負債の状況", s3Dt: "キャッシュ分析", s3Dd: "資金の出入りの内訳", r4Btn: "財務諸表を作成",
-    r5Title: "テーブルバンキング (Chama)", r5Li1: "メンバー拠出金", r5Li2: "融資と返済", r5Li3: "罰則金と共済", r5Li4: "会議議事録", r5Btn: "テーブルバンキングを開く",
-    srvTitle: "作物・土壌・地域サービス", srvSub: "栽培アドバイス、農産物の健康効果、近くの専門家や農機サービス。",
-    sv1Title: "作物・土壌pH・ハウス栽培", sv1Sub: "栽培ガイド、酸性・アルカリ性土壌の改善、白い塩類皮膜の除去。", sv1Btn: "農学を見る",
-    svHealthTitle: "農産物の健康効果", svHealthSub: "野菜・穀物・乳製品・卵・はちみつ・ハーブの栄養と健康効果。", svHealthBtn: "健康効果を見る",
-    sv2Title: "トラクター・獣医師・コンサルタント", sv2Sub: "農機のレンタルや近くの獣医師・普及員の予約。", sv2Btn: "サービスを見る",
-    sv3Title: "マーケット", sv3Sub: "収穫物や資材を数量・場所・連絡先付きで掲載。", sv3Btn: "マーケットを開く",
-    sv4Title: "農家の体験談", sv4Sub: "世界中の農家による現場ストーリーや収穫の工夫。", sv4Btn: "読む・共有する",
-    benefitsModalTitle: "農産物の健康効果",
-    benefitsModalSub: "多様な農産物はバランスの取れた栄養を支え、市場価値を高めます。",
-    b1Title: "新鮮な野菜と葉物野菜", b1Badge: "ビタミン＆ミネラル", b1Desc: "ビタミンA・C・K、食物繊維、葉酸、抗酸化成分を含みます。",
-    b2Title: "穀物と豆類", b2Badge: "エネルギー＆たんぱく質", b2Desc: "持続的なエネルギー、植物性たんぱく質、ビタミンB群、鉄分、食物繊維を提供します。",
-    b3Title: "果物とベリー類", b3Badge: "抗酸化＆水分補給", b3Desc: "自然な水分、カリウム、ビタミンC、ポリフェノールを含みます。",
-    b4Title: "乳製品", b4Badge: "カルシウム＆たんぱく質", b4Desc: "カルシウム、リン、たんぱく質、ビタミンB12が豊富です。",
-    b5Title: "家禽肉と卵", b5Badge: "良質たんぱく質＆コリン", b5Desc: "必須アミノ酸、鉄分、コリンを含みます。",
-    b6Title: "はちみつと蜂産品", b6Badge: "天然栄養素", b6Desc: "生はちみつには天然の抗酸化成分が含まれます。",
-    connectTitle: "公式SNS",
-    helpTitle: "ヘルプデスク", helpSub: "記録やM-Pesa決済、ダウンロードでお困りですか？WhatsAppまたはメールでご連絡ください。",
-    waSub: "メッセージや問題の写真をサポートデスクへ直接送信できます。", waBtn: "WhatsAppを開く",
-    emTitle: "メール", emSub: "詳しいご質問はこちら。1営業日以内に返信します。", emBtn: "メールを送る",
-    helpHours: "対応時間：月曜〜土曜 8:00〜18:00（東アフリカ時間 / UTC+3）。",
-    joinTitle: "Agrovision Group に参加", joinSub: "ネットワークへの参加方法をお選びください。",
-    tagFarmer: "農家向け", j1Title: "メンバー（無料登録）", j1Li1: "写真・シリアル番号・QRコード付きメンバーID", j1Li2: "農産物出品や現場ストーリーの投稿", j1Li3: "グループ研修や共同出荷への参加", j1Btn: "無料参加してIDを取得",
-    tagPro: "専門家向け", j2Title: "認定コンサルタント・専門家", j2Li1: "資格確認後の認定バッジとID付与", j2Li2: "農場訪問やオンライン相談への掲載", j2Li3: "予約収益：70%がご本人、30%がAgrovision Group", j2Btn: "コンサルタントに応募",
-    medTitle: "ギャラリー＆コミュニティチャット", medSub: "現場の最新情報を確認し、他の農家とチャットで交流しましょう。",
-    galTitle: "フィールドギャラリー", galLoad: "更新情報を読み込み中...", seeAllBtn: "すべて見る", showLessBtn: "表示を減らす",
-    chatTitle: "農家チャット", chatLoad: "メッセージを読み込み中...",
-    chatNamePh: "お名前（例：John - Kitale）", chatMsgPh: "栽培のコツを共有したり質問したりしましょう", chatBtn: "送信する",
-    footWa: "WhatsAppで相談", footTerms: "利用規約", footAdmin: "管理ポータル",
-    themeDark: "ダークモード", themeLight: "ライトモード",
-    cookieTitle: "Cookieとキャッシュの使用",
-    cookieDesc: "言語やテーマの保持、表示速度向上のためにCookieとローカルキャッシュを使用します。",
-    cookieAccept: "すべて許可", cookieEssential: "必須のみ", cookieSettings: "Cookie設定"
+    seeAllBtn: "すべて見る", showLessBtn: "表示を減らす",
+    chatBtn: "送信する", themeDark: "ダークモード", themeLight: "ライトモード"
   }
 };
 
@@ -2038,7 +930,7 @@ function applyLanguage(lang) {
   if (nameEl) nameEl.placeholder = dict.chatNamePh;
   if (msgEl) msgEl.placeholder = dict.chatMsgPh;
 
-  renderUploadedPdfs(uploadedPdfItems);
+  syncBuiltInHomeCards(latestHomePrices);
   updateThemeButtonLabel();
   if (typeof window.updateGalleryToggleLabels === "function") window.updateGalleryToggleLabels();
 }
@@ -2051,23 +943,7 @@ langSelect.addEventListener("change", e => applyLanguage(e.target.value));
 
 applyTheme(getCookie("agro_theme") || localStorage.getItem("agro_theme") || "light");
 applyLanguage(getLang());
-renderUploadedPdfs([]);
-
-// Scroll reveal observer for text & section motion
-const revealEls = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const obs = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => obs.observe(el));
-} else {
-  revealEls.forEach(el => el.classList.add("in-view"));
-}
+syncBuiltInHomeCards(latestHomePrices);
 </script>
 
 <script type="module">
@@ -2095,6 +971,19 @@ try {
     }).catch(() => {});
   }
 } catch (e) {}
+
+try {
+  const priceSnap = await getDocs(collection(db, "prices"));
+  const pricesObj = {};
+  priceSnap.forEach(d => {
+    const p = d.data();
+    if (p && p.amount !== undefined) pricesObj[d.id] = Number(p.amount) || 0;
+  });
+  latestHomePrices = pricesObj;
+  syncBuiltInHomeCards(latestHomePrices);
+} catch (e) {
+  syncBuiltInHomeCards({});
+}
 
 const gallery = document.getElementById("gallery");
 const loading = document.getElementById("loading-text");
@@ -2161,41 +1050,23 @@ toggleTopBtn.addEventListener("click", toggleGalleryView);
 toggleBottomBtn.addEventListener("click", toggleGalleryView);
 
 try {
-  const snap = await getDocs(query(collection(db, "media"), orderBy("createdAt", "desc")));
-  const seenGallery = new Set();
-  const seenPdfs = new Set();
-  const galleryItems = [];
-  const pdfItems = [];
-
+  const snap = await getDocs(collection(db, "media"));
+  const seen = new Set();
+  const items = [];
   snap.forEach(d => {
     const it = d.data();
     const url = it.url || it.imageUrl || it.fileUrl || it.secure_url;
-    if (!url) return;
+    if (!url || seen.has(url)) return;
     const isPdf = it.type === "pdf" || it.destination === "Library" || /\.pdf(\?|$)/i.test(url);
-    if (isPdf) {
-      if (seenPdfs.has(url)) return;
-      seenPdfs.add(url);
-      pdfItems.push({
-        id: d.id,
-        title: it.title || it.name || "",
-        url,
-        price: Number(it.price) || 0,
-        tag: it.tag || ""
-      });
-      return;
-    }
-    if (seenGallery.has(url)) return;
-    seenGallery.add(url);
+    if (isPdf) return;
+    seen.add(url);
     const title = it.title || it.name || "Agrovision update";
     const isVideo = it.type === "video" || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
-    galleryItems.push({ url, title, isVideo });
+    items.push({ url, title, isVideo });
   });
-
-  window.setUploadedPdfs(pdfItems);
-  allGalleryItems = galleryItems;
+  allGalleryItems = items;
   renderGalleryItems();
 } catch (e) {
-  window.setUploadedPdfs([]);
   loading.textContent = "Unable to load updates right now.";
 }
 
@@ -2265,7 +1136,10 @@ const INDEX = [
  ["Profit and loss account","Income less expenses","records.html#statements","profit loss income statement"],
  ["Balance sheet","Assets, liabilities and equity","records.html#statements","balance sheet assets liabilities"],
  ["Cash analysis","Where your cash came from and went","records.html#statements","cash analysis flow"],
- ["PDF Library","Uploaded PDF guides and templates","library.html","crop guide pdf library templates"],
+ ["Tomato growing guide (PDF)","Crop guide — 30 KES","library.html#tomato","tomato crop guide pdf 30"],
+ ["Maize and bean guide (PDF)","Crop guide — 20 KES","library.html#maize","maize beans crop guide pdf 20"],
+ ["Dairy cow management guide (PDF)","Livestock guide — 30 KES","library.html#dairy","dairy cow milk guide pdf 30"],
+ ["Printable farm record templates (PDF)","Print and fill by hand — 30 KES","library.html#templates","template printable records pdf 30"],
  ["Soil pH and greenhouse white crust","Fix acidic or alkaline soil, remove crust","agronomy.html","soil ph acidic alkaline white crust greenhouse"],
  ["Tractors, vets and consultants","Hire services near you","community.html#services","tractor vet consultant extension hire"],
  ["Marketplace","Advertise or buy produce and inputs","community.html#marketplace","market sell buy produce inputs"],
@@ -2307,5 +1181,3 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSearc
 </script>
 </body>
 </html>
-index.html
-Displaying index.html.
