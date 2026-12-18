@@ -50,6 +50,7 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
     </div>
     <div class="top-actions">
       <a href="records.html" class="btn btn-o">Farm Records</a>
+      <a href="admin.html" class="btn btn-o">Admin Portal</a>
       <a href="index.html" class="btn btn-o">&larr; Back to Home</a>
     </div>
   </div>
@@ -89,7 +90,7 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -105,7 +106,8 @@ const firebaseConfig = {
 const PAYSTACK_PUBLIC_KEY = "pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
 const VERIFY_ENDPOINT = "https://blue-credit-1c05.agrovisiongroup254.workers.dev/api/verify-payment";
 
-const db = getFirestore(initializeApp(firebaseConfig));
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
 const BUILT_IN_ITEMS = [
   { id: "tomato", tag: "Crop guide", title: "Tomato growing guide", description: "Nursery to harvest, spacing, feeding, pests and diseases.", pdfUrl: "pdfs/tomato-guide.pdf", defaultPriceKes: 30 },
@@ -125,12 +127,19 @@ const CORE_TITLES_LOWER = new Set([
 
 let currentFilter = "all";
 
-function inferCategoryTag(title = "", section = "") {
+function inferCategoryTag(title = "", section = "", tag = "") {
+  if (tag && String(tag).trim()) return String(tag).trim();
   const combined = `${title} ${section}`.toLowerCase();
   if (combined.includes("template") || combined.includes("record") || combined.includes("sheet")) return "Printable template";
   if (combined.includes("dairy") || combined.includes("cow") || combined.includes("livestock") || combined.includes("poultry")) return "Livestock guide";
   if (combined.includes("tomato") || combined.includes("maize") || combined.includes("bean") || combined.includes("crop") || combined.includes("soil")) return "Crop guide";
   return "Library PDF";
+}
+
+function isPdfRecord(data = {}, url = "") {
+  const fields = [data.type, data.destination, data.category, data.kind, data.format, data.mimeType]
+    .filter(Boolean).join(" ").toLowerCase();
+  return fields.includes("pdf") || fields.includes("library") || fields.includes("template") || /\.pdf(\?|$)/i.test(url);
 }
 
 function showStatus(html) {
@@ -208,36 +217,43 @@ async function renderUploadedLibraryPdfs(priceMap) {
   grid.querySelectorAll(".uploaded-pdf-card").forEach(el => el.remove());
 
   try {
-    const snap = await getDocs(collection(db, "media"));
+    const colNames = ["media", "pdfs", "guides"];
+    const snaps = await Promise.all(colNames.map(c => getDocs(collection(db, c)).catch(() => null)));
+
     const seenKeys = new Set(BUILT_IN_ITEMS.map(b => b.title.toLowerCase().trim()));
     const records = [];
 
-    snap.forEach(docSnap => {
-      const data = docSnap.data();
-      const url = data.url || data.imageUrl || data.fileUrl || data.secure_url;
-      const isPdf = data.type === "pdf" || data.destination === "Library" || (url && /\.pdf(\?|$)/i.test(url));
-      if (!isPdf || !url) return;
+    snaps.forEach((snap, idx) => {
+      if (!snap) return;
+      const sourceCol = colNames[idx];
+      snap.forEach(docSnap => {
+        const data = docSnap.data() || {};
+        const url = data.url || data.imageUrl || data.fileUrl || data.pdfUrl || data.secure_url;
+        if (!url) return;
+        if (sourceCol === "media" && !isPdfRecord(data, url)) return;
 
-      const titleText = (data.title || data.name || "Agrovision Manual").trim();
-      const normTitle = titleText.toLowerCase();
-      if (CORE_TITLES_LOWER.has(normTitle)) return;
+        const titleText = (data.title || data.name || "Agrovision Manual").trim();
+        const normTitle = titleText.toLowerCase();
+        if (CORE_TITLES_LOWER.has(normTitle)) return;
 
-      const dedupKey = `${normTitle}::${url}`;
-      if (seenKeys.has(normTitle) || seenKeys.has(dedupKey)) return;
-      seenKeys.add(dedupKey);
+        const dedupKey = `${normTitle}::${url}`;
+        if (seenKeys.has(normTitle) || seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
 
-      const pdfPriceDocId = "pdf_" + normTitle.replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
-      const syncedPrice = priceMap.get(pdfPriceDocId);
-      const priceKes = syncedPrice && syncedPrice.amount !== undefined ? Number(syncedPrice.amount) : Number(data.price || 0);
+        const pdfPriceDocId = "pdf_" + normTitle.replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
+        const syncedPrice = priceMap.get(pdfPriceDocId);
+        const rawPrice = data.price ?? data.amount ?? 0;
+        const priceKes = syncedPrice && syncedPrice.amount !== undefined ? Number(syncedPrice.amount) : Number(rawPrice || 0);
 
-      records.push({
-        id: docSnap.id,
-        title: titleText,
-        url,
-        section: data.section || "",
-        fileName: data.fileName || "",
-        priceKes,
-        createdMillis: getCreatedAtMillis(data)
+        records.push({
+          id: docSnap.id,
+          title: titleText,
+          url,
+          tag: inferCategoryTag(titleText, data.section || data.category || "", data.tag || ""),
+          description: data.description || data.summary || (data.fileName ? `Manual document (${data.fileName})` : "Agrovision library resource uploaded via admin portal."),
+          priceKes,
+          createdMillis: getCreatedAtMillis(data)
+        });
       });
     });
 
@@ -252,7 +268,7 @@ async function renderUploadedLibraryPdfs(priceMap) {
       const topDiv = document.createElement("div");
       const tag = document.createElement("span");
       tag.className = "tag";
-      tag.textContent = inferCategoryTag(rec.title, rec.section);
+      tag.textContent = rec.tag;
 
       const adminBadge = document.createElement("span");
       adminBadge.className = "tag tag-admin";
@@ -262,7 +278,7 @@ async function renderUploadedLibraryPdfs(priceMap) {
       h3.textContent = rec.title;
 
       const p = document.createElement("p");
-      p.textContent = rec.fileName ? `Manual document (${rec.fileName})` : "Agrovision library resource uploaded via admin portal.";
+      p.textContent = rec.description;
 
       topDiv.append(tag, adminBadge, h3, p);
 
