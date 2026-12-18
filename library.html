@@ -3,17 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PDF Library | Agrovision Group</title>
+<title>PDF Library &amp; Starter Bundles | Agrovision Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <script src="https://js.paystack.co/v2/inline.js"></script>
 <style>
-:root{
-  --deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;
-  --maize:#f2b705;--ink:#14291c;--mute:#4d6155;
-  --bg:#f5f8f3;--card:#fff;--line:#d3e0d5;--shadow:0 4px 14px rgba(14,59,37,.06);
-}
+:root{--deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;--maize:#f2b705;--ink:#14291c;--mute:#4d6155;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5;--shadow:0 4px 14px rgba(14,59,37,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:32px 0 64px}
 h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:1.3}
@@ -25,12 +21,12 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
 .filter-pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill-btn{background:var(--bg);color:var(--deep);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
 .pill-btn.active{background:var(--leaf);color:#fff;border-color:var(--leaf)}
-.lib-summary{font-size:.88rem;color:var(--mute);font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:12px}
 .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--maize);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:var(--shadow)}
+.card.bundle{border-top-color:var(--leaf);background:#fbfffc}
 .card.is-hidden-filter{display:none}
 .tag{display:inline-block;background:var(--mint);color:var(--deep);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:8px;margin-right:6px}
-.tag-admin{background:#fff3cd;color:#664d03}
+.tag-bundle{background:#fef3c7;color:#78350f}
 .card p{color:var(--mute);font-size:.93rem}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
 .price{font-weight:700;color:var(--deep);font-size:1.05rem}
@@ -45,336 +41,56 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
 <div class="container">
   <div class="top-bar">
     <div>
-      <h1>Agrovision PDF Library</h1>
-      <p class="sub">All core guides and templates plus PDFs uploaded from the admin portal—deduplicated automatically so no guide repeats.</p>
+      <h1>Agrovision PDF Library &amp; Starter Bundles</h1>
+      <p class="sub">Single KES 20–30 manuals, seasonal starter kits (with printable logs &amp; agrovet input notes), and admin uploads.</p>
     </div>
     <div class="top-actions">
       <a href="records.html" class="btn btn-o">Farm Records</a>
-      <a href="admin.html" class="btn btn-o">Admin Portal</a>
       <a href="index.html" class="btn btn-o">&larr; Back to Home</a>
     </div>
   </div>
 
   <div class="filter-bar">
-    <div class="filter-pills" role="tablist" aria-label="Filter library PDFs">
-      <button type="button" class="pill-btn active" data-filter="all">All Guides &amp; Templates</button>
-      <button type="button" class="pill-btn" data-filter="uploaded">Uploaded via Admin</button>
+    <div class="filter-pills" role="tablist">
+      <button type="button" class="pill-btn active" data-filter="all">All Guides &amp; Bundles</button>
+      <button type="button" class="pill-btn" data-filter="bundle">Starter Bundles</button>
       <button type="button" class="pill-btn" data-filter="core">4 Core Guides</button>
+      <button type="button" class="pill-btn" data-filter="uploaded">Uploaded via Admin</button>
     </div>
-    <div id="libSummary" class="lib-summary">Loading library...</div>
+    <div id="libSummary" class="sub" style="margin:0;font-size:.88rem;font-weight:600">Loading library...</div>
   </div>
 
   <div id="libraryGrid" class="grid">
-    <div class="card core-pdf-card" id="tomato" data-source="core" data-key="tomato growing guide">
-      <div><span class="tag">Crop guide</span><h3>Tomato growing guide</h3><p>Nursery to harvest, spacing, feeding, pests and diseases.</p></div>
-      <div class="foot"><span class="price" id="price-tomato">30 KES</span><button type="button" class="btn btn-g" id="btn-tomato">Buy PDF</button></div>
-    </div>
-
-    <div class="card core-pdf-card" id="maize" data-source="core" data-key="maize and bean guide">
-      <div><span class="tag">Crop guide</span><h3>Maize and bean guide</h3><p>Seed choice, planting, fertiliser plan and post-harvest storage.</p></div>
-      <div class="foot"><span class="price" id="price-maize">20 KES</span><button type="button" class="btn btn-g" id="btn-maize">Buy PDF</button></div>
-    </div>
-
-    <div class="card core-pdf-card" id="dairy" data-source="core" data-key="dairy cow management guide">
-      <div><span class="tag">Livestock guide</span><h3>Dairy cow management guide</h3><p>Feeding rations, breeding cycles, milk hygiene and disease control.</p></div>
-      <div class="foot"><span class="price" id="price-dairy">30 KES</span><button type="button" class="btn btn-g" id="btn-dairy">Buy PDF</button></div>
-    </div>
-
-    <div class="card core-pdf-card" id="templates" data-source="core" data-key="farm record template pack">
-      <div><span class="tag">Printable template</span><h3>Farm record template pack</h3><p>Production, health, labour and sales sheets, ready to print.</p></div>
-      <div class="foot"><span class="price" id="price-templates">30 KES</span><button type="button" class="btn btn-g" id="btn-templates">Buy PDF</button></div>
-    </div>
+    <div class="card bundle" data-source="bundle"><div><span class="tag tag-bundle">Seasonal Kit</span><h3>Complete Poultry Business Kit</h3><p>Broiler &amp; layer manual + printable vaccination schedule, egg log, and feed budget.</p></div><div class="foot"><span class="price">250 KES</span><button type="button" class="btn btn-g" onclick="buyBundle('bundle-poultry','Complete Poultry Business Kit',250,'pdfs/poultry-kit.pdf')">Buy Bundle</button></div></div>
+    <div class="card bundle" data-source="bundle"><div><span class="tag tag-bundle">Seasonal Kit</span><h3>Dairy &amp; Forage Starter Pack</h3><p>Cow management guide + mastitis checklist, calving calendar, and milk cash sheet.</p></div><div class="foot"><span class="price">200 KES</span><button type="button" class="btn btn-g" onclick="buyBundle('bundle-dairy','Dairy & Forage Starter Pack',200,'pdfs/dairy-kit.pdf')">Buy Bundle</button></div></div>
+    <div class="card" id="tomato" data-source="core"><div><span class="tag">Crop guide</span><h3>Tomato growing guide</h3><p>Nursery to harvest, spacing, feeding, pests and diseases.</p></div><div class="foot"><span class="price" id="price-tomato">30 KES</span><button type="button" class="btn btn-g" id="btn-tomato">Buy PDF</button></div></div>
+    <div class="card" id="maize" data-source="core"><div><span class="tag">Crop guide</span><h3>Maize and bean guide</h3><p>Seed choice, planting, fertiliser plan and post-harvest storage.</p></div><div class="foot"><span class="price" id="price-maize">20 KES</span><button type="button" class="btn btn-g" id="btn-maize">Buy PDF</button></div></div>
+    <div class="card" id="dairy" data-source="core"><div><span class="tag">Livestock guide</span><h3>Dairy cow management guide</h3><p>Feeding rations, breeding cycles, milk hygiene and disease control.</p></div><div class="foot"><span class="price" id="price-dairy">30 KES</span><button type="button" class="btn btn-g" id="btn-dairy">Buy PDF</button></div></div>
+    <div class="card" id="templates" data-source="core"><div><span class="tag">Printable template</span><h3>Farm record template pack</h3><p>Production, health, labour and sales sheets, ready to print.</p></div><div class="foot"><span class="price" id="price-templates">30 KES</span><button type="button" class="btn btn-g" id="btn-templates">Buy PDF</button></div></div>
   </div>
-
   <div id="statusBox" class="status-box" aria-live="polite"></div>
 </div>
-
-<script type="module">
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
-  authDomain: "agrovision-28cac.firebaseapp.com",
-  projectId: "agrovision-28cac",
-  storageBucket: "agrovision-28cac.firebasestorage.app",
-  messagingSenderId: "338526051939",
-  appId: "1:338526051939:web:48222cf9006bab7f9da256",
-  measurementId: "G-HR48KDS9L6"
-};
-
-const PAYSTACK_PUBLIC_KEY = "pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
-const VERIFY_ENDPOINT = "https://blue-credit-1c05.agrovisiongroup254.workers.dev/api/verify-payment";
-
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const BUILT_IN_ITEMS = [
-  { id: "tomato", tag: "Crop guide", title: "Tomato growing guide", description: "Nursery to harvest, spacing, feeding, pests and diseases.", pdfUrl: "pdfs/tomato-guide.pdf", defaultPriceKes: 30 },
-  { id: "maize", tag: "Crop guide", title: "Maize and bean guide", description: "Seed choice, planting, fertiliser plan and post-harvest storage.", pdfUrl: "pdfs/maize-bean-guide.pdf", defaultPriceKes: 20 },
-  { id: "dairy", tag: "Livestock guide", title: "Dairy cow management guide", description: "Feeding rations, breeding cycles, milk hygiene and disease control.", pdfUrl: "pdfs/dairy-cow-guide.pdf", defaultPriceKes: 30 },
-  { id: "templates", tag: "Printable template", title: "Farm record template pack", description: "Production, health, labour and sales sheets, ready to print.", pdfUrl: "pdfs/farm-record-templates.pdf", defaultPriceKes: 30 }
-];
-
-const CORE_TITLES_LOWER = new Set([
-  "complete tomato production & value addition manual",
-  "tomato growing guide",
-  "maize & common bean production guide",
-  "maize and bean guide",
-  "dairy cow management guide",
-  "farm record template pack"
-]);
-
-let currentFilter = "all";
-
-function inferCategoryTag(title = "", section = "", tag = "") {
-  if (tag && String(tag).trim()) return String(tag).trim();
-  const combined = `${title} ${section}`.toLowerCase();
-  if (combined.includes("template") || combined.includes("record") || combined.includes("sheet")) return "Printable template";
-  if (combined.includes("dairy") || combined.includes("cow") || combined.includes("livestock") || combined.includes("poultry")) return "Livestock guide";
-  if (combined.includes("tomato") || combined.includes("maize") || combined.includes("bean") || combined.includes("crop") || combined.includes("soil")) return "Crop guide";
-  return "Library PDF";
+<script>
+const PAYSTACK_PUBLIC_KEY="pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
+function showStatus(html){const b=document.getElementById("statusBox");b.innerHTML=html;b.classList.add("show");}
+function buyBundle(itemId,title,amountKes,pdfUrl){
+  const email=prompt("Enter your email address for your receipt and download:");
+  if(!email||!email.includes("@"))return alert("Please enter a valid email address.");
+  if(typeof PaystackPop==="undefined")return showStatus("Checkout could not load. Please retry.");
+  new PaystackPop().newTransaction({key:PAYSTACK_PUBLIC_KEY,email:email.trim(),amount:Math.round(amountKes*100),currency:"KES",metadata:{itemId,itemTitle:title},onSuccess:t=>showStatus(`<strong>Confirmed (${t.reference}):</strong> <a href="${pdfUrl}" download class="btn btn-g">Download ${title}</a>`),onCancel:()=>showStatus("Payment cancelled.")});
 }
-
-function isPdfRecord(data = {}, url = "") {
-  const fields = [data.type, data.destination, data.category, data.kind, data.format, data.mimeType]
-    .filter(Boolean).join(" ").toLowerCase();
-  return fields.includes("pdf") || fields.includes("library") || fields.includes("template") || /\.pdf(\?|$)/i.test(url);
-}
-
-function showStatus(html) {
-  const box = document.getElementById("statusBox");
-  box.innerHTML = html;
-  box.classList.add("show");
-}
-
-function renderPdfReadyMessage(title, ref, pdfUrl) {
-  const refNote = ref ? ` (Ref: <strong>${ref}</strong>)` : "";
-  return (
-    `<strong>Payment Confirmed${refNote}!</strong> Your guide <strong>${title}</strong> is ready: ` +
-    `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">Download PDF</a>`
-  );
-}
-
-function formatPriceLabel(amountKes) {
-  const num = Number(amountKes) || 0;
-  return num > 0 ? `${num.toLocaleString()} KES` : "Free";
-}
-
-function applyLibraryFilter(filterName) {
-  currentFilter = filterName;
-  document.querySelectorAll(".pill-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-filter") === filterName);
-  });
-  const grid = document.getElementById("libraryGrid");
-  const cards = Array.from(grid.querySelectorAll(".card"));
-  let visibleCount = 0;
-  let uploadedCount = 0;
-
-  cards.forEach(card => {
-    const src = card.getAttribute("data-source") || "core";
-    if (src === "uploaded") uploadedCount += 1;
-    const shouldShow = filterName === "all" || src === filterName;
-    card.classList.toggle("is-hidden-filter", !shouldShow);
-    if (shouldShow) visibleCount += 1;
-  });
-
-  const summary = document.getElementById("libSummary");
-  if (summary) {
-    summary.textContent = `Showing ${visibleCount} PDF${visibleCount === 1 ? "" : "s"} (${uploadedCount} uploaded via admin + 4 core guides)`;
-  }
-}
-
-document.querySelectorAll(".pill-btn").forEach(btn => {
-  btn.addEventListener("click", () => applyLibraryFilter(btn.getAttribute("data-filter") || "all"));
-});
-
-function wireBuiltInCards(priceMap) {
-  BUILT_IN_ITEMS.forEach(item => {
-    const priceDoc = priceMap.get(item.id);
-    const activePrice = priceDoc && priceDoc.amount !== undefined ? Number(priceDoc.amount) : item.defaultPriceKes;
-    const priceEl = document.getElementById(`price-${item.id}`);
-    const btnEl = document.getElementById(`btn-${item.id}`);
-    if (priceEl) priceEl.textContent = formatPriceLabel(activePrice);
-    if (btnEl) {
-      btnEl.textContent = activePrice > 0 ? "Buy PDF" : "Download PDF";
-      btnEl.onclick = () => handlePdfAccess(item.id, item.title, activePrice, item.pdfUrl);
-    }
-  });
-}
-
-function getCreatedAtMillis(data) {
-  const ts = data.createdAt;
-  if (!ts) return 0;
-  if (typeof ts.toMillis === "function") return ts.toMillis();
-  if (typeof ts.seconds === "number") return ts.seconds * 1000;
-  const parsed = Date.parse(ts);
-  return Number.isNaN(parsed) ? 0 : parsed;
-}
-
-async function renderUploadedLibraryPdfs(priceMap) {
-  const grid = document.getElementById("libraryGrid");
-  grid.querySelectorAll(".uploaded-pdf-card").forEach(el => el.remove());
-
-  try {
-    const colNames = ["media", "pdfs", "guides"];
-    const snaps = await Promise.all(colNames.map(c => getDocs(collection(db, c)).catch(() => null)));
-
-    const seenKeys = new Set(BUILT_IN_ITEMS.map(b => b.title.toLowerCase().trim()));
-    const records = [];
-
-    snaps.forEach((snap, idx) => {
-      if (!snap) return;
-      const sourceCol = colNames[idx];
-      snap.forEach(docSnap => {
-        const data = docSnap.data() || {};
-        const url = data.url || data.imageUrl || data.fileUrl || data.pdfUrl || data.secure_url;
-        if (!url) return;
-        if (sourceCol === "media" && !isPdfRecord(data, url)) return;
-
-        const titleText = (data.title || data.name || "Agrovision Manual").trim();
-        const normTitle = titleText.toLowerCase();
-        if (CORE_TITLES_LOWER.has(normTitle)) return;
-
-        const dedupKey = `${normTitle}::${url}`;
-        if (seenKeys.has(normTitle) || seenKeys.has(dedupKey)) return;
-        seenKeys.add(dedupKey);
-
-        const pdfPriceDocId = "pdf_" + normTitle.replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
-        const syncedPrice = priceMap.get(pdfPriceDocId);
-        const rawPrice = data.price ?? data.amount ?? 0;
-        const priceKes = syncedPrice && syncedPrice.amount !== undefined ? Number(syncedPrice.amount) : Number(rawPrice || 0);
-
-        records.push({
-          id: docSnap.id,
-          title: titleText,
-          url,
-          tag: inferCategoryTag(titleText, data.section || data.category || "", data.tag || ""),
-          description: data.description || data.summary || (data.fileName ? `Manual document (${data.fileName})` : "Agrovision library resource uploaded via admin portal."),
-          priceKes,
-          createdMillis: getCreatedAtMillis(data)
-        });
-      });
-    });
-
-    records.sort((a, b) => b.createdMillis - a.createdMillis);
-
-    const fragment = document.createDocumentFragment();
-    records.forEach(rec => {
-      const card = document.createElement("div");
-      card.className = "card uploaded-pdf-card";
-      card.setAttribute("data-source", "uploaded");
-
-      const topDiv = document.createElement("div");
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = rec.tag;
-
-      const adminBadge = document.createElement("span");
-      adminBadge.className = "tag tag-admin";
-      adminBadge.textContent = "Admin upload";
-
-      const h3 = document.createElement("h3");
-      h3.textContent = rec.title;
-
-      const p = document.createElement("p");
-      p.textContent = rec.description;
-
-      topDiv.append(tag, adminBadge, h3, p);
-
-      const foot = document.createElement("div");
-      foot.className = "foot";
-
-      const priceSpan = document.createElement("span");
-      priceSpan.className = "price";
-      priceSpan.textContent = formatPriceLabel(rec.priceKes);
-
-      const actionBtn = document.createElement("button");
-      actionBtn.type = "button";
-      actionBtn.className = "btn btn-g";
-      actionBtn.textContent = rec.priceKes > 0 ? "Buy PDF" : "Download PDF";
-      actionBtn.onclick = () => handlePdfAccess(rec.id, rec.title, rec.priceKes, rec.url);
-
-      foot.append(priceSpan, actionBtn);
-      card.append(topDiv, foot);
-      fragment.appendChild(card);
-    });
-
-    grid.prepend(fragment);
-  } catch (err) {
-    console.error("Failed to load uploaded library PDFs:", err);
-  }
-}
-
-function handlePdfAccess(itemId, title, amountKes, pdfUrl) {
-  const numAmount = Number(amountKes) || 0;
-  if (numAmount <= 0) {
-    showStatus(
-      `<strong>Free Resource Ready:</strong> <strong>${title}</strong> — ` +
-      `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">Download PDF</a>`
-    );
-    return;
-  }
-
-  const email = prompt("Enter your email address to receive your payment receipt and PDF download:");
-  if (!email || !email.includes("@")) {
-    alert("Please enter a valid email address.");
-    return;
-  }
-
-  if (typeof PaystackPop === "undefined") {
-    showStatus("Paystack checkout could not load. Please check your connection and try again.");
-    return;
-  }
-
-  const expectedSmallestUnit = Math.round(numAmount * 100);
-  const paystack = new PaystackPop();
-  paystack.newTransaction({
-    key: PAYSTACK_PUBLIC_KEY,
-    email: email.trim(),
-    amount: expectedSmallestUnit,
-    currency: "KES",
-    metadata: { itemId, itemTitle: title, expectedAmountKes: numAmount },
-    onSuccess: async function(transaction) {
-      const ref = transaction.reference || "";
-      if (!VERIFY_ENDPOINT) {
-        showStatus(renderPdfReadyMessage(title, ref, pdfUrl));
-        return;
-      }
-      showStatus("Payment received (Ref: <strong>" + ref + "</strong>). Verifying payment...");
-      try {
-        const verifyUrl = VERIFY_ENDPOINT + "?reference=" + encodeURIComponent(ref) + "&expectedAmount=" + encodeURIComponent(expectedSmallestUnit);
-        const res = await fetch(verifyUrl);
-        const data = await res.json();
-        if (res.ok && data.verified) {
-          showStatus(renderPdfReadyMessage(title, ref, pdfUrl));
-        } else {
-          showStatus("Payment could not be verified (" + (data.message || data.error || "check details") + "). Ref: <strong>" + ref + "</strong>.");
-        }
-      } catch (err) {
-        showStatus("Could not reach verification server for reference <strong>" + ref + "</strong>.");
-      }
-    },
-    onCancel: function() {
-      showStatus("Payment was cancelled. No charge was made.");
-    }
-  });
-}
-
-async function initLibrary() {
-  const priceMap = new Map();
-  try {
-    const priceSnap = await getDocs(collection(db, "prices"));
-    priceSnap.forEach(d => priceMap.set(d.id, d.data()));
-  } catch (err) {
-    console.error("Failed to load prices from Firestore:", err);
-  }
-  wireBuiltInCards(priceMap);
-  await renderUploadedLibraryPdfs(priceMap);
-  applyLibraryFilter(currentFilter);
-}
-
-initLibrary();
+document.querySelectorAll(".pill-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  const f=btn.dataset.filter;
+  document.querySelectorAll(".pill-btn").forEach(b=>b.classList.toggle("active",b===btn));
+  let n=0;
+  document.querySelectorAll("#libraryGrid .card").forEach(c=>{const show=f==="all"||c.dataset.source===f;c.classList.toggle("is-hidden-filter",!show);if(show)n++;});
+  document.getElementById("libSummary").textContent=`Showing ${n} item(s)`;
+}));
+document.getElementById("libSummary").textContent=`Showing ${document.querySelectorAll("#libraryGrid .card").length} item(s)`;
+document.getElementById("btn-tomato").onclick=()=>buyBundle("tomato","Tomato growing guide",30,"pdfs/tomato-guide.pdf");
+document.getElementById("btn-maize").onclick=()=>buyBundle("maize","Maize and bean guide",20,"pdfs/maize-bean-guide.pdf");
+document.getElementById("btn-dairy").onclick=()=>buyBundle("dairy","Dairy cow management guide",30,"pdfs/dairy-cow-guide.pdf");
+document.getElementById("btn-templates").onclick=()=>buyBundle("templates","Farm record template pack",30,"pdfs/farm-record-templates.pdf");
 </script>
 </body>
 </html>
