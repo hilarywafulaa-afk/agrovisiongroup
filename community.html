@@ -3,597 +3,104 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Agrovision Group community: hire tractors, book verified vets and consultants, buy and sell produce, share farmer experiences, and generate your Member ID." />
 <title>Community, Services &amp; Marketplace | Agrovision Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{
-  --deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;
-  --maize:#f2b705;--maize-d:#d9a300;--help:#c4311c;--help-d:#9f2512;
-  --ink:#14291c;--mute:#4d6155;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5;
-  --shadow:0 4px 14px rgba(14,59,37,.06);
-  --shadow-hover:0 10px 24px rgba(14,59,37,.12);
-}
+:root{--deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;--maize:#f2b705;--help:#c4311c;--ink:#14291c;--mute:#4d6155;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5;--shadow:0 4px 14px rgba(14,59,37,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:84px}
-h1,h2,h3,.brand b{font-family:'Merriweather',Georgia,serif;line-height:1.3}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
+h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep)}
 .container{width:92%;max-width:1150px;margin:0 auto}
 .flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-
 header{background:#fff;border-bottom:1px solid var(--line);padding:12px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:52px;height:52px;object-fit:contain}
-.brand b{font-size:1.25rem;color:var(--deep);display:block;letter-spacing:.3px}
-.slogan{color:var(--leaf);font-style:italic;font-size:.85rem;font-weight:500}
-.header-links{display:flex;gap:10px;flex-wrap:wrap}
-
-nav{background:var(--leaf);position:sticky;top:0;z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-nav ul{list-style:none;display:flex;overflow-x:auto;scrollbar-width:none}
-nav ul::-webkit-scrollbar{display:none}
-nav li{flex:none}
-nav a{display:block;color:#fff;text-decoration:none;padding:12px 15px;font-weight:500;font-size:.95rem;white-space:nowrap}
-nav a:hover{background:var(--leaf2)}
-nav .help{background:var(--help);font-weight:700}
-nav .help:hover{background:var(--help-d)}
-
-.hero{background:linear-gradient(135deg,#0e3b25 0%,#17622f 100%);color:#fff;padding:42px 0 38px}
-.hero h1{font-size:1.95rem;margin-bottom:10px}
-.hero p{max-width:700px;opacity:.92;font-size:1rem}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.93rem}
-.btn-a{background:var(--maize);color:#1a1400}.btn-a:hover{background:var(--maize-d)}
-.btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
-.btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
-
-section{padding:46px 0 8px}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.sec-h{color:var(--deep);font-size:1.55rem;margin-bottom:4px}
-.sec-p{color:var(--mute);max-width:720px;font-size:.97rem}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:20px}
-.split{display:grid;grid-template-columns:1.05fr 1.25fr;gap:22px;align-items:start}
-
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:var(--shadow)}
-.card.gold{border-top-color:var(--maize);background:#fffdf5}
-.card h3{color:var(--deep);font-size:1.12rem;margin-bottom:4px}
-.card p,.card li{color:var(--mute);font-size:.93rem}
-.card ul{margin:8px 0 0 18px}
-.tag{display:inline-block;background:var(--mint);color:var(--deep);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:8px}
-.tag.gold{background:#fef3c7;color:#78350f}
-
-.svc-visual{width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-bottom:10px;display:block;background:var(--mint)}
-
-form.box{background:#fff;border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:22px;display:grid;gap:12px;box-shadow:var(--shadow)}
-form.box.gold{border-top-color:var(--maize)}
-form.box h3{color:var(--deep);font-size:1.12rem}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label.fld{display:grid;gap:4px;font-size:.86rem;font-weight:600;color:var(--deep)}
-input,select,textarea{padding:10px 12px;border:2px solid var(--line);border-radius:8px;font:inherit;font-size:.93rem;background:#f8fbf7;color:var(--ink);width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--leaf);background:#fff;outline:none}
-
-.list{display:grid;gap:14px}
-.item-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);display:grid;gap:6px}
-.item-card.gold{border-left-color:var(--maize)}
-.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.item-title{font-weight:700;color:var(--deep);font-size:1.02rem}
-.item-meta{font-size:.84rem;color:var(--mute)}
-.item-body{font-size:.93rem;color:var(--ink)}
-.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-
-.id-preview{background:linear-gradient(135deg,#0e3b25,#17622f);color:#fff;border-radius:14px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;border:2px solid var(--maize)}
-.id-preview small{color:var(--maize);font-weight:700;letter-spacing:.6px;text-transform:uppercase;display:block;margin-bottom:4px}
-.id-preview h4{font-family:'Merriweather',serif;font-size:1.25rem;margin-bottom:6px}
-.id-preview p{font-size:.88rem;opacity:.92;margin-bottom:2px}
-.qr-box{background:#fff;padding:8px;border-radius:10px;display:flex;align-items:center;justify-content:center;min-width:96px;min-height:96px}
-
-.badge-pending{background:#fef3c7;color:#92400e;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:99px}
-.badge-verified{background:var(--mint);color:var(--deep);font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:99px}
-
-footer{background:var(--deep);color:#fff;text-align:center;padding:34px 0;margin-top:56px;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.9rem}
+.btn-g{background:var(--leaf);color:#fff}.btn-a{background:var(--maize);color:#1a1400}.btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}
+.hero{background:linear-gradient(135deg,#0e3b25,#17622f);color:#fff;padding:36px 0}
+section{padding:38px 0 6px}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;background:#fff;padding:12px;border:1px solid var(--line);border-radius:10px}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
+form.box,.item-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.item-card.featured{border-left:5px solid var(--maize);background:#fffdf5}
+.escrow-note{background:#fef3c7;border-left:4px solid #d97706;color:#78350f;padding:12px 14px;border-radius:8px;font-size:.9rem;margin-bottom:16px}
+input,select,textarea{width:100%;padding:9px 11px;border:2px solid var(--line);border-radius:8px;font:inherit;margin-top:4px}
+.list{display:grid;gap:12px}
+footer{background:var(--deep);color:#fff;text-align:center;padding:28px 0;margin-top:48px}
 footer a{color:var(--maize);text-decoration:none;margin:0 8px}
-
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(196,49,28,.4)}
-
-@media(max-width:820px){
-  .split,.row2,.id-preview{grid-template-columns:1fr}
-  .hero h1{font-size:1.6rem}
-}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <header><div class="container flex">
-  <a class="brand" href="index.html">
-    <img src="logo.png" alt="Agrovision logo" onerror="this.style.display='none'" />
-    <span><b>AGROVISION GROUP</b><span class="slogan">Knowledge That Grows</span></span>
-  </a>
-  <div class="header-links">
-    <a class="btn btn-o" href="index.html">&larr; Back to Home</a>
-    <a class="btn btn-g" href="records.html">Farm Records</a>
-  </div>
+  <a href="index.html" style="text-decoration:none;color:var(--deep);font-weight:700">AGROVISION GROUP</a>
+  <div style="display:flex;gap:8px"><a class="btn btn-o" href="index.html">Home</a><a class="btn btn-g" href="records.html">Farm Records</a></div>
 </div></header>
-
-<nav aria-label="Community navigation"><div class="container"><ul>
-  <li><a href="index.html">Home</a></li>
-  <li><a href="#services">Services &amp; Tractors</a></li>
-  <li><a href="#marketplace">Marketplace</a></li>
-  <li><a href="#experiences">Farmer Experiences</a></li>
-  <li><a href="#member-id">Member ID</a></li>
-  <li><a href="#consultants">Consultants &amp; Specialists</a></li>
-  <li><a href="https://wa.me/254733248390" target="_blank" rel="noopener" class="help">WhatsApp Help</a></li>
-</ul></div></nav>
-
 <div class="hero"><div class="container">
-  <h1>Services, Marketplace &amp; Farmer Network</h1>
-  <p>Hire tractors and implements, book verified vets and agronomists, advertise farm produce, share field experiences, and generate your Agrovision Member ID.</p>
+  <h1 style="color:#fff">Services, Marketplace &amp; Verified Ratings</h1>
+  <p style="opacity:.92">Filter by County, review star ratings, and follow transparent booking &amp; escrow terms.</p>
 </div></div>
-
 <main class="container">
-
-<section id="services">
-  <div class="sec-head">
-    <div>
-      <h2 class="sec-h">Tractors, Vets &amp; Agricultural Services</h2>
-      <p class="sec-p">Request machinery hire or book qualified veterinary and extension officers near your farm.</p>
+  <section id="services">
+    <h2>Tractors, Vets &amp; Consultants</h2>
+    <div class="escrow-note"><strong>Escrow &amp; Refund Policy:</strong> Specialist bookings follow the 70/30 split; verified cancellations made 24+ hours before dispatch qualify for full rescheduling or refund via WhatsApp support.</div>
+    <div class="filter-row">
+      <label style="flex:1;min-width:200px">Filter by County
+        <select id="countyFilter" onchange="renderAll()">
+          <option value="ALL">All Counties</option>
+          <option value="Trans Nzoia">Trans Nzoia</option>
+          <option value="Nakuru">Nakuru</option>
+          <option value="Bungoma">Bungoma</option>
+          <option value="Uasin Gishu">Uasin Gishu</option>
+        </select>
+      </label>
     </div>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <div>
-        <img class="svc-visual" src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80" alt="Tractor ploughing an agricultural field" loading="lazy" />
-        <span class="tag">Machinery Hire</span>
-        <h3>Tractors &amp; Farm Implements</h3>
-        <p>Ploughing, harrowing, ripping, planting, boom spraying, and harvesting equipment booked per acre or per day.</p>
-        <ul>
-          <li>Disc &amp; chisel ploughing</li>
-          <li>Planters, sprayers &amp; shellers</li>
-          <li>Transport &amp; silage chopping</li>
-        </ul>
-      </div>
-      <a class="btn btn-g" href="https://wa.me/254733248390?text=Hello%20Agrovision%2C%20I%20would%20like%20to%20hire%20a%20tractor%20or%20farm%20implement." target="_blank" rel="noopener">Book Tractor on WhatsApp</a>
-    </div>
+    <div class="list" id="specList"></div>
+  </section>
 
-    <div class="card">
-      <div>
-        <span class="tag">Animal Health</span>
-        <h3>Veterinary &amp; AI Services</h3>
-        <p>Licensed veterinary surgeons and Artificial Insemination (AI) technicians for cattle, goats, sheep, pigs, and poultry.</p>
-        <ul>
-          <li>Emergency treatment &amp; surgery</li>
-          <li>Routine vaccination &amp; deworming</li>
-          <li>Dairy breeding &amp; pregnancy diagnosis</li>
-        </ul>
-      </div>
-      <a class="btn btn-g" href="#consultants">Find or Book a Vet</a>
-    </div>
-
-    <div class="card gold">
-      <div>
-        <span class="tag gold">Crop &amp; Soil Advisory</span>
-        <h3>Agronomists &amp; Extension Officers</h3>
-        <p>Field visits, soil sampling guidance, greenhouse troubleshooting, pest scouting, and farm business planning.</p>
-        <ul>
-          <li>Soil pH &amp; fertilizer calibration</li>
-          <li>Greenhouse &amp; drip irrigation setup</li>
-          <li>Online video or phone consultations</li>
-        </ul>
-      </div>
-      <a class="btn btn-a" href="#consultants">Book an Agronomist</a>
-    </div>
-  </div>
-</section>
-
-<section id="marketplace">
-  <div class="sec-head">
-    <div>
-      <h2 class="sec-h">Agrovision Marketplace</h2>
-      <p class="sec-p">Advertise produce or farm inputs with quantity, price, location, and direct phone/WhatsApp contact.</p>
-    </div>
-  </div>
-  <div class="split">
-    <form class="box" id="marketForm">
-      <h3>Post Produce or Input Listing</h3>
-      <div class="row2">
-        <label class="fld">Category
-          <select id="mkCat" required>
-            <option value="Produce for Sale">Produce for Sale</option>
-            <option value="Inputs & Seeds">Inputs &amp; Seeds</option>
-            <option value="Livestock & Poultry">Livestock &amp; Poultry</option>
-            <option value="Wanted / Buyer Request">Wanted / Buyer Request</option>
-          </select>
-        </label>
-        <label class="fld">Item &amp; Quantity
-          <input id="mkItem" placeholder="e.g. 50 bags Dry Maize (90kg)" required />
-        </label>
-      </div>
-      <div class="row2">
-        <label class="fld">Price (KES or USD)
-          <input id="mkPrice" placeholder="e.g. 4,200 KES / bag" required />
-        </label>
-        <label class="fld">Location / County
-          <input id="mkLoc" placeholder="e.g. Kitale, Trans Nzoia" required />
-        </label>
-      </div>
-      <div class="row2">
-        <label class="fld">Seller / Buyer Name
-          <input id="mkSeller" placeholder="Your name or farm name" required />
-        </label>
-        <label class="fld">Phone / WhatsApp
-          <input id="mkPhone" placeholder="e.g. +2547..." required />
-        </label>
-      </div>
-      <button type="submit" class="btn btn-g">Publish Listing</button>
-    </form>
-
-    <div>
+  <section id="marketplace">
+    <h2>Marketplace (Featured Boost Available)</h2>
+    <div class="split">
+      <form class="box" id="marketForm" style="display:grid;gap:10px">
+        <h3>Post Listing</h3>
+        <label>Item &amp; Quantity<input id="mkItem" required placeholder="e.g. 40 crates Grade-1 Tomatoes"></label>
+        <label>County<select id="mkCounty"><option>Trans Nzoia</option><option>Nakuru</option><option>Bungoma</option><option>Uasin Gishu</option></select></label>
+        <label>Price<input id="mkPrice" required placeholder="e.g. 2,800 KES / crate"></label>
+        <label>Seller Phone<input id="mkPhone" required placeholder="+2547..."></label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mkBoost" style="width:auto;margin:0"> Feature at Top (KES 50 M-Pesa boost)</label>
+        <button class="btn btn-g" type="submit">Publish Listing</button>
+      </form>
       <div class="list" id="marketList"></div>
     </div>
-  </div>
-</section>
-
-<section id="experiences">
-  <div class="sec-head">
-    <div>
-      <h2 class="sec-h">Farmer Experiences &amp; Field Stories</h2>
-      <p class="sec-p">Real harvest wins, soil improvements, and lessons shared by farmers across the network.</p>
-    </div>
-  </div>
-  <div class="split">
-    <form class="box" id="expForm">
-      <h3>Share Your Farm Experience</h3>
-      <div class="row2">
-        <label class="fld">Your Name
-          <input id="exName" placeholder="e.g. Mary Wanjiku" required />
-        </label>
-        <label class="fld">Location &amp; Enterprise
-          <input id="exFarm" placeholder="e.g. Nakuru — Dairy & Tomatoes" required />
-        </label>
-      </div>
-      <label class="fld">Story Title
-        <input id="exTitle" placeholder="e.g. How record keeping cut our feed waste by 20%" required />
-      </label>
-      <label class="fld">Your Story / Lesson Learned
-        <textarea id="exStory" rows="4" placeholder="Write what worked on your farm and advice for fellow farmers..." required></textarea>
-      </label>
-      <button type="submit" class="btn btn-g">Post Experience</button>
-    </form>
-
-    <div>
-      <div class="list" id="expList"></div>
-    </div>
-  </div>
-</section>
-
-<section id="member-id">
-  <div class="sec-head">
-    <div>
-      <h2 class="sec-h">Free Farmer Member ID Card</h2>
-      <p class="sec-p">Register free to generate your Agrovision Member ID with unique serial number and scannable QR code.</p>
-    </div>
-  </div>
-  <div class="split">
-    <form class="box" id="memberForm">
-      <h3>Register for Free Member ID</h3>
-      <div class="row2">
-        <label class="fld">Full Name
-          <input id="mName" placeholder="Enter your full name" required />
-        </label>
-        <label class="fld">County / Region &amp; Country
-          <input id="mLoc" placeholder="e.g. Bungoma, Kenya" required />
-        </label>
-      </div>
-      <div class="row2">
-        <label class="fld">Main Farm Enterprise
-          <select id="mFocus">
-            <option value="Crops & Horticulture">Crops &amp; Horticulture</option>
-            <option value="Dairy & Livestock">Dairy &amp; Livestock</option>
-            <option value="Poultry & Eggs">Poultry &amp; Eggs</option>
-            <option value="Mixed Farming">Mixed Farming</option>
-            <option value="Agribusiness / Input Supply">Agribusiness / Input Supply</option>
-          </select>
-        </label>
-        <label class="fld">Phone Number
-          <input id="mPhone" placeholder="e.g. +2547..." required />
-        </label>
-      </div>
-      <button type="submit" class="btn btn-g">Generate My Member ID</button>
-    </form>
-
-    <div>
-      <div class="id-preview" id="idCardPreview">
-        <div>
-          <small>Agrovision Group • Official Member ID</small>
-          <h4 id="cardHolderName">Sample Farmer Member</h4>
-          <p id="cardSerial">Serial: AVG-2026-0001</p>
-          <p id="cardFocus">Enterprise: Mixed Farming</p>
-          <p id="cardLocation">Location: Kitale, Kenya</p>
-        </div>
-        <div class="qr-box" id="memberQr"></div>
-      </div>
-      <p class="sec-p" style="margin-top:10px;font-size:.86rem">Tip: Take a screenshot or print this page to keep your Member ID handy during trainings and group marketing.</p>
-    </div>
-  </div>
-</section>
-
-<section id="consultants">
-  <div class="sec-head">
-    <div>
-      <h2 class="sec-h">Verified Consultants &amp; Specialists</h2>
-      <p class="sec-p">Apply as a veterinarian, agronomist, or agricultural engineer, or contact listed specialists directly.</p>
-    </div>
-  </div>
-  <div class="split">
-    <form class="box gold" id="specForm">
-      <h3>Apply as a Consultant / Specialist</h3>
-      <div class="row2">
-        <label class="fld">Full Name &amp; Title
-          <input id="sName" placeholder="e.g. Dr. Peter Kamau" required />
-        </label>
-        <label class="fld">Specialty / Role
-          <input id="sRole" placeholder="e.g. Veterinary Surgeon / Agronomist" required />
-        </label>
-      </div>
-      <div class="row2">
-        <label class="fld">Phone / WhatsApp
-          <input id="sPhone" placeholder="+2547..." required />
-        </label>
-        <label class="fld">Email Address
-          <input id="sEmail" type="email" placeholder="you@example.com" required />
-        </label>
-      </div>
-      <div class="row2">
-        <label class="fld">Consultation Rate (KES)
-          <input id="sRate" placeholder="e.g. 1,500 KES / visit" required />
-        </label>
-        <label class="fld">Consultation Mode
-          <select id="sChannel">
-            <option value="Farm Visit & Online">Farm Visit &amp; Online</option>
-            <option value="Farm Visit Only">Farm Visit Only</option>
-            <option value="Phone / WhatsApp / Video">Phone / WhatsApp / Video</option>
-          </select>
-        </label>
-      </div>
-      <label class="fld">Qualification / License Reference
-        <input id="sDocName" placeholder="e.g. KVB Reg No. or BSc Agronomy" required />
-      </label>
-      <button type="submit" class="btn btn-a">Submit Application</button>
-    </form>
-
-    <div>
-      <div class="list" id="specList"></div>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
-
-<a class="fab" href="https://wa.me/254733248390" target="_blank" rel="noopener">WhatsApp Help</a>
-
-<footer><div class="container">
-  <p><a href="index.html">Home</a> | <a href="records.html">Farm Records</a> | <a href="library.html">PDF Library</a> | <a href="agronomy.html">Crops &amp; Soil</a></p>
-  <p style="margin-top:8px">&copy; 2026 Agrovision Group, Knowledge That Grows | P.O. Box Naitiri 74, 50211</p>
-</div></footer>
-
+<footer><div class="container"><p>&copy; 2026 Agrovision Group</p><p style="margin-top:6px"><a href="index.html">Home</a> | <a href="records.html">Farm Records</a></p></div></footer>
 <script>
-const DEFAULT_MARKET = [
-  { cat: "Produce for Sale", item: "Fresh Grade-1 Tomatoes (40 crates)", price: "2,800 KES / crate", loc: "Kitale, Trans Nzoia", seller: "Naitiri Growers Coop", phone: "+254733248390" },
-  { cat: "Inputs & Seeds", item: "Certified Hybrid Maize Seed & Lime", price: "Retail & Wholesale", loc: "Eldoret / Kitale", seller: "Agrovision Inputs Desk", phone: "+254733248390" }
+let specs=[
+  {name:"Dr. Peter Kamau",role:"Vet & AI Specialist",county:"Trans Nzoia",rating:"4.9 ★ (34 reviews)",rate:"1,500 KES"},
+  {name:"Rift Tractor Hire",role:"Disc Ploughing & Ripping",county:"Nakuru",rating:"4.8 ★ (51 reviews)",rate:"3,500 KES / acre"},
+  {name:"Naitiri Soil Lab Desk",role:"Soil pH & Sampling",county:"Bungoma",rating:"4.7 ★ (19 reviews)",rate:"1,200 KES"}
 ];
-
-const DEFAULT_EXP = [
-  { name: "Samuel Kiprop", farm: "Trans Nzoia — Maize & Dairy", title: "Testing soil pH saved our fertilizer budget", story: "Applying agricultural lime 3 weeks before planting raised our soil pH from 5.1 to 6.2 and boosted maize yield by 8 bags per acre." }
+let market=[
+  {item:"50 bags Dry Maize (90kg)",county:"Trans Nzoia",price:"4,100 KES / bag",phone:"+254733248390",rating:"4.9 ★",featured:true},
+  {item:"Fresh Kale (Sukuma)",county:"Nakuru",price:"900 KES / sack",phone:"+254733248390",rating:"4.6 ★",featured:false}
 ];
-
-const DEFAULT_SPECS = [
-  { name: "Agrovision Extension & Vet Desk", role: "Agronomy & Livestock Advisory", phone: "+254733248390", rate: "1,000 KES / session", channel: "Farm Visit & Online", status: "Verified" }
-];
-
-function getList(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) { return fallback; }
+function renderAll(){
+  const c=document.getElementById("countyFilter").value;
+  const sList=specs.filter(x=>c==="ALL"||x.county===c);
+  document.getElementById("specList").innerHTML=sList.map(s=>`<div class="item-card"><div class="flex"><div><strong>${s.name}</strong> — ${s.role} (${s.county})<br><small style="color:var(--mute)">${s.rating}</small></div><strong>${s.rate}</strong></div></div>`).join("")||'<div class="item-card">No providers in this county yet.</div>';
+  const mList=market.filter(x=>c==="ALL"||x.county===c).sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
+  document.getElementById("marketList").innerHTML=mList.map(m=>`<div class="item-card ${m.featured?'featured':''}"><div class="flex"><div>${m.featured?'<span style="background:#fef3c7;color:#78350f;padding:2px 8px;border-radius:99px;font-size:.75rem;font-weight:700">FEATURED</span> ':''}<strong>${m.item}</strong> (${m.county})<br><small style="color:var(--mute)">${m.rating} • ${m.phone}</small></div><strong>${m.price}</strong></div></div>`).join("");
 }
-function saveList(key, list) {
-  try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
-}
-
-function renderMarket() {
-  const list = getList("agro_market", DEFAULT_MARKET);
-  const box = document.getElementById("marketList");
-  box.innerHTML = "";
-  list.forEach(m => {
-    const div = document.createElement("div");
-    div.className = "item-card";
-    div.innerHTML = `
-      <div class="item-top">
-        <div><span class="tag">${m.cat}</span><div class="item-title">${m.item}</div></div>
-        <strong style="color:var(--deep)">${m.price}</strong>
-      </div>
-      <div class="item-meta">Location: ${m.loc} • Contact: ${m.seller} (${m.phone})</div>
-      <div class="item-actions">
-        <a class="btn btn-g" style="padding:7px 13px;font-size:.84rem" href="https://wa.me/${m.phone.replace(/[^0-9]/g,'')}" target="_blank" rel="noopener">Contact on WhatsApp</a>
-      </div>`;
-    box.appendChild(div);
-  });
-}
-
-function renderExperiences() {
-  const list = getList("agro_experiences", DEFAULT_EXP);
-  const box = document.getElementById("expList");
-  box.innerHTML = "";
-  list.forEach(ex => {
-    const div = document.createElement("div");
-    div.className = "item-card";
-    div.innerHTML = `
-      <div class="item-title">${ex.title}</div>
-      <div class="item-meta">Shared by ${ex.name} (${ex.farm})</div>
-      <p class="item-body">${ex.story}</p>`;
-    box.appendChild(div);
-  });
-}
-
-function renderSpecialists() {
-  const list = getList("agro_specialists", DEFAULT_SPECS);
-  const box = document.getElementById("specList");
-  box.innerHTML = "";
-  list.forEach(sp => {
-    const isVerified = sp.status === "Verified";
-    const div = document.createElement("div");
-    div.className = "item-card gold";
-    div.innerHTML = `
-      <div class="item-top">
-        <div>
-          <div class="item-title">${sp.name} <span class="${isVerified ? 'badge-verified' : 'badge-pending'}">${sp.status || 'Pending'}</span></div>
-          <div class="item-meta">${sp.role} • ${sp.channel}</div>
-        </div>
-        <strong style="color:var(--deep)">${sp.rate}</strong>
-      </div>
-      <div class="item-actions">
-        <a class="btn btn-a" style="padding:7px 13px;font-size:.84rem" href="https://wa.me/${(sp.phone || '').replace(/[^0-9]/g,'')}" target="_blank" rel="noopener">Book Specialist</a>
-      </div>`;
-    box.appendChild(div);
-  });
-}
-
-function renderQr(text) {
-  const qrEl = document.getElementById("memberQr");
-  qrEl.innerHTML = "";
-  if (typeof QRCode !== "undefined") {
-    new QRCode(qrEl, { text, width: 84, height: 84, colorDark: "#0e3b25", colorLight: "#ffffff" });
-  }
-}
-
-document.getElementById("marketForm").addEventListener("submit", function(e) {
+document.getElementById("marketForm").onsubmit=e=>{
   e.preventDefault();
-  const entry = {
-    cat: document.getElementById("mkCat").value,
-    item: document.getElementById("mkItem").value.trim(),
-    price: document.getElementById("mkPrice").value.trim(),
-    loc: document.getElementById("mkLoc").value.trim(),
-    seller: document.getElementById("mkSeller").value.trim(),
-    phone: document.getElementById("mkPhone").value.trim()
-  };
-  const list = getList("agro_market", DEFAULT_MARKET);
-  list.unshift(entry);
-  saveList("agro_market", list);
-  renderMarket();
-  this.reset();
-});
-
-document.getElementById("expForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  const entry = {
-    name: document.getElementById("exName").value.trim(),
-    farm: document.getElementById("exFarm").value.trim(),
-    title: document.getElementById("exTitle").value.trim(),
-    story: document.getElementById("exStory").value.trim()
-  };
-  const list = getList("agro_experiences", DEFAULT_EXP);
-  list.unshift(entry);
-  saveList("agro_experiences", list);
-  renderExperiences();
-  this.reset();
-});
-
-document.getElementById("memberForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  const name = document.getElementById("mName").value.trim();
-  const loc = document.getElementById("mLoc").value.trim();
-  const focus = document.getElementById("mFocus").value;
-  const phone = document.getElementById("mPhone").value.trim();
-  const serial = "AVG-2026-" + Math.floor(1000 + Math.random() * 9000);
-
-  document.getElementById("cardHolderName").textContent = name;
-  document.getElementById("cardSerial").textContent = "Serial: " + serial;
-  document.getElementById("cardFocus").textContent = "Enterprise: " + focus;
-  document.getElementById("cardLocation").textContent = "Location: " + loc;
-  renderQr(`AGROVISION MEMBER | ${serial} | ${name} | ${loc}`);
-
-  const members = getList("agro_members", []);
-  members.unshift({ name, loc, focus, phone, serial });
-  saveList("agro_members", members);
-
-  if (typeof window.syncMemberToCloud === "function") {
-    window.syncMemberToCloud({ name, loc, focus, phone, serial });
-  }
-  this.reset();
-});
-
-document.getElementById("specForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  const appObj = {
-    id: "SPEC-" + Date.now(),
-    name: document.getElementById("sName").value.trim(),
-    role: document.getElementById("sRole").value.trim(),
-    phone: document.getElementById("sPhone").value.trim(),
-    email: document.getElementById("sEmail").value.trim(),
-    rate: document.getElementById("sRate").value.trim(),
-    channel: document.getElementById("sChannel").value,
-    docName: document.getElementById("sDocName").value.trim(),
-    status: "Pending"
-  };
-  const list = getList("agro_specialists", DEFAULT_SPECS);
-  list.unshift(appObj);
-  saveList("agro_specialists", list);
-  renderSpecialists();
-
-  if (typeof window.syncSpecialistToCloud === "function") {
-    window.syncSpecialistToCloud(appObj);
-  }
-  alert("Application submitted! Your profile is now listed as Pending review and synced for admin verification.");
-  this.reset();
-});
-
-renderMarket();
-renderExperiences();
-renderSpecialists();
-renderQr("AGROVISION MEMBER | AVG-2026-0001 | Sample Farmer Member");
-</script>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
-  authDomain: "agrovision-28cac.firebaseapp.com",
-  projectId: "agrovision-28cac",
-  storageBucket: "agrovision-28cac.firebasestorage.app",
-  messagingSenderId: "338526051939",
-  appId: "1:338526051939:web:48222cf9006bab7f9da256",
-  measurementId: "G-HR48KDS9L6"
+  const featured=document.getElementById("mkBoost").checked;
+  market.unshift({item:document.getElementById("mkItem").value.trim(),county:document.getElementById("mkCounty").value,price:document.getElementById("mkPrice").value.trim(),phone:document.getElementById("mkPhone").value.trim(),rating:"New ★",featured});
+  if(featured)alert("Featured Boost selected (KES 50). Complete M-Pesa/Paystack prompt on Library/Checkout to pin permanently.");
+  e.target.reset();renderAll();
 };
-
-const db = getFirestore(initializeApp(firebaseConfig));
-
-window.syncMemberToCloud = async function(memberData) {
-  try {
-    await addDoc(collection(db, "members"), {
-      ...memberData,
-      createdAt: serverTimestamp()
-    });
-  } catch (err) {
-    console.warn("Firestore member sync failed:", err);
-  }
-};
-
-window.syncSpecialistToCloud = async function(specData) {
-  try {
-    await addDoc(collection(db, "specialists"), {
-      ...specData,
-      createdAt: serverTimestamp()
-    });
-  } catch (err) {
-    console.warn("Firestore specialist sync failed:", err);
-  }
-};
+renderAll();
 </script>
 </body>
 </html>
