@@ -35,6 +35,12 @@ a{color:inherit}
 .container{width:92%;max-width:1150px;margin:0 auto}
 .flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 
+html[dir="rtl"] .header-controls,
+html[dir="rtl"] .top-actions,
+html[dir="rtl"] nav ul{
+  direction:ltr;
+}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(24px,-18px) scale(1.08)}}
@@ -538,7 +544,9 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
 function renderDynamicPdfs() {
   const grid = document.getElementById("pdfLibraryGrid");
   if (!grid) return;
-  const dict = getDict(getLang());
+  const lang = typeof getLang === "function" ? getLang() : "en";
+  const dict = typeof getDict === "function" ? getDict(lang) : BASE_EN;
+  const tFn = typeof window.agroT === "function" ? window.agroT : (l, p, k, fb) => dict[k] || fb;
   grid.innerHTML = "";
 
   if (!uploadedPdfItems.length) {
@@ -579,7 +587,7 @@ function renderDynamicPdfs() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn btn-g";
-    btn.textContent = item.price > 0 ? (dict.buyPdf || "Buy PDF") : (dict.downloadPdf || "Download PDF");
+    btn.textContent = item.price > 0 ? tFn(lang, "index", "buyPdf", "Buy PDF") : tFn(lang, "index", "downloadPdf", "Download PDF");
     btn.addEventListener("click", () => handleHomePdfAccess(item.id, item.title, item.price, item.url));
 
     foot.append(priceEl, btn);
@@ -681,7 +689,7 @@ const TRANSLATIONS = {
   en: BASE_EN,
   sw: { ...BASE_EN, slogan: "Maarifa Yanayokuza", searchBtn: "Tafuta", loginBtn: "Ingia", joinBtn: "Jiunge Bure", buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona PDF na violezo vyote", seeAllBtn: "Ona zote", showLessBtn: "Onyesha chache", chatBtn: "Tuma ujumbe", themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga" },
   fr: { ...BASE_EN, searchBtn: "Rechercher", loginBtn: "Connexion", joinBtn: "Inscription gratuite", buyPdf: "Acheter PDF", downloadPdf: "Télécharger PDF", seeAllGuides: "Voir tous les PDF et modèles", seeAllBtn: "Voir tout", showLessBtn: "Réduire", chatBtn: "Envoyer", themeDark: "Mode sombre", themeLight: "Mode clair" },
-  es: { ...BASE_EN, searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Únete gratis", buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todos los PDF y plantillas", seeAllBtn: "Ver todo", showLessBtn: "Ver menos", chatBtn: "Enviar mensaje", themeDark: "Modo oscuro", themeLight: "Modo claro" },
+  es: { ...BASE_EN, searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Únete gratis", buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todos los PDF y plantillas", seeAllBtn: "Ver todo", showLessBtn: "Ver menos", chatBtn: "Enviar mensaje", themeDark: "Modo oscuro", themeLight: "Mode clair" },
   ar: { ...BASE_EN, slogan: "المعرفة التي تنمو", searchBtn: "بحث", loginBtn: "تسجيل الدخول", joinBtn: "انضم مجاناً", buyPdf: "شراء PDF", downloadPdf: "تحميل PDF", seeAllGuides: "عرض جميع ملفات PDF والقوالب", seeAllBtn: "عرض الكل", showLessBtn: "عرض أقل", chatBtn: "إرسال", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح" },
   pt: { ...BASE_EN, searchBtn: "Buscar", loginBtn: "Entrar", joinBtn: "Entrar grátis", buyPdf: "Comprar PDF", downloadPdf: "Baixar PDF", seeAllGuides: "Ver todos os PDFs e modelos", seeAllBtn: "Ver tudo", showLessBtn: "Mostrar menos", chatBtn: "Enviar mensagem", themeDark: "Modo escuro", themeLight: "Modo claro" },
   hi: { ...BASE_EN, searchBtn: "खोजें", loginBtn: "लॉग इन", joinBtn: "निःशुल्क जुड़ें", buyPdf: "PDF खरीदें", downloadPdf: "PDF डाउनलोड करें", seeAllGuides: "सभी PDF और टेम्पलेट देखें", seeAllBtn: "सभी देखें", showLessBtn: "कम दिखाएं", chatBtn: "संदेश भेजें", themeDark: "डार्क मोड", themeLight: "लाइट मोड" },
@@ -796,6 +804,35 @@ applyLanguage(getLang());
 </script>
 
 <script type="module">
+import { applySiteLanguage, t as agroT, getLang as getSharedLang, getDict as getSharedDict } from "./languages.js";
+
+const selectEl = document.getElementById("langSelect");
+const themeBtn = document.getElementById("themeToggle");
+
+window.agroT = agroT;
+window.getLang = getSharedLang;
+window.getDict = (lang) => getSharedDict(lang);
+
+function syncFromSharedPack(lang) {
+  const strings = applySiteLanguage(lang, "index", { selectEl, themeBtn });
+  const searchEl = document.getElementById("siteSearch");
+  const nameEl = document.getElementById("chatName");
+  const msgEl = document.getElementById("chatMsg");
+  if (searchEl && strings.searchPlaceholder) searchEl.placeholder = strings.searchPlaceholder;
+  if (nameEl && strings.chatNamePh) nameEl.placeholder = strings.chatNamePh;
+  if (msgEl && strings.chatMsgPh) msgEl.placeholder = strings.chatMsgPh;
+  renderDynamicPdfs();
+  if (typeof window.updateGalleryToggleLabels === "function") window.updateGalleryToggleLabels();
+}
+
+selectEl?.addEventListener("change", (e) => syncFromSharedPack(e.target.value));
+themeBtn?.addEventListener("click", () => {
+  setTimeout(() => syncFromSharedPack(getSharedLang()), 0);
+});
+syncFromSharedPack(getSharedLang());
+</script>
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, getDocs, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -829,8 +866,9 @@ let allGalleryItems = [];
 let showAllGallery = false;
 
 window.updateGalleryToggleLabels = function () {
-  const dict = getDict(getLang());
-  const label = showAllGallery ? dict.showLessBtn : dict.seeAllBtn;
+  const lang = typeof getLang === "function" ? getLang() : "en";
+  const dict = typeof getDict === "function" ? getDict(lang) : BASE_EN;
+  const label = showAllGallery ? (dict.showLessBtn || "Show less") : (dict.seeAllBtn || "See all");
   toggleTopBtn.textContent = label;
   toggleBottomBtn.textContent = label;
   if (allGalleryItems.length > PREVIEW_LIMIT) {
@@ -965,7 +1003,6 @@ onSnapshot(collection(db, "media"), snap => {
   }
 });
 
-/* Optional fallback collections if library.html reads from pdfs/guides */
 ["pdfs", "guides"].forEach(colName => {
   getDocs(collection(db, colName)).then(snap => {
     if (!snap.empty) {
