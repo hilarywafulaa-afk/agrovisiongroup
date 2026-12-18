@@ -18,18 +18,9 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.25}
 :focus-visible{outline:3px solid var(--maize);outline-offset:2px}
 .container{width:94%;max-width:1160px;margin:0 auto}
 
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(16px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes popIn{
-  from{opacity:0;transform:scale(.96)}
-  to{opacity:1;transform:scale(1)}
-}
-@keyframes floatOrb{
-  0%,100%{transform:translate(0,0)}
-  50%{transform:translate(18px,-12px)}
-}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes floatOrb{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-12px)}}
 
 header{background:#fff;border-bottom:3px solid var(--leaf);padding:12px 0}
 .flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
@@ -61,6 +52,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:none}
 .btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
 .btn-a{background:var(--maize);color:#1a1400}.btn-a:hover{background:var(--maize-d)}
 .btn-o{background:#fff;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
+.btn-v{background:var(--mint);color:var(--deep);border:1px solid var(--leaf);padding:5px 10px;font-size:.8rem;border-radius:6px;font-weight:700;cursor:pointer}
 .btn-d{background:var(--err);color:#fff;padding:6px 11px;font-size:.82rem;border-radius:6px;border:0;cursor:pointer}
 .btn-d:hover{filter:brightness(.92)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -74,8 +66,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:none}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
 th{background:var(--leaf);color:#fff;text-align:left;padding:9px 10px;white-space:nowrap}
 td{padding:8px 10px;border:1px solid #d5e1d5;vertical-align:middle}
-tbody tr{transition:background .15s ease}
-tbody tr:hover{background:#f3f9f4}
+tbody tr.clickable-row{cursor:pointer;transition:background .15s ease}
+tbody tr.clickable-row:hover{background:#e9f5ec}
 th.r,td.r{text-align:right}
 
 .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
@@ -84,12 +76,21 @@ th.r,td.r{text-align:right}
 .stat-box small{display:block;color:var(--mute);font-size:.78rem;font-weight:600}
 .stat-box strong{font-size:1.35rem;color:var(--deep)}
 
+.modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#fff;color:var(--ink);border-top:5px solid var(--leaf);border-radius:14px;max-width:640px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;animation:popIn .22s ease}
+.modal-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-head h3{color:var(--deep);font-size:1.15rem}
+.modal-close{background:var(--bg);border:1px solid var(--line);border-radius:7px;width:32px;height:32px;font-size:1.2rem;font-weight:700;cursor:pointer}
+.modal-body{padding:18px;overflow-y:auto;display:grid;gap:10px}
+.detail-row{display:grid;grid-template-columns:150px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #e6efe8;font-size:.9rem}
+.detail-row b{color:var(--deep)}
+.detail-row span{overflow-wrap:anywhere}
+
 footer{background:var(--deep);color:#fff;text-align:center;padding:20px 0;margin-top:36px;font-size:.9rem}
 footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+@media(max-width:600px){.detail-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -109,30 +110,22 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 
 <div class="hero"><div class="container">
   <h1>Agrovision Admin Portal</h1>
-  <p>Manage field photos, videos, and PDF guides shown on the Home page and Library, and inspect private Table Banking &amp; member records.</p>
+  <p>Manage field photos, videos, and PDF guides shown on the Home page and Library, and inspect member, specialist, and Table Banking records.</p>
 </div></div>
 
 <main class="container">
 
-  <!-- Login Card -->
   <section class="panel" id="loginPanel">
     <h2>Administrator Sign In</h2>
     <p class="note">Sign in with your authorized Agrovision admin credentials to upload media and view private records.</p>
     <form id="loginForm" class="form-grid" style="max-width:680px;align-items:end">
-      <label>Admin Email
-        <input type="email" id="adminEmail" required placeholder="admin@agrovisiongroup.org" />
-      </label>
-      <label>Password
-        <input type="password" id="adminPass" required placeholder="••••••••" />
-      </label>
-      <div>
-        <button type="submit" class="btn btn-g" id="loginBtn">Sign in</button>
-      </div>
+      <label>Admin Email <input type="email" id="adminEmail" required placeholder="admin@agrovisiongroup.org" /></label>
+      <label>Password <input type="password" id="adminPass" required placeholder="••••••••" /></label>
+      <div><button type="submit" class="btn btn-g" id="loginBtn">Sign in</button></div>
     </form>
     <div id="loginStatus" class="status-msg info" hidden></div>
   </section>
 
-  <!-- Authenticated Workspace -->
   <div id="adminWorkspace" hidden>
 
     <div class="stats-row">
@@ -143,15 +136,12 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
       <div class="stat-box"><small>Verified Consultants</small><strong id="statSpecs">0</strong></div>
     </div>
 
-    <!-- Media & PDF Upload -->
     <section class="panel">
       <h2>Upload Photo, Video, or PDF Guide</h2>
       <p class="note">Uploads to Cloudinary and saves metadata to Firestore (<code>media</code>). PDFs uploaded here appear automatically on the Home page and PDF Library.</p>
       <form id="uploadForm" style="display:grid;gap:12px">
         <div class="form-grid">
-          <label>Title *
-            <input type="text" id="mediaTitle" required placeholder="e.g. Tomato Blight Control Guide" />
-          </label>
+          <label>Title * <input type="text" id="mediaTitle" required placeholder="e.g. Tomato Blight Control Guide" /></label>
           <label>Media Type *
             <select id="mediaType" required>
               <option value="photo">Photo (Field Gallery)</option>
@@ -162,61 +152,73 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
         </div>
         <div id="pdfFields" hidden style="display:grid;gap:12px">
           <div class="form-grid">
-            <label>Price (KES — 0 for Free)
-              <input type="number" id="mediaPrice" min="0" step="1" value="30" />
-            </label>
-            <label>Category Tag
-              <input type="text" id="mediaTag" placeholder="e.g. Crop guide" />
-            </label>
+            <label>Price (KES — 0 for Free) <input type="number" id="mediaPrice" min="0" step="1" value="30" /></label>
+            <label>Category Tag <input type="text" id="mediaTag" placeholder="e.g. Crop guide" /></label>
           </div>
-          <label>Short Description (optional)
-            <textarea id="mediaDesc" rows="2" placeholder="Briefly describe what farmers will learn from this PDF..."></textarea>
-          </label>
+          <label>Short Description (optional) <textarea id="mediaDesc" rows="2" placeholder="Briefly describe what farmers will learn from this PDF..."></textarea></label>
         </div>
-        <label>Select File *
-          <input type="file" id="mediaFile" accept="image/*,video/*,application/pdf" required />
-        </label>
-        <div>
-          <button type="submit" class="btn btn-g" id="uploadBtn">Upload &amp; Publish</button>
-        </div>
+        <label>Select File * <input type="file" id="mediaFile" accept="image/*,video/*,application/pdf" required /></label>
+        <div><button type="submit" class="btn btn-g" id="uploadBtn">Upload &amp; Publish</button></div>
       </form>
       <div id="uploadStatus" class="status-msg info" hidden></div>
     </section>
 
-    <!-- Published Media Table -->
     <section class="panel">
       <h2>Published Media &amp; Library Items</h2>
-      <p class="note">Remove outdated or test items from Firestore.</p>
+      <p class="note">Click any row or <strong>Details</strong> to inspect full metadata, or delete outdated items.</p>
       <div class="tw">
         <table>
-          <thead>
-            <tr><th>Title</th><th>Type</th><th>Destination</th><th class="r">Price (KES)</th><th>Preview / Link</th><th>Action</th></tr>
-          </thead>
-          <tbody id="mediaTableBody">
-            <tr><td colspan="6" style="text-align:center;color:var(--mute)">Loading media...</td></tr>
-          </tbody>
+          <thead><tr><th>Title</th><th>Type</th><th>Destination</th><th class="r">Price (KES)</th><th>Preview / Link</th><th>Action</th></tr></thead>
+          <tbody id="mediaTableBody"><tr><td colspan="6" style="text-align:center;color:var(--mute)">Loading media...</td></tr></tbody>
         </table>
       </div>
     </section>
 
-    <!-- Private Table Banking Roster (Admin Only) -->
-    <section class="panel gold">
-      <h2>Private Table Banking Registrations (Admin Only)</h2>
-      <p class="note">Private member contact details and serial verification records from <code>chama_members</code>. Never exposed on public pages.</p>
+    <section class="panel">
+      <h2>List of Registered Members (Farmers)</h2>
+      <p class="note">Click any farmer row or <strong>View</strong> to open their full registration details from <code>members</code>.</p>
       <div class="tw">
         <table>
-          <thead>
-            <tr><th>Serial</th><th>Name</th><th>Country</th><th>Currency</th><th class="r">Monthly Target</th><th>Phone</th><th>Email</th><th>Status</th></tr>
-          </thead>
-          <tbody id="chamaTableBody">
-            <tr><td colspan="8" style="text-align:center;color:var(--mute)">Loading registrations...</td></tr>
-          </tbody>
+          <thead><tr><th>ID / Serial</th><th>Name</th><th>Location</th><th>Phone</th><th>Email</th><th>Action</th></tr></thead>
+          <tbody id="membersTableBody"><tr><td colspan="6" style="text-align:center;color:var(--mute)">Loading members...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Verified Consultants &amp; Specialists</h2>
+      <p class="note">Click any specialist row or <strong>View</strong> to inspect credentials and contact details from <code>specialists</code>.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Name</th><th>Specialty</th><th>Location</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="specsTableBody"><tr><td colspan="6" style="text-align:center;color:var(--mute)">Loading consultants...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel gold">
+      <h2>Private Table Banking Registrations (Admin Only)</h2>
+      <p class="note">Click any row or <strong>View</strong> to inspect full contact details and serial verification records from <code>chama_members</code>.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Serial</th><th>Name</th><th>Country</th><th>Currency</th><th class="r">Monthly Target</th><th>Phone</th><th>Email</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="chamaTableBody"><tr><td colspan="9" style="text-align:center;color:var(--mute)">Loading registrations...</td></tr></tbody>
         </table>
       </div>
     </section>
 
   </div>
 </main>
+
+<div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="detailModalTitle">Record Details</h3>
+      <button type="button" class="modal-close" id="detailModalClose" aria-label="Close details">&times;</button>
+    </div>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+</div>
 
 <footer><div class="container">
   <p>&copy; 2026 Agrovision Group, Knowledge That Grows</p>
@@ -226,10 +228,7 @@ footer a{color:var(--maize);text-decoration:none;margin:0 8px}
 <script type="module">
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  getFirestore, collection, doc, getDocs, addDoc, deleteDoc,
-  query, orderBy, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, getDocs, addDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
@@ -253,6 +252,39 @@ const workspace = document.getElementById("adminWorkspace");
 const logoutBtn = document.getElementById("logoutBtn");
 const loginStatus = document.getElementById("loginStatus");
 
+const detailModal = document.getElementById("detailModal");
+const detailModalTitle = document.getElementById("detailModalTitle");
+const detailModalBody = document.getElementById("detailModalBody");
+const detailModalClose = document.getElementById("detailModalClose");
+
+function escapeHtml(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function openDetailModal(title, data) {
+  detailModalTitle.textContent = title;
+  detailModalBody.innerHTML = "";
+  const entries = Object.entries(data || {});
+  if (!entries.length) {
+    detailModalBody.innerHTML = '<p style="color:var(--mute)">No extra fields recorded.</p>';
+  } else {
+    entries.forEach(([k, v]) => {
+      if (v && typeof v === "object" && typeof v.toDate === "function") v = v.toDate().toLocaleString();
+      else if (v && typeof v === "object") v = JSON.stringify(v);
+      const row = document.createElement("div");
+      row.className = "detail-row";
+      row.innerHTML = `<b>${escapeHtml(k)}</b><span>${escapeHtml(v || "—")}</span>`;
+      detailModalBody.appendChild(row);
+    });
+  }
+  detailModal.hidden = false;
+}
+
+function closeDetailModal() { detailModal.hidden = true; }
+detailModalClose.addEventListener("click", closeDetailModal);
+detailModal.addEventListener("click", e => { if (e.target === detailModal) closeDetailModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !detailModal.hidden) closeDetailModal(); });
+
 function showStatus(el, msg, kind = "info") {
   el.textContent = msg;
   el.className = `status-msg ${kind}`;
@@ -261,9 +293,7 @@ function showStatus(el, msg, kind = "info") {
 
 const mediaTypeSel = document.getElementById("mediaType");
 const pdfFields = document.getElementById("pdfFields");
-mediaTypeSel.addEventListener("change", () => {
-  pdfFields.hidden = mediaTypeSel.value !== "pdf";
-});
+mediaTypeSel.addEventListener("change", () => { pdfFields.hidden = mediaTypeSel.value !== "pdf"; });
 
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -271,25 +301,21 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   btn.disabled = true;
   showStatus(loginStatus, "Signing in...", "info");
   try {
-    const email = document.getElementById("adminEmail").value.trim();
-    const pass = document.getElementById("adminPass").value;
-    await signInWithEmailAndPassword(auth, email, pass);
+    await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
   } catch (err) {
     showStatus(loginStatus, "Sign in failed: " + err.message, "err");
   }
   btn.disabled = false;
 });
 
-logoutBtn.addEventListener("click", async () => {
-  await signOut(auth);
-});
+logoutBtn.addEventListener("click", async () => { await signOut(auth); });
 
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     loginPanel.hidden = true;
     workspace.hidden = false;
     logoutBtn.hidden = false;
-    await Promise.all([loadMedia(), loadStatsAndChama()]);
+    await Promise.all([loadMedia(), loadDirectories()]);
   } else {
     loginPanel.hidden = false;
     workspace.hidden = true;
@@ -305,18 +331,9 @@ document.getElementById("uploadForm").addEventListener("submit", async (e) => {
   const type = mediaTypeSel.value;
   const file = document.getElementById("mediaFile").files[0];
 
-  if (!file) {
-    showStatus(statusEl, "Please choose a file first.", "err");
-    return;
-  }
-  if (!CLOUDINARY_CLOUD_NAME || CLOUDINARY_CLOUD_NAME.includes("YOUR_CLOUDINARY")) {
-    showStatus(statusEl, "Configure CLOUDINARY_CLOUD_NAME in admin.html before uploading.", "err");
-    return;
-  }
-  if (!CLOUDINARY_UPLOAD_PRESET || CLOUDINARY_UPLOAD_PRESET.includes("YOUR_UNSIGNED")) {
-    showStatus(statusEl, "Configure CLOUDINARY_UPLOAD_PRESET in admin.html before uploading.", "err");
-    return;
-  }
+  if (!file) return showStatus(statusEl, "Please choose a file first.", "err");
+  if (!CLOUDINARY_CLOUD_NAME || CLOUDINARY_CLOUD_NAME.includes("YOUR_CLOUDINARY")) return showStatus(statusEl, "Configure CLOUDINARY_CLOUD_NAME in admin.html before uploading.", "err");
+  if (!CLOUDINARY_UPLOAD_PRESET || CLOUDINARY_UPLOAD_PRESET.includes("YOUR_UNSIGNED")) return showStatus(statusEl, "Configure CLOUDINARY_UPLOAD_PRESET in admin.html before uploading.", "err");
 
   btn.disabled = true;
   showStatus(statusEl, "Uploading file to Cloudinary...", "info");
@@ -326,32 +343,16 @@ document.getElementById("uploadForm").addEventListener("submit", async (e) => {
     fd.append("file", file);
     fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
     const resourceType = type === "video" ? "video" : "auto";
-    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`, {
-      method: "POST",
-      body: fd
-    });
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`, { method: "POST", body: fd });
     const data = await res.json();
-    if (!res.ok || !data.secure_url) {
-      throw new Error(data.error?.message || "Cloudinary upload failed");
-    }
+    if (!res.ok || !data.secure_url) throw new Error(data.error?.message || "Cloudinary upload failed");
 
     const price = type === "pdf" ? Math.max(0, Number(document.getElementById("mediaPrice").value) || 0) : 0;
     const tag = type === "pdf" ? (document.getElementById("mediaTag").value.trim() || "PDF guide") : "";
     const description = type === "pdf" ? document.getElementById("mediaDesc").value.trim() : "";
     const destination = type === "pdf" ? "Library" : "Gallery";
 
-    await addDoc(collection(db, "media"), {
-      title,
-      type,
-      destination,
-      price,
-      tag,
-      description,
-      url: data.secure_url,
-      publicId: data.public_id || "",
-      createdAt: serverTimestamp()
-    });
-
+    await addDoc(collection(db, "media"), { title, type, destination, price, tag, description, url: data.secure_url, publicId: data.public_id || "", createdAt: serverTimestamp() });
     showStatus(statusEl, `Published "${title}" to ${destination}.`, "ok");
     e.target.reset();
     pdfFields.hidden = true;
@@ -375,18 +376,27 @@ async function loadMedia() {
     }
     tbody.innerHTML = "";
     snap.forEach(d => {
-      const it = d.data();
+      const it = d.data() || {};
       const isPdf = it.type === "pdf" || it.destination === "Library";
       if (isPdf) pdfCount++;
       const tr = document.createElement("tr");
+      tr.className = "clickable-row";
       tr.innerHTML = `
-        <td><strong>${it.title || "Untitled"}</strong></td>
-        <td>${it.type || "photo"}</td>
-        <td>${it.destination || (isPdf ? "Library" : "Gallery")}</td>
-        <td class="r">${isPdf ? ((it.price || 0) > 0 ? `${it.price} KES` : "Free") : "—"}</td>
-        <td><a href="${it.url}" target="_blank" rel="noopener">Open file</a></td>
-        <td><button type="button" class="btn-d" data-del="${d.id}">Delete</button></td>
+        <td><strong>${escapeHtml(it.title || "Untitled")}</strong></td>
+        <td>${escapeHtml(it.type || "photo")}</td>
+        <td>${escapeHtml(it.destination || (isPdf ? "Library" : "Gallery"))}</td>
+        <td class="r">${isPdf ? ((it.price || 0) > 0 ? `${escapeHtml(it.price)} KES` : "Free") : "—"}</td>
+        <td><a href="${escapeHtml(it.url || "#")}" target="_blank" rel="noopener">Open file</a></td>
+        <td style="white-space:nowrap;display:flex;gap:6px">
+          <button type="button" class="btn-v" data-view>Details</button>
+          <button type="button" class="btn-d" data-del="${escapeHtml(d.id)}">Delete</button>
+        </td>
       `;
+      tr.addEventListener("click", e => {
+        if (e.target.closest("a,[data-del]")) return;
+        openDetailModal(it.title || "Media Item", { id: d.id, ...it });
+      });
+      tr.querySelector("[data-view]").addEventListener("click", () => openDetailModal(it.title || "Media Item", { id: d.id, ...it }));
       tr.querySelector("[data-del]").addEventListener("click", async () => {
         if (!confirm(`Delete "${it.title || "this item"}"?`)) return;
         await deleteDoc(doc(db, "media", d.id));
@@ -396,44 +406,110 @@ async function loadMedia() {
     });
     document.getElementById("statPdfs").textContent = pdfCount;
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--err)">Could not load media: ${err.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--err)">Could not load media: ${escapeHtml(err.message)}</td></tr>`;
   }
 }
 
-async function loadStatsAndChama() {
+async function loadDirectories() {
   const chamaBody = document.getElementById("chamaTableBody");
+  const membersBody = document.getElementById("membersTableBody");
+  const specsBody = document.getElementById("specsTableBody");
+
   try {
     const [chamaSnap, memSnap, specSnap] = await Promise.all([
       getDocs(collection(db, "chama_members")),
       getDocs(collection(db, "members")),
       getDocs(collection(db, "specialists"))
     ]);
+
     document.getElementById("statChama").textContent = chamaSnap.size;
     document.getElementById("statMembers").textContent = memSnap.size;
     document.getElementById("statSpecs").textContent = specSnap.size;
 
-    if (chamaSnap.empty) {
-      chamaBody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--mute)">No Table Banking registrations yet.</td></tr>';
-      return;
+    // Registered Farmers (members)
+    if (memSnap.empty) {
+      membersBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--mute)">No registered farmers found.</td></tr>';
+    } else {
+      membersBody.innerHTML = "";
+      memSnap.forEach(d => {
+        const m = d.data() || {};
+        const name = m.fullName || m.name || "Member";
+        const loc = [m.county, m.country, m.location].filter(Boolean).join(", ") || "—";
+        const tr = document.createElement("tr");
+        tr.className = "clickable-row";
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(m.serial || m.memberId || d.id)}</strong></td>
+          <td>${escapeHtml(name)}</td>
+          <td>${escapeHtml(loc)}</td>
+          <td>${escapeHtml(m.phone || m.whatsapp || "—")}</td>
+          <td>${escapeHtml(m.email || "—")}</td>
+          <td><button type="button" class="btn-v">View</button></td>
+        `;
+        const open = () => openDetailModal(`Member: ${name}`, { id: d.id, ...m });
+        tr.addEventListener("click", open);
+        tr.querySelector("button").addEventListener("click", e => { e.stopPropagation(); open(); });
+        membersBody.appendChild(tr);
+      });
     }
-    chamaBody.innerHTML = "";
-    chamaSnap.forEach(d => {
-      const m = d.data();
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${m.serial || d.id}</strong></td>
-        <td>${m.fullName || ""}</td>
-        <td>${m.country || ""}</td>
-        <td>${m.currency || "KES"}</td>
-        <td class="r">${Number(m.monthlyShareLocal || 0).toLocaleString()}</td>
-        <td>${m.phone || ""}</td>
-        <td>${m.email || ""}</td>
-        <td>${m.status || "Active"}</td>
-      `;
-      chamaBody.appendChild(tr);
-    });
+
+    // Verified Consultants (specialists)
+    if (specSnap.empty) {
+      specsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--mute)">No consultants found.</td></tr>';
+    } else {
+      specsBody.innerHTML = "";
+      specSnap.forEach(d => {
+        const s = d.data() || {};
+        const name = s.fullName || s.name || "Consultant";
+        const loc = [s.county, s.country, s.location].filter(Boolean).join(", ") || "—";
+        const tr = document.createElement("tr");
+        tr.className = "clickable-row";
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(name)}</strong></td>
+          <td>${escapeHtml(s.specialty || s.role || "Agronomy / Vet")}</td>
+          <td>${escapeHtml(loc)}</td>
+          <td>${escapeHtml(s.phone || s.whatsapp || "—")}</td>
+          <td>${escapeHtml(s.status || (s.verified ? "Verified" : "Pending"))}</td>
+          <td><button type="button" class="btn-v">View</button></td>
+        `;
+        const open = () => openDetailModal(`Consultant: ${name}`, { id: d.id, ...s });
+        tr.addEventListener("click", open);
+        tr.querySelector("button").addEventListener("click", e => { e.stopPropagation(); open(); });
+        specsBody.appendChild(tr);
+      });
+    }
+
+    // Table Banking (chama_members)
+    if (chamaSnap.empty) {
+      chamaBody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--mute)">No Table Banking registrations yet.</td></tr>';
+    } else {
+      chamaBody.innerHTML = "";
+      chamaSnap.forEach(d => {
+        const m = d.data() || {};
+        const name = m.fullName || m.name || "Member";
+        const tr = document.createElement("tr");
+        tr.className = "clickable-row";
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(m.serial || d.id)}</strong></td>
+          <td>${escapeHtml(name)}</td>
+          <td>${escapeHtml(m.country || "—")}</td>
+          <td>${escapeHtml(m.currency || "KES")}</td>
+          <td class="r">${Number(m.monthlyShareLocal || 0).toLocaleString()}</td>
+          <td>${escapeHtml(m.phone || "—")}</td>
+          <td>${escapeHtml(m.email || "—")}</td>
+          <td>${escapeHtml(m.status || "Active")}</td>
+          <td><button type="button" class="btn-v">View</button></td>
+        `;
+        const open = () => openDetailModal(`Table Banking: ${name}`, { id: d.id, ...m });
+        tr.addEventListener("click", open);
+        tr.querySelector("button").addEventListener("click", e => { e.stopPropagation(); open(); });
+        chamaBody.appendChild(tr);
+      });
+    }
   } catch (err) {
-    chamaBody.innerHTML = `<tr><td colspan="8" style="color:var(--err)">Unable to load private registrations: ${err.message}</td></tr>`;
+    const msg = `<tr><td colspan="9" style="color:var(--err)">Unable to load registrations: ${escapeHtml(err.message)}</td></tr>`;
+    chamaBody.innerHTML = msg;
+    membersBody.innerHTML = msg;
+    specsBody.innerHTML = msg;
   }
 }
 </script>
