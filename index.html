@@ -3,125 +3,1156 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Empowering growers from East Africa and Madagascar to farming communities worldwide. Keep farm records online, track profits, check county prices, and connect with vets." />
+<meta name="description" content="Empowering growers from East Africa and Madagascar to farming communities worldwide. Keep farm records online, track profits, download crop guides, explore health benefits of agricultural products, and connect with vets and agronomists worldwide." />
 <title>Agrovision Group | Knowledge That Grows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <script src="https://js.paystack.co/v2/inline.js"></script>
 <style>
-:root{--deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;--maize:#f2b705;--maize-d:#d9a300;--help:#c4311c;--help-d:#9f2512;--help-bg:#fdeeea;--ink:#14291c;--mute:#4d6155;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5;--header-bg:#fff;--gold-bg:#fffdf5;--input-bg:#f5f8f3;--shadow:0 4px 14px rgba(14,59,37,.06)}
-[data-theme="dark"]{--deep:#e2f3e8;--leaf:#289a4d;--leaf2:#1f7a3d;--mint:#1b3626;--ink:#e4ece7;--mute:#a1b5a9;--bg:#0d1712;--card:#15241c;--line:#263d30;--header-bg:#111e17;--gold-bg:#1c2418;--input-bg:#0d1712}
+:root{
+  --deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;
+  --maize:#f2b705;--maize-d:#d9a300;--help:#c4311c;--help-d:#9f2512;--help-bg:#fdeeea;
+  --ink:#14291c;--mute:#4d6155;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5;
+  --header-bg:#fff;--gold-bg:#fffdf5;--input-bg:#f5f8f3;--input-focus:#fff;
+  --shadow:0 4px 14px rgba(14,59,37,.06);
+  --shadow-hover:0 12px 28px rgba(14,59,37,.14);
+}
+[data-theme="dark"]{
+  --deep:#e2f3e8;--leaf:#289a4d;--leaf2:#1f7a3d;--mint:#1b3626;
+  --maize:#f2b705;--maize-d:#d9a300;--help:#d93f29;--help-d:#b32c19;--help-bg:#331814;
+  --ink:#e4ece7;--mute:#a1b5a9;--bg:#0d1712;--card:#15241c;--line:#263d30;
+  --header-bg:#111e17;--gold-bg:#1c2418;--input-bg:#0d1712;--input-focus:#1a2b22;
+  --shadow:0 4px 14px rgba(0,0,0,.35);
+  --shadow-hover:0 14px 32px rgba(0,0,0,.55);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:84px;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:84px;transition:background .25s ease,color .25s ease;overflow-x:hidden}
 h1,h2,h3,.brand b,.quick b{font-family:'Merriweather',Georgia,serif;line-height:1.3}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
 .container{width:92%;max-width:1150px;margin:0 auto}
 .flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:12px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.brand img{width:52px;height:52px;object-fit:contain}
-.brand b{font-size:1.25rem;color:var(--deep);display:block}
-.slogan{color:var(--leaf);font-style:italic;font-size:.85rem}
-nav{background:var(--leaf);position:sticky;top:0;z-index:40}
-nav ul{list-style:none;display:flex;overflow-x:auto}
-nav a{display:block;color:#fff;text-decoration:none;padding:12px 15px;font-weight:500;white-space:nowrap}
+
+html[dir="rtl"] .header-controls,
+html[dir="rtl"] .top-actions,
+html[dir="rtl"] nav ul{
+  direction:ltr;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(24px,-18px) scale(1.08)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,.35)}50%{box-shadow:0 0 0 8px rgba(242,183,5,0)}}
+@keyframes fabPulse{0%,100%{box-shadow:0 6px 18px rgba(196,49,28,.4),0 0 0 0 rgba(196,49,28,.45)}50%{box-shadow:0 8px 22px rgba(196,49,28,.5),0 0 0 10px rgba(196,49,28,0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes iconShake{0%,100%{transform:rotate(0deg) scale(1)}20%{transform:rotate(-13deg) scale(1.08)}40%{transform:rotate(13deg) scale(1.08)}60%{transform:rotate(-8deg) scale(1.05)}80%{transform:rotate(8deg) scale(1.05)}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+
+header{background:var(--header-bg);border-bottom:1px solid var(--line);padding:12px 0;transition:background .25s,border-color .25s}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px;object-fit:contain;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.brand:hover img{transform:rotate(-6deg) scale(1.06)}
+.brand b{font-size:1.25rem;color:var(--deep);display:block;letter-spacing:.3px}
+.slogan{color:var(--leaf);font-style:italic;font-size:.85rem;font-weight:500}
+.search{position:relative;width:100%;max-width:340px}
+.search form{display:flex}
+.search input{flex:1;padding:10px 14px;border:2px solid var(--line);border-right:0;border-radius:8px 0 0 8px;font:inherit;font-size:.95rem;min-width:0;background:var(--input-bg);color:var(--ink);transition:border-color .2s,background .2s}
+.search input:focus{border-color:var(--leaf);background:var(--input-focus);outline:none}
+.search button{background:var(--leaf);color:#fff;border:0;padding:0 16px;border-radius:0 8px 8px 0;font-weight:600;cursor:pointer;transition:background .2s}
+.search button:hover{background:var(--leaf2)}
+.results{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-height:380px;overflow:auto;z-index:50;animation:popIn .2s ease}
+.results.open{display:block}
+.results a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid var(--line);transition:background .15s,padding-left .15s}
+.results a:last-child{border:0}
+.results a:hover,.results a:focus{background:var(--mint);padding-left:18px}
+.results strong{display:block;color:var(--deep);font-size:.95rem}
+.results small{color:var(--mute);font-size:.85rem}
+.results .none{padding:14px;color:var(--mute);font-size:.9rem}
+
+.header-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctrl-select,.ctrl-btn{background:var(--input-bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.ctrl-select:hover,.ctrl-btn:hover{border-color:var(--leaf);background:var(--mint);transform:translateY(-1px)}
+
+nav{background:var(--leaf);position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+nav ul{list-style:none;display:flex;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li{flex:none}
+nav a{display:block;color:#fff;text-decoration:none;padding:12px 15px;font-weight:500;font-size:.95rem;white-space:nowrap;transition:background .2s}
+nav a:hover{background:var(--leaf2)}
 nav .help{background:var(--help);font-weight:700}
-.hero{background:linear-gradient(135deg,#092b1a 0%,#0e3b25 45%,#17622f 100%);color:#fff;padding:54px 0 46px}
-.hero .container{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
-.hero-badge{display:inline-block;background:rgba(242,183,5,.18);color:var(--maize);border:1px solid rgba(242,183,5,.45);padding:5px 14px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:10px}
-.reach-line{font-size:.9rem;font-weight:600;color:var(--maize);margin-bottom:10px}
-.hero h1{font-size:2.05rem;margin-bottom:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.95rem}
-.btn-a{background:var(--maize);color:#1a1400}.btn-w{background:#fff;color:#0e3b25}.btn-g{background:var(--leaf);color:#fff}.btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}
+nav .help:hover{background:var(--help-d)}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#092b1a 0%,#0e3b25 45%,#17622f 100%);color:#fff;padding:60px 0 52px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(60px);opacity:.26;animation:floatOrb 10s ease-in-out infinite}
+.hero::before{width:340px;height:340px;background:#51b56d;top:-90px;right:-60px}
+.hero::after{width:260px;height:260px;background:#f2b705;bottom:-80px;left:-50px;animation-delay:-5s;opacity:.16}
+.hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+.hero-badge{display:inline-block;background:rgba(242,183,5,.18);color:var(--maize);border:1px solid rgba(242,183,5,.45);padding:5px 14px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:10px;animation:fadeUp .6s ease both,pulseGlow 3s ease-in-out 1s infinite}
+.reach-line{font-size:.9rem;font-weight:600;color:var(--maize);margin-bottom:12px;letter-spacing:.15px;animation:fadeUp .65s .08s ease both}
+.hero h1{font-size:2.1rem;margin-bottom:14px;animation:fadeUp .7s .16s ease both}
+.hero p:not(.reach-line){max-width:560px;margin-bottom:24px;opacity:.92;font-size:1.05rem;animation:fadeUp .75s .24s ease both}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .75s .32s ease both}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:.95rem;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.btn:active{transform:translateY(0)}
+.btn-a{background:var(--maize);color:#1a1400}.btn-a:hover{background:var(--maize-d)}
+.btn-w{background:#fff;color:#0e3b25}.btn-w:hover{background:#e6f3e8}
+.btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
+.btn-h{background:var(--help);color:#fff}.btn-h:hover{background:var(--help-d)}
+.btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
+.auth{display:flex;gap:8px}
+.auth .btn{padding:8px 16px;font-size:.9rem}
+
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quick a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:16px;text-decoration:none;color:#fff}
-section{padding:44px 0 8px}
-.sec-h{color:var(--deep);font-size:1.5rem;margin-bottom:6px}
-.sec-p{color:var(--mute);margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
-.card.gold{border-top-color:var(--maize);background:var(--gold-bg)}
+.quick a{background:rgba(255,255,255,.09);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:18px;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,border-color .25s;animation:fadeUp .7s ease both}
+.quick a:nth-child(1){animation-delay:.2s}.quick a:nth-child(2){animation-delay:.28s}.quick a:nth-child(3){animation-delay:.36s}.quick a:nth-child(4){animation-delay:.44s}
+.quick a:hover{background:rgba(255,255,255,.18);border-color:rgba(242,183,5,.7);transform:translateY(-4px)}
+.quick b{display:block;font-size:1.02rem;margin-bottom:4px}
+.quick span{font-size:.84rem;opacity:.88;display:block}
+
+section{padding:48px 0 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.sec-h{color:var(--deep);font-size:1.55rem;margin-bottom:4px}
+.sec-p{color:var(--mute);max-width:680px;font-size:.98rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:var(--shadow);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.card h3{color:var(--deep);font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--mute);font-size:.93rem}
+.card ul{margin:8px 0 0 18px;color:var(--mute);font-size:.93rem}
+.card li{margin-bottom:3px}
+.card .btn{align-self:flex-start;padding:9px 16px;font-size:.9rem}
+.card.gold,.pdfs .card{border-top-color:var(--maize);background:var(--gold-bg)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.price{font-weight:700;color:var(--deep);font-size:1.05rem}
+.tag{display:inline-block;background:var(--mint);color:var(--deep);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.mpesa-note{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--deep);padding:5px 12px;border-radius:8px;font-size:.85rem;font-weight:600}
+.lib-actions{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status-box{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:10px;padding:16px 20px;display:none;animation:popIn .25s ease}
+.status-box.show{display:block}
+
 .gov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.gov-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:10px;padding:18px}
-footer{background:#0e3b25;color:#fff;text-align:center;padding:34px 0;margin-top:52px}
-footer a{color:var(--maize);text-decoration:none;margin:0 8px}
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:99px}
-@media(max-width:820px){.hero .container{grid-template-columns:1fr}}
+.gov-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.gov-card h3{color:var(--deep);font-size:1.05rem;margin-bottom:6px}
+.gov-card p{color:var(--mute);font-size:.92rem}
+
+.skeleton-card{height:185px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(90deg,var(--card) 25%,var(--mint) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite linear}
+.empty-state{grid-column:1/-1;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+
+.stm{display:grid;gap:8px;margin-top:10px}
+.stm div{border-left:3px solid var(--maize);padding-left:10px}
+.stm dt{font-weight:700;color:var(--deep);font-size:.9rem}
+.stm dd{color:var(--mute);font-size:.85rem}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.helpline{background:var(--card);border:2px solid var(--help);border-radius:14px;padding:28px;box-shadow:var(--shadow)}
+.helpline .grid{margin-top:18px}
+.hcard{background:var(--help-bg);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:transform .22s ease}
+.hcard:hover{transform:translateY(-3px)}
+.hcard h3{color:var(--help);font-size:1.05rem}
+.hcard p{color:var(--mute);font-size:.92rem}
+.hours{margin-top:16px;color:var(--mute);font-size:.9rem}
+
+.community{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.community h3.sub,.chat h3{color:var(--deep);margin-bottom:10px;font-size:1.15rem}
+.gal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.gal-head h3.sub{margin-bottom:0}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.gal-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+.gal-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.gal-card img,.gal-card video{width:100%;height:190px;object-fit:cover;display:block;transition:transform .4s ease}
+.gal-card:hover img.gal-photo{transform:scale(1.05)}
+.gal-card img.gal-photo{cursor:zoom-in}
+.gal-card h3{font-size:.95rem;padding:10px 12px;color:var(--ink);font-family:'Inter',sans-serif}
+.gal-actions{margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.gal-count{color:var(--mute);font-size:.86rem}
+
+.chat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+#chatLog{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;padding-right:4px}
+.msg{background:var(--mint);border-radius:10px;padding:9px 12px;animation:fadeUp .25s ease}
+.msg b{color:var(--deep);font-size:.85rem;display:block;margin-bottom:2px}
+.msg p{overflow-wrap:anywhere;font-size:.92rem}
+#chatLog .none{color:var(--mute);font-size:.92rem}
+#chatForm{display:grid;gap:10px}
+#chatForm input,#chatForm textarea{padding:10px 12px;border:2px solid var(--line);border-radius:8px;font:inherit;font-size:.93rem;background:var(--input-bg);color:var(--ink)}
+#chatForm button{justify-self:start}
+
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,25,16,.78);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-box,.lightbox-box{animation:popIn .26s cubic-bezier(.22,1,.36,1)}
+.modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-head h2{color:var(--deep);font-size:1.35rem}
+.modal-close{background:var(--input-bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:36px;height:36px;font-size:1.25rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.modal-close:hover{background:var(--mint);transform:rotate(90deg)}
+.modal-body{padding:20px 22px;overflow-y:auto;display:grid;gap:16px}
+.benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.benefit-item{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--maize);border-radius:10px;padding:14px 16px;transition:transform .2s ease}
+.benefit-item:hover{transform:translateY(-2px)}
+.benefit-item h4{color:var(--deep);font-family:'Merriweather',Georgia,serif;font-size:1rem;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.benefit-item span.nutri{font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;background:var(--mint);color:var(--deep);padding:2px 8px;border-radius:99px}
+.benefit-item p{color:var(--mute);font-size:.88rem;line-height:1.5}
+
+.lightbox-box{background:#0b140f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:960px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.lightbox-head{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.lightbox-head h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:#fff}
+.lightbox-body{padding:16px;display:flex;align-items:center;justify-content:center;overflow:auto;background:#060c09}
+.lightbox-body img{max-width:100%;max-height:74vh;object-fit:contain;border-radius:8px;display:block}
+
+footer{background:#0e3b25;color:#fff;text-align:center;padding:36px 0;margin-top:56px;font-size:.92rem}
+footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0 8px;background:none;border:0;font:inherit;cursor:pointer}
+.connect-wrap{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.15)}
+.connect-title{font-family:'Merriweather',Georgia,serif;font-size:1.05rem;color:#fff;margin-bottom:12px}
+.social-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+
+.social-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#fff;margin:0!important;transition:transform .2s ease,box-shadow .2s ease}
+.social-btn:hover,.social-btn:focus-visible{animation:iconShake .45s ease-in-out;box-shadow:0 6px 16px rgba(0,0,0,.38)}
+.social-btn svg{width:21px;height:21px;fill:currentColor;display:block}
+.social-btn.tiktok{background:#010101;border-color:#25f4ee}
+.social-btn.facebook{background:#1877f2;border-color:#6aa8ff}
+.social-btn.instagram{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);border-color:#f8a5c2}
+.social-btn.youtube{background:#ff0000;border-color:#ff6b6b}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--help);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:99px;animation:fabPulse 2.8s ease-in-out infinite;transition:transform .2s ease}
+.fab:hover{transform:translateY(-3px) scale(1.03)}
+.cookie-banner{position:fixed;left:18px;right:18px;bottom:18px;z-index:80;max-width:760px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--leaf);border-radius:14px;padding:18px 20px;box-shadow:0 14px 36px rgba(0,0,0,.35);display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;animation:popIn .3s ease}
+.cookie-banner.show{display:flex}
+.cookie-text{flex:1;min-width:240px}
+.cookie-text b{display:block;color:var(--deep);font-size:1rem;margin-bottom:4px}
+.cookie-text p{color:var(--mute);font-size:.88rem;line-height:1.45}
+.cookie-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cookie-actions .btn{padding:9px 15px;font-size:.88rem}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:980px){.search{order:3;max-width:100%}}
+@media(max-width:820px){
+  .hero .container,.split,.community{grid-template-columns:1fr}
+  .hero{padding:38px 0 34px}
+  .hero h1{font-size:1.65rem}
+}
 </style>
 </head>
 <body>
+
 <header><div class="container flex">
-  <a class="brand" href="index.html"><img src="logo.png" alt="Agrovision logo" onerror="this.style.display='none'"/><span><b>AGROVISION GROUP</b><span class="slogan">Knowledge That Grows</span></span></a>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <select id="langSelect" class="btn-o" style="padding:8px 10px;border-radius:8px"><option value="en">English</option><option value="sw">Kiswahili</option></select>
-    <button type="button" id="themeToggle" class="btn-o" style="padding:8px 12px;border-radius:8px">Dark Mode</button>
-    <a class="btn btn-a" href="community.html#member-id">Join Free</a>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="Agrovision logo" onerror="this.style.display='none'" />
+    <span><b>AGROVISION GROUP</b><span class="slogan" data-i18n="slogan">Knowledge That Grows</span></span>
+  </a>
+  <div class="search" role="search">
+    <form onsubmit="event.preventDefault();runSearch()">
+      <input type="search" id="siteSearch" autocomplete="off" aria-label="Search the site" aria-expanded="false" aria-controls="results" placeholder="Search records, ledger, guides, health benefits, vets..." oninput="runSearch()" />
+      <button type="submit" data-i18n="searchBtn">Search</button>
+    </form>
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <div class="header-controls">
+    <select id="langSelect" class="ctrl-select" aria-label="Select Language">
+      <option value="en">English</option>
+      <option value="sw">Kiswahili</option>
+      <option value="fr">Français (French)</option>
+      <option value="es">Español (Spanish)</option>
+      <option value="ar">العربية (Arabic)</option>
+      <option value="pt">Português (Portuguese)</option>
+      <option value="hi">हिन्दी (Hindi)</option>
+      <option value="zh">中文 (Chinese)</option>
+      <option value="de">Deutsch (German)</option>
+      <option value="ru">Русский (Russian)</option>
+      <option value="ja">日本語 (Japanese)</option>
+    </select>
+    <button type="button" id="themeToggle" class="ctrl-btn" aria-label="Toggle dark or light theme">Dark Mode</button>
+    <div class="auth">
+      <a class="btn btn-o" href="admin.html" data-i18n="loginBtn">Log in</a>
+      <a class="btn btn-a" href="community.html#member-id" data-i18n="joinBtn">Join Free</a>
+    </div>
   </div>
 </div></header>
-<nav aria-label="Main"><ul>
-  <li><a href="index.html">Home</a></li>
-  <li><a href="library.html">PDF Library</a></li>
-  <li><a href="records.html">Farm Records</a></li>
-  <li><a href="agronomy.html">Crops &amp; Soil</a></li>
-  <li><a href="community.html#services">Services</a></li>
-  <li><a href="community.html#marketplace">Marketplace</a></li>
+
+<nav aria-label="Main navigation"><div class="container"><ul>
+  <li><a href="index.html" data-i18n="navHome">Home</a></li>
+  <li><a href="#library" data-i18n="navLibrary">PDF Library</a></li>
+  <li><a href="records.html" data-i18n="navRecords">Farm Records</a></li>
+  <li><a href="#online-records" data-i18n="navMoney">Money &amp; Accounts</a></li>
+  <li><a href="agronomy.html" data-i18n="navCrops">Crops &amp; Soil</a></li>
+  <li><a href="community.html#services" data-i18n="navServices">Services</a></li>
+  <li><a href="community.html#marketplace" data-i18n="navMarket">Marketplace</a></li>
+  <li><a href="#media" data-i18n="navGallery">Gallery &amp; Chat</a></li>
   <li><a href="#about-governance">About &amp; Governance</a></li>
-  <li><a href="https://wa.me/254733248390" target="_blank" rel="noopener" class="help">WhatsApp Help</a></li>
-</ul></nav>
+  <li><a href="https://wa.me/254733248390" target="_blank" rel="noopener" class="help" data-i18n="navHelp">WhatsApp Help</a></li>
+</ul></div></nav>
+
 <main>
 <div class="hero"><div class="container">
   <div>
-    <span class="hero-badge">Built for Farmers Worldwide</span>
-    <p class="reach-line">Empowering growers from East Africa and Madagascar to farming communities worldwide</p>
-    <h1>Keep your farm records online and know if your farm is making money</h1>
-    <p style="margin-bottom:18px;opacity:.92">Free core daily logs, one-click demo reports, M-Pesa SMS auto-fill, and verified county services.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="records.html" class="btn btn-a">Start your farm records</a>
-      <a href="records.html#quickStart" class="btn btn-w">Try Quick Start / Demo</a>
+    <span class="hero-badge" data-i18n="heroBadge">Built for Farmers Worldwide</span>
+    <p class="reach-line" data-i18n="reachLine">Empowering growers from East Africa and Madagascar to farming communities worldwide</p>
+    <h1 data-i18n="heroTitle">Keep your farm records online and know if your farm is making money</h1>
+    <p data-i18n="heroSub">Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.</p>
+    <div class="hero-actions">
+      <a href="records.html" class="btn btn-a" data-i18n="heroCta1">Start your farm records</a>
+      <a href="records.html#quickStart" class="btn btn-w">Try Demo Farm Data</a>
+      <button type="button" class="btn btn-o" style="color:#fff;border-color:rgba(255,255,255,.55)" onclick="openBenefitsModal()" data-i18n="heroCta3">Product Health Benefits</button>
     </div>
   </div>
   <div class="quick">
-    <a href="records.html"><b>Quick Farm Logs</b><span>Money In / Money Out</span></a>
-    <a href="library.html"><b>PDF &amp; Bundles</b><span>Guides &amp; starter kits</span></a>
-    <a href="community.html#services"><b>County Services</b><span>Tractors, vets &amp; ratings</span></a>
-    <a href="records.html#table-banking"><b>Table Banking</b><span>Chama savings &amp; loans</span></a>
+    <a href="records.html#farm-records"><b data-i18n="q1Title">Farm records</b><span data-i18n="q1Sub">Production, health, labour</span></a>
+    <a href="records.html#documents"><b data-i18n="q2Title">Invoices &amp; receipts</b><span data-i18n="q2Sub">Create and download PDF</span></a>
+    <a href="records.html#books"><b data-i18n="q3Title">Books of accounts</b><span data-i18n="q3Sub">Ledger, cash book, journal</span></a>
+    <a href="records.html#statements"><b data-i18n="q4Title">Financial statements</b><span data-i18n="q4Sub">Profit &amp; loss, balance sheet</span></a>
   </div>
 </div></div>
 
 <div class="container">
-<section id="market-pulse">
-  <h2 class="sec-h">Weekly County Market Prices &amp; Rainfall Outlook</h2>
-  <p class="sec-p">Indicative farmgate reference prices and seasonal rainfall guidance for daily planning.</p>
+
+<section id="library" class="pdfs reveal">
+  <div class="sec-head">
+    <div>
+      <h2 class="sec-h" data-i18n="libTitle">PDF library</h2>
+      <p class="sec-p" data-i18n="libSub">Guides and templates uploaded through the Agrovision admin portal appear here automatically.</p>
+    </div>
+    <span class="mpesa-note" data-i18n="mpesaNote">Instant M-Pesa &amp; Mobile Money checkout</span>
+  </div>
+  <div class="grid" id="pdfLibraryGrid" aria-live="polite">
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+  </div>
+  <div class="lib-actions">
+    <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all PDFs and templates</a>
+  </div>
+  <div id="homePdfStatus" class="status-box" aria-live="polite"></div>
+</section>
+
+<section id="market-pulse" class="reveal">
+  <div class="sec-head">
+    <div>
+      <h2 class="sec-h">Weekly County Market Prices &amp; Rainfall</h2>
+      <p class="sec-p">Indicative Kenyan farmgate prices and rainfall notes for morning farm planning.</p>
+    </div>
+  </div>
   <div class="grid">
-    <div class="card"><h3>Trans Nzoia (Kitale)</h3><p>Dry Maize (90kg): <strong>~3,900–4,300 KES</strong><br>Rainfall: Moderate showers; ideal for top-dressing &amp; storage checks.</p></div>
-    <div class="card gold"><h3>Nakuru &amp; Rift Valley</h3><p>Farm Milk: <strong>~48–56 KES / L</strong> • Tomatoes: <strong>~2,600–3,200 KES / crate</strong><br>Rainfall: Mixed; watch for late blight in humid plots.</p></div>
-    <div class="card"><h3>Bungoma &amp; Western</h3><p>Beans &amp; Kale: <strong>Steady local demand</strong><br>Rainfall: Light-to-moderate; use mulch to hold moisture.</p></div>
+    <div class="card"><div><span class="tag">Kitale / Trans Nzoia</span><h3>Maize (90kg) &amp; Shamba Rain</h3><p>Dry Maize: <strong>~3,900–4,300 KES</strong>. Moderate showers; monitor grain moisture before sealing bags.</p></div></div>
+    <div class="card gold"><div><span class="tag">Nakuru &amp; Rift</span><h3>Milk &amp; Tomatoes</h3><p>Farm Milk: <strong>~48–56 KES/L</strong> • Tomatoes: <strong>~2,600–3,200 KES/crate</strong>. Mixed rain; scout early for blight.</p></div></div>
+    <div class="card"><div><span class="tag">Bungoma &amp; Western</span><h3>Beans &amp; Leafy Greens</h3><p>Steady local demand. Light-to-moderate showers; mulch beds to keep soil cool.</p></div></div>
   </div>
 </section>
 
-<section id="about-governance">
-  <h2 class="sec-h">About Us &amp; Governance</h2>
-  <p class="sec-p">Transparency and data protection for smallholder farmers, cooperatives, and institutional partners.</p>
-  <div class="gov-grid">
-    <div class="gov-card"><h3>CBO Registration &amp; Mandate</h3><p>Agrovision Group operates as a community-focused agricultural knowledge &amp; record-keeping initiative serving East Africa, Madagascar, and global growers from Naitiri, Kenya (P.O. Box Naitiri 74, 50211).</p></div>
-    <div class="gov-card"><h3>Chama &amp; Financial Safeguards</h3><p>Table Banking uses serial-number verification, reducing-balance loan transparency, and an 80% member / 20% reserve split with exportable CSV &amp; PDF audit trails.</p></div>
-    <div class="gov-card"><h3>Data Privacy Guarantee</h3><p>Personal phone numbers, emails, and PIN-protected Chama records are never sold or displayed publicly; farm records stay local-first with encrypted cloud sync.</p></div>
+<section id="online-records" class="reveal">
+  <div class="sec-head">
+    <div>
+      <h2 class="sec-h" data-i18n="recTitle">Online records and accounts</h2>
+      <p class="sec-p" data-i18n="recSub">Fill them in on any phone or computer. Save, search and download any report as a PDF.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card" id="farm-records"><div><span class="tag" data-i18n="tagOps">Operations</span><h3 data-i18n="r1Title">Farm records</h3><ul><li data-i18n="r1Li1">Production &amp; yields</li><li data-i18n="r1Li2">Animal &amp; crop health</li><li data-i18n="r1Li3">Labour &amp; wages</li><li data-i18n="r1Li4">Inputs and breeding</li></ul></div><a class="btn btn-g" href="records.html#farm-records" data-i18n="r1Btn">Open records</a></div>
+    <div class="card gold" id="documents"><div><span class="tag" data-i18n="tagMoney">Money &amp; accounts</span><h3 data-i18n="r2Title">Financial documents</h3><ul><li data-i18n="r2Li1">Customer invoice &amp; statement</li><li data-i18n="r2Li2">Payment receipt</li><li data-i18n="r2Li3">Delivery note</li><li data-i18n="r2Li4">Purchase order (LPO)</li></ul></div><a class="btn btn-a" href="records.html#documents" data-i18n="r2Btn">Create a document</a></div>
+    <div class="card gold" id="books"><div><span class="tag" data-i18n="tagMoney">Money &amp; accounts</span><h3 data-i18n="r3Title">Books of accounts</h3><ul><li data-i18n="r3Li1">Cash book</li><li data-i18n="r3Li2">General ledger</li><li data-i18n="r3Li3">Journal entries</li><li data-i18n="r3Li4">Input &amp; produce inventory</li></ul></div><a class="btn btn-a" href="records.html#books" data-i18n="r3Btn">Open books</a></div>
+    <div class="card gold" id="statements"><div><span class="tag" data-i18n="tagMoney">Money &amp; accounts</span><h3 data-i18n="r4Title">Financial statements</h3><dl class="stm"><div><dt data-i18n="s1Dt">Profit and loss</dt><dd data-i18n="s1Dd">Income less expenses for a period</dd></div><div><dt data-i18n="s2Dt">Balance sheet</dt><dd data-i18n="s2Dd">What you own and what you owe</dd></div><div><dt data-i18n="s3Dt">Cash analysis</dt><dd data-i18n="s3Dd">Where cash came from and went</dd></div></dl></div><a class="btn btn-a" href="records.html#statements" data-i18n="r4Btn">Generate statements</a></div>
+    <div class="card gold" id="table-banking"><div><span class="tag" data-i18n="tagGroup">Group finance</span><h3 data-i18n="r5Title">Table banking (Chama)</h3><ul><li data-i18n="r5Li1">Member contributions</li><li data-i18n="r5Li2">Loans and repayments</li><li data-i18n="r5Li3">Fines and welfare</li><li data-i18n="r5Li4">Meeting minutes</li></ul></div><a class="btn btn-a" href="records.html#table-banking" data-i18n="r5Btn">Open table banking</a></div>
   </div>
 </section>
+
+<section id="services" class="reveal">
+  <div class="sec-head"><div><h2 class="sec-h" data-i18n="srvTitle">Crops, soil and local services</h2><p class="sec-p" data-i18n="srvSub">Agronomy advice, health benefits of agricultural products, plus the specialists and equipment you need near your farm.</p></div></div>
+  <div class="grid">
+    <div class="card"><div><h3 data-i18n="sv1Title">Crops, soil pH and greenhouses</h3><p data-i18n="sv1Sub">Safe crop guides, fixing acidic or alkaline soil, and removing white crust in greenhouses.</p></div><a class="btn btn-g" href="agronomy.html" data-i18n="sv1Btn">Explore agronomy</a></div>
+    <div class="card gold" id="crop-health"><div><h3 data-i18n="svHealthTitle">Health benefits of agricultural products</h3><p data-i18n="svHealthSub">Explore nutritional and wellness benefits across farm produce, grains, dairy, eggs, honey, and herbs.</p></div><button type="button" class="btn btn-a" onclick="openBenefitsModal()" data-i18n="svHealthBtn">View health benefits</button></div>
+    <div class="card"><div><h3 data-i18n="sv2Title">Tractors, vets and consultants</h3><p data-i18n="sv2Sub">Hire tractors and implements, or book veterinary and extension officers near you.</p></div><a class="btn btn-g" href="community.html#services" data-i18n="sv2Btn">Browse services</a></div>
+    <div class="card"><div><h3 data-i18n="sv3Title">Marketplace</h3><p data-i18n="sv3Sub">Advertise produce or farm inputs with quantity, location and direct contact.</p></div><a class="btn btn-g" href="community.html#marketplace" data-i18n="sv3Btn">Open marketplace</a></div>
+    <div class="card"><div><h3 data-i18n="sv4Title">Farmer experiences</h3><p data-i18n="sv4Sub">Real field stories, harvest wins, and lessons from farmers across the globe.</p></div><a class="btn btn-g" href="community.html#experiences" data-i18n="sv4Btn">Read and share</a></div>
+  </div>
+</section>
+
+<section id="helpline" class="reveal">
+  <div class="helpline">
+    <h2 class="sec-h" style="color:var(--help)" data-i18n="helpTitle">Helpline</h2>
+    <p class="sec-p" data-i18n="helpSub">Stuck with a record, an M-Pesa payment or a download? Message our team directly on WhatsApp or send an email.</p>
+    <div class="grid">
+      <div class="hcard"><h3>WhatsApp</h3><p data-i18n="waSub">Send a message or a photo of the problem straight to our support desk.</p><a class="btn btn-h" href="https://wa.me/254733248390" target="_blank" rel="noopener" data-i18n="waBtn">Open WhatsApp Chat</a></div>
+      <div class="hcard"><h3 data-i18n="emTitle">Email</h3><p data-i18n="emSub">For longer questions. We reply within one working day.</p><a class="btn btn-h" href="mailto:agrovisiongroup254@gmail.com" data-i18n="emBtn">Send email</a></div>
+    </div>
+    <p class="hours" data-i18n="helpHours">Support hours: Monday to Saturday, 8:00 am to 6:00 pm (East Africa Time / UTC+3).</p>
+  </div>
+</section>
+
+<section id="join-network" class="reveal">
+  <div class="sec-head"><div><h2 class="sec-h" data-i18n="joinTitle">Join Agrovision Group</h2><p class="sec-p" data-i18n="joinSub">Choose how you want to take part in the network.</p></div></div>
+  <div class="split">
+    <div class="card"><div><span class="tag" data-i18n="tagFarmer">For Farmers</span><h3 data-i18n="j1Title">Member (free registration)</h3><ul><li data-i18n="j1Li1">Member ID card with photo, serial number and QR code</li><li data-i18n="j1Li2">Post produce ads and share field stories</li><li data-i18n="j1Li3">Join group training and collective marketing</li></ul></div><a class="btn btn-g" href="community.html#member-id" data-i18n="j1Btn">Join free and get your ID</a></div>
+    <div class="card gold"><div><span class="tag" data-i18n="tagPro">For Professionals</span><h3 data-i18n="j2Title">Verified consultant or specialist</h3><ul><li data-i18n="j2Li1">Verified badge and ID after credential review</li><li data-i18n="j2Li2">Get listed for farm visits and online advice</li><li data-i18n="j2Li3">Earn through bookings: 70% to you, 30% to Agrovision Group</li></ul></div><a class="btn btn-a" href="community.html#consultants" data-i18n="j2Btn">Apply as a consultant</a></div>
+  </div>
+</section>
+
+<section id="media" class="reveal">
+  <div class="sec-head"><div><h2 class="sec-h" data-i18n="medTitle">Gallery and community chat</h2><p class="sec-p" data-i18n="medSub">See field updates from Agrovision, then chat with other farmers and share what you have learned.</p></div></div>
+  <div class="community">
+    <div>
+      <div class="gal-head">
+        <h3 class="sub" data-i18n="galTitle">Field Gallery</h3>
+        <button type="button" id="toggleGalleryAll" class="btn btn-o" style="padding:7px 14px;font-size:.86rem" hidden>See all</button>
+      </div>
+      <p id="loading-text" class="sec-p" data-i18n="galLoad">Loading updates...</p>
+      <div id="gallery"></div>
+      <div class="gal-actions" id="galleryMeta" hidden>
+        <span class="gal-count" id="galleryCount"></span>
+        <button type="button" id="toggleGalleryAllBottom" class="btn btn-o" style="padding:7px 14px;font-size:.86rem">See all</button>
+      </div>
+    </div>
+    <div class="chat"><h3 data-i18n="chatTitle">Farmers' chat</h3>
+      <div id="chatLog" aria-live="polite"><p class="none" data-i18n="chatLoad">Loading messages...</p></div>
+      <form id="chatForm">
+        <input id="chatName" maxlength="30" placeholder="Your name (e.g. John - Kitale)" aria-label="Your name" required />
+        <textarea id="chatMsg" rows="2" maxlength="500" placeholder="Share a farming tip or ask a question" aria-label="Your message" required></textarea>
+        <button class="btn btn-g" type="submit" data-i18n="chatBtn">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="about-governance" class="reveal">
+  <div class="sec-head">
+    <div>
+      <h2 class="sec-h">About Us &amp; Governance</h2>
+      <p class="sec-p">Community-led agricultural records, transparent Chama safeguards, and data protection for growers and partner institutions.</p>
+    </div>
+  </div>
+  <div class="gov-grid">
+    <div class="gov-card"><h3>CBO Registration &amp; Leadership</h3><p>Agrovision Group serves growers from Naitiri, Kenya (P.O. Box Naitiri 74, 50211) across East Africa, Madagascar, and global farming communities with specialist credential review.</p></div>
+    <div class="gov-card"><h3>Chama &amp; Payment Safeguards</h3><p>Table Banking uses serial verification, reducing-balance loan clarity, 70/30 specialist booking terms, and exportable PDF/CSV audit trails.</p></div>
+    <div class="gov-card"><h3>Data Privacy Guarantee</h3><p>Member phones, emails, and PIN-protected Chama ledgers are never sold or exposed publicly; local-first storage keeps daily logs usable in weak network zones.</p></div>
+  </div>
+</section>
+
 </div>
 </main>
-<a class="fab" href="https://wa.me/254733248390" target="_blank" rel="noopener">WhatsApp Help</a>
+
+<div id="benefitsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="benefitsModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="benefitsModalTitle" data-i18n="benefitsModalTitle">Health Benefits of Agricultural Products</h2>
+      <button type="button" class="modal-close" onclick="closeBenefitsModal()" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="sec-p" data-i18n="benefitsModalSub">Wholesome agricultural products—from crops and grains to dairy, eggs, honey, and herbs—support balanced nutrition and stronger market value.</p>
+      <div class="benefit-grid">
+        <div class="benefit-item"><h4>Fresh Vegetables &amp; Greens <span class="nutri">Vitamins &amp; Minerals</span></h4><p>Provide essential vitamins A, C, and K, dietary fiber, folate, and antioxidants that support immunity and digestion.</p></div>
+        <div class="benefit-item"><h4>Grains &amp; Legumes <span class="nutri">Energy &amp; Protein</span></h4><p>Deliver sustained energy, plant protein, B-vitamins, iron, and fiber for muscle repair and steady energy.</p></div>
+        <div class="benefit-item"><h4>Fruits &amp; Berries <span class="nutri">Antioxidants &amp; Hydration</span></h4><p>Supply natural hydration, potassium, vitamin C, and polyphenols for daily wellness.</p></div>
+        <div class="benefit-item"><h4>Dairy &amp; Milk Products <span class="nutri">Calcium &amp; Protein</span></h4><p>Rich sources of calcium, phosphorus, protein, and vitamin B12 for strong bones and growth.</p></div>
+        <div class="benefit-item"><h4>Poultry &amp; Eggs <span class="nutri">Complete Protein &amp; Choline</span></h4><p>Offer complete amino acids, iron, and choline to support brain function and physical strength.</p></div>
+        <div class="benefit-item"><h4>Honey &amp; Bee Products <span class="nutri">Natural Nutrients</span></h4><p>Raw honey and hive products contain natural antioxidants traditionally used to soothe throats and support wellness.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+  <div class="lightbox-box">
+    <div class="lightbox-head">
+      <h3 id="lightboxTitle">Full Photo View</h3>
+      <button type="button" class="modal-close" id="lightboxClose" aria-label="Close full image">&times;</button>
+    </div>
+    <div class="lightbox-body"><img id="lightboxImg" src="" alt="" /></div>
+  </div>
+</div>
+
+<aside id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-text">
+    <b data-i18n="cookieTitle">We use cookies and cache</b>
+    <p data-i18n="cookieDesc">We use cookies and local cache to remember your language, theme, and speed up page loading across your farm records.</p>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" id="cookieEssential" class="btn btn-o" data-i18n="cookieEssential">Essential Only</button>
+    <button type="button" id="cookieAccept" class="btn btn-g" data-i18n="cookieAccept">Accept All</button>
+  </div>
+</aside>
+
+<a class="fab" href="https://wa.me/254733248390" target="_blank" rel="noopener" aria-label="Open WhatsApp chat" data-i18n="navHelp">WhatsApp Help</a>
+
 <footer><div class="container">
-  <p>&copy; 2026 Agrovision Group, Knowledge That Grows | P.O. Box Naitiri 74, 50211</p>
-  <p style="margin-top:8px"><a href="#about-governance">About &amp; Governance</a> | <a href="terms.html">Terms &amp; Conditions</a> | <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a></p>
+  <div class="connect-wrap">
+    <p class="connect-title" data-i18n="connectTitle">Connect With Us</p>
+    <div class="social-links">
+      <a class="social-btn tiktok" href="https://www.tiktok.com/@agrovision.org?_r=1&_t=ZS-9Bve93Es5C9" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+      <a class="social-btn facebook" href="https://www.facebook.com/agrovisiongrouporg" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+      <a class="social-btn instagram" href="https://www.instagram.com/agrovisiongroup254?knvt=dm1rdDN0Zm1xY21y&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
+      <a class="social-btn youtube" href="https://youtube.com/@agrovision-y4n?si=VEb1A03yflebqjtT" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    </div>
+  </div>
+  <p><a href="https://wa.me/254733248390" target="_blank" rel="noopener" data-i18n="footWa">Chat on WhatsApp</a> | <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a></p>
+  <p style="margin-top:8px">&copy; 2026 Agrovision Group, Knowledge That Grows | P.O. Box Naitiri 74, 50211</p>
+  <p style="margin-top:8px"><a href="#about-governance">About &amp; Governance</a> | <a href="terms.html" data-i18n="footTerms">Terms &amp; Conditions</a> | <button type="button" id="openCookieSettings" class="link-btn" data-i18n="cookieSettings">Cookie Settings</button></p>
 </div></footer>
+
+<script>
+const PAYSTACK_PUBLIC_KEY = "pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
+const VERIFY_ENDPOINT = "https://blue-credit-1c05.agrovisiongroup254.workers.dev/api/verify-payment";
+
+let uploadedPdfItems = [];
+
+function formatKesPrice(amt) {
+  const n = Number(amt) || 0;
+  return n > 0 ? `${n.toLocaleString()} KES` : "Free";
+}
+
+function showHomePdfStatus(html) {
+  const box = document.getElementById("homePdfStatus");
+  if (!box) return;
+  box.innerHTML = html;
+  box.classList.add("show");
+}
+
+function renderPdfReadyMessage(title, ref, pdfUrl) {
+  const refNote = ref ? ` (Ref: <strong>${ref}</strong>)` : "";
+  return (
+    `<strong>Payment Confirmed${refNote}!</strong> Your guide <strong>${title}</strong> is ready: ` +
+    `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">Download PDF</a>`
+  );
+}
+
+function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
+  const numAmount = Number(amountKes) || 0;
+  if (numAmount <= 0) {
+    showHomePdfStatus(
+      `<strong>Free Resource Ready:</strong> <strong>${title}</strong> — ` +
+      `<a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">Download PDF</a>`
+    );
+    return;
+  }
+
+  const email = prompt("Enter your email address to receive your payment receipt and PDF download:");
+  if (!email || !email.includes("@")) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  if (typeof PaystackPop === "undefined") {
+    showHomePdfStatus(
+      `Payment window could not load right now. Please open <a href="library.html" style="text-decoration:underline;font-weight:600">the PDF library page</a>.`
+    );
+    return;
+  }
+
+  const expectedSmallestUnit = Math.round(numAmount * 100);
+  const paystack = new PaystackPop();
+  paystack.newTransaction({
+    key: PAYSTACK_PUBLIC_KEY,
+    email: email.trim(),
+    amount: expectedSmallestUnit,
+    currency: "KES",
+    metadata: { itemId, itemTitle: title, expectedAmountKes: numAmount },
+    onSuccess: async function(transaction) {
+      const ref = transaction.reference || "";
+      if (!VERIFY_ENDPOINT) {
+        showHomePdfStatus(renderPdfReadyMessage(title, ref, pdfUrl));
+        return;
+      }
+      showHomePdfStatus("Payment received (Ref: <strong>" + ref + "</strong>). Verifying payment...");
+      try {
+        const verifyUrl = VERIFY_ENDPOINT + "?reference=" + encodeURIComponent(ref) + "&expectedAmount=" + encodeURIComponent(expectedSmallestUnit);
+        const res = await fetch(verifyUrl);
+        const data = await res.json();
+        if (res.ok && data.verified) {
+          showHomePdfStatus(renderPdfReadyMessage(title, ref, pdfUrl));
+        } else {
+          showHomePdfStatus("Payment could not be verified (" + (data.message || data.error || "check details") + "). Ref: <strong>" + ref + "</strong>.");
+        }
+      } catch (err) {
+        showHomePdfStatus("Could not reach verification server for reference <strong>" + ref + "</strong>.");
+      }
+    },
+    onCancel: function() {
+      showHomePdfStatus("Payment was cancelled. No charge was made.");
+    }
+  });
+}
+
+function renderDynamicPdfs() {
+  const grid = document.getElementById("pdfLibraryGrid");
+  if (!grid) return;
+  const lang = typeof getLang === "function" ? getLang() : "en";
+  const dict = typeof getDict === "function" ? getDict(lang) : BASE_EN;
+  const tFn = typeof window.agroT === "function" ? window.agroT : (l, p, k, fb) => dict[k] || fb;
+  grid.innerHTML = "";
+
+  if (!uploadedPdfItems.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.innerHTML = `<strong>No PDF guides uploaded yet.</strong><br><span style="font-size:.9rem">Guides and templates published through the Admin Portal will appear here automatically.</span>`;
+    grid.appendChild(empty);
+    return;
+  }
+
+  uploadedPdfItems.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.animation = `fadeUp .45s ${Math.min(idx * 0.07, 0.4)}s ease both`;
+
+    const top = document.createElement("div");
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = item.tag || "PDF guide";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = item.title;
+    top.append(tag, h3);
+
+    if (item.description) {
+      const p = document.createElement("p");
+      p.textContent = item.description;
+      top.appendChild(p);
+    }
+
+    const foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    const priceEl = document.createElement("span");
+    priceEl.className = "price";
+    priceEl.textContent = formatKesPrice(item.price);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-g";
+    btn.textContent = item.price > 0 ? tFn(lang, "index", "buyPdf", "Buy PDF") : tFn(lang, "index", "downloadPdf", "Download PDF");
+    btn.addEventListener("click", () => handleHomePdfAccess(item.id, item.title, item.price, item.url));
+
+    foot.append(priceEl, btn);
+    card.append(top, foot);
+    grid.appendChild(card);
+  });
+}
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in-view");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05 });
+document.querySelectorAll(".reveal").forEach(el => {
+  const rect = el.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.95) el.classList.add("in-view");
+  else revealObserver.observe(el);
+});
+
+const benefitsModal = document.getElementById("benefitsModal");
+function openBenefitsModal() { benefitsModal.classList.add("open"); }
+function closeBenefitsModal() { benefitsModal.classList.remove("open"); }
+benefitsModal.addEventListener("click", e => { if (e.target === benefitsModal) closeBenefitsModal(); });
+
+const lightboxModal = document.getElementById("lightboxModal");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxClose = document.getElementById("lightboxClose");
+
+function openLightbox(src, title) {
+  lightboxImg.src = src;
+  lightboxImg.alt = title || "Full gallery image";
+  lightboxTitle.textContent = title || "Full Photo View";
+  lightboxModal.classList.add("open");
+}
+function closeLightbox() {
+  lightboxModal.classList.remove("open");
+  lightboxImg.src = "";
+}
+lightboxClose.addEventListener("click", closeLightbox);
+lightboxModal.addEventListener("click", e => { if (e.target === lightboxModal) closeLightbox(); });
+
+const BASE_EN = {
+  slogan: "Knowledge That Grows", searchPlaceholder: "Search records, ledger, guides, health benefits, vets...",
+  searchBtn: "Search", loginBtn: "Log in", joinBtn: "Join Free",
+  navHome: "Home", navLibrary: "PDF Library", navRecords: "Farm Records",
+  navMoney: "Money & Accounts", navCrops: "Crops & Soil", navServices: "Services",
+  navMarket: "Marketplace", navGallery: "Gallery & Chat", navHelp: "WhatsApp Help",
+  heroBadge: "Built for Farmers Worldwide",
+  reachLine: "Empowering growers from East Africa and Madagascar to farming communities worldwide",
+  heroTitle: "Keep your farm records online and know if your farm is making money",
+  heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.",
+  heroCta1: "Start your farm records", heroCta3: "Product Health Benefits",
+  q1Title: "Farm records", q1Sub: "Production, health, labour",
+  q2Title: "Invoices & receipts", q2Sub: "Create and download PDF",
+  q3Title: "Books of accounts", q3Sub: "Ledger, cash book, journal",
+  q4Title: "Financial statements", q4Sub: "Profit & loss, balance sheet",
+  libTitle: "PDF library", libSub: "Guides and templates uploaded through the Agrovision admin portal appear here automatically.",
+  mpesaNote: "Instant M-Pesa & Mobile Money checkout",
+  buyPdf: "Buy PDF", downloadPdf: "Download PDF", seeAllGuides: "See all PDFs and templates",
+  recTitle: "Online records and accounts", recSub: "Fill them in on any phone or computer. Save, search and download any report as a PDF.",
+  tagOps: "Operations", tagMoney: "Money & accounts", tagGroup: "Group finance",
+  r1Title: "Farm records", r1Li1: "Production & yields", r1Li2: "Animal & crop health", r1Li3: "Labour & wages", r1Li4: "Inputs and breeding", r1Btn: "Open records",
+  r2Title: "Financial documents", r2Li1: "Customer invoice & statement", r2Li2: "Payment receipt", r2Li3: "Delivery note", r2Li4: "Purchase order (LPO)", r2Btn: "Create a document",
+  r3Title: "Books of accounts", r3Li1: "Cash book", r3Li2: "General ledger", r3Li3: "Journal entries", r3Li4: "Input & produce inventory", r3Btn: "Open books",
+  r4Title: "Financial statements", s1Dt: "Profit and loss", s1Dd: "Income less expenses for a period", s2Dt: "Balance sheet", s2Dd: "What you own and what you owe", s3Dt: "Cash analysis", s3Dd: "Where cash came from and went", r4Btn: "Generate statements",
+  r5Title: "Table banking (Chama)", r5Li1: "Member contributions", r5Li2: "Loans and repayments", r5Li3: "Fines and welfare", r5Li4: "Meeting minutes", r5Btn: "Open table banking",
+  srvTitle: "Crops, soil and local services", srvSub: "Agronomy advice, health benefits of agricultural products, plus the specialists and equipment you need near your farm.",
+  sv1Title: "Crops, soil pH and greenhouses", sv1Sub: "Safe crop guides, fixing acidic or alkaline soil, and removing white crust in greenhouses.", sv1Btn: "Explore agronomy",
+  svHealthTitle: "Health benefits of agricultural products", svHealthSub: "Explore nutritional and wellness benefits across farm produce, grains, dairy, eggs, honey, and herbs.", svHealthBtn: "View health benefits",
+  sv2Title: "Tractors, vets and consultants", sv2Sub: "Hire tractors and implements, or book veterinary and extension officers near you.", sv2Btn: "Browse services",
+  sv3Title: "Marketplace", sv3Sub: "Advertise produce or farm inputs with quantity, location and direct contact.", sv3Btn: "Open marketplace",
+  sv4Title: "Farmer experiences", sv4Sub: "Real field stories, harvest wins, and lessons from farmers across the globe.", sv4Btn: "Read and share",
+  benefitsModalTitle: "Health Benefits of Agricultural Products",
+  benefitsModalSub: "Wholesome agricultural products—from crops and grains to dairy, eggs, honey, and herbs—support balanced nutrition and stronger market value.",
+  connectTitle: "Connect With Us",
+  helpTitle: "Helpline", helpSub: "Stuck with a record, an M-Pesa payment or a download? Message our team directly on WhatsApp or send an email.",
+  waSub: "Send a message or a photo of the problem straight to our support desk.", waBtn: "Open WhatsApp Chat",
+  emTitle: "Email", emSub: "For longer questions. We reply within one working day.", emBtn: "Send email",
+  helpHours: "Support hours: Monday to Saturday, 8:00 am to 6:00 pm (East Africa Time / UTC+3).",
+  joinTitle: "Join Agrovision Group", joinSub: "Choose how you want to take part in the network.",
+  tagFarmer: "For Farmers", j1Title: "Member (free registration)", j1Li1: "Member ID card with photo, serial number and QR code", j1Li2: "Post produce ads and share field stories", j1Li3: "Join group training and collective marketing", j1Btn: "Join free and get your ID",
+  tagPro: "For Professionals", j2Title: "Verified consultant or specialist", j2Li1: "Verified badge and ID after credential review", j2Li2: "Get listed for farm visits and online advice", j2Li3: "Earn through bookings: 70% to you, 30% to Agrovision Group", j2Btn: "Apply as a consultant",
+  medTitle: "Gallery and community chat", medSub: "See field updates from Agrovision, then chat with other farmers and share what you have learned.",
+  galTitle: "Field Gallery", galLoad: "Loading updates...", seeAllBtn: "See all", showLessBtn: "Show less",
+  chatTitle: "Farmers' chat", chatLoad: "Loading messages...",
+  chatNamePh: "Your name (e.g. John - Kitale)", chatMsgPh: "Share a farming tip or ask a question", chatBtn: "Send message",
+  footWa: "Chat on WhatsApp", footTerms: "Terms & Conditions", footAdmin: "Admin Portal",
+  themeDark: "Dark Mode", themeLight: "Light Mode",
+  cookieTitle: "We use cookies and cache",
+  cookieDesc: "We use cookies and local cache to remember your language, theme, and speed up page loading across your farm records.",
+  cookieAccept: "Accept All", cookieEssential: "Essential Only", cookieSettings: "Cookie Settings"
+};
+
+const TRANSLATIONS = {
+  en: BASE_EN,
+  sw: { ...BASE_EN, slogan: "Maarifa Yanayokuza", searchBtn: "Tafuta", loginBtn: "Ingia", joinBtn: "Jiunge Bure", buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona PDF na violezo vyote", seeAllBtn: "Ona zote", showLessBtn: "Onyesha chache", chatBtn: "Tuma ujumbe", themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga" },
+  fr: { ...BASE_EN, searchBtn: "Rechercher", loginBtn: "Connexion", joinBtn: "Inscription gratuite", buyPdf: "Acheter PDF", downloadPdf: "Télécharger PDF", seeAllGuides: "Voir tous les PDF et modèles", seeAllBtn: "Voir tout", showLessBtn: "Réduire", chatBtn: "Envoyer", themeDark: "Mode sombre", themeLight: "Mode clair" },
+  es: { ...BASE_EN, searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Únete gratis", buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todos los PDF y plantillas", seeAllBtn: "Ver todo", showLessBtn: "Ver menos", chatBtn: "Enviar mensaje", themeDark: "Modo oscuro", themeLight: "Modo clair" },
+  ar: { ...BASE_EN, slogan: "المعرفة التي تنمو", searchBtn: "بحث", loginBtn: "تسجيل الدخول", joinBtn: "انضم مجاناً", buyPdf: "شراء PDF", downloadPdf: "تحميل PDF", seeAllGuides: "عرض جميع ملفات PDF والقوالب", seeAllBtn: "عرض الكل", showLessBtn: "عرض أقل", chatBtn: "إرسال", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح" },
+  pt: { ...BASE_EN, searchBtn: "Buscar", loginBtn: "Entrar", joinBtn: "Entrar grátis", buyPdf: "Comprar PDF", downloadPdf: "Baixar PDF", seeAllGuides: "Ver todos os PDFs e modelos", seeAllBtn: "Ver tudo", showLessBtn: "Mostrar menos", chatBtn: "Enviar mensagem", themeDark: "Modo escuro", themeLight: "Modo claro" },
+  hi: { ...BASE_EN, searchBtn: "खोजें", loginBtn: "लॉग इन", joinBtn: "निःशुल्क जुड़ें", buyPdf: "PDF खरीदें", downloadPdf: "PDF डाउनलोड करें", seeAllGuides: "सभी PDF और टेम्पलेट देखें", seeAllBtn: "सभी देखें", showLessBtn: "कम दिखाएं", chatBtn: "संदेश भेजें", themeDark: "डार्क मोड", themeLight: "लाइट मोड" },
+  zh: { ...BASE_EN, searchBtn: "搜索", loginBtn: "登录", joinBtn: "免费加入", buyPdf: "购买 PDF", downloadPdf: "下载 PDF", seeAllGuides: "查看所有 PDF 和模板", seeAllBtn: "查看全部", showLessBtn: "收起", chatBtn: "发送消息", themeDark: "深色模式", themeLight: "浅色模式" },
+  de: { ...BASE_EN, searchBtn: "Suchen", loginBtn: "Anmelden", joinBtn: "Kostenlos mitmachen", buyPdf: "PDF kaufen", downloadPdf: "PDF herunterladen", seeAllGuides: "Alle PDFs und Vorlagen ansehen", seeAllBtn: "Alle ansehen", showLessBtn: "Weniger anzeigen", chatBtn: "Nachricht senden", themeDark: "Dunkelmodus", themeLight: "Hellmodus" },
+  ru: { ...BASE_EN, searchBtn: "Поиск", loginBtn: "Войти", joinBtn: "Вступить бесплатно", buyPdf: "Купить PDF", downloadPdf: "Скачать PDF", seeAllGuides: "Все PDF и шаблоны", seeAllBtn: "Смотреть все", showLessBtn: "Свернуть", chatBtn: "Отправить", themeDark: "Тёмная тема", themeLight: "Светлая тема" },
+  ja: { ...BASE_EN, searchBtn: "検索", loginBtn: "ログイン", joinBtn: "無料参加", buyPdf: "PDFを購入", downloadPdf: "PDFをダウンロード", seeAllGuides: "すべてのPDFとテンプレートを見る", seeAllBtn: "すべて見る", showLessBtn: "表示を減らす", chatBtn: "送信する", themeDark: "ダークモード", themeLight: "ライトモード" }
+};
+
+function setCookie(name, value, days) {
+  const expires = new Date(Date.now() + days * 864e5).toUTCString();
+  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+}
+function getCookie(name) {
+  const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+  return match ? decodeURIComponent(match[2]) : null;
+}
+function deleteCookie(name) {
+  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+}
+
+const CACHE_NAME = "agrovision-cache-v2";
+async function enableSiteCache() {
+  if (!("caches" in window)) return;
+  try { const cache = await caches.open(CACHE_NAME); await cache.addAll(["./", "index.html"]); } catch (e) {}
+}
+async function clearSiteCache() {
+  if (!("caches" in window)) return;
+  try { await caches.delete(CACHE_NAME); } catch (e) {}
+}
+
+const cookieBanner = document.getElementById("cookieBanner");
+function hasFullCookieConsent() { return getCookie("agro_cookie_consent") === "all"; }
+
+function applyCookieChoice(choice) {
+  setCookie("agro_cookie_consent", choice, 180);
+  cookieBanner.classList.remove("show");
+  if (choice === "all") {
+    setCookie("agro_lang", getLang(), 180);
+    setCookie("agro_theme", localStorage.getItem("agro_theme") || "light", 180);
+    enableSiteCache();
+  } else {
+    deleteCookie("agro_lang");
+    deleteCookie("agro_theme");
+    clearSiteCache();
+  }
+}
+document.getElementById("cookieAccept").addEventListener("click", () => applyCookieChoice("all"));
+document.getElementById("cookieEssential").addEventListener("click", () => applyCookieChoice("essential"));
+document.getElementById("openCookieSettings").addEventListener("click", () => cookieBanner.classList.add("show"));
+
+if (!getCookie("agro_cookie_consent")) cookieBanner.classList.add("show");
+else if (hasFullCookieConsent()) enableSiteCache();
+
+const themeToggle = document.getElementById("themeToggle");
+const langSelect = document.getElementById("langSelect");
+
+function getLang() {
+  const saved = getCookie("agro_lang") || localStorage.getItem("agro_lang") || "en";
+  return TRANSLATIONS[saved] ? saved : "en";
+}
+function getDict(lang) { return TRANSLATIONS[lang] || BASE_EN; }
+
+function updateThemeButtonLabel() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const dict = getDict(getLang());
+  themeToggle.textContent = isDark ? dict.themeLight : dict.themeDark;
+}
+
+function applyTheme(theme) {
+  if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  localStorage.setItem("agro_theme", theme);
+  if (hasFullCookieConsent()) setCookie("agro_theme", theme, 180);
+  updateThemeButtonLabel();
+}
+
+function applyLanguage(lang) {
+  const resolvedLang = TRANSLATIONS[lang] ? lang : "en";
+  const dict = getDict(resolvedLang);
+  document.documentElement.lang = resolvedLang;
+  document.documentElement.dir = resolvedLang === "ar" ? "rtl" : "ltr";
+  localStorage.setItem("agro_lang", resolvedLang);
+  if (hasFullCookieConsent()) setCookie("agro_lang", resolvedLang, 180);
+  langSelect.value = resolvedLang;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  const searchEl = document.getElementById("siteSearch");
+  const nameEl = document.getElementById("chatName");
+  const msgEl = document.getElementById("chatMsg");
+  if (searchEl) searchEl.placeholder = dict.searchPlaceholder;
+  if (nameEl) nameEl.placeholder = dict.chatNamePh;
+  if (msgEl) msgEl.placeholder = dict.chatMsgPh;
+
+  renderDynamicPdfs();
+  updateThemeButtonLabel();
+  if (typeof window.updateGalleryToggleLabels === "function") window.updateGalleryToggleLabels();
+}
+
+themeToggle.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  applyTheme(current === "dark" ? "light" : "dark");
+});
+langSelect.addEventListener("change", e => applyLanguage(e.target.value));
+
+applyTheme(getCookie("agro_theme") || localStorage.getItem("agro_theme") || "light");
+applyLanguage(getLang());
+</script>
+
 <script type="module">
-import { applySiteLanguage, getLang } from "./languages.js";
-const sel=document.getElementById("langSelect"),thm=document.getElementById("themeToggle");
-sel.addEventListener("change",e=>applySiteLanguage(e.target.value,"index",{selectEl:sel,themeBtn:thm}));
-thm.addEventListener("click",()=>{const d=document.documentElement.getAttribute("data-theme")==="dark";if(d)document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme","dark");applySiteLanguage(getLang(),"index",{selectEl:sel,themeBtn:thm});});
-applySiteLanguage(getLang(),"index",{selectEl:sel,themeBtn:thm});
-if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+import { applySiteLanguage, t as agroT, getLang as getSharedLang, getDict as getSharedDict } from "./languages.js";
+
+const selectEl = document.getElementById("langSelect");
+const themeBtn = document.getElementById("themeToggle");
+
+window.agroT = agroT;
+window.getLang = getSharedLang;
+window.getDict = (lang) => getSharedDict(lang);
+
+function syncFromSharedPack(lang) {
+  const strings = applySiteLanguage(lang, "index", { selectEl, themeBtn });
+  const searchEl = document.getElementById("siteSearch");
+  const nameEl = document.getElementById("chatName");
+  const msgEl = document.getElementById("chatMsg");
+  if (searchEl && strings.searchPlaceholder) searchEl.placeholder = strings.searchPlaceholder;
+  if (nameEl && strings.chatNamePh) nameEl.placeholder = strings.chatNamePh;
+  if (msgEl && strings.chatMsgPh) msgEl.placeholder = strings.chatMsgPh;
+  renderDynamicPdfs();
+  if (typeof window.updateGalleryToggleLabels === "function") window.updateGalleryToggleLabels();
+}
+
+selectEl?.addEventListener("change", (e) => syncFromSharedPack(e.target.value));
+themeBtn?.addEventListener("click", () => {
+  setTimeout(() => syncFromSharedPack(getSharedLang()), 0);
+});
+syncFromSharedPack(getSharedLang());
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQpZs0v5M8VPTfA4V_QUJQH7l93VW3TSI",
+  authDomain: "agrovision-28cac.firebaseapp.com",
+  projectId: "agrovision-28cac",
+  storageBucket: "agrovision-28cac.firebasestorage.app",
+  messagingSenderId: "338526051939",
+  appId: "1:338526051939:web:48222cf9006bab7f9da256",
+  measurementId: "G-HR48KDS9L6"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+
+try {
+  if (!sessionStorage.getItem("agro_visit_logged")) {
+    sessionStorage.setItem("agro_visit_logged", "1");
+    addDoc(collection(db, "site_visits"), { page: "index", lang: document.documentElement.lang || "en", createdAt: serverTimestamp() }).catch(() => {});
+  }
+} catch (e) {}
+
+const gallery = document.getElementById("gallery");
+const loading = document.getElementById("loading-text");
+const galleryMeta = document.getElementById("galleryMeta");
+const galleryCountEl = document.getElementById("galleryCount");
+const toggleTopBtn = document.getElementById("toggleGalleryAll");
+const toggleBottomBtn = document.getElementById("toggleGalleryAllBottom");
+
+const PREVIEW_LIMIT = 4;
+let allGalleryItems = [];
+let showAllGallery = false;
+
+window.updateGalleryToggleLabels = function () {
+  const lang = typeof getLang === "function" ? getLang() : "en";
+  const dict = typeof getDict === "function" ? getDict(lang) : BASE_EN;
+  const label = showAllGallery ? (dict.showLessBtn || "Show less") : (dict.seeAllBtn || "See all");
+  toggleTopBtn.textContent = label;
+  toggleBottomBtn.textContent = label;
+  if (allGalleryItems.length > PREVIEW_LIMIT) {
+    galleryCountEl.textContent = showAllGallery ? `Showing all ${allGalleryItems.length} items` : `Showing ${PREVIEW_LIMIT} of ${allGalleryItems.length} items`;
+  } else if (allGalleryItems.length > 0) {
+    galleryCountEl.textContent = `${allGalleryItems.length} item${allGalleryItems.length === 1 ? "" : "s"}`;
+  }
+};
+
+function renderGalleryItems() {
+  gallery.innerHTML = "";
+  if (!allGalleryItems.length) {
+    loading.style.display = "block";
+    loading.textContent = "No gallery photos or videos yet.";
+    galleryMeta.hidden = true;
+    toggleTopBtn.hidden = true;
+    return;
+  }
+  loading.style.display = "none";
+  const visibleItems = showAllGallery ? allGalleryItems : allGalleryItems.slice(0, PREVIEW_LIMIT);
+  visibleItems.forEach((it, idx) => {
+    const card = document.createElement("div");
+    card.className = "gal-card";
+    card.style.animation = `fadeUp .4s ${Math.min(idx * 0.06, 0.35)}s ease both`;
+    if (it.isVideo) {
+      const vid = document.createElement("video");
+      vid.src = it.url; vid.controls = true; vid.preload = "metadata";
+      card.appendChild(vid);
+    } else {
+      const img = document.createElement("img");
+      img.src = it.url; img.alt = it.title; img.loading = "lazy"; img.className = "gal-photo";
+      img.addEventListener("click", () => openLightbox(it.url, it.title));
+      card.appendChild(img);
+    }
+    const h = document.createElement("h3");
+    h.textContent = it.title;
+    card.appendChild(h);
+    gallery.appendChild(card);
+  });
+  const hasMore = allGalleryItems.length > PREVIEW_LIMIT;
+  toggleTopBtn.hidden = !hasMore;
+  galleryMeta.hidden = !hasMore;
+  window.updateGalleryToggleLabels();
+}
+
+function toggleGalleryView() { showAllGallery = !showAllGallery; renderGalleryItems(); }
+toggleTopBtn.addEventListener("click", toggleGalleryView);
+toggleBottomBtn.addEventListener("click", toggleGalleryView);
+
+function detectPdf(it, url) {
+  const fields = [it.type, it.destination, it.category, it.kind, it.format, it.mimeType]
+    .filter(Boolean).join(" ").toLowerCase();
+  return fields.includes("pdf") || fields.includes("library") || fields.includes("template") || /\.pdf(\?|$)/i.test(url);
+}
+
+function syncSearchWithPdfs(pdfItems) {
+  for (let i = INDEX.length - 1; i >= 0; i--) {
+    if (INDEX[i][4] === "dynamic-pdf") INDEX.splice(i, 1);
+  }
+  pdfItems.forEach(p => {
+    INDEX.push([
+      `${p.title} (PDF)`,
+      `${p.tag} — ${formatKesPrice(p.price)}`,
+      "#library",
+      "dynamic-pdf",
+      `${p.title} ${p.tag} ${p.description} pdf guide library`.toLowerCase()
+    ]);
+  });
+}
+
+function ingestMediaSnapshots(mediaDocs, extraPdfDocs = []) {
+  const seenUrls = new Set();
+  const galleryItems = [];
+  const pdfItems = [];
+
+  mediaDocs.forEach(d => {
+    const it = d.data() || {};
+    const url = it.url || it.imageUrl || it.fileUrl || it.secure_url || it.pdfUrl;
+    if (!url || seenUrls.has(url)) return;
+    seenUrls.add(url);
+
+    const title = it.title || it.name || "Agrovision update";
+    if (detectPdf(it, url)) {
+      pdfItems.push({
+        id: d.id,
+        title,
+        tag: it.tag || it.category || "PDF guide",
+        description: it.description || it.summary || "",
+        price: Math.max(0, Number(it.price ?? it.amount ?? 0) || 0),
+        url
+      });
+    } else {
+      const isVideo = it.type === "video" || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
+      galleryItems.push({ url, title, isVideo });
+    }
+  });
+
+  extraPdfDocs.forEach(d => {
+    const it = d.data() || {};
+    const url = it.url || it.fileUrl || it.pdfUrl || it.secure_url;
+    if (!url || seenUrls.has(url)) return;
+    seenUrls.add(url);
+    pdfItems.push({
+      id: d.id,
+      title: it.title || it.name || "PDF guide",
+      tag: it.tag || it.category || "PDF guide",
+      description: it.description || it.summary || "",
+      price: Math.max(0, Number(it.price ?? it.amount ?? 0) || 0),
+      url
+    });
+  });
+
+  uploadedPdfItems = pdfItems;
+  renderDynamicPdfs();
+  syncSearchWithPdfs(pdfItems);
+
+  allGalleryItems = galleryItems;
+  renderGalleryItems();
+}
+
+let latestMediaDocs = [];
+let latestExtraPdfDocs = [];
+
+onSnapshot(collection(db, "media"), snap => {
+  latestMediaDocs = snap.docs;
+  ingestMediaSnapshots(latestMediaDocs, latestExtraPdfDocs);
+}, () => {
+  if (!latestMediaDocs.length && !latestExtraPdfDocs.length) {
+    uploadedPdfItems = [];
+    renderDynamicPdfs();
+    loading.textContent = "Unable to load updates right now.";
+  }
+});
+
+["pdfs", "guides"].forEach(colName => {
+  getDocs(collection(db, colName)).then(snap => {
+    if (!snap.empty) {
+      latestExtraPdfDocs = latestExtraPdfDocs.concat(snap.docs);
+      ingestMediaSnapshots(latestMediaDocs, latestExtraPdfDocs);
+    }
+  }).catch(() => {});
+});
+
+const chatLog = document.getElementById("chatLog");
+const chatForm = document.getElementById("chatForm");
+let lastSent = 0;
+
+function chatNote(t) {
+  chatLog.innerHTML = "";
+  const p = document.createElement("p"); p.className = "none"; p.textContent = t;
+  chatLog.appendChild(p);
+}
+
+try {
+  onSnapshot(query(collection(db, "chat"), orderBy("createdAt", "desc"), limit(50)), snap => {
+    if (snap.empty) { chatNote("No messages yet. Be the first to share."); return; }
+    const rows = [];
+    snap.forEach(d => rows.push(d.data()));
+    chatLog.innerHTML = "";
+    rows.reverse().forEach(m => {
+      const box = document.createElement("div"); box.className = "msg";
+      const b = document.createElement("b"); b.textContent = m.name || "Farmer";
+      const t = document.createElement("p"); t.textContent = m.text || "";
+      box.append(b, t); chatLog.appendChild(box);
+    });
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }, () => chatNote("Chat is unavailable right now."));
+} catch (e) { chatNote("Chat is unavailable right now."); }
+
+chatForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (Date.now() - lastSent < 10000) { alert("Please wait a few seconds before sending another message."); return; }
+  const name = document.getElementById("chatName").value.trim();
+  const text = document.getElementById("chatMsg").value.trim();
+  if (!name || !text) return;
+  const btn = chatForm.querySelector("button");
+  btn.disabled = true;
+  try {
+    await addDoc(collection(db, "chat"), { name: name.slice(0, 30), text: text.slice(0, 500), createdAt: serverTimestamp() });
+    lastSent = Date.now();
+    document.getElementById("chatMsg").value = "";
+  } catch (err) {
+    alert("Your message could not be sent. Please try again.");
+  }
+  btn.disabled = false;
+});
+</script>
+
+<script>
+const INDEX = [
+ ["Health benefits of agricultural products","Nutrition and wellness benefits across farm produce, dairy, eggs, honey, and herbs","#crop-health","static","agricultural products health benefits nutrition dairy eggs honey herbs vegetables grains"],
+ ["Helpline","Chat with our support team on WhatsApp or email","#helpline","static","help helpline support contact whatsapp email"],
+ ["Table banking","Group savings, loans and contributions","records.html#table-banking","static","table banking chama savings loans group contributions welfare"],
+ ["Gallery and community chat","Chat with farmers and share experiences","#media","static","gallery chat community experience share photos"],
+ ["About Us and Governance","CBO registration, Chama safeguards, and data privacy","#about-governance","static","about governance cbo privacy leadership"],
+ ["Farm records: production","Record yields, planting and harvest","records.html#farm-records","static","production crop yield harvest planting"],
+ ["Farm records: health","Animal and crop health, vaccination, treatment","records.html#farm-records","static","health vaccine vet disease treatment"],
+ ["Farm records: labour","Workers, days worked and wages","records.html#farm-records","static","labour wages workers casual"],
+ ["Invoice","Create and download an invoice","records.html#documents","static","invoice bill customer"],
+ ["Statement","Customer account statement","records.html#documents","static","statement account customer"],
+ ["Receipt","Issue a receipt for payment","records.html#documents","static","receipt payment"],
+ ["Delivery note","Record goods delivered","records.html#documents","static","delivery note goods"],
+ ["Purchase order","Order inputs from suppliers","records.html#documents","static","purchase order lpo supplier"],
+ ["Cash book","Record money in and out","records.html#books","static","cash book money"],
+ ["Ledger","Ledger accounts","records.html#books","static","ledger accounts books"],
+ ["Journal","Journal entries","records.html#books","static","journal entries"],
+ ["Inventory","Stock of inputs and produce","records.html#books","static","inventory stock store"],
+ ["Profit and loss account","Income less expenses","records.html#statements","static","profit loss income statement"],
+ ["Balance sheet","Assets, liabilities and equity","records.html#statements","static","balance sheet assets liabilities"],
+ ["Cash analysis","Where your cash came from and went","records.html#statements","static","cash analysis flow"],
+ ["PDF Library","Browse guides and templates uploaded via Admin Portal","#library","static","pdf library guides templates download"],
+ ["Soil pH and greenhouse white crust","Fix acidic or alkaline soil, remove crust","agronomy.html","static","soil ph acidic alkaline white crust greenhouse"],
+ ["Tractors, vets and consultants","Hire services near you","community.html#services","static","tractor vet consultant extension hire"],
+ ["Marketplace","Advertise or buy produce and inputs","community.html#marketplace","static","market sell buy produce inputs"],
+ ["Farmer experiences","Stories and lessons from farmers","community.html#experiences","static","experience story farmers"],
+ ["Member ID card","Free membership with QR code","community.html#member-id","static","member id card join qr"],
+ ["Admin Portal","Upload and manage site media","admin.html","static","admin portal login media upload"]
+];
+
+const searchInput = document.getElementById("siteSearch");
+const resultsBox = document.getElementById("results");
+
+function closeSearch() {
+  resultsBox.classList.remove("open");
+  searchInput.setAttribute("aria-expanded", "false");
+}
+function runSearch() {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) { closeSearch(); resultsBox.innerHTML = ""; return; }
+  const words = q.split(/\s+/);
+  const hits = INDEX.filter(it => words.every(w => (it[0] + " " + it[1] + " " + it[4]).toLowerCase().includes(w)));
+  resultsBox.innerHTML = "";
+  if (!hits.length) {
+    const n = document.createElement("div"); n.className = "none";
+    n.textContent = `Nothing found for "${q}". Try a shorter word, such as ledger or dairy.`;
+    resultsBox.appendChild(n);
+  } else {
+    hits.slice(0, 8).forEach(it => {
+      const a = document.createElement("a"); a.href = it[2]; a.setAttribute("role", "option");
+      const s = document.createElement("strong"); s.textContent = it[0];
+      const m = document.createElement("small"); m.textContent = it[1];
+      a.append(s, m); resultsBox.appendChild(a);
+    });
+  }
+  resultsBox.classList.add("open");
+  searchInput.setAttribute("aria-expanded", "true");
+}
+document.addEventListener("click", e => { if (!e.target.closest(".search")) closeSearch(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSearch(); closeBenefitsModal(); closeLightbox(); } });
 </script>
 </body>
 </html>
