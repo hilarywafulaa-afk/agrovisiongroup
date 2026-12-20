@@ -240,7 +240,7 @@ const firebaseConfig = {
   measurementId: "G-HR48KDS9L6"
 };
 
-const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUDINARY_CLOUD_NAME";
+const CLOUDINARY_CLOUD_NAME = "uj16kepb";
 const CLOUDINARY_UPLOAD_PRESET = "uj16kepb";
 
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -426,7 +426,6 @@ async function loadDirectories() {
     document.getElementById("statMembers").textContent = memSnap.size;
     document.getElementById("statSpecs").textContent = specSnap.size;
 
-    // Registered Farmers (members)
     if (memSnap.empty) {
       membersBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--mute)">No registered farmers found.</td></tr>';
     } else {
@@ -452,7 +451,6 @@ async function loadDirectories() {
       });
     }
 
-    // Verified Consultants (specialists)
     if (specSnap.empty) {
       specsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--mute)">No consultants found.</td></tr>';
     } else {
@@ -478,7 +476,6 @@ async function loadDirectories() {
       });
     }
 
-    // Table Banking (chama_members)
     if (chamaSnap.empty) {
       chamaBody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--mute)">No Table Banking registrations yet.</td></tr>';
     } else {
