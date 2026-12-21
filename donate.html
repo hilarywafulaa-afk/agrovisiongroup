@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Support Agrovision Group | Donate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v2/inline.js"></script>
+<style>
+:root{
+  --deep:#08362B;
+  --deep2:#053324;
+  --leaf:#51B56D;
+  --leaf2:#4EB36C;
+  --mint:#e6f3e8;
+  --gold:#D4AF37;
+  --gold2:#c29c24;
+  --ink:#14291c;
+  --mute:#4d6155;
+  --bg:#f5f8f3;
+  --card:#ffffff;
+  --line:#d3e0d5;
+  --shadow:0 8px 24px rgba(8,54,43,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:1.25}
+a{color:inherit}
+
+/* Header */
+.site-header{
+  background:var(--deep2);
+  border-bottom:3px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.header-inner{
+  width:92%;
+  max-width:1120px;
+  margin:0 auto;
+  padding:14px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  font-size:1.1rem;
+  letter-spacing:.2px;
+}
+.brand-mark{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--leaf),var(--deep));
+  border:1.5px solid var(--gold);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:800;
+}
+.nav-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:.92rem;
+  border:0;
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform .15s ease,background .15s ease,opacity .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-ghost{
+  background:transparent;
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.28);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-gold{
+  background:var(--gold);
+  color:var(--deep2);
+}
+.btn-gold:hover{background:var(--gold2)}
+.btn-leaf{
+  background:var(--leaf);
+  color:var(--deep2);
+}
+.btn-leaf:hover{background:var(--leaf2)}
+
+/* Hero Banner */
+.hero{
+  background:linear-gradient(135deg,var(--deep2) 0%,var(--deep) 65%,#124a38 100%);
+  color:#fff;
+  padding:42px 0;
+  border-bottom:1px solid rgba(212,175,55,.35);
+}
+.container{width:92%;max-width:1120px;margin:0 auto}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(212,175,55,.16);
+  color:#ffe99e;
+  border:1px solid rgba(212,175,55,.45);
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:700;
+  margin-bottom:14px;
+}
+.hero h1{color:#fff;font-size:clamp(1.75rem,3.4vw,2.5rem);max-width:780px}
+.hero p{
+  color:#dcebe3;
+  max-width:740px;
+  margin-top:12px;
+  font-size:1.02rem;
+}
+.trust-strip{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+  margin-top:24px;
+}
+.trust-pill{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:.88rem;
+  color:#eef7f1;
+}
+.trust-pill strong{display:block;color:var(--gold);font-size:.92rem}
+
+/* Main Grid */
+main{flex:1;padding:34px 0 64px}
+.layout{
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:26px;
+  align-items:start;
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+.card-gold-top{border-top:4px solid var(--gold)}
+.card-leaf-top{border-top:4px solid var(--leaf)}
+
+.section-kicker{
+  font-size:.78rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--leaf2);
+  margin-bottom:6px;
+}
+.impact-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:16px;
+}
+.impact-item{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-left:4px solid var(--leaf);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.impact-item .amt{
+  font-weight:800;
+  color:var(--deep);
+  font-size:.96rem;
+}
+.impact-item p{color:var(--mute);font-size:.92rem;margin-top:2px}
+
+.allocation-box{
+  margin-top:22px;
+  padding:16px;
+  border-radius:12px;
+  background:#fbfdf9;
+  border:1px solid var(--line);
+}
+.allocation-row{margin-bottom:12px}
+.allocation-row:last-child{margin-bottom:0}
+.allocation-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:.88rem;
+  font-weight:600;
+  margin-bottom:5px;
+}
+.bar{height:8px;border-radius:999px;background:#e1ece3;overflow:hidden}
+.bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--gold));border-radius:999px}
+
+.faq-list{margin-top:20px;display:grid;gap:10px}
+details{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 14px;
+  background:#fff;
+}
+summary{cursor:pointer;font-weight:700;color:var(--deep);font-size:.93rem}
+details p{color:var(--mute);font-size:.89rem;margin-top:8px}
+
+/* Donation Form */
+.freq-toggle{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  background:var(--bg);
+  padding:5px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  margin:14px 0 18px;
+}
+.freq-btn{
+  padding:9px 12px;
+  border-radius:7px;
+  border:0;
+  background:transparent;
+  font:inherit;
+  font-weight:700;
+  font-size:.9rem;
+  color:var(--mute);
+  cursor:pointer;
+}
+.freq-btn.active{
+  background:var(--deep);
+  color:#fff;
+}
+
+.amount-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:14px;
+}
+.amt-chip{
+  background:var(--bg);
+  border:1.5px solid var(--line);
+  color:var(--deep);
+  padding:10px 8px;
+  border-radius:9px;
+  font:inherit;
+  font-weight:700;
+  font-size:.92rem;
+  cursor:pointer;
+  text-align:center;
+}
+.amt-chip.active{
+  background:var(--mint);
+  border-color:var(--leaf2);
+  color:var(--deep);
+  box-shadow:0 0 0 2px rgba(81,181,109,.2);
+}
+
+.field{margin-bottom:13px}
+.field label{
+  display:block;
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--deep);
+  margin-bottom:5px;
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:11px 12px;
+  border-radius:9px;
+  border:1.5px solid var(--line);
+  font:inherit;
+  font-size:.95rem;
+  color:var(--ink);
+  background:#fff;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;
+  border-color:var(--leaf2);
+  box-shadow:0 0 0 3px rgba(81,181,109,.15);
+}
+.check-row{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:.86rem;
+  color:var(--mute);
+  margin:10px 0 16px;
+}
+.check-row input{margin-top:3px;accent-color:var(--leaf2)}
+
+.submit-btn{
+  width:100%;
+  padding:14px 18px;
+  font-size:1rem;
+  border-radius:10px;
+}
+.payment-badges{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:12px;
+  font-size:.8rem;
+  color:var(--mute);
+}
+.payment-badges span{
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:600;
+}
+
+/* Status & Receipt */
+.status-box{
+  display:none;
+  margin-top:16px;
+  padding:16px;
+  border-radius:12px;
+  border:1.5px solid var(--leaf2);
+  background:#f1fbf4;
+}
+.status-box.show{display:block}
+.status-box.error{
+  border-color:#b91c1c;
+  background:#fef2f2;
+  color:#7f1d1d;
+}
+.receipt-meta{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed #9fd4b0;
+  font-size:.88rem;
+  display:grid;
+  gap:4px;
+}
+.receipt-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+/* Footer */
+footer{
+  background:var(--deep2);
+  color:#d4e5dc;
+  padding:22px 0;
+  font-size:.88rem;
+  border-top:2px solid var(--gold);
+}
+.footer-inner{
+  width:92%;
+  max-width:1120px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Agrovision Group</span>
+    </a>
+    <nav class="nav-actions" aria-label="Primary">
+      <a href="library.html" class="btn btn-ghost">PDF Library</a>
+      <a href="records.html" class="btn btn-ghost">Farm Records</a>
+      <a href="index.html" class="btn btn-gold">&larr; Home</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Official Agrovision Support Portal &bull; Verified Paystack Checkout</div>
+    <h1>Fuel Practical Farming &amp; Community Growth</h1>
+    <p>
+      Your donation helps keep core crop manuals accessible, expands field demonstrations across East Africa, and supports transparent farmer-led initiatives.
+    </p>
+    <div class="trust-strip">
+      <div class="trust-pill">
+        <strong>Same Paystack Merchant</strong>
+        Processed directly in KES via M-Pesa, cards &amp; bank options.
+      </div>
+      <div class="trust-pill">
+        <strong>Instant Reference Receipt</strong>
+        Every gift generates a verifiable Paystack transaction code.
+      </div>
+      <div class="trust-pill">
+        <strong>100% Mission-Focused</strong>
+        Dedicated to guides, training, outreach &amp; digital tools.
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="container layout">
+    <!-- Trust & Impact Column -->
+    <section class="card card-leaf-top">
+      <div class="section-kicker">Transparency &amp; Impact</div>
+      <h2>Where Your Contribution Goes</h2>
+      <p style="color:var(--mute);margin-top:6px">
+        We design Agrovision for smallholder growers who need clear, low-cost guidance they can apply on the farm the same day.
+      </p>
+
+      <ul class="impact-list">
+        <li class="impact-item">
+          <div class="amt">KES 250 &mdash; Field Documentation</div>
+          <p>Helps fund on-farm photography, spacing diagrams, and proofreading for practical guides.</p>
+        </li>
+        <li class="impact-item">
+          <div class="amt">KES 500 &mdash; Free Community Access</div>
+          <p>Offsets hosting and distribution costs so youth and new farmers can read core basics.</p>
+        </li>
+        <li class="impact-item">
+          <div class="amt">KES 1,000 &mdash; Seasonal Starter Kits</div>
+          <p>Supports updating printable farm logs, vaccination schedules, and agrovet input notes.</p>
+        </li>
+        <li class="impact-item">
+          <div class="amt">KES 2,500+ &mdash; Outreach &amp; Table Banking Tools</div>
+          <p>Backs community workshops, seed preservation awareness, and multi-language improvements.</p>
+        </li>
+      </ul>
+
+      <div class="allocation-box">
+        <div style="font-weight:800;color:var(--deep);font-size:.92rem;margin-bottom:10px">Planned Program Allocation</div>
+        <div class="allocation-row">
+          <div class="allocation-label"><span>Guides, Translations &amp; Field Media</span><span>45%</span></div>
+          <div class="bar"><span style="width:45%"></span></div>
+        </div>
+        <div class="allocation-row">
+          <div class="allocation-label"><span>Farmer Outreach &amp; Demos</span><span>35%</span></div>
+          <div class="bar"><span style="width:35%"></span></div>
+        </div>
+        <div class="allocation-row">
+          <div class="allocation-label"><span>Platform Hosting &amp; Reliability</span><span>20%</span></div>
+          <div class="bar"><span style="width:20%"></span></div>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Is this the same payment system used on the PDF Library?</summary>
+          <p>Yes. Donations use Agrovision’s live Paystack checkout in KES so supporters can verify their transaction reference right away.</p>
+        </details>
+        <details>
+          <summary>Can I donate anonymously?</summary>
+          <p>Yes. Check “Display as Anonymous supporter” below and only your receipt email is used by Paystack to send confirmation.</p>
+        </details>
+        <details>
+          <summary>Need help with a transfer or receipt?</summary>
+          <p>Save your <code>AGV-DON-...</code> reference code shown after payment and share it with the Agrovision team via your official support channel.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Checkout Column -->
+    <section class="card card-gold-top">
+      <div class="section-kicker">Secure Contribution</div>
+      <h2>Donate to Agrovision</h2>
+      <p style="color:var(--mute);font-size:.92rem;margin-top:4px">
+        Choose a preset amount or enter any custom KES contribution (minimum KES 20).
+      </p>
+
+      <div class="freq-toggle" role="group" aria-label="Donation frequency">
+        <button type="button" class="freq-btn active" data-freq="one-time">One-Time Gift</button>
+        <button type="button" class="freq-btn" data-freq="monthly-pledge">Monthly Pledge Note</button>
+      </div>
+
+      <div class="amount-grid" id="amountGrid">
+        <button type="button" class="amt-chip" data-amount="100">KES 100</button>
+        <button type="button" class="amt-chip" data-amount="250">KES 250</button>
+        <button type="button" class="amt-chip active" data-amount="500">KES 500</button>
+        <button type="button" class="amt-chip" data-amount="1000">KES 1,000</button>
+        <button type="button" class="amt-chip" data-amount="2500">KES 2,500</button>
+        <button type="button" class="amt-chip" data-amount="5000">KES 5,000</button>
+      </div>
+
+      <form id="donateForm" novalidate>
+        <div class="field">
+          <label for="amountKes">Donation Amount (KES)</label>
+          <input type="number" id="amountKes" name="amountKes" min="20" step="1" value="500" required />
+        </div>
+
+        <div class="field">
+          <label for="programFocus">Program Focus</label>
+          <select id="programFocus" name="programFocus">
+            <option value="General Mission Fund">General Mission Fund (Where Needed Most)</option>
+            <option value="Free Crop & Livestock Guides">Free Crop &amp; Livestock Guides</option>
+            <option value="Field Demos & Seed Preservation">Field Demos &amp; Seed Preservation</option>
+            <option value="Table Banking & Digital Tools">Table Banking &amp; Digital Tools</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="donorName">Full Name</label>
+          <input type="text" id="donorName" name="donorName" placeholder="e.g. Grace Wanjiku" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="donorEmail">Email Address (for Paystack receipt)</label>
+          <input type="email" id="donorEmail" name="donorEmail" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="donorNote">Encouragement / Dedication (optional)</label>
+          <textarea id="donorNote" name="donorNote" rows="2" placeholder="For smallholder farmers in East Africa..."></textarea>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="anonymousCheck" />
+          <span>Record me as an <strong>Anonymous supporter</strong> in donation metadata.</span>
+        </label>
+
+        <button type="submit" id="donateSubmitBtn" class="btn btn-gold submit-btn">
+          Continue to Paystack &bull; KES 500
+        </button>
+
+        <div class="payment-badges" aria-label="Supported payment methods">
+          <span>M-Pesa</span>
+          <span>Visa / Mastercard</span>
+          <span>KES Currency</span>
+          <span>SSL Encrypted</span>
+        </div>
+      </form>
+
+      <div id="statusBox" class="status-box" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>&copy; 2026 Agrovision Group &bull; agrovisiongroup.org</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="index.html">Home</a>
+      <a href="library.html">PDF Library</a>
+      <a href="records.html">Farm Records</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Exact Paystack live public key copied from library (16).html
+const PAYSTACK_PUBLIC_KEY = "pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
+
+const amountInput = document.getElementById("amountKes");
+const submitBtn = document.getElementById("donateSubmitBtn");
+const statusBox = document.getElementById("statusBox");
+const anonCheck = document.getElementById("anonymousCheck");
+const nameInput = document.getElementById("donorName");
+let selectedFrequency = "one-time";
+let lastReceiptText = "";
+
+function formatKes(num) {
+  return "KES " + Number(num || 0).toLocaleString("en-KE");
+}
+
+function syncButtonLabel() {
+  const amt = Math.max(0, Number(amountInput.value) || 0);
+  const suffix = selectedFrequency === "monthly-pledge" ? " (Monthly Note)" : "";
+  submitBtn.textContent = `Continue to Paystack • ${formatKes(amt)}${suffix}`;
+}
+
+function setStatus(html, isError = false) {
+  statusBox.className = "status-box show" + (isError ? " error" : "");
+  statusBox.innerHTML = html;
+}
+
+// Frequency toggle
+document.querySelectorAll(".freq-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedFrequency = btn.dataset.freq;
+    document.querySelectorAll(".freq-btn").forEach(b => b.classList.toggle("active", b === btn));
+    if (selectedFrequency === "monthly-pledge") {
+      setStatus("<strong>Note:</strong> Inline Paystack processes this transaction as a single KES charge today. Use your donor note if you plan to return monthly.", false);
+    } else {
+      statusBox.className = "status-box";
+      statusBox.innerHTML = "";
+    }
+    syncButtonLabel();
+  });
+});
+
+// Preset chips
+document.querySelectorAll(".amt-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    const val = Number(chip.dataset.amount);
+    amountInput.value = val;
+    document.querySelectorAll(".amt-chip").forEach(c => c.classList.toggle("active", c === chip));
+    syncButtonLabel();
+  });
+});
+
+amountInput.addEventListener("input", () => {
+  const current = Number(amountInput.value);
+  document.querySelectorAll(".amt-chip").forEach(c => {
+    c.classList.toggle("active", Number(c.dataset.amount) === current);
+  });
+  syncButtonLabel();
+});
+
+anonCheck.addEventListener("change", () => {
+  if (anonCheck.checked) {
+    nameInput.dataset.prevValue = nameInput.value;
+    nameInput.value = "Anonymous";
+    nameInput.disabled = true;
+  } else {
+    nameInput.disabled = false;
+    nameInput.value = nameInput.dataset.prevValue || "";
+  }
+});
+
+function copyReceiptRef(ref) {
+  if (!navigator.clipboard) return;
+  navigator.clipboard.writeText(ref).then(() => {
+    const el = document.getElementById("copyHint");
+    if (el) el.textContent = "Copied!";
+  });
+}
+
+function downloadReceipt(filename, content) {
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("donateForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const amountKes = Number(amountInput.value);
+  const email = document.getElementById("donorEmail").value.trim();
+  const focus = document.getElementById("programFocus").value;
+  const note = document.getElementById("donorNote").value.trim();
+  const donorName = anonCheck.checked
+    ? "Anonymous"
+    : (nameInput.value.trim() || "Supporter");
+
+  if (!amountKes || amountKes < 20) {
+    return setStatus("Please enter a donation amount of at least <strong>KES 20</strong>.", true);
+  }
+  if (!email || !email.includes("@") || !email.includes(".")) {
+    return setStatus("Please enter a valid email address so Paystack can send your receipt.", true);
+  }
+  if (typeof PaystackPop === "undefined") {
+    return setStatus("Paystack checkout could not load. Check your connection and retry.", true);
+  }
+
+  const reference = "AGV-DON-" + Date.now();
+  const paystack = new PaystackPop();
+
+  paystack.newTransaction({
+    key: PAYSTACK_PUBLIC_KEY,
+    email: email,
+    amount: Math.round(amountKes * 100),
+    currency: "KES",
+    ref: reference,
+    metadata: {
+      itemId: "agrovision-donation",
+      itemTitle: "Agrovision Donation - " + focus,
+      custom_fields: [
+        { display_name: "Supporter Name", variable_name: "donor_name", value: donorName },
+        { display_name: "Program Focus", variable_name: "program_focus", value: focus },
+        { display_name: "Frequency Mode", variable_name: "frequency_mode", value: selectedFrequency },
+        { display_name: "Message", variable_name: "donor_note", value: note || "None" }
+      ]
+    },
+    onSuccess: function (txn) {
+      const txRef = txn.reference || reference;
+      const timestamp = new Date().toLocaleString();
+      lastReceiptText = [
+        "AGROVISION GROUP - DONATION ACKNOWLEDGEMENT",
+        "Reference: " + txRef,
+        "Date: " + timestamp,
+        "Supporter: " + donorName,
+        "Email: " + email,
+        "Amount: " + formatKes(amountKes),
+        "Program Focus: " + focus,
+        "Frequency Mode: " + selectedFrequency,
+        "Note: " + (note || "None")
+      ].join("\n");
+
+      setStatus(`
+        <strong>Asante / Thank you, ${donorName}!</strong>
+        <p style="margin-top:4px">Your contribution of <strong>${formatKes(amountKes)}</strong> for <em>${focus}</em> was confirmed.</p>
+        <div class="receipt-meta">
+          <div><strong>Reference:</strong> <code id="txRefCode">${txRef}</code></div>
+          <div><strong>Receipt Email:</strong> ${email}</div>
+          <div><strong>Recorded:</strong> ${timestamp}</div>
+        </div>
+        <div class="receipt-actions">
+          <button type="button" class="btn btn-leaf" onclick="copyReceiptRef('${txRef}')">Copy Reference</button>
+          <button type="button" class="btn btn-ghost" style="color:var(--deep);border-color:var(--deep)" onclick="downloadReceipt('${txRef}.txt', lastReceiptText)">Download Receipt</button>
+          <span id="copyHint" style="align-self:center;font-size:.85rem;font-weight:700;color:var(--deep)"></span>
+        </div>
+      `, false);
+    },
+    onCancel: function () {
+      setStatus("Donation cancelled. No charge was made.", true);
+    }
+  });
+});
+
+syncButtonLabel();
+</script>
+</body>
+</html>
