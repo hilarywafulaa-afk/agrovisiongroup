@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+(function(){
+  try{
+    var m=document.cookie.match(/(?:^|; )agro_theme=([^;]+)/);
+    var t=(m&&decodeURIComponent(m[1]))||localStorage.getItem("agro_theme")||"light";
+    if(t==="dark"){
+      document.documentElement.setAttribute("data-theme","dark");
+      document.documentElement.style.colorScheme="dark";
+    }
+  }catch(_){}
+})();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support Agrovision Group | Knowledge That Grows</title>
@@ -61,6 +73,12 @@
     .brand img { width: 42px; height: 42px; object-fit: contain; }
     .brand b { font-family: 'Merriweather', Georgia, serif; font-size: 1.1rem; color: var(--deep); display: block; }
     .brand small { color: var(--leaf-dark); font-style: italic; font-size: 0.78rem; font-weight: 600; }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .back-link {
       display: inline-flex;
       align-items: center;
@@ -69,9 +87,12 @@
       border: 2px solid var(--leaf-dark);
       border-radius: 99px;
       text-decoration: none;
+      background: transparent;
+      font: inherit;
       font-weight: 600;
       font-size: 0.9rem;
       color: var(--deep);
+      cursor: pointer;
       transition: background 0.2s;
     }
     .back-link:hover { background: var(--mint); }
@@ -298,7 +319,52 @@
       margin-top: 36px;
       padding: 0 16px;
     }
+
+    /* Theme-only overrides for donate.html */
+    [data-theme="dark"] .custom-note,
+    [data-theme="dark"] .status-box.info {
+      background: var(--gold-bg, #1c2418) !important;
+      color: var(--ink, #e4ece7) !important;
+    }
+    [data-theme="dark"] .tier-card {
+      background: var(--bg, #0d1712) !important;
+      border-color: var(--line, #263d30) !important;
+    }
+    [data-theme="dark"] .tier-card.active {
+      background: var(--mint, #1b3626) !important;
+      border-color: var(--leaf, #289a4d) !important;
+    }
+    [data-theme="dark"] .tier-amount,
+    [data-theme="dark"] .card h2,
+    [data-theme="dark"] .step-label {
+      color: var(--deep, #e2f3e8) !important;
+    }
+    [data-theme="dark"] .tier-title {
+      color: #6ee79b !important;
+    }
+    [data-theme="dark"] .tier-desc,
+    [data-theme="dark"] .card-sub,
+    [data-theme="dark"] .step-hint,
+    [data-theme="dark"] .anon-row,
+    [data-theme="dark"] .secure-note,
+    [data-theme="dark"] footer {
+      color: var(--mute, #a1b5a9) !important;
+    }
+    [data-theme="dark"] input:focus,
+    [data-theme="dark"] select:focus {
+      background: var(--input-focus, #1a2b22) !important;
+      color: var(--ink, #e4ece7) !important;
+    }
+    [data-theme="dark"] .status-box.success {
+      background: var(--mint, #1b3626) !important;
+      color: var(--deep, #e2f3e8) !important;
+    }
+    [data-theme="dark"] .status-box.error {
+      background: #331814 !important;
+      color: #fecaca !important;
+    }
   </style>
+  <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
 
@@ -311,7 +377,10 @@
         <small>Knowledge That Grows</small>
       </span>
     </a>
-    <a class="back-link" href="index.html">&larr; Back to Home</a>
+    <div class="topbar-actions">
+      <button type="button" id="themeToggle" class="back-link" aria-label="Toggle dark or light theme">Dark Mode</button>
+      <a class="back-link" href="index.html">&larr; Back to Home</a>
+    </div>
   </div>
 </div>
 
@@ -528,5 +597,13 @@
   updatePayButton();
 </script>
 
+<script type="module">
+import { bindThemeToggle } from "./theme.js";
+bindThemeToggle(document.getElementById("themeToggle"), {
+  lightLabel: "Light Mode",
+  darkLabel: "Dark Mode"
+});
+</script>
 </body>
 </html>
+```[cite: 11, 12, 13]
