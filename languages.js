@@ -989,11 +989,34 @@ function injectTranslateWidget() {
   if (document.getElementById("agro_gt_container")) return;
 
   const style = document.createElement("style");
+  style.id = "agro_gt_hide_style";
   style.textContent = `
-    .goog-te-banner-frame, .skiptranslate > iframe.goog-te-banner-frame { display: none !important; }
-    body { top: 0 !important; }
-    #agro_gt_container { display: none !important; }
-    .goog-te-gadget { display: none !important; }
+    .goog-te-banner-frame,
+    .goog-te-banner-frame.skiptranslate,
+    .skiptranslate iframe,
+    iframe.skiptranslate,
+    .goog-te-balloon-frame,
+    #goog-gt-tt,
+    .goog-tooltip,
+    .goog-tooltip:hover,
+    .goog-text-highlight {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .skiptranslate {
+      display: none !important;
+    }
+    #agro_gt_container,
+    #agro_gt_container * {
+      display: none !important;
+    }
+    html, body {
+      top: 0 !important;
+      margin-top: 0 !important;
+      position: static !important;
+    }
   `;
   document.head.appendChild(style);
 
@@ -1042,4 +1065,15 @@ export function activateFullTranslation(lang) {
     if (attempts < 15) setTimeout(() => trySwitch(attempts + 1), 250);
   };
   trySwitch();
+
+  const clearBanner = () => {
+    document.documentElement.style.setProperty("margin-top", "0px", "important");
+    document.body.style.setProperty("top", "0px", "important");
+    document.querySelectorAll("iframe.goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt").forEach((el) => {
+      el.remove();
+    });
+  };
+  clearBanner();
+  setTimeout(clearBanner, 600);
+  setTimeout(clearBanner, 1800);
 }
