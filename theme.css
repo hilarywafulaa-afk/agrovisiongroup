@@ -1,4 +1,4 @@
-/* Agrovision Group — Shared Light & Dark Mode Stylesheet */
+/* Agrovision Group - Shared Light & Dark Mode Stylesheet */
 :root {
   color-scheme: light;
 }
@@ -21,8 +21,8 @@
 }
 
 [data-theme="dark"] body {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--bg) !important;
+  color: var(--ink) !important;
 }
 
 [data-theme="dark"] header,
@@ -45,8 +45,8 @@
 [data-theme="dark"] .modal-box,
 [data-theme="dark"] .cookie-banner {
   background: var(--card) !important;
-  color: var(--ink);
-  border-color: var(--line);
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
 }
 
 [data-theme="dark"] input,
@@ -60,14 +60,14 @@
 [data-theme="dark"] .tw,
 [data-theme="dark"] table,
 [data-theme="dark"] td {
-  background: var(--card);
-  color: var(--ink);
-  border-color: var(--line);
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
 }
 
 [data-theme="dark"] .tag,
 [data-theme="dark"] .mpesa-note,
 [data-theme="dark"] .result-panel {
-  background: var(--mint);
-  color: var(--deep);
+  background: var(--mint) !important;
+  color: var(--deep) !important;
 }
