@@ -1,248 +1,242 @@
-<!-- AGROVISION IMPACT TIERS & HIGH-CONVERSION DONATE CTA -->
+<!-- AGROVISION BRAND-MATCHED IMPACT SECTION & PAYSTACK CTA -->
 <style>
   :root {
-    --agv-green: #16a34a;
-    --agv-green-dark: #15803d;
-    --agv-gold: #f59e0b;
-    --agv-gold-hover: #d97706;
-    --agv-bg-card: #ffffff;
-    --agv-bg-soft: #f0fdf4;
-    --agv-text-main: #0f172a;
-    --agv-text-muted: #475569;
-    --agv-border: #e2e8f0;
+    --agv-forest: #063626;
+    --agv-forest-light: #0b4d37;
+    --agv-leaf: #48b868;
+    --agv-leaf-hover: #3ca35a;
+    --agv-mint: #88d89b;
+    --agv-surface: #ffffff;
+    --agv-surface-alt: #f2faf5;
+    --agv-text: #063626;
+    --agv-muted: #3d5a50;
+    --agv-border: #cde6d6;
   }
 
-  /* Automatic Dark Mode Compatibility */
+  /* Dark Mode Matching Your Official Logo Background */
   body.dark, [data-theme="dark"] {
-    --agv-bg-card: #1e293b;
-    --agv-bg-soft: #064e3b;
-    --agv-text-main: #f8fafc;
-    --agv-text-muted: #cbd5e1;
-    --agv-border: #334155;
+    --agv-surface: #063626;
+    --agv-surface-alt: #094531;
+    --agv-text: #e8f7ed;
+    --agv-muted: #9fd6b0;
+    --agv-border: #175c44;
   }
 
-  .agv-impact-wrapper {
-    max-width: 960px;
+  .agv-impact-section {
+    max-width: 980px;
     margin: 2rem auto;
     padding: 1.5rem;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--agv-text-main);
+    color: var(--agv-text);
   }
 
-  .agv-impact-header {
+  .agv-impact-top {
     text-align: center;
     margin-bottom: 2rem;
   }
 
-  .agv-impact-badge {
+  .agv-pill-tag {
     display: inline-block;
-    background: var(--agv-bg-soft);
-    color: var(--agv-green);
+    background: var(--agv-forest);
+    color: var(--agv-mint);
+    font-size: 0.78rem;
     font-weight: 700;
-    font-size: 0.8rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
     padding: 6px 14px;
     border-radius: 999px;
-    margin-bottom: 0.75rem;
-    border: 1px solid rgba(22, 163, 74, 0.25);
+    border: 1px solid var(--agv-leaf);
+    margin-bottom: 0.8rem;
   }
 
-  .agv-impact-header h2 {
-    font-size: 1.85rem;
-    margin: 0 0 0.6rem 0;
+  .agv-impact-top h2 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin: 0 0 0.65rem 0;
     line-height: 1.25;
   }
 
-  .agv-impact-header p {
-    color: var(--agv-text-muted);
+  .agv-impact-top p {
+    color: var(--agv-muted);
     font-size: 1.05rem;
     max-width: 680px;
     margin: 0 auto;
     line-height: 1.6;
   }
 
-  /* 4-Card Responsive Grid */
-  .agv-tiers-grid {
+  /* 4-Tier Impact Cards */
+  .agv-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
     gap: 1rem;
     margin-bottom: 2rem;
   }
 
-  .agv-tier-card {
-    background: var(--agv-bg-card);
+  .agv-card-item {
+    background: var(--agv-surface);
     border: 2px solid var(--agv-border);
     border-radius: 14px;
     padding: 1.25rem;
     cursor: pointer;
-    transition: all 0.2s ease;
     position: relative;
-    display: flex;
-    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .agv-tier-card:hover {
-    border-color: var(--agv-green);
+  .agv-card-item:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: var(--agv-leaf);
+    box-shadow: 0 10px 24px rgba(6, 54, 38, 0.12);
   }
 
-  .agv-tier-card.active {
-    border-color: var(--agv-green);
-    background: linear-gradient(to bottom right, var(--agv-bg-card), rgba(22, 163, 74, 0.08));
-    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.15);
+  .agv-card-item.selected {
+    border-color: var(--agv-leaf);
+    background: var(--agv-surface-alt);
+    box-shadow: 0 8px 22px rgba(72, 184, 104, 0.22);
   }
 
-  .agv-tier-tag {
+  .agv-popular-ribbon {
     position: absolute;
     top: -11px;
     right: 14px;
-    background: var(--agv-green);
-    color: #ffffff;
+    background: var(--agv-leaf);
+    color: #042419;
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: 800;
     padding: 3px 10px;
     border-radius: 999px;
     text-transform: uppercase;
   }
 
-  .agv-tier-amount {
+  .agv-card-price {
     font-size: 1.35rem;
     font-weight: 800;
-    color: var(--agv-green);
-    margin-bottom: 0.25rem;
+    color: var(--agv-leaf);
+    margin-bottom: 0.3rem;
   }
 
-  .agv-tier-title {
+  .agv-card-heading {
     font-size: 1.05rem;
     font-weight: 700;
     margin: 0 0 0.5rem 0;
   }
 
-  .agv-tier-desc {
+  .agv-card-body {
     font-size: 0.9rem;
-    color: var(--agv-text-muted);
+    color: var(--agv-muted);
     line-height: 1.5;
     margin: 0;
   }
 
-  /* High-Impact Checkout CTA Box */
-  .agv-cta-box {
-    background: var(--agv-bg-card);
-    border: 1px solid var(--agv-border);
+  /* High-Contrast Brand CTA Banner */
+  .agv-checkout-banner {
+    background: linear-gradient(135deg, #063626 0%, #0b4d37 100%);
+    border: 1.5px solid #48b868;
     border-radius: 16px;
-    padding: 1.75rem;
+    padding: 1.85rem 1.5rem;
     text-align: center;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-  }
-
-  .agv-social-proof {
-    font-size: 0.92rem;
-    color: var(--agv-text-muted);
-    margin-bottom: 1rem;
-    font-weight: 500;
-  }
-
-  .agv-main-donate-btn {
-    width: 100%;
-    max-width: 480px;
-    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
     color: #ffffff;
+    box-shadow: 0 14px 32px rgba(6, 54, 38, 0.25);
+  }
+
+  .agv-banner-tagline {
+    color: #88d89b;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .agv-primary-cta-btn {
+    width: 100%;
+    max-width: 490px;
+    background: #48b868;
+    color: #042419;
     font-size: 1.15rem;
     font-weight: 800;
     padding: 16px 28px;
     border: none;
     border-radius: 12px;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    box-shadow: 0 8px 20px rgba(72, 184, 104, 0.4);
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
   }
 
-  .agv-main-donate-btn:hover {
+  .agv-primary-cta-btn:hover {
+    background: #58c978;
     transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(22, 163, 74, 0.45);
-    background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    box-shadow: 0 12px 26px rgba(72, 184, 104, 0.55);
   }
 
-  .agv-main-donate-btn:active {
-    transform: translateY(0);
-  }
-
-  .agv-trust-caption {
-    margin-top: 0.85rem;
+  .agv-banner-meta {
+    margin-top: 0.9rem;
     font-size: 0.85rem;
-    color: var(--agv-text-muted);
+    color: #cdecd6;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
   }
 </style>
 
-<section class="agv-impact-wrapper">
-  <div class="agv-impact-header">
-    <span class="agv-impact-badge">Knowledge That Grows • Direct Farm Impact</span>
+<section class="agv-impact-section">
+  <div class="agv-impact-top">
+    <span class="agv-pill-tag">Knowledge That Grows • Direct Farm Support</span>
     <h2>Turn Your Generosity Into Thriving Harvests</h2>
     <p>
-      Every shilling puts quality seeds and fertilizer into farmers' hands, funds practical field training, 
+      Every gift puts quality seeds and fertilizer into farmers' hands, funds hands-on field training,
       and covers the travel needed to reach rural growers right on their shambas.
     </p>
   </div>
 
-  <!-- Interactive Impact Cards -->
-  <div class="agv-tiers-grid" id="agvTiersGrid">
-    <div class="agv-tier-card" data-amount="250" onclick="selectAgvTier(this, 250)">
-      <div class="agv-tier-amount">KES 250</div>
-      <h3 class="agv-tier-title">🛵 Fuel a Farm Visit</h3>
-      <p class="agv-tier-desc">
-        Covers local boda-boda transport so our extension team can visit smallholder farmers on their shambas for hands-on crop advice.
+  <div class="agv-cards-grid">
+    <div class="agv-card-item" onclick="pickAgvAmount(this, 250)">
+      <div class="agv-card-price">KES 250</div>
+      <h3 class="agv-card-heading">🛵 Fuel a Farm Visit</h3>
+      <p class="agv-card-body">
+        Covers local boda-boda transport so our extension team can visit smallholder farmers on their shambas for hands-on advice.
       </p>
     </div>
 
-    <div class="agv-tier-card active" data-amount="500" onclick="selectAgvTier(this, 500)">
-      <span class="agv-tier-tag">Most Popular</span>
-      <div class="agv-tier-amount">KES 500</div>
-      <h3 class="agv-tier-title">🌱 Seeds &amp; Nursery Kit</h3>
-      <p class="agv-tier-desc">
-        Supplies quality indigenous vegetable seeds (like managu) and seed-saving training so farmers never have to buy the same seed twice.
+    <div class="agv-card-item selected" onclick="pickAgvAmount(this, 500)">
+      <span class="agv-popular-ribbon">Most Popular</span>
+      <div class="agv-card-price">KES 500</div>
+      <h3 class="agv-card-heading">🌱 Seeds &amp; Nursery Kit</h3>
+      <p class="agv-card-body">
+        Supplies quality indigenous vegetable seeds (like managu) and seed-saving training so farmers never buy the same seed twice.
       </p>
     </div>
 
-    <div class="agv-tier-card" data-amount="1000" onclick="selectAgvTier(this, 1000)">
-      <div class="agv-tier-amount">KES 1,000</div>
-      <h3 class="agv-tier-title">🌾 Soil &amp; Fertilizer Boost</h3>
-      <p class="agv-tier-desc">
+    <div class="agv-card-item" onclick="pickAgvAmount(this, 1000)">
+      <div class="agv-card-price">KES 1,000</div>
+      <h3 class="agv-card-heading">🌾 Soil &amp; Fertilizer Boost</h3>
+      <p class="agv-card-body">
         Equips farmers with soil-enrichment inputs, organic fertilizer training, and practical guides that double yields affordably.
       </p>
     </div>
 
-    <div class="agv-tier-card" data-amount="2500" onclick="selectAgvTier(this, 2500)">
-      <div class="agv-tier-amount">KES 2,500+</div>
-      <h3 class="agv-tier-title">👨🏾‍🌾 Village Field Day</h3>
-      <p class="agv-tier-desc">
+    <div class="agv-card-item" onclick="pickAgvAmount(this, 2500)">
+      <div class="agv-card-price">KES 2,500+</div>
+      <h3 class="agv-card-heading">👨🏾‍🌾 Village Field Day</h3>
+      <p class="agv-card-body">
         Sponsors live community workshops, demonstration plots, and group table-banking mentorship that lift an entire village cluster.
       </p>
     </div>
   </div>
 
-  <!-- Action CTA -->
-  <div class="agv-cta-box">
-    <div class="agv-social-proof">
+  <div class="agv-checkout-banner">
+    <div class="agv-banner-tagline">
       🤝 Join community supporters helping Kenyan farmers grow smarter every season.
     </div>
 
-    <!-- Connects directly to your existing Paystack submit button or triggers your checkout -->
-    <button type="button" class="agv-main-donate-btn" id="agvHeroDonateBtn" onclick="triggerAgvPaystack()">
-      <span>🌱 Empower a Farmer Now • KES <span id="agvBtnAmount">500</span></span>
+    <button type="button" class="agv-primary-cta-btn" onclick="goToPaystackForm()">
+      <span>🌱 Empower a Farmer Now • KES <span id="agvSelectedKes">500</span></span>
       <span>→</span>
     </button>
 
-    <div class="agv-trust-caption">
+    <div class="agv-banner-meta">
       <span>🔒 Instant M-Pesa &amp; Card via Paystack</span>
       <span>•</span>
       <span>🧾 Instant Verifiable Receipt</span>
@@ -253,28 +247,23 @@
 </section>
 
 <script>
-  function selectAgvTier(cardElement, amount) {
-    // Highlight selected card
-    document.querySelectorAll('.agv-tier-card').forEach(card => card.classList.remove('active'));
-    cardElement.classList.add('active');
+  function pickAgvAmount(el, kes) {
+    document.querySelectorAll('.agv-card-item').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('agvSelectedKes').textContent = kes.toLocaleString();
 
-    // Update button label
-    document.getElementById('agvBtnAmount').textContent = amount.toLocaleString();
-
-    // Sync with your existing donation input field (update selector if your input has a specific ID)
-    const amountInput = document.querySelector('input[type="number"], #donationAmount, [name="amount"]');
-    if (amountInput) {
-      amountInput.value = amount;
-      amountInput.dispatchEvent(new Event('input', { bubbles: true }));
+    const input = document.querySelector('input[type="number"], #donationAmount, [name="amount"]');
+    if (input) {
+      input.value = kes;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
     }
   }
 
-  function triggerAgvPaystack() {
-    // Scrolls smoothly to your existing Paystack form or clicks your existing submit button
-    const existingPaystackBtn = document.querySelector('#paystackSubmitBtn, button[type="submit"]');
-    if (existingPaystackBtn) {
-      existingPaystackBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      existingPaystackBtn.focus();
+  function goToPaystackForm() {
+    const formBtn = document.querySelector('#paystackSubmitBtn, button[type="submit"]');
+    if (formBtn) {
+      formBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      formBtn.focus();
     }
   }
 </script>
