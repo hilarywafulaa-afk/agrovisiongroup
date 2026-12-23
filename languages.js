@@ -32,6 +32,7 @@ export const LANGUAGES = {
       heroBadge: "Built for Farmers Worldwide",
       reachLine: "Empowering growers from East Africa and Madagascar to farming communities worldwide",
       heroTitle: "Keep your farm records online and know if your farm is making money",
+      heroSub: "Fill in production, health, labour and accounting records on any phone, then download them as PDF. Buy crop guides, explore health benefits of agricultural products, and access printable templates from anywhere in the world.",
       heroCta1: "Start your farm records",
       heroCta3: "Product Health Benefits",
       libTitle: "PDF library & starter bundles",
@@ -114,6 +115,7 @@ export const LANGUAGES = {
       heroBadge: "Imejengwa kwa Wakulima Duniani",
       reachLine: "Kuwawezesha wakulima kutoka Afrika Mashariki na Madagaska hadi jamii za kilimo duniani",
       heroTitle: "Hifadhi rekodi za shamba mtandaoni na ujue kama unaleta faida",
+      heroSub: "Jaza rekodi za uzalishaji, afya, vibarua na uhasibu kwenye simu yoyote, kisha zipakue kama PDF. Nunua miongozo ya mazao, chunguza faida za kiafya za bidhaa za kilimo, na upate violezo vya kuchapisha kutoka popote duniani.",
       heroCta1: "Anza rekodi za shamba",
       heroCta3: "Faida za Kiafya za Mazao",
       libTitle: "Maktaba ya PDF na vifurushi",
@@ -196,6 +198,7 @@ export const LANGUAGES = {
       heroBadge: "Conçu pour les agriculteurs du monde",
       reachLine: "Accompagner les producteurs d'Afrique de l'Est et de Madagascar jusqu'aux communautés agricoles mondiales",
       heroTitle: "Gardez vos registres agricoles en ligne et sachez si votre ferme est rentable",
+      heroSub: "Remplissez vos registres de production, santé, main-d'œuvre et comptabilité sur téléphone, puis téléchargez-les en PDF. Achetez des guides, explorez les bienfaits santé et accédez aux modèles imprimables.",
       heroCta1: "Démarrer vos registres",
       heroCta3: "Bienfaits santé des produits",
       libTitle: "Bibliothèque PDF et packs de démarrage",
@@ -278,6 +281,7 @@ export const LANGUAGES = {
       heroBadge: "Hecho para agricultores del mundo",
       reachLine: "Impulsando a productores de África Oriental y Madagascar hacia comunidades agrícolas globales",
       heroTitle: "Guarda tus registros agrícolas en línea y sabe si tu finca genera ganancias",
+      heroSub: "Completa registros de producción, salud, mano de obra y contabilidad en cualquier teléfono y descárgalos en PDF. Compra guías, explora beneficios de salud y accede a plantillas imprimibles.",
       heroCta1: "Iniciar registros",
       heroCta3: "Beneficios de productos",
       libTitle: "Biblioteca PDF y paquetes iniciales",
@@ -360,6 +364,7 @@ export const LANGUAGES = {
       heroBadge: "مصمم للمزارعين حول العالم",
       reachLine: "تمكين المزارعين من شرق أفريقيا ومدغشقر إلى المجتمعات الزراعية في العالم",
       heroTitle: "احتفظ بسجلات مزرعتك عبر الإنترنت واعرف ما إذا كانت تحقق أرباحاً",
+      heroSub: "املأ سجلات الإنتاج والصحة والعمالة والمحاسبة من أي هاتف ثم نزّلها بصيغة PDF. اشترِ أدلة المحاصيل واستكشف الفوائد الصحية واطلع على القوالب القابلة للطباعة.",
       heroCta1: "ابدأ سجلات المزرعة",
       heroCta3: "الفوائد الصحية للمنتجات",
       libTitle: "مكتبة PDF وحزم البداية",
@@ -442,6 +447,7 @@ export const LANGUAGES = {
       heroBadge: "Feito para agricultores do mundo",
       reachLine: "Capacitando produtores da África Oriental e Madagascar até comunidades agrícolas globais",
       heroTitle: "Mantenha os registros da fazenda online e saiba se ela está dando lucro",
+      heroSub: "Preencha registros de produção, saúde, mão de obra e contabilidade no celular e baixe em PDF. Compre guias, explore benefícios de saúde e acesse modelos imprimíveis.",
       heroCta1: "Iniciar registros",
       heroCta3: "Benefícios dos produtos",
       libTitle: "Biblioteca PDF e pacotes iniciais",
@@ -524,6 +530,7 @@ export const LANGUAGES = {
       heroBadge: "दुनिया भर के किसानों के लिए",
       reachLine: "पूर्वी अफ्रीका और मेडागास्कर से वैश्विक कृषि समुदायों तक किसानों को सशक्त बनाना",
       heroTitle: "अपने खेत का रिकॉर्ड ऑनलाइन रखें और जानें कि खेती में मुनाफ़ा हो रहा है या नहीं",
+      heroSub: "किसी भी फ़ोन पर उत्पादन, स्वास्थ्य, श्रम और लेखा रिकॉर्ड भरें और PDF में डाउनलोड करें। फ़सल गाइड खरीदें, स्वास्थ्य लाभ जानें और प्रिंटेबल टेम्पलेट पाएं।",
       heroCta1: "रिकॉर्ड शुरू करें",
       heroCta3: "उत्पादों के स्वास्थ्य लाभ",
       libTitle: "PDF लाइब्रेरी और स्टार्टर बंडल",
@@ -606,6 +613,7 @@ export const LANGUAGES = {
       heroBadge: "面向全球农户",
       reachLine: "赋能东非、马达加斯加及全球农业社区的种植者",
       heroTitle: "在线保存农场记录，清楚掌握农场是否盈利",
+      heroSub: "在任何手机上填写生产、健康、劳工和会计记录并导出 PDF。购买作物指南、了解农产品健康益处，并获取可打印模板。",
       heroCta1: "开始记录",
       heroCta3: "农产品健康益处",
       libTitle: "PDF 库与入门套餐",
@@ -688,6 +696,7 @@ export const LANGUAGES = {
       heroBadge: "Für Landwirte weltweit",
       reachLine: "Von Ostafrika und Madagaskar bis zu landwirtschaftlichen Gemeinschaften weltweit",
       heroTitle: "Betriebsdaten online führen und erkennen, ob Ihr Hof Gewinn macht",
+      heroSub: "Erfassen Sie Produktions-, Gesundheits-, Arbeits- und Buchhaltungsdaten auf jedem Handy und laden Sie sie als PDF herunter. Kaufen Sie Anbauleitfäden, entdecken Sie Gesundheitsvorteile und Vorlagen.",
       heroCta1: "Aufzeichnungen starten",
       heroCta3: "Gesundheitsvorteile",
       libTitle: "PDF-Bibliothek & Starter-Pakete",
@@ -770,6 +779,7 @@ export const LANGUAGES = {
       heroBadge: "Для фермеров по всему миру",
       reachLine: "От Восточной Африки и Мадагаскара до фермерских сообществ по всему миру",
       heroTitle: "Ведите учёт хозяйства онлайн и знайте, приносит ли оно прибыль",
+      heroSub: "Заполняйте записи производства, здоровья, труда и учёта на любом телефоне и скачивайте в PDF. Покупайте руководства, изучайте пользу продукции и шаблоны.",
       heroCta1: "Начать учёт",
       heroCta3: "Польза продукции",
       libTitle: "Библиотека PDF и стартовые наборы",
@@ -852,6 +862,7 @@ export const LANGUAGES = {
       heroBadge: "世界中の農家へ",
       reachLine: "東アフリカ・マダガスカルから世界の農業コミュニティへ",
       heroTitle: "農場記録をオンライン管理し、利益が出ているか把握",
+      heroSub: "生産・健康・労務・会計記録をスマホで入力してPDF保存。栽培ガイドの購入、農産物の健康効果の確認、印刷用テンプレートの利用ができます。",
       heroCta1: "記録を始める",
       heroCta3: "農産物の健康効果",
       libTitle: "PDFライブラリ＆スターターセット",
@@ -959,6 +970,7 @@ export function applySiteLanguage(lang, pageKey, { selectEl, themeBtn } = {}) {
     themeBtn.textContent = isDark ? t(code, pageKey, "themeLight", "Light Mode") : t(code, pageKey, "themeDark", "Dark Mode");
   }
   window.dispatchEvent(new CustomEvent("agro:langchange", { detail: { lang: code, pack, strings } }));
+  try { activateFullTranslation(code); } catch (_) {}
   return strings;
 }
 // --- Full-page automatic translation bridge (translates every word on the page) ---
