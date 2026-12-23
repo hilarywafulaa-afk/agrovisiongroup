@@ -961,3 +961,73 @@ export function applySiteLanguage(lang, pageKey, { selectEl, themeBtn } = {}) {
   window.dispatchEvent(new CustomEvent("agro:langchange", { detail: { lang: code, pack, strings } }));
   return strings;
 }
+// --- Full-page automatic translation bridge (translates every word on the page) ---
+const GT_COOKIE = "googtrans";
+
+function setGoogTransCookie(lang) {
+  const code = lang && lang !== "en" ? `/en/${lang}` : "";
+  const expires = code ? "max-age=15552000;" : "max-age=0;";
+  document.cookie = `${GT_COOKIE}=${code}; ${expires} path=/; SameSite=Lax`;
+  if (location.hostname && !location.hostname.includes("localhost")) {
+    document.cookie = `${GT_COOKIE}=${code}; ${expires} path=/; domain=.${location.hostname}; SameSite=Lax`;
+  }
+}
+
+function injectTranslateWidget() {
+  if (document.getElementById("agro_gt_container")) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .goog-te-banner-frame, .skiptranslate > iframe.goog-te-banner-frame { display: none !important; }
+    body { top: 0 !important; }
+    #agro_gt_container { display: none !important; }
+    .goog-te-gadget { display: none !important; }
+  `;
+  document.head.appendChild(style);
+
+  const div = document.createElement("div");
+  div.id = "agro_gt_container";
+  document.body.appendChild(div);
+
+  window.googleTranslateElementInit = function () {
+    if (!window.google || !window.google.translate) return;
+    new window.google.translate.TranslateElement(
+      {
+        pageLanguage: "en",
+        includedLanguages: "en,sw,fr,es,ar,pt,hi,zh-CN,de,ru,ja",
+        autoDisplay: false
+      },
+      "agro_gt_container"
+    );
+  };
+
+  const s = document.createElement("script");
+  s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  s.async = true;
+  document.head.appendChild(s);
+}
+
+export function activateFullTranslation(lang) {
+  const target = lang === "zh" ? "zh-CN" : (LANGUAGES[lang] ? lang : "en");
+  setGoogTransCookie(target);
+  injectTranslateWidget();
+
+  // Trigger Google Translate dropdown if already loaded
+  const trySwitch = (attempts = 0) => {
+    const combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      if (target === "en") {
+        // Restore original English cleanly
+        setGoogTransCookie("en");
+        combo.value = "";
+        combo.dispatchEvent(new Event("change"));
+      } else if (combo.value !== target) {
+        combo.value = target;
+        combo.dispatchEvent(new Event("change"));
+      }
+      return;
+    }
+    if (attempts < 15) setTimeout(() => trySwitch(attempts + 1), 250);
+  };
+  trySwitch();
+}
