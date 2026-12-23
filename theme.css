@@ -1,0 +1,73 @@
+/* Agrovision Group — Shared Light & Dark Mode Stylesheet */
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1712;
+  --card: #15241c;
+  --ink: #e4ece7;
+  --mute: #a1b5a9;
+  --line: #263d30;
+  --mint: #1b3626;
+  --gold-bg: #1c2418;
+  --deep: #e2f3e8;
+  --leaf: #289a4d;
+  --leaf2: #1f7a3d;
+  --header-bg: #111e17;
+  --input-bg: #0d1712;
+  --input-focus: #1a2b22;
+}
+
+[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+[data-theme="dark"] header,
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .top-bar,
+[data-theme="dark"] .filter-bar,
+[data-theme="dark"] .quick-bar,
+[data-theme="dark"] .why-box,
+[data-theme="dark"] .profile,
+[data-theme="dark"] .pane,
+[data-theme="dark"] .tb-ledger-card,
+[data-theme="dark"] .tb-modal,
+[data-theme="dark"] form.box,
+[data-theme="dark"] .item-card,
+[data-theme="dark"] .section-box,
+[data-theme="dark"] .card,
+[data-theme="dark"] .card.bundle,
+[data-theme="dark"] .tb-reg-card,
+[data-theme="dark"] .status-box,
+[data-theme="dark"] .modal-box,
+[data-theme="dark"] .cookie-banner {
+  background: var(--card) !important;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: var(--input-bg) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+[data-theme="dark"] .tw,
+[data-theme="dark"] table,
+[data-theme="dark"] td {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .tag,
+[data-theme="dark"] .mpesa-note,
+[data-theme="dark"] .result-panel {
+  background: var(--mint);
+  color: var(--deep);
+}
