@@ -25,6 +25,7 @@
 <style>
 :root{
   --deep:#0e3b25;--leaf:#1f7a3d;--leaf2:#17622f;--mint:#e6f3e8;
+  --logo-leaf:#48B868;--logo-forest:#042419;
   --maize:#f2b705;--maize-d:#d9a300;--help:#c4311c;--help-d:#9f2512;--help-bg:#fdeeea;
   --ink:#14291c;--mute:#4d6155;--bg:#f5f8f3;--card:#fff;--line:#d3e0d5;
   --header-bg:#fff;--gold-bg:#fffdf5;--input-bg:#f5f8f3;--input-focus:#fff;
@@ -33,6 +34,7 @@
 }
 [data-theme="dark"]{
   --deep:#e2f3e8;--leaf:#289a4d;--leaf2:#1f7a3d;--mint:#1b3626;
+  --logo-leaf:#48B868;--logo-forest:#042419;
   --maize:#f2b705;--maize-d:#d9a300;--help:#d93f29;--help-d:#b32c19;--help-bg:#331814;
   --ink:#e4ece7;--mute:#a1b5a9;--bg:#0d1712;--card:#15241c;--line:#263d30;
   --header-bg:#111e17;--gold-bg:#1c2418;--input-bg:#0d1712;--input-focus:#1a2b22;
@@ -118,8 +120,12 @@ nav .help:hover{background:var(--help-d)}
 .btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
 .btn-h{background:var(--help);color:#fff}.btn-h:hover{background:var(--help-d)}
 .btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
-.auth{display:flex;gap:8px}
+/* Blueprint Donate Pill Button */
+.btn-donate{background:var(--logo-leaf);color:var(--logo-forest);border-radius:99px;font-weight:700;padding:8px 18px;font-size:.9rem;white-space:nowrap;box-shadow:0 2px 8px rgba(72,184,104,.28)}
+.btn-donate:hover{background:#3ca35a;color:#042419;box-shadow:0 6px 16px rgba(72,184,104,.4)}
+.auth{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .auth .btn{padding:8px 16px;font-size:.9rem}
+.auth .btn-donate{border-radius:99px;padding:8px 18px}
 
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .quick a{background:rgba(255,255,255,.09);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:18px;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,border-color .25s;animation:fadeUp .7s ease both}
@@ -285,6 +291,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
     <div class="auth">
       <a class="btn btn-o" href="admin.html" data-i18n="loginBtn">Log in</a>
       <a class="btn btn-a" href="community.html#member-id" data-i18n="joinBtn">Join Free</a>
+      <a class="btn btn-donate" href="donate.html">Support a Farmer &rarr;</a>
     </div>
   </div>
 </div></header>
@@ -503,7 +510,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   </div>
   <p><a href="https://wa.me/254733248390" target="_blank" rel="noopener" data-i18n="footWa">Chat on WhatsApp</a> | <a href="mailto:agrovisiongroup254@gmail.com">agrovisiongroup254@gmail.com</a></p>
   <p style="margin-top:8px">&copy; 2026 Agrovision Group, Knowledge That Grows | P.O. Box Naitiri 74, 50211</p>
-  <p style="margin-top:8px"><a href="#about-governance">About &amp; Governance</a> | <a href="terms.html" data-i18n="footTerms">Terms &amp; Conditions</a> | <button type="button" id="openCookieSettings" class="link-btn" data-i18n="cookieSettings">Cookie Settings</button></p>
+  <p style="margin-top:8px"><a href="#about-governance">About &amp; Governance</a> | <a href="donate.html">Support a Farmer</a> | <a href="terms.html" data-i18n="footTerms">Terms &amp; Conditions</a> | <button type="button" id="openCookieSettings" class="link-btn" data-i18n="cookieSettings">Cookie Settings</button></p>
 </div></footer>
 
 <script>
@@ -737,7 +744,7 @@ const TRANSLATIONS = {
   en: BASE_EN,
   sw: { ...BASE_EN, slogan: "Maarifa Yanayokuza", searchBtn: "Tafuta", loginBtn: "Ingia", joinBtn: "Jiunge Bure", buyPdf: "Nunua PDF", downloadPdf: "Pakua PDF", seeAllGuides: "Ona PDF na violezo vyote", seeAllBtn: "Ona zote", showLessBtn: "Onyesha chache", chatBtn: "Tuma ujumbe", themeDark: "Mandhari ya Giza", themeLight: "Mandhari ya Mwanga" },
   fr: { ...BASE_EN, searchBtn: "Rechercher", loginBtn: "Connexion", joinBtn: "Inscription gratuite", buyPdf: "Acheter PDF", downloadPdf: "Télécharger PDF", seeAllGuides: "Voir tous les PDF et modèles", seeAllBtn: "Voir tout", showLessBtn: "Réduire", chatBtn: "Envoyer", themeDark: "Mode sombre", themeLight: "Mode clair" },
-  es: { ...BASE_EN, searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Únete gratis", buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todos los PDF y plantillas", seeAllBtn: "Ver todo", showLessBtn: "Ver menos", chatBtn: "Enviar mensaje", themeDark: "Modo oscuro", themeLight: "Modo clair" },
+  es: { ...BASE_EN, searchBtn: "Buscar", loginBtn: "Iniciar sesión", joinBtn: "Únete gratis", buyPdf: "Comprar PDF", downloadPdf: "Descargar PDF", seeAllGuides: "Ver todos los PDF y plantillas", seeAllBtn: "Ver todo", showLessBtn: "Ver menos", chatBtn: "Enviar mensaje", themeDark: "Modo oscuro", themeLight: "Modo claro" },
   ar: { ...BASE_EN, slogan: "المعرفة التي تنمو", searchBtn: "بحث", loginBtn: "تسجيل الدخول", joinBtn: "انضم مجاناً", buyPdf: "شراء PDF", downloadPdf: "تحميل PDF", seeAllGuides: "عرض جميع ملفات PDF والقوالب", seeAllBtn: "عرض الكل", showLessBtn: "عرض أقل", chatBtn: "إرسال", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح" },
   pt: { ...BASE_EN, searchBtn: "Buscar", loginBtn: "Entrar", joinBtn: "Entrar grátis", buyPdf: "Comprar PDF", downloadPdf: "Baixar PDF", seeAllGuides: "Ver todos os PDFs e modelos", seeAllBtn: "Ver tudo", showLessBtn: "Mostrar menos", chatBtn: "Enviar mensagem", themeDark: "Modo escuro", themeLight: "Modo claro" },
   hi: { ...BASE_EN, searchBtn: "खोजें", loginBtn: "लॉग इन", joinBtn: "निःशुल्क जुड़ें", buyPdf: "PDF खरीदें", downloadPdf: "PDF डाउनलोड करें", seeAllGuides: "सभी PDF और टेम्पलेट देखें", seeAllBtn: "सभी देखें", showLessBtn: "कम दिखाएं", chatBtn: "संदेश भेजें", themeDark: "डार्क मोड", themeLight: "लाइट मोड" },
@@ -1107,6 +1114,7 @@ chatForm.addEventListener("submit", async e => {
 
 <script>
 const INDEX = [
+ ["Support a Farmer (Donate)","Fund seeds, fertilizer, training accommodation, and farm visits","donate.html","static","donate support farmer gift contribution seeds fertilizer training"],
  ["Health benefits of agricultural products","Nutrition and wellness benefits across farm produce, dairy, eggs, honey, and herbs","#crop-health","static","agricultural products health benefits nutrition dairy eggs honey herbs vegetables grains"],
  ["Helpline","Chat with our support team on WhatsApp or email","#helpline","static","help helpline support contact whatsapp email"],
  ["Table banking","Group savings, loans and contributions","records.html#table-banking","static","table banking chama savings loans group contributions welfare"],
