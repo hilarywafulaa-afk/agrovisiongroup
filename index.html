@@ -168,7 +168,7 @@ section{padding:48px 0 8px}
 .stm dt{font-weight:700;color:var(--deep);font-size:.9rem}
 .stm dd{color:var(--mute);font-size:.85rem}
 
-.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .helpline{background:var(--card);border:2px solid var(--help);border-radius:14px;padding:28px;box-shadow:var(--shadow)}
 .helpline .grid{margin-top:18px}
 .hcard{background:var(--help-bg);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:transform .22s ease}
@@ -409,6 +409,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   <div class="split">
     <div class="card"><div><span class="tag" data-i18n="tagFarmer">For Farmers</span><h3 data-i18n="j1Title">Member (free registration)</h3><ul><li data-i18n="j1Li1">Member ID card with photo, serial number and QR code</li><li data-i18n="j1Li2">Post produce ads and share field stories</li><li data-i18n="j1Li3">Join group training and collective marketing</li></ul></div><a class="btn btn-g" href="community.html#member-id" data-i18n="j1Btn">Join free and get your ID</a></div>
     <div class="card gold"><div><span class="tag" data-i18n="tagPro">For Professionals</span><h3 data-i18n="j2Title">Verified consultant or specialist</h3><ul><li data-i18n="j2Li1">Verified badge and ID after credential review</li><li data-i18n="j2Li2">Get listed for farm visits and online advice</li><li data-i18n="j2Li3">Earn through bookings: 70% to you, 30% to Agrovision Group</li></ul></div><a class="btn btn-a" href="community.html#consultants" data-i18n="j2Btn">Apply as a consultant</a></div>
+    <div class="card" data-source="promoter"><div><span class="tag">For Promoters</span><h3>PDF Promoter (Earn 30%)</h3><ul><li>Generate your own Paystack &amp; M-Pesa payment links in 2 minutes</li><li>Share farming guides on WhatsApp, Facebook, or TikTok</li><li>Earn 30% commission on every guide sold</li></ul></div><a class="btn btn-g" href="https://commission.ng" target="_blank" rel="noopener noreferrer">Generate your promoter link &rarr;</a></div>
   </div>
 </section>
 
