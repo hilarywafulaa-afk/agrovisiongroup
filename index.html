@@ -120,7 +120,6 @@ nav .help:hover{background:var(--help-d)}
 .btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
 .btn-h{background:var(--help);color:#fff}.btn-h:hover{background:var(--help-d)}
 .btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
-/* Blueprint Donate Pill Button */
 .btn-donate{background:var(--logo-leaf);color:var(--logo-forest);border-radius:99px;font-weight:700;padding:8px 18px;font-size:.9rem;white-space:nowrap;box-shadow:0 2px 8px rgba(72,184,104,.28)}
 .btn-donate:hover{background:#3ca35a;color:#042419;box-shadow:0 6px 16px rgba(72,184,104,.4)}
 .auth{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -221,12 +220,19 @@ section{padding:48px 0 8px}
 .promoter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .promoter-form label{display:grid;gap:4px;font-size:.88rem;font-weight:600;color:var(--deep)}
 .promoter-form input,.promoter-form select{padding:10px 12px;border:2px solid var(--line);border-radius:8px;font:inherit;font-size:.93rem;background:var(--input-bg);color:var(--ink)}
+.field-note{color:var(--mute);font-size:.8rem;font-weight:400;line-height:1.4}
 .promoter-out{background:var(--bg);border:1.5px solid var(--leaf);border-radius:10px;padding:14px;display:none;gap:10px}
 .promoter-out.show{display:grid}
 .promoter-link-box{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:monospace;font-size:.86rem}
-.promoter-actions{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:640px){.promoter-row{grid-template-columns:1fr}}
-
+.promoter-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.promoter-secondary{font-size:.86rem;color:var(--mute)}
+.text-link{color:var(--leaf);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.text-link:hover{color:var(--leaf2)}
+.promoter-share-row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){
+  .promoter-row{grid-template-columns:1fr}
+  .modal-body{padding:16px}
+}
 
 .lightbox-box{background:#0b140f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:960px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
 .lightbox-head{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -490,35 +496,36 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 <div id="promoterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="promoterModalTitle">
   <div class="modal-box" style="max-width:580px">
     <div class="modal-head">
-      <h2 id="promoterModalTitle">PDF Promoter Link Generator (30% Commission)</h2>
+      <h2 id="promoterModalTitle">Earn 30% Promoting Our PDF Guides</h2>
       <button type="button" class="modal-close" onclick="closePromoterModal()" aria-label="Close modal">&times;</button>
     </div>
     <div class="modal-body">
-      <p class="sec-p">Create your Agrovision referral link immediately and copy a ready-to-post WhatsApp, Facebook, or TikTok message. Sales with your <code>ref</code> code are tagged in Paystack metadata for 30% M-Pesa payout tracking.</p>
+      <p class="sec-p">Create your personal link to share. Buyers are tracked automatically for your 30% M-Pesa commission.</p>
       <form id="promoterForm" class="promoter-form">
         <div class="promoter-row">
           <label>Your Name
             <input type="text" id="promName" maxlength="40" placeholder="e.g. Grace Wanjiku" required />
           </label>
           <label>M-Pesa / WhatsApp Phone
-            <input type="tel" id="promPhone" maxlength="20" placeholder="e.g. 0712345678" required />
+            <input type="tel" id="promPhone" inputmode="tel" maxlength="20" placeholder="e.g. 0712345678" required />
+            <span class="field-note">Used only to generate your referral tag and send M-Pesa payouts.</span>
           </label>
         </div>
         <label>Target Page
           <select id="promPage">
-            <option value="library.html">PDF Library &amp; Starter Bundles (library.html)</option>
-            <option value="index.html#library">Homepage PDF Section (index.html#library)</option>
+            <option value="library.html">PDF Library &amp; Starter Bundles</option>
+            <option value="index.html#library">Homepage PDF Section</option>
           </select>
         </label>
         <div class="promoter-actions">
-          <button type="submit" class="btn btn-g">Generate My Link</button>
-          <a href="https://commission.ng" target="_blank" rel="noopener noreferrer" class="btn btn-o">Open Commission.ng</a>
+          <button type="submit" class="btn btn-g">Generate My 30% Promoter Link &rarr;</button>
+          <p class="promoter-secondary">Already have a code? <a href="https://commission.ng" target="_blank" rel="noopener noreferrer" class="text-link">View payouts on Commission.ng</a></p>
         </div>
       </form>
       <div id="promoterOutput" class="promoter-out" aria-live="polite">
         <label style="font-size:.86rem;font-weight:700;color:var(--deep)">Your Tracked Share Link (Code: <span id="promCodeLabel"></span>)</label>
         <input type="text" id="promLinkInput" class="promoter-link-box" readonly />
-        <div class="promoter-actions">
+        <div class="promoter-share-row">
           <button type="button" id="copyPromLinkBtn" class="btn btn-a">Copy Link</button>
           <a id="promWaShare" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-g">Share on WhatsApp</a>
         </div>
@@ -568,6 +575,22 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
 <script>
 const PAYSTACK_PUBLIC_KEY = "pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
 const VERIFY_ENDPOINT = "https://blue-credit-1c05.agrovisiongroup254.workers.dev/api/verify-payment";
+const PROMOTER_REF_KEY = "agro_promoter_ref";
+
+function getActivePromoterRef() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = (params.get("ref") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    if (fromUrl) {
+      localStorage.setItem(PROMOTER_REF_KEY, fromUrl);
+      return fromUrl;
+    }
+    return (localStorage.getItem(PROMOTER_REF_KEY) || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+  } catch (e) {
+    return "";
+  }
+}
+getActivePromoterRef();
 
 let uploadedPdfItems = [];
 
@@ -722,22 +745,6 @@ function openBenefitsModal() { benefitsModal.classList.add("open"); }
 function closeBenefitsModal() { benefitsModal.classList.remove("open"); }
 
 const promoterModal = document.getElementById("promoterModal");
-const PROMOTER_REF_KEY = "agro_promoter_ref";
-
-function getActivePromoterRef() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const fromUrl = (params.get("ref") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-    if (fromUrl) {
-      localStorage.setItem(PROMOTER_REF_KEY, fromUrl);
-      return fromUrl;
-    }
-    return (localStorage.getItem(PROMOTER_REF_KEY) || "").trim();
-  } catch (e) {
-    return "";
-  }
-}
-getActivePromoterRef();
 
 function openPromoterModal() {
   promoterModal.classList.add("open");
@@ -756,6 +763,11 @@ function buildPromoterCode(name, phone) {
   return `${cleanName}${digits}`;
 }
 
+function isValidPhone(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  return digits.length >= 9 && digits.length <= 15;
+}
+
 function renderPromoterLink(code, page) {
   const base = `${window.location.origin || "https://agrovisiongroup.org"}/${page.replace(/^\//, "")}`;
   const sep = base.includes("?") ? "&" : "?";
@@ -770,7 +782,14 @@ function renderPromoterLink(code, page) {
 document.getElementById("promoterForm")?.addEventListener("submit", e => {
   e.preventDefault();
   const name = document.getElementById("promName").value.trim();
-  const phone = document.getElementById("promPhone").value.trim();
+  const phoneInput = document.getElementById("promPhone");
+  const phone = phoneInput.value.trim();
+  if (!isValidPhone(phone)) {
+    phoneInput.setCustomValidity("Enter a valid mobile number (e.g. 0712345678 or 254712345678).");
+    phoneInput.reportValidity();
+    return;
+  }
+  phoneInput.setCustomValidity("");
   const page = document.getElementById("promPage").value;
   const code = buildPromoterCode(name, phone);
   try {
@@ -779,6 +798,8 @@ document.getElementById("promoterForm")?.addEventListener("submit", e => {
   } catch (err) {}
   renderPromoterLink(code, page);
 });
+
+document.getElementById("promPhone")?.addEventListener("input", e => e.target.setCustomValidity(""));
 
 document.getElementById("copyPromLinkBtn")?.addEventListener("click", async () => {
   const input = document.getElementById("promLinkInput");
