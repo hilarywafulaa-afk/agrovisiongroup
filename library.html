@@ -38,17 +38,25 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
 .btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
 .status-box{margin-top:24px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:10px;padding:16px 20px;display:none}
 .status-box.show{display:block}
-.promoter-box{border:1px solid #d0e2d0;background:#f6fbf6;padding:22px;border-radius:12px;margin:24px 0;box-shadow:var(--shadow)}
+.promoter-box{border:1px solid #d0e2d0;background:#f6fbf6;padding:20px 22px;border-radius:12px;margin:24px 0;box-shadow:var(--shadow)}
 .promoter-box h3{margin-top:0;color:#1b5e20;margin-bottom:6px}
-.promoter-form{display:grid;gap:12px;margin-top:14px}
+.promoter-form{display:grid;gap:12px;margin-top:12px}
 .promoter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .promoter-form label{display:grid;gap:4px;font-size:.88rem;font-weight:600;color:var(--deep)}
 .promoter-form input,.promoter-form select{padding:10px 12px;border:2px solid var(--line);border-radius:8px;font:inherit;font-size:.93rem;background:#fff;color:var(--ink)}
+.field-note{color:var(--mute);font-size:.8rem;font-weight:400;line-height:1.4}
+.promoter-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:2px}
+.promoter-secondary{font-size:.86rem;color:var(--mute)}
+.text-link{color:var(--leaf);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.text-link:hover{color:var(--leaf2)}
 .promoter-out{background:#fff;border:1.5px solid var(--leaf);border-radius:10px;padding:14px;display:none;gap:10px;margin-top:14px}
 .promoter-out.show{display:grid}
 .promoter-link-box{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:monospace;font-size:.86rem}
-.promoter-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-@media(max-width:640px){.promoter-row{grid-template-columns:1fr}}
+.promoter-share-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:640px){
+  .promoter-row{grid-template-columns:1fr}
+  .promoter-box{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -91,31 +99,32 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
 
   <div class="promoter-box" id="promoter-tools">
     <h3>Earn 30% Promoting Our PDF Guides</h3>
-    <p class="sub" style="margin-top:0">Generate a tracked Agrovision link right here so buyers carry your <code>ref</code> code into Paystack checkout metadata for 30% M-Pesa commission reconciliation.</p>
+    <p class="sub" style="margin-top:0">Create your personal link to share. Buyers are tracked automatically for your 30% M-Pesa commission.</p>
     <form id="libraryPromoterForm" class="promoter-form">
       <div class="promoter-row">
         <label>Your Name
           <input type="text" id="libPromName" maxlength="40" placeholder="e.g. Grace Wanjiku" required />
         </label>
         <label>M-Pesa / WhatsApp Phone
-          <input type="tel" id="libPromPhone" maxlength="20" placeholder="e.g. 0712345678" required />
+          <input type="tel" id="libPromPhone" inputmode="tel" maxlength="20" placeholder="e.g. 0712345678" required />
+          <span class="field-note">Used only to generate your referral tag and send M-Pesa payouts.</span>
         </label>
       </div>
       <label>Target Page
         <select id="libPromPage">
-          <option value="library.html">PDF Library &amp; Starter Bundles (library.html)</option>
-          <option value="index.html#library">Homepage PDF Section (index.html#library)</option>
+          <option value="library.html">PDF Library &amp; Starter Bundles</option>
+          <option value="index.html#library">Homepage PDF Section</option>
         </select>
       </label>
       <div class="promoter-actions">
         <button type="submit" class="btn btn-g">Generate My 30% Promoter Link &rarr;</button>
-        <a href="https://commission.ng" target="_blank" rel="noopener noreferrer" class="btn btn-o">Open Commission.ng</a>
+        <p class="promoter-secondary">Already have a code? <a href="https://commission.ng" target="_blank" rel="noopener noreferrer" class="text-link">View payouts on Commission.ng</a></p>
       </div>
     </form>
     <div id="libPromoterOutput" class="promoter-out" aria-live="polite">
       <label style="font-size:.86rem;font-weight:700;color:var(--deep)">Your Tracked Share Link (Code: <span id="libPromCodeLabel"></span>)</label>
       <input type="text" id="libPromLinkInput" class="promoter-link-box" readonly />
-      <div class="promoter-actions">
+      <div class="promoter-share-row">
         <button type="button" id="libCopyPromLinkBtn" class="btn btn-a">Copy Link</button>
         <a id="libPromWaShare" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-g">Share on WhatsApp</a>
       </div>
@@ -242,6 +251,11 @@ function buildPromoterCode(name, phone) {
   return `${cleanName}${digits}`;
 }
 
+function isValidPhone(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  return digits.length >= 9 && digits.length <= 15;
+}
+
 function renderLibPromoterLink(code, page) {
   const base = `${window.location.origin || "https://agrovisiongroup.org"}/${page.replace(/^\//, "")}`;
   const sep = base.includes("?") ? "&" : "?";
@@ -256,7 +270,14 @@ function renderLibPromoterLink(code, page) {
 document.getElementById("libraryPromoterForm")?.addEventListener("submit", e => {
   e.preventDefault();
   const name = document.getElementById("libPromName").value.trim();
-  const phone = document.getElementById("libPromPhone").value.trim();
+  const phoneInput = document.getElementById("libPromPhone");
+  const phone = phoneInput.value.trim();
+  if (!isValidPhone(phone)) {
+    phoneInput.setCustomValidity("Enter a valid mobile number (e.g. 0712345678 or 254712345678).");
+    phoneInput.reportValidity();
+    return;
+  }
+  phoneInput.setCustomValidity("");
   const page = document.getElementById("libPromPage").value;
   const code = buildPromoterCode(name, phone);
   try {
@@ -266,6 +287,8 @@ document.getElementById("libraryPromoterForm")?.addEventListener("submit", e => 
   syncRefBanner();
   renderLibPromoterLink(code, page);
 });
+
+document.getElementById("libPromPhone")?.addEventListener("input", e => e.target.setCustomValidity(""));
 
 document.getElementById("libCopyPromLinkBtn")?.addEventListener("click", async () => {
   const input = document.getElementById("libPromLinkInput");
