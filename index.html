@@ -217,6 +217,17 @@ section{padding:48px 0 8px}
 .benefit-item span.nutri{font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;background:var(--mint);color:var(--deep);padding:2px 8px;border-radius:99px}
 .benefit-item p{color:var(--mute);font-size:.88rem;line-height:1.5}
 
+.promoter-form{display:grid;gap:12px}
+.promoter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.promoter-form label{display:grid;gap:4px;font-size:.88rem;font-weight:600;color:var(--deep)}
+.promoter-form input,.promoter-form select{padding:10px 12px;border:2px solid var(--line);border-radius:8px;font:inherit;font-size:.93rem;background:var(--input-bg);color:var(--ink)}
+.promoter-out{background:var(--bg);border:1.5px solid var(--leaf);border-radius:10px;padding:14px;display:none;gap:10px}
+.promoter-out.show{display:grid}
+.promoter-link-box{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:monospace;font-size:.86rem}
+.promoter-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.promoter-row{grid-template-columns:1fr}}
+
+
 .lightbox-box{background:#0b140f;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:960px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
 .lightbox-head{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.12)}
 .lightbox-head h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:#fff}
@@ -409,7 +420,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
   <div class="split">
     <div class="card"><div><span class="tag" data-i18n="tagFarmer">For Farmers</span><h3 data-i18n="j1Title">Member (free registration)</h3><ul><li data-i18n="j1Li1">Member ID card with photo, serial number and QR code</li><li data-i18n="j1Li2">Post produce ads and share field stories</li><li data-i18n="j1Li3">Join group training and collective marketing</li></ul></div><a class="btn btn-g" href="community.html#member-id" data-i18n="j1Btn">Join free and get your ID</a></div>
     <div class="card gold"><div><span class="tag" data-i18n="tagPro">For Professionals</span><h3 data-i18n="j2Title">Verified consultant or specialist</h3><ul><li data-i18n="j2Li1">Verified badge and ID after credential review</li><li data-i18n="j2Li2">Get listed for farm visits and online advice</li><li data-i18n="j2Li3">Earn through bookings: 70% to you, 30% to Agrovision Group</li></ul></div><a class="btn btn-a" href="community.html#consultants" data-i18n="j2Btn">Apply as a consultant</a></div>
-    <div class="card" data-source="promoter"><div><span class="tag">For Promoters</span><h3>PDF Promoter (Earn 30%)</h3><ul><li>Generate your own Paystack &amp; M-Pesa payment links in 2 minutes</li><li>Share farming guides on WhatsApp, Facebook, or TikTok</li><li>Earn 30% commission on every guide sold</li></ul></div><a class="btn btn-g" href="https://commission.ng" target="_blank" rel="noopener noreferrer">Generate your promoter link &rarr;</a></div>
+    <div class="card" data-source="promoter"><div><span class="tag">For Promoters</span><h3>PDF Promoter (Earn 30%)</h3><ul><li>Generate your own Paystack &amp; M-Pesa payment links in 2 minutes</li><li>Share farming guides on WhatsApp, Facebook, or TikTok</li><li>Earn 30% commission on every guide sold</li></ul></div><button type="button" class="btn btn-g" onclick="openPromoterModal()">Get your promoter link &rarr;</button></div>
   </div>
 </section>
 
@@ -471,6 +482,46 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
         <div class="benefit-item"><h4>Dairy &amp; Milk Products <span class="nutri">Calcium &amp; Protein</span></h4><p>Rich sources of calcium, phosphorus, protein, and vitamin B12 for strong bones and growth.</p></div>
         <div class="benefit-item"><h4>Poultry &amp; Eggs <span class="nutri">Complete Protein &amp; Choline</span></h4><p>Offer complete amino acids, iron, and choline to support brain function and physical strength.</p></div>
         <div class="benefit-item"><h4>Honey &amp; Bee Products <span class="nutri">Natural Nutrients</span></h4><p>Raw honey and hive products contain natural antioxidants traditionally used to soothe throats and support wellness.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="promoterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="promoterModalTitle">
+  <div class="modal-box" style="max-width:580px">
+    <div class="modal-head">
+      <h2 id="promoterModalTitle">PDF Promoter Link Generator (30% Commission)</h2>
+      <button type="button" class="modal-close" onclick="closePromoterModal()" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="sec-p">Create your Agrovision referral link immediately and copy a ready-to-post WhatsApp, Facebook, or TikTok message. Sales with your <code>ref</code> code are tagged in Paystack metadata for 30% M-Pesa payout tracking.</p>
+      <form id="promoterForm" class="promoter-form">
+        <div class="promoter-row">
+          <label>Your Name
+            <input type="text" id="promName" maxlength="40" placeholder="e.g. Grace Wanjiku" required />
+          </label>
+          <label>M-Pesa / WhatsApp Phone
+            <input type="tel" id="promPhone" maxlength="20" placeholder="e.g. 0712345678" required />
+          </label>
+        </div>
+        <label>Target Page
+          <select id="promPage">
+            <option value="library.html">PDF Library &amp; Starter Bundles (library.html)</option>
+            <option value="index.html#library">Homepage PDF Section (index.html#library)</option>
+          </select>
+        </label>
+        <div class="promoter-actions">
+          <button type="submit" class="btn btn-g">Generate My Link</button>
+          <a href="https://commission.ng" target="_blank" rel="noopener noreferrer" class="btn btn-o">Open Commission.ng</a>
+        </div>
+      </form>
+      <div id="promoterOutput" class="promoter-out" aria-live="polite">
+        <label style="font-size:.86rem;font-weight:700;color:var(--deep)">Your Tracked Share Link (Code: <span id="promCodeLabel"></span>)</label>
+        <input type="text" id="promLinkInput" class="promoter-link-box" readonly />
+        <div class="promoter-actions">
+          <button type="button" id="copyPromLinkBtn" class="btn btn-a">Copy Link</button>
+          <a id="promWaShare" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-g">Share on WhatsApp</a>
+        </div>
       </div>
     </div>
   </div>
@@ -570,7 +621,7 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
     email: email.trim(),
     amount: expectedSmallestUnit,
     currency: "KES",
-    metadata: { itemId, itemTitle: title, expectedAmountKes: numAmount },
+    metadata: { itemId, itemTitle: title, expectedAmountKes: numAmount, promoterRef: getActivePromoterRef() || undefined },
     onSuccess: async function(transaction) {
       const ref = transaction.reference || "";
       if (!VERIFY_ENDPOINT) {
@@ -669,6 +720,81 @@ document.querySelectorAll(".reveal").forEach(el => {
 const benefitsModal = document.getElementById("benefitsModal");
 function openBenefitsModal() { benefitsModal.classList.add("open"); }
 function closeBenefitsModal() { benefitsModal.classList.remove("open"); }
+
+const promoterModal = document.getElementById("promoterModal");
+const PROMOTER_REF_KEY = "agro_promoter_ref";
+
+function getActivePromoterRef() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = (params.get("ref") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    if (fromUrl) {
+      localStorage.setItem(PROMOTER_REF_KEY, fromUrl);
+      return fromUrl;
+    }
+    return (localStorage.getItem(PROMOTER_REF_KEY) || "").trim();
+  } catch (e) {
+    return "";
+  }
+}
+getActivePromoterRef();
+
+function openPromoterModal() {
+  promoterModal.classList.add("open");
+  const saved = getActivePromoterRef();
+  if (saved) {
+    const page = document.getElementById("promPage")?.value || "library.html";
+    renderPromoterLink(saved, page);
+  }
+}
+function closePromoterModal() { promoterModal.classList.remove("open"); }
+promoterModal.addEventListener("click", e => { if (e.target === promoterModal) closePromoterModal(); });
+
+function buildPromoterCode(name, phone) {
+  const cleanName = (name || "AGRO").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6) || "AGRO";
+  const digits = (phone || "").replace(/\D/g, "").slice(-4) || "254";
+  return `${cleanName}${digits}`;
+}
+
+function renderPromoterLink(code, page) {
+  const base = `${window.location.origin || "https://agrovisiongroup.org"}/${page.replace(/^\//, "")}`;
+  const sep = base.includes("?") ? "&" : "?";
+  const url = `${base}${sep}ref=${encodeURIComponent(code)}`;
+  document.getElementById("promCodeLabel").textContent = code;
+  document.getElementById("promLinkInput").value = url;
+  const msg = encodeURIComponent(`Practical farming guides & starter kits (from 20 KES) with instant M-Pesa download: ${url}`);
+  document.getElementById("promWaShare").href = `https://wa.me/?text=${msg}`;
+  document.getElementById("promoterOutput").classList.add("show");
+}
+
+document.getElementById("promoterForm")?.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("promName").value.trim();
+  const phone = document.getElementById("promPhone").value.trim();
+  const page = document.getElementById("promPage").value;
+  const code = buildPromoterCode(name, phone);
+  try {
+    localStorage.setItem(PROMOTER_REF_KEY, code);
+    localStorage.setItem("agro_promoter_profile", JSON.stringify({ name, phone, code, updatedAt: Date.now() }));
+  } catch (err) {}
+  renderPromoterLink(code, page);
+});
+
+document.getElementById("copyPromLinkBtn")?.addEventListener("click", async () => {
+  const input = document.getElementById("promLinkInput");
+  if (!input?.value) return;
+  try {
+    await navigator.clipboard.writeText(input.value);
+    const btn = document.getElementById("copyPromLinkBtn");
+    const prev = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = prev; }, 1600);
+  } catch (err) {
+    input.select();
+    document.execCommand("copy");
+  }
+});
+
 benefitsModal.addEventListener("click", e => { if (e.target === benefitsModal) closeBenefitsModal(); });
 
 const lightboxModal = document.getElementById("lightboxModal");
@@ -1174,7 +1300,7 @@ function runSearch() {
   searchInput.setAttribute("aria-expanded", "true");
 }
 document.addEventListener("click", e => { if (!e.target.closest(".search")) closeSearch(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSearch(); closeBenefitsModal(); closeLightbox(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSearch(); closeBenefitsModal(); closePromoterModal(); closeLightbox(); } });
 </script>
 </body>
 </html>
