@@ -17,6 +17,8 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
 .top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
 .top-actions{display:flex;gap:10px;flex-wrap:wrap}
 .sub{color:var(--mute);margin-top:6px;max-width:720px}
+.ref-banner{display:none;margin-bottom:16px;background:var(--mint);border:1.5px solid var(--leaf);color:var(--deep);border-radius:10px;padding:10px 16px;font-size:.92rem;font-weight:600}
+.ref-banner.show{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .filter-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:var(--shadow)}
 .filter-pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill-btn{background:var(--bg);color:var(--deep);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
@@ -30,11 +32,23 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
 .card p{color:var(--mute);font-size:.93rem}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
 .price{font-weight:700;color:var(--deep);font-size:1.05rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;font-weight:600;border:0;cursor:pointer;text-decoration:none;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:8px;font-weight:600;border:0;cursor:pointer;text-decoration:none;font-size:.92rem}
 .btn-g{background:var(--leaf);color:#fff}.btn-g:hover{background:var(--leaf2)}
+.btn-a{background:var(--maize);color:#1a1400}.btn-a:hover{background:#d9a300}
 .btn-o{background:transparent;color:var(--deep);border:2px solid var(--leaf)}.btn-o:hover{background:var(--mint)}
 .status-box{margin-top:24px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:10px;padding:16px 20px;display:none}
 .status-box.show{display:block}
+.promoter-box{border:1px solid #d0e2d0;background:#f6fbf6;padding:22px;border-radius:12px;margin:24px 0;box-shadow:var(--shadow)}
+.promoter-box h3{margin-top:0;color:#1b5e20;margin-bottom:6px}
+.promoter-form{display:grid;gap:12px;margin-top:14px}
+.promoter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.promoter-form label{display:grid;gap:4px;font-size:.88rem;font-weight:600;color:var(--deep)}
+.promoter-form input,.promoter-form select{padding:10px 12px;border:2px solid var(--line);border-radius:8px;font:inherit;font-size:.93rem;background:#fff;color:var(--ink)}
+.promoter-out{background:#fff;border:1.5px solid var(--leaf);border-radius:10px;padding:14px;display:none;gap:10px;margin-top:14px}
+.promoter-out.show{display:grid}
+.promoter-link-box{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:monospace;font-size:.86rem}
+.promoter-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:640px){.promoter-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -48,6 +62,11 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
       <a href="records.html" class="btn btn-o">Farm Records</a>
       <a href="index.html" class="btn btn-o">&larr; Back to Home</a>
     </div>
+  </div>
+
+  <div id="refBanner" class="ref-banner" aria-live="polite">
+    <span>Referral tracking active: <strong id="activeRefLabel"></strong></span>
+    <button type="button" class="btn btn-o" style="padding:5px 12px;font-size:.82rem" onclick="clearPromoterRef()">Clear code</button>
   </div>
 
   <div class="filter-bar">
@@ -70,40 +89,207 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;color:var(--deep);line-height:
   </div>
   <div id="statusBox" class="status-box" aria-live="polite"></div>
 
-  <div style="border: 1px solid #d0e2d0; background-color: #f6fbf6; padding: 20px; border-radius: 10px; margin: 20px 0;">
-    <h3 style="margin-top: 0; color: #1b5e20;">Earn 30% Promoting Our PDF Guides</h3>
-    <p>Share Agrovision Group farming guides on WhatsApp, Facebook, or TikTok and earn a <strong>30% commission</strong> on every sale via M-PESA.</p>
-    <ol style="padding-left: 20px; margin-bottom: 16px;">
-      <li>Click below to create a free <strong>Sales Agent</strong> account on Commission.ng and open <strong>My programs</strong>.</li>
-      <li>Join <strong>Agrovision PDF Guides</strong> (KES 20, 30, 40, or 50 tiers) to automatically generate your personal Paystack/M-PESA links.</li>
-      <li>Share your links with farmers—every sale tracks automatically and pays out via M-PESA.</li>
-    </ol>
-    <a href="https://commission.ng" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 20px; background-color: #1b5e20; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">
-      Generate Your 30% Promoter Link →
-    </a>
+  <div class="promoter-box" id="promoter-tools">
+    <h3>Earn 30% Promoting Our PDF Guides</h3>
+    <p class="sub" style="margin-top:0">Generate a tracked Agrovision link right here so buyers carry your <code>ref</code> code into Paystack checkout metadata for 30% M-Pesa commission reconciliation.</p>
+    <form id="libraryPromoterForm" class="promoter-form">
+      <div class="promoter-row">
+        <label>Your Name
+          <input type="text" id="libPromName" maxlength="40" placeholder="e.g. Grace Wanjiku" required />
+        </label>
+        <label>M-Pesa / WhatsApp Phone
+          <input type="tel" id="libPromPhone" maxlength="20" placeholder="e.g. 0712345678" required />
+        </label>
+      </div>
+      <label>Target Page
+        <select id="libPromPage">
+          <option value="library.html">PDF Library &amp; Starter Bundles (library.html)</option>
+          <option value="index.html#library">Homepage PDF Section (index.html#library)</option>
+        </select>
+      </label>
+      <div class="promoter-actions">
+        <button type="submit" class="btn btn-g">Generate My 30% Promoter Link &rarr;</button>
+        <a href="https://commission.ng" target="_blank" rel="noopener noreferrer" class="btn btn-o">Open Commission.ng</a>
+      </div>
+    </form>
+    <div id="libPromoterOutput" class="promoter-out" aria-live="polite">
+      <label style="font-size:.86rem;font-weight:700;color:var(--deep)">Your Tracked Share Link (Code: <span id="libPromCodeLabel"></span>)</label>
+      <input type="text" id="libPromLinkInput" class="promoter-link-box" readonly />
+      <div class="promoter-actions">
+        <button type="button" id="libCopyPromLinkBtn" class="btn btn-a">Copy Link</button>
+        <a id="libPromWaShare" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-g">Share on WhatsApp</a>
+      </div>
+    </div>
   </div>
 </div>
+
 <script>
-const PAYSTACK_PUBLIC_KEY="pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
-function showStatus(html){const b=document.getElementById("statusBox");b.innerHTML=html;b.classList.add("show");}
-function buyBundle(itemId,title,amountKes,pdfUrl){
-  const email=prompt("Enter your email address for your receipt and download:");
-  if(!email||!email.includes("@"))return alert("Please enter a valid email address.");
-  if(typeof PaystackPop==="undefined")return showStatus("Checkout could not load. Please retry.");
-  new PaystackPop().newTransaction({key:PAYSTACK_PUBLIC_KEY,email:email.trim(),amount:Math.round(amountKes*100),currency:"KES",metadata:{itemId,itemTitle:title},onSuccess:t=>showStatus(`<strong>Confirmed (${t.reference}):</strong> <a href="${pdfUrl}" download class="btn btn-g">Download ${title}</a>`),onCancel:()=>showStatus("Payment cancelled.")});
+const PAYSTACK_PUBLIC_KEY = "pk_live_ef637c4891d414d5452a0bb3044784b4437e87e0";
+const VERIFY_ENDPOINT = "https://blue-credit-1c05.agrovisiongroup254.workers.dev/api/verify-payment";
+const PROMOTER_REF_KEY = "agro_promoter_ref";
+let activeFilter = "all";
+
+function sanitizeRef(val) {
+  return String(val || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
 }
-document.querySelectorAll(".pill-btn").forEach(btn=>btn.addEventListener("click",()=>{
-  const f=btn.dataset.filter;
-  document.querySelectorAll(".pill-btn").forEach(b=>b.classList.toggle("active",b===btn));
-  let n=0;
-  document.querySelectorAll("#libraryGrid .card").forEach(c=>{const show=f==="all"||c.dataset.source===f;c.classList.toggle("is-hidden-filter",!show);if(show)n++;});
-  document.getElementById("libSummary").textContent=`Showing ${n} item(s)`;
+
+function syncRefBanner() {
+  const code = getActivePromoterRef();
+  const banner = document.getElementById("refBanner");
+  const label = document.getElementById("activeRefLabel");
+  if (!banner || !label) return;
+  if (code) {
+    label.textContent = code;
+    banner.classList.add("show");
+  } else {
+    banner.classList.remove("show");
+  }
+}
+
+function getActivePromoterRef() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = sanitizeRef(params.get("ref"));
+    if (fromUrl) {
+      localStorage.setItem(PROMOTER_REF_KEY, fromUrl);
+      return fromUrl;
+    }
+    return sanitizeRef(localStorage.getItem(PROMOTER_REF_KEY));
+  } catch (e) {
+    return "";
+  }
+}
+
+function clearPromoterRef() {
+  try {
+    localStorage.removeItem(PROMOTER_REF_KEY);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("ref");
+    window.history.replaceState({}, "", url.toString());
+  } catch (e) {}
+  syncRefBanner();
+}
+
+function showStatus(html) {
+  const b = document.getElementById("statusBox");
+  b.innerHTML = html;
+  b.classList.add("show");
+}
+
+function renderDownloadReady(title, ref, pdfUrl) {
+  const refNote = ref ? ` (Ref: <strong>${ref}</strong>)` : "";
+  return `<strong>Confirmed${refNote}:</strong> <a href="${pdfUrl}" target="_blank" rel="noopener" download class="btn btn-g" style="margin-left:8px">Download ${title}</a>`;
+}
+
+function buyBundle(itemId, title, amountKes, pdfUrl) {
+  const email = prompt("Enter your email address for your receipt and download:");
+  if (!email || !email.includes("@")) return alert("Please enter a valid email address.");
+  if (typeof PaystackPop === "undefined") return showStatus("Checkout could not load. Please retry.");
+
+  const numAmount = Number(amountKes) || 0;
+  const expectedSmallestUnit = Math.round(numAmount * 100);
+  const promoterRef = getActivePromoterRef() || undefined;
+
+  new PaystackPop().newTransaction({
+    key: PAYSTACK_PUBLIC_KEY,
+    email: email.trim(),
+    amount: expectedSmallestUnit,
+    currency: "KES",
+    metadata: { itemId, itemTitle: title, expectedAmountKes: numAmount, promoterRef },
+    onSuccess: async t => {
+      const ref = t.reference || "";
+      if (!VERIFY_ENDPOINT) {
+        showStatus(renderDownloadReady(title, ref, pdfUrl));
+        return;
+      }
+      showStatus("Payment received (Ref: <strong>" + ref + "</strong>). Verifying payment...");
+      try {
+        const verifyUrl = VERIFY_ENDPOINT + "?reference=" + encodeURIComponent(ref) + "&expectedAmount=" + encodeURIComponent(expectedSmallestUnit);
+        const res = await fetch(verifyUrl);
+        const data = await res.json();
+        if (res.ok && data.verified) {
+          showStatus(renderDownloadReady(title, ref, pdfUrl));
+        } else {
+          showStatus("Payment could not be verified (" + (data.message || data.error || "check details") + "). Ref: <strong>" + ref + "</strong>.");
+        }
+      } catch (err) {
+        showStatus("Could not reach verification server for reference <strong>" + ref + "</strong>.");
+      }
+    },
+    onCancel: () => showStatus("Payment cancelled.")
+  });
+}
+
+function updateSummary() {
+  const visible = [...document.querySelectorAll("#libraryGrid .card")].filter(c => !c.classList.contains("is-hidden-filter")).length;
+  const suffix = activeFilter === "uploaded" ? " (no admin-uploaded PDFs in Firestore yet)" : "";
+  document.getElementById("libSummary").textContent = `Showing ${visible} item(s)${suffix}`;
+}
+
+document.querySelectorAll(".pill-btn").forEach(btn => btn.addEventListener("click", () => {
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll("#libraryGrid .card").forEach(c => {
+    const show = activeFilter === "all" || c.dataset.source === activeFilter;
+    c.classList.toggle("is-hidden-filter", !show);
+  });
+  updateSummary();
 }));
-document.getElementById("libSummary").textContent=`Showing ${document.querySelectorAll("#libraryGrid .card").length} item(s)`;
-document.getElementById("btn-tomato").onclick=()=>buyBundle("tomato","Tomato growing guide",30,"pdfs/tomato-guide.pdf");
-document.getElementById("btn-maize").onclick=()=>buyBundle("maize","Maize and bean guide",20,"pdfs/maize-bean-guide.pdf");
-document.getElementById("btn-dairy").onclick=()=>buyBundle("dairy","Dairy cow management guide",30,"pdfs/dairy-cow-guide.pdf");
-document.getElementById("btn-templates").onclick=()=>buyBundle("templates","Farm record template pack",30,"pdfs/farm-record-templates.pdf");
+
+function buildPromoterCode(name, phone) {
+  const cleanName = (name || "AGRO").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6) || "AGRO";
+  const digits = (phone || "").replace(/\D/g, "").slice(-4) || "254";
+  return `${cleanName}${digits}`;
+}
+
+function renderLibPromoterLink(code, page) {
+  const base = `${window.location.origin || "https://agrovisiongroup.org"}/${page.replace(/^\//, "")}`;
+  const sep = base.includes("?") ? "&" : "?";
+  const url = `${base}${sep}ref=${encodeURIComponent(code)}`;
+  document.getElementById("libPromCodeLabel").textContent = code;
+  document.getElementById("libPromLinkInput").value = url;
+  const msg = encodeURIComponent(`Practical farming guides & starter kits (from 20 KES) with instant M-Pesa download: ${url}`);
+  document.getElementById("libPromWaShare").href = `https://wa.me/?text=${msg}`;
+  document.getElementById("libPromoterOutput").classList.add("show");
+}
+
+document.getElementById("libraryPromoterForm")?.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("libPromName").value.trim();
+  const phone = document.getElementById("libPromPhone").value.trim();
+  const page = document.getElementById("libPromPage").value;
+  const code = buildPromoterCode(name, phone);
+  try {
+    localStorage.setItem(PROMOTER_REF_KEY, code);
+    localStorage.setItem("agro_promoter_profile", JSON.stringify({ name, phone, code, updatedAt: Date.now() }));
+  } catch (err) {}
+  syncRefBanner();
+  renderLibPromoterLink(code, page);
+});
+
+document.getElementById("libCopyPromLinkBtn")?.addEventListener("click", async () => {
+  const input = document.getElementById("libPromLinkInput");
+  if (!input?.value) return;
+  try {
+    await navigator.clipboard.writeText(input.value);
+    const btn = document.getElementById("libCopyPromLinkBtn");
+    const prev = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = prev; }, 1600);
+  } catch (err) {
+    input.select();
+    document.execCommand("copy");
+  }
+});
+
+getActivePromoterRef();
+syncRefBanner();
+updateSummary();
+
+document.getElementById("btn-tomato").onclick = () => buyBundle("tomato", "Tomato growing guide", 30, "pdfs/tomato-guide.pdf");
+document.getElementById("btn-maize").onclick = () => buyBundle("maize", "Maize and bean guide", 20, "pdfs/maize-bean-guide.pdf");
+document.getElementById("btn-dairy").onclick = () => buyBundle("dairy", "Dairy cow management guide", 30, "pdfs/dairy-cow-guide.pdf");
+document.getElementById("btn-templates").onclick = () => buyBundle("templates", "Farm record template pack", 30, "pdfs/farm-record-templates.pdf");
 </script>
 </body>
 </html>
