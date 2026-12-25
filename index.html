@@ -363,6 +363,7 @@ footer a,footer button.link-btn{color:var(--maize);text-decoration:none;margin:0
     <div class="skeleton-card"></div>
   </div>
   <div class="lib-actions">
+    <button type="button" id="togglePdfsAll" class="btn btn-g" hidden>See all PDFs</button>
     <a href="library.html" class="btn btn-o" data-i18n="seeAllGuides">See all PDFs and templates</a>
   </div>
   <div id="homePdfStatus" class="status-box" aria-live="polite"></div>
@@ -592,6 +593,8 @@ function getActivePromoterRef() {
 }
 getActivePromoterRef();
 
+const PDF_PREVIEW_LIMIT = 4;
+let showAllPdfs = false;
 let uploadedPdfItems = [];
 
 function formatKesPrice(amt) {
@@ -673,6 +676,7 @@ function handleHomePdfAccess(itemId, title, amountKes, pdfUrl) {
 
 function renderDynamicPdfs() {
   const grid = document.getElementById("pdfLibraryGrid");
+  const toggleBtn = document.getElementById("togglePdfsAll");
   if (!grid) return;
   const lang = typeof getLang === "function" ? getLang() : "en";
   const dict = typeof getDict === "function" ? getDict(lang) : BASE_EN;
@@ -680,6 +684,7 @@ function renderDynamicPdfs() {
   grid.innerHTML = "";
 
   if (!uploadedPdfItems.length) {
+    if (toggleBtn) toggleBtn.hidden = true;
     const empty = document.createElement("div");
     empty.className = "empty-state";
     empty.innerHTML = `<strong>No PDF guides uploaded yet.</strong><br><span style="font-size:.9rem">Guides and templates published through the Admin Portal will appear here automatically.</span>`;
@@ -687,7 +692,17 @@ function renderDynamicPdfs() {
     return;
   }
 
-  uploadedPdfItems.forEach((item, idx) => {
+  const hasMore = uploadedPdfItems.length > PDF_PREVIEW_LIMIT;
+  const visibleItems = showAllPdfs ? uploadedPdfItems : uploadedPdfItems.slice(0, PDF_PREVIEW_LIMIT);
+
+  if (toggleBtn) {
+    toggleBtn.hidden = !hasMore;
+    toggleBtn.textContent = showAllPdfs
+      ? (dict.showLessBtn || "Show less")
+      : `${dict.seeAllBtn || "See all"} (${uploadedPdfItems.length})`;
+  }
+
+  visibleItems.forEach((item, idx) => {
     const card = document.createElement("div");
     card.className = "card";
     card.style.animation = `fadeUp .45s ${Math.min(idx * 0.07, 0.4)}s ease both`;
@@ -725,6 +740,11 @@ function renderDynamicPdfs() {
     grid.appendChild(card);
   });
 }
+
+document.getElementById("togglePdfsAll")?.addEventListener("click", () => {
+  showAllPdfs = !showAllPdfs;
+  renderDynamicPdfs();
+});
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
